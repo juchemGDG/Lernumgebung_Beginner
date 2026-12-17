@@ -1,0 +1,65 @@
+{
+ "fragen": [
+  {
+   "art": "auswahl",
+   "frage": "Was gibt dieses Programm aus?",
+   "code": "anzahl = 0\nanzahl = anzahl + 1\nanzahl = anzahl + 1\nprint(anzahl)",
+   "antworten": [
+    "0",
+    "1",
+    "2",
+    "anzahl"
+   ],
+   "richtig": 2,
+   "erklaerung": "Jede Zeile `anzahl = anzahl + 1` nimmt den jetzigen Wert, zählt 1 dazu und speichert das Ergebnis wieder: 0 → 1 → 2."
+  },
+  {
+   "art": "auswahl",
+   "frage": "Was bedeutet `hoehe = 4` in Python?",
+   "antworten": [
+    "Speichere den Wert 4 unter dem Namen `hoehe`.",
+    "Prüfe, ob `hoehe` gleich 4 ist.",
+    "Kubi baut einen Turm der Höhe 4."
+   ],
+   "richtig": 0,
+   "erklaerung": "Das einzelne `=` ist ein Befehl zum **Speichern** (eine Zuweisung). Zum Vergleichen schreibt man `==`."
+  },
+  {
+   "art": "auswahl",
+   "frage": "Was gibt dieses Programm aus?",
+   "code": "summe = 0\nfor zahl in range(1, 4):\n    summe = summe + zahl\nprint(summe)",
+   "antworten": [
+    "3",
+    "6",
+    "10",
+    "0"
+   ],
+   "richtig": 1,
+   "erklaerung": "`zahl` ist nacheinander 1, 2 und 3. Die Variable `summe` sammelt: 0 + 1 = 1, 1 + 2 = 3, 3 + 3 = 6."
+  },
+  {
+   "art": "auswahl",
+   "frage": "Was gibt dieses Programm aus?",
+   "code": "anzahl = 5\nprint(\"anzahl\")",
+   "antworten": [
+    "5",
+    "anzahl",
+    "Eine Fehlermeldung"
+   ],
+   "richtig": 1,
+   "erklaerung": "In Anführungszeichen ist `\"anzahl\"` ein **Text** – ausgegeben wird das Wort selbst. Für den Wert der Variable schreibt man `print(anzahl)` ohne Anführungszeichen."
+  },
+  {
+   "art": "auswahl",
+   "frage": "Welcher Name ist für eine Variable **nicht** erlaubt?",
+   "antworten": [
+    "`anzahl_schritte`",
+    "`schritt2`",
+    "`2schritte`",
+    "`Hoehe`"
+   ],
+   "richtig": 2,
+   "erklaerung": "Namen dürfen Buchstaben, Ziffern und `_` enthalten, aber **nicht mit einer Ziffer beginnen**. `Hoehe` ist erlaubt – aber eine andere Variable als `hoehe`."
+  }
+ ]
+}

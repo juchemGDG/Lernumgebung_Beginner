@@ -70,6 +70,18 @@ test('nach erledigter Zusatzaufgabe -> erreicht', () => {
   assert.equal(F.bewerteKapitel(kapitel, s).status, 'erreicht');
 });
 
+test('Musterlösung vor dem Erfolg -> Übung, danach angesehen zählt nicht', () => {
+  const s = F.leererStand();
+  F.vermerkeLoesung(s, 'a');
+  assert.equal(F.bewerteKapitel(kapitel, alleErledigt(s)).status, 'ueben');
+  assert.match(F.bewerteKapitel(kapitel, s).hinweise[0], /Musterlösung/);
+
+  const t = alleErledigt(F.leererStand());
+  F.vermerkeLoesung(t, 'a');
+  assert.equal(t.schritte.a.loesungGesehen, false);
+  assert.equal(F.bewerteKapitel(kapitel, t).status, 'erreicht');
+});
+
 test('Erfolg nach Erfolg ändert versucheBisErfolg nicht', () => {
   const s = F.leererStand();
   F.vermerkeVersuch(s, 'a', false);

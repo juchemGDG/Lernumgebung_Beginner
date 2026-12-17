@@ -252,8 +252,11 @@ main.breit .aufgabe-text, main.breit .tipps, main.breit .rueckmeldung, main.brei
 .code-box textarea::placeholder { color: #9aa3b0; }
 .code-box textarea::selection { background: rgb(80 140 255 / .3); color: transparent; }
 .code-fehler { position: absolute; left: 0; right: 0; background: var(--achtung-hell); border-left: 3px solid var(--achtung); pointer-events: none; }
-.code-hl .hk { color: #7f0055; font-weight: bold; } .code-hl .hs { color: #2a00ff; } .code-hl .hc { color: #3f7f5f; }
-.code-hl .hn { color: #000; } .code-hl .hd { color: #646464; } .code-hl .hf { color: #000; font-weight: bold; } .code-hl .hb { color: #94558d; }
+:is(.code-hl, .syntax) .hk { color: #7f0055; font-weight: bold; } :is(.code-hl, .syntax) .hs { color: #2a00ff; }
+:is(.code-hl, .syntax) .hc { color: #3f7f5f; } :is(.code-hl, .syntax) .hd { color: #646464; }
+:is(.code-hl, .syntax) .hf { font-weight: bold; } :is(.code-hl, .syntax) .hb { color: #94558d; }
+.kasten pre.code { background: #fff; }
+.loesung-platz:empty { display: none; }
 
 /* Rückmeldung, Ausgabe, Tipps */
 .rueckmeldung:empty { display: none; }
@@ -275,3 +278,41 @@ main.breit .aufgabe-text, main.breit .tipps, main.breit .rueckmeldung, main.brei
   .kubix-arbeitsplatz { grid-template-columns: 1fr; }
   .kubix-welt { order: -1; }
 }
+
+/* --- Quiz ------------------------------------------------------------------------------- */
+.quiz-einleitung { color: var(--text-leise); }
+.frage {
+  border: 1px solid var(--linie); border-radius: 12px; background: var(--flaeche);
+  padding: .6rem 1.2rem 1rem; margin: 0 0 1.2rem;
+}
+.frage legend { font-weight: 700; font-size: .85rem; color: var(--text-leise); padding: 0 .4rem; }
+.frage-text > :first-child { margin-top: .2rem; }
+.frage.richtig { border-color: var(--erfolg); }
+.frage.falsch { border-color: var(--achtung); }
+.antworten { display: grid; gap: .4rem; }
+.antwort {
+  display: flex; gap: .6rem; align-items: baseline; padding: .45rem .7rem; border-radius: var(--radius);
+  border: 1px solid var(--linie); cursor: pointer;
+}
+.antwort:hover { border-color: var(--akzent); }
+.antwort:has(input:checked) { background: var(--akzent-hell); border-color: var(--akzent); }
+.frage.falsch .antwort:has(input:checked) { background: var(--achtung-hell); border-color: var(--achtung); }
+.antwort.loesung { background: var(--erfolg-hell) !important; border-color: var(--erfolg) !important; }
+.antwort input { accent-color: var(--akzent); }
+.ordnen { list-style: none; padding: 0; margin: .4rem 0; display: grid; gap: .3rem; }
+.ordnen li {
+  display: flex; justify-content: space-between; align-items: center; gap: .5rem;
+  border: 1px solid var(--linie); border-radius: var(--radius); background: var(--code-grund); padding: .25rem .4rem .25rem .7rem;
+}
+.ordnen code { background: none; padding: 0; white-space: pre; font-size: .95rem; overflow-x: auto; }
+.ordnen-knoepfe { display: flex; gap: .25rem; flex: none; }
+.ordnen-knoepfe .knopf { padding: .1rem .55rem; }
+.frage-rueck { margin-top: .8rem; padding-top: .6rem; border-top: 1px dashed var(--linie); }
+.frage-rueck .urteil { font-weight: 700; margin: 0 0 .3rem; }
+.frage.richtig .urteil { color: var(--erfolg); }
+.frage.falsch .urteil { color: var(--achtung); }
+
+/* Tabellen in Lektionen */
+.lektion table, .aufgabe-text table { border-collapse: collapse; margin: 1rem 0; background: var(--flaeche); font-size: .95rem; }
+.lektion th, .lektion td, .aufgabe-text th, .aufgabe-text td { border: 1px solid var(--linie); padding: .4rem .7rem; text-align: left; vertical-align: top; }
+.lektion th, .aufgabe-text th { background: var(--grund); }

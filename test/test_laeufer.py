@@ -60,6 +60,34 @@ class Bewertung(unittest.TestCase):
         self.assertTrue(r["bewertung"]["geloest"])
 
 
+    def test_zusaetzlich_variable_verlangt(self):
+        ohne = "while figur.hoehe_vorne() > figur.hoehe_hier():\n    figur.gehe()\nfigur.sage(7)\n"
+        r = lauf(ohne, 7, extra='["variable"]')
+        self.assertFalse(r["bewertung"]["geloest"])
+        self.assertIn("Variable", r["bewertung"]["hinweis"])
+        self.assertTrue(lauf(ohne, 7)["bewertung"]["geloest"])     # ohne Zusatz reicht kubix das
+        mit = "n = 0\nwhile figur.hoehe_vorne() > figur.hoehe_hier():\n    figur.gehe()\n    n += 1\nfigur.sage(n)\n"
+        self.assertTrue(lauf(mit, 7, extra=["variable"])["bewertung"]["geloest"])
+
+    def test_schleifenvariable_zaehlt_nicht_als_variable(self):
+        r = lauf("for i in range(4):\n    figur.gehe()\n", 1, extra=["variable"])
+        self.assertIn("Variable", r["bewertung"]["hinweis"])
+
+
+class Zusatzaufgaben(unittest.TestCase):
+    def test_musterloesungen_der_zusatzaufgaben(self):
+        ordner = os.path.join(WURZEL, "inhalte", "aufgaben")
+        dateien = sorted(f for f in os.listdir(ordner) if f.endswith(".kubix.json"))
+        self.assertGreaterEqual(len(dateien), 5)
+        for name in dateien:
+            with self.subTest(name):
+                daten = json.load(open(os.path.join(ordner, name), encoding="utf-8"))
+                r = json.loads(laeufer.lauf(daten["loesung"], daten=daten, extra=daten.get("extra")))
+                self.assertIsNone(r["fehler"])
+                self.assertTrue(r["bewertung"]["geloest"], r["bewertung"])
+                self.assertFalse(json.loads(laeufer.lauf("", daten=daten))["bewertung"]["geloest"])
+
+
 class Ausgabe(unittest.TestCase):
     def test_print_zwischen_bildern(self):
         r = lauf("print('a')\nfigur.gehe()\nprint('b')\nprint('c')", 1)

@@ -31,6 +31,16 @@ Präsenzfortbildung** (dort erst echte Boards). Sprache Deutsch, Anrede **du**.
 * **Endlosschleifen:** über 3000 Schlüsselbilder → Abbruch in Python; reine Rechenschleifen nach 8 s per
   Interrupt (mit Cross-Origin-Isolation) bzw. Neustart des Workers (ohne).
 * Jedes „Ausführen“ zählt als Lauf (`vermerkeVersuch`), Tipps zählen einzeln; Code wird im Lernstand gemerkt.
+* **Musterlösung** wird angeboten ab 3 Läufen ohne Erfolg, wenn alle Tipps gezeigt sind oder nach dem Lösen
+  (zum Vergleichen). Angesehen *vor* dem Lösen (`loesungGesehen`) → „Übung empfohlen“ im Kapitel.
+* **Zusatzaufgaben** sind kubix-Aufgabendateien (`inhalte/aufgaben/<id>.kubix.json`, Format von kubix/datei.py),
+  erzeugt und geprüft mit `npm run zusatz` (`tools/baue-zusatzaufgaben.py` ist die Quelle – dort ändern).
+  Zusätzlich verlangte Bausteine, die kubix nicht kennt (`verlangt: ['variable']` in `kurs.js`), prüft
+  `py/laeufer.py` erst nach kubix' `bewerte()`.
+* **Quiz** (`js/quiz.js`, Inhalte `inhalte/<quiz-id>.json`): Fragearten `auswahl` und `ordnen` (Parsons, mit ↑/↓,
+  gleiche Zeilen austauschbar). Bestanden ab 75 %, für die Einschätzung zählt nur der erste Durchgang.
+* Lektionen: Markdown mit Tabellen, ```python-Blöcke werden gefärbt. Jede Lektion endet mit einem Kasten
+  „Für deinen Unterricht“. Anrede immer **du** (auch in diesen Kästen).
 * Editor (`js/editor/`) ist aus BoardLab kopiert – dort ändern und neu kopieren.
 * **BoardLab nicht kopieren:** BoardLab bekommt einen Lernmodus (eingeschränkte Bauteile, Aufgabe,
   Prüfschnittstelle) und wird eingebettet.
@@ -42,7 +52,7 @@ Präsenzfortbildung** (dort erst echte Boards). Sprache Deutsch, Anrede **du**.
 0. **Grundgerüst – fertig:** Navigation, Lektionen, Lernstand mit Export/Import, Auswertung, Tests.
 1. **Pyodide + kubix im Browser – fertig:** Aufgaben 1–8 lauffähig mit Animation, Prüfung, Tipps, Fehlern
    auf Deutsch mit Zeilenmarkierung, Ausgabe, Tempo; Lernstand zählt Läufe/Tipps.
-2. Teil 1 inhaltlich: Lektionen, Aufgaben 1–8 mit Prüfung, Zusatzaufgaben, Quiz.
+2. **Teil 1 inhaltlich – fertig:** 6 Lektionen, 5 Zusatzaufgaben, 5 Quizze, Musterlösung, Variable bei Aufgabe 7.
 3. BoardLab-Lernmodus und Einbettung.
 4. Teil 2 inhaltlich: Stromkreis/LED, Board, LED anschließen/schalten/blinken, Lauflicht, Ampel.
 5. Feinschliff, Veröffentlichung, Erprobung mit Lehrkräften.

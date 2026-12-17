@@ -16,14 +16,25 @@ test('Code inline wird nicht weiter umgesetzt und maskiert', () => {
 });
 
 test('Codeblock bleibt wörtlich', () => {
+  const html = markdown('```\nfor i in range(3):\n    figur.gehe()  # <x>\n```');
+  assert.equal(html, '<pre class="code"><code>for i in range(3):\n    figur.gehe()  # &lt;x&gt;</code></pre>');
+});
+
+test('Python-Codeblock wird gefärbt und bleibt maskiert', () => {
   const html = markdown('```python\nfor i in range(3):\n    figur.gehe()  # <x>\n```');
-  assert.equal(html, '<pre class="code" data-sprache="python"><code>for i in range(3):\n    figur.gehe()  # &lt;x&gt;</code></pre>');
+  assert.match(html, /^<pre class="code syntax" data-sprache="python"><code><span class="hk">for<\/span>/);
+  assert.ok(html.includes('<span class="hc"># &lt;x&gt;</span>'));
 });
 
 test('rohes HTML wird maskiert', () => {
   const html = markdown('<script>alert(1)</script>');
   assert.ok(!html.includes('<script>'));
   assert.ok(html.includes('&lt;script&gt;'));
+});
+
+test('Tabellen', () => {
+  assert.equal(markdown('Text\n| A | `b` |\n|---|---|\n| 1 | **2** |\n\nNach'),
+    '<p>Text</p>\n<table><thead><tr><th>A</th><th><code>b</code></th></tr></thead><tbody><tr><td>1</td><td><strong>2</strong></td></tr></tbody></table>\n<p>Nach</p>');
 });
 
 test('Listen', () => {

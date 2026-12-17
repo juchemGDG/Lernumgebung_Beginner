@@ -35,6 +35,7 @@ export function normalisiere(roh) {
       versucheBisErfolg: e.versucheBisErfolg == null ? null : zahl(e.versucheBisErfolg),
       tipps: zahl(e.tipps),
       ersterQuizAnteil: e.ersterQuizAnteil == null ? null : anteil(e.ersterQuizAnteil),
+      loesungGesehen: e.loesungGesehen === true,
       zuletzt: typeof e.zuletzt === 'string' ? e.zuletzt : null,
     };
     if (typeof e.code === 'string') n.code = e.code.slice(0, 20000);
@@ -53,7 +54,8 @@ function anteil(v) {
 
 function eintrag(stand, id) {
   return (stand.schritte[id] ||= {
-    erledigt: false, versuche: 0, versucheBisErfolg: null, tipps: 0, ersterQuizAnteil: null, zuletzt: null,
+    erledigt: false, versuche: 0, versucheBisErfolg: null, tipps: 0, ersterQuizAnteil: null,
+    loesungGesehen: false, zuletzt: null,
   });
 }
 
@@ -75,6 +77,13 @@ export function vermerkeVersuch(stand, id, geloest, jetzt = new Date()) {
     e.versucheBisErfolg = e.versuche;
   }
   e.zuletzt = jetzt.toISOString();
+  return stand;
+}
+
+/** Die Musterlösung wurde angezeigt. Zählt nur, solange die Aufgabe noch nicht gelöst war. */
+export function vermerkeLoesung(stand, id) {
+  const e = eintrag(stand, id);
+  if (!e.erledigt) e.loesungGesehen = true;
   return stand;
 }
 
@@ -128,7 +137,9 @@ export function bewerteKapitel(kapitel, stand) {
   for (const s of pflicht) {
     const x = e(s);
     if (s.typ === 'aufgabe') {
-      if ((x.versucheBisErfolg ?? 0) >= VIELE_VERSUCHE)
+      if (x.loesungGesehen)
+        ergebnis.hinweise.push(`Bei „${s.titel}“ hast du die Musterlösung gebraucht.`);
+      else if ((x.versucheBisErfolg ?? 0) >= VIELE_VERSUCHE)
         ergebnis.hinweise.push(`„${s.titel}“ hat ${x.versucheBisErfolg} Anläufe gebraucht.`);
       else if (x.tipps >= VIELE_TIPPS)
         ergebnis.hinweise.push(`Bei „${s.titel}“ hast du ${x.tipps} Tipps gebraucht.`);

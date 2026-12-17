@@ -1,0 +1,151 @@
+{
+ "format": "kubix-aufgabe",
+ "version": 1,
+ "titel": "Die Mauer",
+ "konzept": "Funktion",
+ "text": "Kubi soll links neben dem Weg eine **Mauer aus Ziegeln** bauen: vier Säulen nebeneinander, jede\n**2 Blöcke hoch**.\n\nSchreibe zuerst eine Funktion `saeule()`, die eine Säule links neben Kubi baut (drehen, zweimal\nbauen, zurückdrehen). Rufe sie dann in einer Schleife viermal auf – mit einem Schritt dazwischen.",
+ "loesung": "def saeule():\n    figur.drehe_links()\n    figur.baue(\"ziegel\")\n    figur.baue(\"ziegel\")\n    figur.drehe_rechts()\n\nfor i in range(4):\n    saeule()\n    figur.gehe()\n",
+ "tipps": [
+  "Eine Funktion beginnt mit `def saeule():` – alles, was dazugehört, ist eingerückt.",
+  "Die Funktion allein tut nichts. Erst `saeule()` (mit Klammern) führt sie aus."
+ ],
+ "verlangt": [
+  "funktion"
+ ],
+ "welt": {
+  "breite": 6,
+  "tiefe": 3,
+  "max_hoehe": 6,
+  "spalten": [
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ]
+   ],
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ]
+   ],
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ]
+   ],
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ]
+   ],
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ]
+   ],
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ]
+   ]
+  ]
+ },
+ "figur": {
+  "x": 0,
+  "y": 1,
+  "richtung": "osten"
+ },
+ "ziele": [
+  {
+   "art": "bloecke",
+   "x": 0,
+   "y": 0,
+   "anzahl": 2,
+   "meldung": "Auf Feld (0|0) soll eine Säule aus 2 Blöcken stehen."
+  },
+  {
+   "art": "bloecke",
+   "x": 1,
+   "y": 0,
+   "anzahl": 2,
+   "meldung": "Auf Feld (1|0) soll eine Säule aus 2 Blöcken stehen."
+  },
+  {
+   "art": "bloecke",
+   "x": 2,
+   "y": 0,
+   "anzahl": 2,
+   "meldung": "Auf Feld (2|0) soll eine Säule aus 2 Blöcken stehen."
+  },
+  {
+   "art": "bloecke",
+   "x": 3,
+   "y": 0,
+   "anzahl": 2,
+   "meldung": "Auf Feld (3|0) soll eine Säule aus 2 Blöcken stehen."
+  },
+  {
+   "art": "material",
+   "x": 0,
+   "y": 0,
+   "material": "ziegel",
+   "meldung": "Die Säule auf Feld (0|0) soll aus Ziegel („ziegel“) sein."
+  },
+  {
+   "art": "material",
+   "x": 1,
+   "y": 0,
+   "material": "ziegel",
+   "meldung": "Die Säule auf Feld (1|0) soll aus Ziegel („ziegel“) sein."
+  },
+  {
+   "art": "material",
+   "x": 2,
+   "y": 0,
+   "material": "ziegel",
+   "meldung": "Die Säule auf Feld (2|0) soll aus Ziegel („ziegel“) sein."
+  },
+  {
+   "art": "material",
+   "x": 3,
+   "y": 0,
+   "material": "ziegel",
+   "meldung": "Die Säule auf Feld (3|0) soll aus Ziegel („ziegel“) sein."
+  }
+ ]
+}

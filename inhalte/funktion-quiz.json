@@ -1,0 +1,66 @@
+{
+ "fragen": [
+  {
+   "art": "auswahl",
+   "frage": "Das Programm besteht nur aus diesen drei Zeilen. Was macht Kubi?",
+   "code": "def turm():\n    figur.baue(\"ziegel\")\n    figur.baue(\"ziegel\")",
+   "antworten": [
+    "Kubi baut einen Turm aus 2 Ziegeln.",
+    "Nichts – die Funktion wird festgelegt, aber nie aufgerufen.",
+    "Python meldet einen Fehler."
+   ],
+   "richtig": 1,
+   "erklaerung": "`def` legt nur fest, was `turm` bedeutet. Ausgeführt wird die Funktion erst durch einen Aufruf `turm()`."
+  },
+  {
+   "art": "auswahl",
+   "frage": "Wie viele Blöcke baut Kubi?",
+   "code": "def stufe():\n    figur.baue(\"stein\")\n    figur.gehe()\n\nstufe()\nstufe()\nstufe()",
+   "antworten": [
+    "1",
+    "2",
+    "3",
+    "6"
+   ],
+   "richtig": 2,
+   "erklaerung": "Die Funktion baut bei jedem Aufruf einen Block. Sie wird dreimal aufgerufen – also 3 Blöcke."
+  },
+  {
+   "art": "ordnen",
+   "frage": "Lege eine Funktion `zickzack()` fest (einen Schritt gehen, rechts drehen, einen Schritt gehen, links drehen) und rufe sie danach zweimal auf.",
+   "zeilen": [
+    "def zickzack():",
+    "    figur.gehe()",
+    "    figur.drehe_rechts()",
+    "    figur.gehe()",
+    "    figur.drehe_links()",
+    "zickzack()",
+    "zickzack()"
+   ],
+   "erklaerung": "Zuerst kommt die Festlegung mit `def` und dem eingerückten Rumpf, danach – nicht eingerückt – die Aufrufe."
+  },
+  {
+   "art": "auswahl",
+   "frage": "Wie ruft man die Funktion `turm` auf?",
+   "antworten": [
+    "`turm()`",
+    "`turm`",
+    "`def turm()`",
+    "`figur.turm()`"
+   ],
+   "richtig": 0,
+   "erklaerung": "Ein Aufruf ist der Name mit runden Klammern. Ohne Klammern passiert nichts. `figur.` gehört nur vor Kubis eigene Befehle – `turm` ist deine Funktion."
+  },
+  {
+   "art": "auswahl",
+   "frage": "Welcher Vorteil von Funktionen trifft zu?",
+   "antworten": [
+    "Eine Folge von Befehlen bekommt einen Namen und lässt sich mehrfach verwenden.",
+    "Programme mit Funktionen laufen immer schneller.",
+    "Mit Funktionen braucht man keine Einrückung mehr."
+   ],
+   "richtig": 0,
+   "erklaerung": "Funktionen machen Programme übersichtlicher und vermeiden Wiederholungen: Ändert man die Funktion, ändert sich jeder Aufruf mit."
+  }
+ ]
+}

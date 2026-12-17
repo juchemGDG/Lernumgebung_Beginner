@@ -3,6 +3,8 @@
 // Schritt-Typen:
 //   lektion  – Erklärtext (Markdown in inhalte/<id>.md), gilt als erledigt, wenn „gelesen“ gedrückt wurde
 //   aufgabe  – Programmieraufgabe (kubix oder boardlab), erledigt, wenn die Prüfung bestanden ist
+//              kubix: Nummer aus der kubix-Sammlung, datei: inhalte/aufgaben/<datei>.kubix.json (Zusatzaufgaben),
+//              verlangt: zusätzlich geforderte Bausteine (z. B. ['variable'], geprüft in py/laeufer.py)
 //   quiz     – Verständnisfragen (inhalte/<id>.json), erledigt ab der Bestehensgrenze
 //
 // pflicht: false  -> Zusatzaufgabe; wird empfohlen, wenn im Kapitel Übungsbedarf erkannt wird.
@@ -33,7 +35,7 @@ export const KURS = {
             { id: 'k2', typ: 'aufgabe', werkzeug: 'kubix', kubix: 2, titel: 'Um die Ecke' },
             { id: 'reihenfolge-fehler', typ: 'lektion', titel: 'Wenn etwas schiefgeht: Fehlermeldungen lesen' },
             { id: 'reihenfolge-quiz', typ: 'quiz', titel: 'Kurz überprüft' },
-            { id: 'k2b', typ: 'aufgabe', werkzeug: 'kubix', zusatz: 'reihenfolge', pflicht: false, titel: 'Zusatz: Der Umweg' },
+            { id: 'k2b', typ: 'aufgabe', werkzeug: 'kubix', datei: 'k2b', pflicht: false, titel: 'Zusatz: Der Umweg' },
           ],
         },
         {
@@ -46,7 +48,7 @@ export const KURS = {
             { id: 'k4', typ: 'aufgabe', werkzeug: 'kubix', kubix: 4, titel: 'Die Brücke' },
             { id: 'k5', typ: 'aufgabe', werkzeug: 'kubix', kubix: 5, titel: 'Die Treppe' },
             { id: 'schleife-quiz', typ: 'quiz', titel: 'Kurz überprüft' },
-            { id: 'k5b', typ: 'aufgabe', werkzeug: 'kubix', zusatz: 'schleife', pflicht: false, titel: 'Zusatz: Das Quadrat' },
+            { id: 'k5b', typ: 'aufgabe', werkzeug: 'kubix', datei: 'k5b', pflicht: false, titel: 'Zusatz: Der Zaun' },
           ],
         },
         {
@@ -57,7 +59,7 @@ export const KURS = {
             { id: 'bedingung-lektion', typ: 'lektion', titel: 'if, else und while' },
             { id: 'k6', typ: 'aufgabe', werkzeug: 'kubix', kubix: 6, titel: 'Hindernisse' },
             { id: 'bedingung-quiz', typ: 'quiz', titel: 'Kurz überprüft' },
-            { id: 'k6b', typ: 'aufgabe', werkzeug: 'kubix', zusatz: 'bedingung', pflicht: false, titel: 'Zusatz: Der Fluss' },
+            { id: 'k6b', typ: 'aufgabe', werkzeug: 'kubix', datei: 'k6b', pflicht: false, titel: 'Zusatz: Bäche überqueren' },
           ],
         },
         {
@@ -66,9 +68,9 @@ export const KURS = {
           konzept: 'Variable',
           schritte: [
             { id: 'variable-lektion', typ: 'lektion', titel: 'Variablen' },
-            { id: 'k7', typ: 'aufgabe', werkzeug: 'kubix', kubix: 7, titel: 'Stufen zählen' },
+            { id: 'k7', typ: 'aufgabe', werkzeug: 'kubix', kubix: 7, verlangt: ['variable'], titel: 'Stufen zählen' },
             { id: 'variable-quiz', typ: 'quiz', titel: 'Kurz überprüft' },
-            { id: 'k7b', typ: 'aufgabe', werkzeug: 'kubix', zusatz: 'variable', pflicht: false, titel: 'Zusatz: Schritte zählen' },
+            { id: 'k7b', typ: 'aufgabe', werkzeug: 'kubix', datei: 'k7b', verlangt: ['variable'], pflicht: false, titel: 'Zusatz: Schritte zählen' },
           ],
         },
         {
@@ -79,7 +81,7 @@ export const KURS = {
             { id: 'funktion-lektion', typ: 'lektion', titel: 'Funktionen' },
             { id: 'k8', typ: 'aufgabe', werkzeug: 'kubix', kubix: 8, titel: 'Vier Türme' },
             { id: 'funktion-quiz', typ: 'quiz', titel: 'Kurz überprüft' },
-            { id: 'k8b', typ: 'aufgabe', werkzeug: 'kubix', zusatz: 'funktion', pflicht: false, titel: 'Zusatz: Die Mauer' },
+            { id: 'k8b', typ: 'aufgabe', werkzeug: 'kubix', datei: 'k8b', pflicht: false, titel: 'Zusatz: Die Mauer' },
           ],
         },
       ],

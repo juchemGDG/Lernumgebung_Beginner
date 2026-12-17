@@ -1,0 +1,63 @@
+{
+ "fragen": [
+  {
+   "art": "auswahl",
+   "frage": "Vor Kubi ist frei. Was passiert?",
+   "code": "if figur.vorne_frei():\n    figur.gehe()\nelse:\n    figur.drehe_links()",
+   "antworten": [
+    "Kubi geht einen Schritt.",
+    "Kubi dreht sich nach links.",
+    "Kubi geht einen Schritt und dreht sich dann nach links."
+   ],
+   "richtig": 0,
+   "erklaerung": "Von `if` und `else` wird immer **genau ein** Teil ausgeführt. Da die Bedingung `figur.vorne_frei()` zutrifft (`True`), ist es der `if`-Teil."
+  },
+  {
+   "art": "auswahl",
+   "frage": "Was macht dieses Programm?",
+   "code": "while figur.vorne_frei():\n    figur.gehe()",
+   "antworten": [
+    "Kubi geht genau einen Schritt.",
+    "Kubi geht so lange, bis vor ihm ein Hindernis oder das Ende der Welt ist.",
+    "Kubi geht für immer, das Programm hört nie auf."
+   ],
+   "richtig": 1,
+   "erklaerung": "`while` wiederholt, **solange** die Bedingung zutrifft. Vor jedem Durchlauf wird neu geprüft. Spätestens am Rand der Welt ist vorne nicht mehr frei – dann endet die Schleife."
+  },
+  {
+   "art": "auswahl",
+   "frage": "Welche Zeile prüft richtig, ob vor Kubi Wasser ist?",
+   "antworten": [
+    "`if figur.material_vorne() == \"wasser\":`",
+    "`if figur.material_vorne() = \"wasser\":`",
+    "`if figur.material_vorne() == wasser:`"
+   ],
+   "richtig": 0,
+   "erklaerung": "Zum **Vergleichen** braucht man zwei Gleichheitszeichen `==`; ein einzelnes `=` speichert einen Wert. Und `\"wasser\"` ist ein Text, also in Anführungszeichen – ohne sie hielte Python `wasser` für den Namen einer Variable."
+  },
+  {
+   "art": "auswahl",
+   "frage": "Kubi steht auf einem Feld mit der Höhe 1. Was passiert?",
+   "code": "while figur.hoehe_hier() < 3:\n    figur.drehe_links()",
+   "antworten": [
+    "Kubi dreht sich dreimal.",
+    "Kubi dreht sich kein einziges Mal.",
+    "Das Programm hört nicht auf, weil sich die Höhe beim Drehen nie ändert."
+   ],
+   "richtig": 2,
+   "erklaerung": "Die Bedingung `1 < 3` ist wahr – und sie bleibt wahr, denn Drehen ändert nichts an der Höhe. Das ist eine **Endlosschleife**. Frage dich bei jeder `while`-Schleife: Was sorgt dafür, dass die Bedingung irgendwann falsch wird?"
+  },
+  {
+   "art": "ordnen",
+   "frage": "Kubi soll 5-mal Folgendes tun: Wenn vorne frei ist, einen Schritt gehen – sonst einen Block abbauen. Bringe die Zeilen in die richtige Reihenfolge.",
+   "zeilen": [
+    "for i in range(5):",
+    "    if figur.vorne_frei():",
+    "        figur.gehe()",
+    "    else:",
+    "        figur.baue_ab()"
+   ],
+   "erklaerung": "Die Bedingung steht **in** der Schleife (eine Stufe eingerückt), die Befehle für „dann“ und „sonst“ noch eine Stufe tiefer. `else` gehört auf dieselbe Einrückungsstufe wie sein `if`."
+  }
+ ]
+}

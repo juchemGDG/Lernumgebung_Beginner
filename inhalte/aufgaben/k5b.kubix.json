@@ -1,0 +1,176 @@
+{
+ "format": "kubix-aufgabe",
+ "version": 1,
+ "titel": "Der Zaun",
+ "konzept": "Schleife (for)",
+ "text": "Kubi soll einen **Zaun aus Holz** bauen: auf den fünf Feldern **links neben** dem Weg, also auf der\nhinteren Reihe, je einen Holzblock.\n\nFür jedes Zaunstück macht Kubi dasselbe: nach links drehen, bauen, zurückdrehen, einen Schritt gehen.\nSchreibe diese vier Befehle nur **einmal** und lass sie mit einer `for`-Schleife wiederholen.",
+ "loesung": "for i in range(5):\n    figur.drehe_links()\n    figur.baue(\"holz\")\n    figur.drehe_rechts()\n    figur.gehe()\n",
+ "tipps": [
+  "Was gehört zu einem Zaunstück? Diese Zeilen kommen eingerückt unter das `for`.",
+  "Fünf Zaunstücke: `for i in range(5):`"
+ ],
+ "verlangt": [
+  "schleife"
+ ],
+ "welt": {
+  "breite": 7,
+  "tiefe": 3,
+  "max_hoehe": 6,
+  "spalten": [
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ]
+   ],
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ]
+   ],
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ]
+   ],
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ]
+   ],
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ]
+   ],
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ]
+   ],
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ]
+   ]
+  ]
+ },
+ "figur": {
+  "x": 0,
+  "y": 1,
+  "richtung": "osten"
+ },
+ "ziele": [
+  {
+   "art": "material",
+   "x": 0,
+   "y": 0,
+   "material": "holz",
+   "meldung": "Auf Feld (0|0) fehlt noch ein Zaunstück aus Holz."
+  },
+  {
+   "art": "material",
+   "x": 1,
+   "y": 0,
+   "material": "holz",
+   "meldung": "Auf Feld (1|0) fehlt noch ein Zaunstück aus Holz."
+  },
+  {
+   "art": "material",
+   "x": 2,
+   "y": 0,
+   "material": "holz",
+   "meldung": "Auf Feld (2|0) fehlt noch ein Zaunstück aus Holz."
+  },
+  {
+   "art": "material",
+   "x": 3,
+   "y": 0,
+   "material": "holz",
+   "meldung": "Auf Feld (3|0) fehlt noch ein Zaunstück aus Holz."
+  },
+  {
+   "art": "material",
+   "x": 4,
+   "y": 0,
+   "material": "holz",
+   "meldung": "Auf Feld (4|0) fehlt noch ein Zaunstück aus Holz."
+  },
+  {
+   "art": "bloecke",
+   "x": 0,
+   "y": 0,
+   "anzahl": 1,
+   "meldung": "Auf Feld (0|0) soll genau ein Holzblock liegen."
+  },
+  {
+   "art": "bloecke",
+   "x": 1,
+   "y": 0,
+   "anzahl": 1,
+   "meldung": "Auf Feld (1|0) soll genau ein Holzblock liegen."
+  },
+  {
+   "art": "bloecke",
+   "x": 2,
+   "y": 0,
+   "anzahl": 1,
+   "meldung": "Auf Feld (2|0) soll genau ein Holzblock liegen."
+  },
+  {
+   "art": "bloecke",
+   "x": 3,
+   "y": 0,
+   "anzahl": 1,
+   "meldung": "Auf Feld (3|0) soll genau ein Holzblock liegen."
+  },
+  {
+   "art": "bloecke",
+   "x": 4,
+   "y": 0,
+   "anzahl": 1,
+   "meldung": "Auf Feld (4|0) soll genau ein Holzblock liegen."
+  }
+ ]
+}

@@ -8,7 +8,8 @@
     "kubix": "python3 tools/hole-kubix.py",
     "test": "node --test \"test/*.test.mjs\" && python3 -m unittest discover -s test -p \"test_*.py\"",
     "e2e": "python3 test/e2e.py",
-    "start": "python3 serve.py"
+    "start": "python3 serve.py",
+    "zusatz": "python3 tools/baue-zusatzaufgaben.py"
   },
   "license": "MIT",
   "devDependencies": {

@@ -2,10 +2,12 @@
 // Alles wird zuerst maskiert, danach werden nur die bekannten Auszeichnungen umgesetzt.
 //
 // Unterstützt: # Überschriften (1-4), Absätze, **fett**, *kursiv*, `Code`, ```python-Blöcke```,
-// Listen (- und 1.), [Links](https://…), ![Bild](bilder/x.svg) und Hinweiskästen:
+// Tabellen (| a | b | mit Trennzeile |---|---|), Listen (- und 1.), [Links](https://…), ![Bild](bilder/x.svg) und Hinweiskästen:
 //   > [!tipp] Titel        > [!achtung]        > [!info]
 //   > Text …
 // Ein normales „> Zitat“ wird als Info-Kasten ohne Titel dargestellt.
+
+import { highlight } from './editor/highlight.js';
 
 const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 export const maskiere = (s) => String(s).replace(/[&<>"']/g, (c) => ESC[c]);
@@ -47,7 +49,8 @@ export function markdown(text, { minUeberschrift = 1 } = {}) {
   let i = 0;
 
   const absatzEnde = (z) =>
-    z.trim() === '' || /^(#{1,4}\s|```|>|\s*[-*]\s|\s*\d+\.\s)/.test(z);
+    z.trim() === '' || /^(#{1,4}\s|```|>|\||\s*[-*]\s|\s*\d+\.\s)/.test(z);
+  const zellen = (z) => z.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.trim());
 
   while (i < zeilen.length) {
     const z = zeilen[i];
@@ -68,8 +71,23 @@ export function markdown(text, { minUeberschrift = 1 } = {}) {
       i++;
       while (i < zeilen.length && !/^```\s*$/.test(zeilen[i])) code.push(zeilen[i++]);
       i++; // schließende ```
-      const sprache = block[1] ? ` data-sprache="${maskiere(block[1])}"` : '';
-      aus.push(`<pre class="code"${sprache}><code>${maskiere(code.join('\n'))}</code></pre>`);
+      const text = code.join('\n');
+      if (block[1] === 'python') {
+        aus.push(`<pre class="code syntax" data-sprache="python"><code>${highlight(text)}</code></pre>`);
+      } else {
+        const sprache = block[1] ? ` data-sprache="${maskiere(block[1])}"` : '';
+        aus.push(`<pre class="code"${sprache}><code>${maskiere(text)}</code></pre>`);
+      }
+      continue;
+    }
+
+    if (z.startsWith('|') && /^\|?\s*:?-{3,}/.test(zeilen[i + 1] || '')) {
+      const kopf = zellen(z);
+      i += 2;
+      const reihen = [];
+      while (i < zeilen.length && zeilen[i].trim().startsWith('|')) reihen.push(zellen(zeilen[i++]));
+      aus.push(`<table><thead><tr>${kopf.map((c) => `<th>${inline(c)}</th>`).join('')}</tr></thead>` +
+        `<tbody>${reihen.map((r) => `<tr>${r.map((c) => `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`);
       continue;
     }
 

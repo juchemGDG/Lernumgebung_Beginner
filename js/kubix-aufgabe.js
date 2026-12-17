@@ -1,9 +1,12 @@
-// Seite für eine kubix-Aufgabe: Auftrag, Editor, Würfelwelt, Ausführen mit Rückmeldung und Tipps.
+// Seite für eine kubix-Aufgabe: Auftrag, Editor, Würfelwelt, Ausführen mit Rückmeldung, Tipps und
+// Musterlösung. Aufgaben kommen aus der kubix-Sammlung (schritt.kubix = Nummer) oder als Datei
+// im kubix-Format (schritt.datei -> inhalte/aufgaben/<datei>.kubix.json, die Zusatzaufgaben).
 
 import { CodeEditor } from './code-editor.js';
 import { KubixBild } from './kubix-bild.js';
 import { python } from './python.js';
 import { markdown, maskiere } from './markdown.js';
+import { highlight } from './editor/highlight.js';
 import * as F from './fortschritt.js';
 
 let aufgabenListe = null;
@@ -16,6 +19,33 @@ export async function ladeKubixAufgaben() {
   }
   return aufgabenListe;
 }
+
+const RICHTUNGEN = ['norden', 'osten', 'sueden', 'westen'];
+
+/** Einheitliche Beschreibung einer Aufgabe, egal ob aus der Sammlung oder aus einer Datei. */
+export async function ladeAufgabe(schritt) {
+  if (schritt.kubix) {
+    const a = (await ladeKubixAufgaben()).find((x) => x.nr === schritt.kubix);
+    return a && { ...a, auftrag: { nr: a.nr } };
+  }
+  if (schritt.datei) {
+    const antwort = await fetch(`inhalte/aufgaben/${schritt.datei}.kubix.json`);
+    if (!antwort.ok) return null;
+    const d = await antwort.json();
+    const f = d.figur;
+    return {
+      titel: d.titel, konzept: d.konzept || '', text: d.text || '', tipps: d.tipps || [],
+      loesung: d.loesung || '', welt: { max_hoehe: 6, ...d.welt },
+      figuren: [{ name: 'Kubi', x: f.x, y: f.y, z: d.welt.spalten[f.x][f.y].length,
+        richtung: RICHTUNGEN.indexOf(f.richtung || 'osten'), sagt: null }],
+      auftrag: { daten: d },
+    };
+  }
+  return null;
+}
+
+/** Ab so vielen Läufen ohne Erfolg wird die Musterlösung angeboten (oder wenn alle Tipps gezeigt sind). */
+export const LOESUNG_AB_LAEUFEN = 3;
 
 /** Python schon im Hintergrund laden (z. B. auf den Lektionsseiten davor). */
 export function pythonVorladen() {
@@ -34,8 +64,7 @@ let tempoWahl = '1';
  */
 export async function zeigeKubixAufgabe(wurzel, kontext) {
   const { schritt, stand } = kontext;
-  const alle = await ladeKubixAufgaben();
-  const a = alle.find((x) => x.nr === schritt.kubix);
+  const a = await ladeAufgabe(schritt);
   if (!a) {
     wurzel.innerHTML = '<p>Diese Aufgabe gibt es (noch) nicht.</p>';
     return () => {};
@@ -72,7 +101,11 @@ export async function zeigeKubixAufgabe(wurzel, kontext) {
     <div class="konsole-rahmen" hidden><div class="konsole-titel">Ausgabe</div><pre class="konsole"></pre></div>
     <div class="tipps">
       <ol class="tipp-liste"></ol>
-      <button class="knopf klein" data-k="tipp">💡 Tipp anzeigen</button>
+      <div class="knopfreihe">
+        <button class="knopf klein" data-k="tipp">💡 Tipp anzeigen</button>
+        <button class="knopf klein" data-k="loesung" hidden>Musterlösung anzeigen</button>
+      </div>
+      <div class="loesung-platz"></div>
     </div>`;
 
   const $ = (s) => wurzel.querySelector(s);
@@ -112,6 +145,32 @@ export async function zeigeKubixAufgabe(wurzel, kontext) {
   };
   zeigeTipps();
 
+  // --- Musterlösung ------------------------------------------------------------------------
+  const zeigeLoesungKnopf = () => {
+    const e = eintrag();
+    const knopf = $('[data-k="loesung"]');
+    knopf.hidden = !a.loesung.trim() || $('.loesung-platz').childElementCount > 0 ||
+      !(e.erledigt || (e.versuche || 0) >= LOESUNG_AB_LAEUFEN || (a.tipps.length && (e.tipps || 0) >= a.tipps.length));
+    knopf.textContent = e.erledigt ? 'Mit der Musterlösung vergleichen' : 'Musterlösung anzeigen';
+  };
+  const zeigeLoesung = () => {
+    if (!eintrag().erledigt && !confirm('Probier ruhig noch etwas weiter – mit den Tipps klappt es oft.\n\n' +
+      'Wenn du dir die Musterlösung jetzt ansiehst, empfiehlt dir der Kurs am Ende des Kapitels eine ' +
+      'Zusatzaufgabe zum Üben. Musterlösung anzeigen?')) return;
+    F.vermerkeLoesung(stand, schritt.id);
+    kontext.sichern();
+    $('.loesung-platz').innerHTML = `
+      <aside class="kasten kasten-merke"><div class="kasten-titel">Musterlösung</div>
+        <pre class="code syntax"><code>${highlight(a.loesung.trimEnd())}</code></pre>
+        <p>Oft gibt es mehrere richtige Lösungen. Vergleiche: Was ist bei dir anders? Führe die Lösung aus
+        und beobachte Kubi Zeile für Zeile.</p>
+        <button class="knopf klein" data-k="uebernehmen">In den Editor übernehmen</button>
+      </aside>`;
+    zeigeLoesungKnopf();
+    kontext.geaendert();
+  };
+  zeigeLoesungKnopf();
+
   // --- Ausführen ---------------------------------------------------------------------------
   let laeuft = false;
   const konsole = $('.konsole');
@@ -129,7 +188,7 @@ export async function zeigeKubixAufgabe(wurzel, kontext) {
     start.textContent = python.status === 'bereit' ? '▶ Läuft …' : '⏳ Python wird geladen …';
     try {
       const code = editor.wert;
-      const ergebnis = await python.lauf({ code, nr: a.nr });
+      const ergebnis = await python.lauf({ code, ...a.auftrag, extra: schritt.verlangt });
       start.textContent = '▶ Läuft …';
       $('[data-k="ueberspringen"]').hidden = false;
       startZeigen();
@@ -176,6 +235,7 @@ export async function zeigeKubixAufgabe(wurzel, kontext) {
       const hinweis = bewertung?.hinweis || 'Die Aufgabe ist noch nicht gelöst.';
       rueck.innerHTML = kasten('tipp', 'Noch nicht ganz', `<p>${maskiere(hinweis)}</p>`);
     }
+    zeigeLoesungKnopf();
     kontext.geaendert();
   }
 
@@ -192,7 +252,16 @@ export async function zeigeKubixAufgabe(wurzel, kontext) {
       F.vermerkeTipp(stand, schritt.id);
       kontext.sichern();
       zeigeTipps();
+      zeigeLoesungKnopf();
       kontext.geaendert();
+    } else if (k === 'loesung') {
+      zeigeLoesung();
+    } else if (k === 'uebernehmen') {
+      if (editor.wert.trim() && !confirm('Dein bisheriges Programm wird durch die Musterlösung ersetzt. Fortfahren?')) return;
+      editor.wert = a.loesung;
+      F.merkeCode(stand, schritt.id, a.loesung);
+      kontext.sichern();
+      editor.fokus();
     }
   });
   wurzel.addEventListener('change', (ev) => {

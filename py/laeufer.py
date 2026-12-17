@@ -6,6 +6,7 @@
 Ereignisse in Reihenfolge: {"art": "bild", ...Schlüsselbild aus kubix.beobachte}
 und {"art": "text", "text": ...} für Ausgaben von print. Die Oberfläche spielt sie ab.
 """
+import ast
 import builtins
 import difflib
 import json
@@ -156,6 +157,29 @@ def _laufzeitfehler(e, namensraum):
 
 
 # ---------------------------------------------------------------------------------------------
+# Bausteine, die über kubix hinaus verlangt werden können (kubix kennt Schleife, Bedingung, Funktion)
+
+def _hat_variable(baum):
+    for k in ast.walk(baum):
+        if isinstance(k, ast.Assign) and any(isinstance(z, ast.Name) for z in k.targets):
+            return True
+        if isinstance(k, (ast.AugAssign, ast.AnnAssign)) and isinstance(k.target, ast.Name):
+            return True
+    return False
+
+
+ZUSATZ_BAUSTEINE = {"variable": (_hat_variable, "eine Variable (zum Beispiel anzahl = 0)")}
+
+
+def fehlende_zusatzbausteine(code, verlangt):
+    try:
+        baum = ast.parse(code)
+    except SyntaxError:
+        return []
+    return [text for name, (pruefe, text) in ZUSATZ_BAUSTEINE.items() if name in verlangt and not pruefe(baum)]
+
+
+# ---------------------------------------------------------------------------------------------
 
 def _aufgabe(nr, daten):
     if daten is not None:
@@ -165,10 +189,14 @@ def _aufgabe(nr, daten):
     return A._NACH_NR[nr]
 
 
-def lauf(code, nr=None, daten=None, nur_zeigen=False):
-    """Führt ``code`` aus. ``nur_zeigen``: ohne Bewertung (Startwelt aufbauen)."""
+def lauf(code, nr=None, daten=None, nur_zeigen=False, extra=None):
+    """Führt ``code`` aus. ``nur_zeigen``: ohne Bewertung (Startwelt aufbauen).
+    ``extra``: zusätzlich verlangte Bausteine (Liste oder JSON-Text), z. B. ["variable"]."""
     if isinstance(daten, str):
         daten = json.loads(daten)
+    if isinstance(extra, str):
+        extra = json.loads(extra)
+    extra = list(extra or [])
     a = _aufgabe(nr, daten)
     ereignisse = []
 
@@ -219,9 +247,12 @@ def lauf(code, nr=None, daten=None, nur_zeigen=False):
     bewertung = None
     if not nur_zeigen and fehler is None:
         figur = A._aktuell["figur"]         # falls das Programm selbst aufgabe(…) aufruft
-        hinweis = A.bewerte(a, figur, code)
+        hinweis = A.bewerte(a, figur, code)           # Bewertung von kubix (Bausteine, dann Ziel)
+        zusatz = fehlende_zusatzbausteine(code, extra)
+        if hinweis is None and zusatz:
+            hinweis = "Dein Programm soll " + " und ".join(zusatz) + " benutzen."
         bewertung = {"geloest": hinweis is None, "hinweis": hinweis,
-                     "fehlende_bausteine": A.fehlende_bausteine(code, a.verlangt)}
+                     "fehlende_bausteine": A.fehlende_bausteine(code, a.verlangt) + zusatz}
     return json.dumps({"ereignisse": ereignisse, "fehler": fehler, "bewertung": bewertung},
                       ensure_ascii=False)
 

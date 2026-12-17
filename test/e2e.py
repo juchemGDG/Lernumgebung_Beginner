@@ -67,7 +67,7 @@ def main():
             assert roh["schritte"]["start-willkommen"]["erledigt"] is True
 
             # Platzhalter für noch nicht umgesetzte Schritte
-            seite.goto(url + "#/s/reihenfolge-quiz")
+            seite.goto(url + "#/s/b1")
             expect(seite.locator(".kasten-titel")).to_contain_text("In Vorbereitung")
 
             # Lernstand-Seite: Board wählen, exportieren, löschen, importieren
@@ -156,6 +156,81 @@ def main():
             seite.locator(".code-box textarea").fill("figur.gehe(4)\n")
             seite.get_by_role("button", name="▶ Ausführen").click()
             expect(seite.locator(".rueckmeldung")).to_contain_text("Geschafft", timeout=20000)
+
+            # --- Ein ganzes Kapitel: Musterlösung, Quiz, Rückmeldung, Zusatzaufgabe ---------------
+            def lies_stand():
+                return json.loads(seite.evaluate("localStorage.getItem('lernumgebung.lernstand.v1')"))
+
+            def ausfuehren(code, erwartet):
+                seite.locator(".code-box textarea").fill(code)
+                seite.get_by_role("button", name="▶ Ausführen").click()
+                expect(seite.locator(".rueckmeldung")).to_contain_text(erwartet, timeout=20000)
+
+            for lektion in ("reihenfolge-lektion", "reihenfolge-fehler"):
+                seite.goto(url + f"#/s/{lektion}")
+                expect(seite.locator(".lektion pre.syntax").first).to_be_visible()
+                seite.get_by_role("button", name="Gelesen – weiter").click()
+
+            seite.goto(url + "#/s/k2")
+            loesung_knopf = seite.get_by_role("button", name="Musterlösung anzeigen")
+            for _ in range(2):
+                ausfuehren("figur.gehe(4)\n", "Noch nicht ganz")
+                expect(loesung_knopf).to_be_hidden()
+            ausfuehren("figur.gehe(4)\nfigur.drehe_links()\n", "Noch nicht ganz")
+            seite.once("dialog", lambda d: d.accept())
+            loesung_knopf.click()
+            expect(seite.locator(".loesung-platz")).to_contain_text("figur.drehe_rechts()")
+            seite.once("dialog", lambda d: d.accept())
+            seite.get_by_role("button", name="In den Editor übernehmen").click()
+            seite.get_by_role("button", name="▶ Ausführen").click()
+            expect(seite.locator(".rueckmeldung")).to_contain_text("Geschafft", timeout=20000)
+            assert lies_stand()["schritte"]["k2"]["loesungGesehen"] is True
+
+            # Quiz: erster Durchgang schwach (immer die erste Antwort, Zeilen ungeordnet)
+            seite.goto(url + "#/s/reihenfolge-quiz")
+            fragen = seite.locator(".frage")
+            expect(fragen).to_have_count(5)
+            for i in (0, 1, 3, 4):
+                fragen.nth(i).locator("input").first.check()
+            seite.get_by_role("button", name="Auswerten").click()
+            expect(seite.locator(".quiz-ergebnis")).to_contain_text("von 5 richtig")
+            expect(seite.locator(".quiz-ergebnis")).not_to_contain_text("gut gemacht")
+            assert lies_stand()["schritte"]["reihenfolge-quiz"]["erledigt"] is False
+            foto(seite, "7-quiz-falsch")
+
+            # zweiter Durchgang richtig; Ordnen mit den Pfeilknöpfen
+            seite.get_by_role("button", name="Noch einmal").click()
+            for i, k in ((0, 1), (1, 1), (3, 0), (4, 0)):
+                fragen.nth(i).locator(f'input[value="{k}"]').check()
+            liste = fragen.nth(2).locator(".ordnen li")
+            for ziel in range(4):                       # Auswahlsortieren mit „↑“
+                pos = [int(z) for z in liste.evaluate_all("els => els.map(e => e.dataset.z)")].index(ziel)
+                for _ in range(pos - ziel):
+                    liste.nth(pos).locator('[data-q="hoch"]').click()
+                    pos -= 1
+            assert liste.evaluate_all("els => els.map(e => e.dataset.z)") == ["0", "1", "2", "3"]
+            seite.get_by_role("button", name="Auswerten").click()
+            expect(seite.locator(".quiz-ergebnis")).to_contain_text("5 von 5 richtig")
+            q = lies_stand()["schritte"]["reihenfolge-quiz"]
+            assert q["erledigt"] and q["ersterQuizAnteil"] < 0.75, q
+
+            # Kapitel: alles erledigt, aber mit Mühe -> Zusatzaufgabe empfohlen
+            rueck = seite.locator("#kapitel-rueckmeldung")
+            expect(rueck).to_contain_text("Noch etwas Übung?")
+            expect(rueck).to_contain_text("Musterlösung")
+            foto(seite, "8-kapitel-ueben")
+            rueck.get_by_role("link", name="Zusatz: Der Umweg").click()
+            expect(seite.locator("h1")).to_contain_text("Der Umweg")
+            seite.wait_for_selector(".kubix-welt canvas")
+            ausfuehren("figur.drehe_links()\nfigur.gehe(2)\nfigur.drehe_rechts()\nfigur.gehe(6)\n"
+                       "figur.drehe_rechts()\nfigur.gehe(2)\n", "Geschafft")
+            expect(seite.locator("#kapitel-rueckmeldung")).to_contain_text("Kapitelziel erreicht")
+            seite.goto(url + "#/lernstand")
+            expect(seite.locator("tr", has_text="Befehle nacheinander")).to_contain_text("Ziel erreicht")
+
+            # Variable wird bei Aufgabe 7 zusätzlich verlangt
+            seite.goto(url + "#/s/k7")
+            ausfuehren("while figur.hoehe_vorne() > figur.hoehe_hier():\n    figur.gehe()\nfigur.sage(7)\n", "Variable")
 
             # Datenschutz: keine Anfragen an Fremdserver
             fremd = []

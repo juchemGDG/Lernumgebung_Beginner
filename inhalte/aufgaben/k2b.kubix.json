@@ -1,0 +1,159 @@
+{
+ "format": "kubix-aufgabe",
+ "version": 1,
+ "titel": "Der Umweg",
+ "konzept": "Reihenfolge von Befehlen",
+ "text": "Eine hohe **Steinmauer** steht zwischen Kubi und dem **goldenen Feld**. Kubi kann nicht darüber\nsteigen – nur ganz oben am Rand der Welt ist ein Durchgang.\n\nPlane den Weg, bevor du schreibst: Wohin muss Kubi zuerst? Wann muss sich Kubi drehen, und in welche\nRichtung? Schreibe dann die Befehle in der richtigen **Reihenfolge** auf.",
+ "loesung": "figur.drehe_links()\nfigur.gehe(2)\nfigur.drehe_rechts()\nfigur.gehe(6)\nfigur.drehe_rechts()\nfigur.gehe(2)\n",
+ "tipps": [
+  "Kubi schaut am Anfang nach rechts unten. Nach `drehe_links()` schaut Kubi nach rechts oben.",
+  "Der Weg hat drei gerade Stücke: 2 Felder hinauf, 6 Felder hinüber, 2 Felder hinunter."
+ ],
+ "verlangt": [],
+ "welt": {
+  "breite": 7,
+  "tiefe": 5,
+  "max_hoehe": 6,
+  "spalten": [
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ]
+   ],
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ]
+   ],
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ]
+   ],
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras",
+     "stein",
+     "stein"
+    ],
+    [
+     "gras",
+     "stein",
+     "stein"
+    ],
+    [
+     "gras",
+     "stein",
+     "stein"
+    ],
+    [
+     "gras",
+     "stein",
+     "stein"
+    ]
+   ],
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ]
+   ],
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ]
+   ],
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gold"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ]
+   ]
+  ]
+ },
+ "figur": {
+  "x": 0,
+  "y": 2,
+  "richtung": "osten"
+ },
+ "ziele": [
+  {
+   "art": "steht_auf",
+   "x": 6,
+   "y": 2
+  }
+ ]
+}

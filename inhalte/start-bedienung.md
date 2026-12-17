@@ -5,7 +5,8 @@ schon erledigt hast. Jedes Kapitel besteht aus drei Arten von Schritten:
   „Gelesen – weiter“.
 - 🧩 **Aufgabe** – du schreibst ein kleines Programm. Mit **▶ Ausführen** siehst du, was passiert.
   Mit **✓ Prüfen** erfährst du, ob die Aufgabe gelöst ist – und wenn nicht, woran es noch hakt.
-  Kommst du nicht weiter, kannst du dir **Tipps** anzeigen lassen.
+  Kommst du nicht weiter, kannst du dir **Tipps** anzeigen lassen. Nach einigen Versuchen kannst du
+  dir auch die **Musterlösung** ansehen – und nach dem Lösen deine Lösung mit ihr vergleichen.
 - ❓ **Kurz überprüft** – ein paar Verständnisfragen zum Kapitel. Sie helfen dir einzuschätzen, ob du
   das Wichtigste verstanden hast.
 
@@ -15,7 +16,7 @@ Unter **Lernstand** (oben rechts) siehst du für jedes Kapitel eine Einschätzun
 
 - **Ziel erreicht** – du hast alle Pflichtschritte geschafft.
 - **Übung empfohlen** – du hast alles geschafft, aber an manchen Stellen mit viel Mühe
-  (viele Anläufe, mehrere Tipps oder ein holpriger erster Quizdurchgang). Dann wird dir eine
+  (viele Anläufe, alle Tipps, die Musterlösung oder ein holpriger erster Quizdurchgang). Dann wird dir eine
   **Zusatzaufgabe** vorgeschlagen, mit der du das Gelernte festigen kannst.
 
 Diese Einschätzung ist nur für dich. Niemand sonst sieht sie.

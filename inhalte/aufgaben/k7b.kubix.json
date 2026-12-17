@@ -1,0 +1,156 @@
+{
+ "format": "kubix-aufgabe",
+ "version": 1,
+ "titel": "Schritte zählen",
+ "konzept": "Variable",
+ "text": "Kubi soll bis zur **Mauer** gehen und dabei die **Schritte zählen**. Vor der Mauer bleibt Kubi\nstehen und sagt die Anzahl mit `figur.sage(…)`.\n\nDu brauchst eine Variable, die bei 0 anfängt und bei jedem Schritt um 1 größer wird, und eine\n`while`-Schleife, die läuft, solange vor Kubi frei ist (`figur.vorne_frei()`).",
+ "loesung": "schritte = 0\nwhile figur.vorne_frei():\n    figur.gehe()\n    schritte = schritte + 1\nfigur.sage(schritte)\n",
+ "tipps": [
+  "`schritte = schritte + 1` gehört eingerückt in die Schleife – direkt nach `figur.gehe()`.",
+  "Das `figur.sage(schritte)` steht nach der Schleife, also nicht eingerückt."
+ ],
+ "verlangt": [
+  "schleife"
+ ],
+ "welt": {
+  "breite": 10,
+  "tiefe": 3,
+  "max_hoehe": 6,
+  "spalten": [
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ]
+   ],
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ]
+   ],
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ]
+   ],
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ]
+   ],
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ]
+   ],
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ]
+   ],
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ]
+   ],
+   [
+    [
+     "gras",
+     "stein",
+     "stein"
+    ],
+    [
+     "gras",
+     "stein",
+     "stein"
+    ],
+    [
+     "gras",
+     "stein",
+     "stein"
+    ]
+   ],
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ]
+   ],
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ]
+   ]
+  ]
+ },
+ "figur": {
+  "x": 0,
+  "y": 1,
+  "richtung": "osten"
+ },
+ "ziele": [
+  {
+   "art": "steht_auf",
+   "x": 6,
+   "y": 1,
+   "meldung": "Kubi soll direkt vor der Mauer stehen bleiben."
+  },
+  {
+   "art": "sagt",
+   "text": "6",
+   "meldung": "Kubi soll am Ende sagen, wie viele Schritte es waren."
+  }
+ ]
+}

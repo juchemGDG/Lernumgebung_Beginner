@@ -5,6 +5,7 @@ import { KURS, alleSchritte, findeSchritt, nachbarn } from './kurs.js';
 import * as F from './fortschritt.js';
 import { markdown, maskiere } from './markdown.js';
 import { zeigeKubixAufgabe, pythonVorladen } from './kubix-aufgabe.js';
+import { zeigeQuiz } from './quiz.js';
 
 let stand = F.lade();
 const $ = (sel) => document.querySelector(sel);
@@ -121,9 +122,10 @@ async function seiteSchritt(id) {
   if (s.teil.id === 'teil1') pythonVorladen();
   if (s.typ === 'lektion') {
     rumpf = `<div class="lektion">${await ladeText(s.id)}</div>`;
-  } else if (s.typ === 'aufgabe' && s.werkzeug === 'kubix' && s.kubix) {
+  } else if ((s.typ === 'aufgabe' && s.werkzeug === 'kubix' && (s.kubix || s.datei)) || s.typ === 'quiz') {
     rumpf = '<div id="aufgabe" class="aufgabe"></div>';
-    nachher = (wurzel) => zeigeKubixAufgabe(wurzel.querySelector('#aufgabe'), {
+    const zeigen = s.typ === 'quiz' ? zeigeQuiz : zeigeKubixAufgabe;
+    nachher = (wurzel) => zeigen(wurzel.querySelector('#aufgabe'), {
       schritt: s, stand, sichern,
       weiterUrl: weiter ? `#/s/${weiter.id}` : '#/lernstand',
       geaendert: () => {
