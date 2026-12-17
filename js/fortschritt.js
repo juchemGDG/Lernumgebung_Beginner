@@ -7,8 +7,9 @@ export const SPEICHER_SCHLUESSEL = 'lernumgebung.lernstand.v1';
 export const FORMAT = 'lernumgebung-lernstand';
 export const VERSION = 1;
 
-/** Ab so vielen Prüfungen ohne Erfolg (vor dem ersten Erfolg) gilt eine Aufgabe als „schwer gefallen“. */
-export const VIELE_VERSUCHE = 4;
+/** Ab so vielen Läufen bis zum ersten Erfolg gilt eine Aufgabe als „schwer gefallen“.
+ *  (Jedes „Ausführen“ zählt, auch Ausprobieren – daher nicht zu niedrig.) */
+export const VIELE_VERSUCHE = 5;
 /** Ab so vielen aufgedeckten Tipps gilt eine Aufgabe als „schwer gefallen“. */
 export const VIELE_TIPPS = 2;
 /** Anteil richtiger Antworten, ab dem ein Quiz bestanden ist. */

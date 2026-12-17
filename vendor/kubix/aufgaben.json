@@ -1,0 +1,1407 @@
+{
+ "version": "0.5.0",
+ "git": "80fdcf8",
+ "dateien": [
+  "__init__.py",
+  "aufgaben.py",
+  "datei.py",
+  "daten.py",
+  "fehler.py",
+  "figur.py",
+  "welt.py"
+ ],
+ "aufgaben": [
+  {
+   "nr": 1,
+   "titel": "Erste Schritte",
+   "konzept": "Reihenfolge von Befehlen",
+   "text": "Kubi steht am linken Rand. Bring Kubi auf das **goldene Feld**.\n\nMit `figur.gehe(3)` geht Kubi drei Felder nach vorne.",
+   "tipps": [
+    "Zähle die Felder bis zum goldenen Feld."
+   ],
+   "verlangt": [],
+   "loesung": "figur.gehe(4)\n",
+   "welt": {
+    "breite": 8,
+    "tiefe": 4,
+    "max_hoehe": 6,
+    "spalten": [
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "gold"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ]
+    ]
+   },
+   "figuren": [
+    {
+     "name": "Kubi",
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0,
+     "richtung": 1,
+     "sagt": null
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "titel": "Um die Ecke",
+   "konzept": "Reihenfolge von Befehlen",
+   "text": "Das goldene Feld liegt nicht mehr geradeaus. Kubi muss sich drehen: `figur.drehe_rechts()` und `figur.drehe_links()`.\n\nDie Reihenfolge deiner Befehle ist wichtig – Kubi führt sie von oben nach unten aus.",
+   "tipps": [
+    "Nach `drehe_rechts()` schaut Kubi in Richtung „süden“ (links unten)."
+   ],
+   "verlangt": [],
+   "loesung": "figur.gehe(4)\nfigur.drehe_rechts()\nfigur.gehe(3)\n",
+   "welt": {
+    "breite": 8,
+    "tiefe": 6,
+    "max_hoehe": 6,
+    "spalten": [
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gold"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ]
+    ]
+   },
+   "figuren": [
+    {
+     "name": "Kubi",
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0,
+     "richtung": 1,
+     "sagt": null
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "titel": "Zickzack",
+   "konzept": "Schleife (for)",
+   "text": "Kubi soll im Zickzack zum **goldenen Feld** in der Ecke: ein Schritt, rechts, ein Schritt, links – und das immer wieder.\n\nDu könntest die vier Befehle sechsmal untereinander schreiben. Besser: Lass Python wiederholen!\n\n```python\nfor i in range(6):\n    figur.gehe()\n```\n\nAlles, was **eingerückt** unter dem `for` steht, wird wiederholt.",
+   "tipps": [
+    "Die Einrückung (4 Leerzeichen oder Tab) zeigt, was zur Schleife gehört."
+   ],
+   "verlangt": [
+    "schleife"
+   ],
+   "loesung": "for i in range(6):\n    figur.gehe()\n    figur.drehe_rechts()\n    figur.gehe()\n    figur.drehe_links()\n",
+   "welt": {
+    "breite": 8,
+    "tiefe": 8,
+    "max_hoehe": 6,
+    "spalten": [
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gold"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ]
+    ]
+   },
+   "figuren": [
+    {
+     "name": "Kubi",
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0,
+     "richtung": 1,
+     "sagt": null
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "titel": "Die Brücke",
+   "konzept": "Schleife mit Bauen",
+   "text": "Ein Fluss versperrt den Weg. In **Wasser** kann Kubi nicht gehen – aber Kubi kann bauen: `figur.baue(\"holz\")` setzt einen Block auf das Feld vor sich.\n\nBaue eine Brücke über den Fluss und gehe zum **goldenen Feld**. Benutze eine Schleife, statt alles mehrfach hinzuschreiben.",
+   "tipps": [
+    "Erst bauen, dann gehen – sonst steht Kubi vor dem Wasser.",
+    "Wie breit ist der Fluss? Zähle die blauen Felder."
+   ],
+   "verlangt": [
+    "schleife"
+   ],
+   "loesung": "figur.gehe(2)\nfor i in range(3):\n    figur.baue(\"holz\")\n    figur.gehe()\nfigur.gehe(3)\n",
+   "welt": {
+    "breite": 10,
+    "tiefe": 5,
+    "max_hoehe": 6,
+    "spalten": [
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "wasser"
+      ],
+      [
+       "wasser"
+      ],
+      [
+       "wasser"
+      ],
+      [
+       "wasser"
+      ],
+      [
+       "wasser"
+      ]
+     ],
+     [
+      [
+       "wasser"
+      ],
+      [
+       "wasser"
+      ],
+      [
+       "wasser"
+      ],
+      [
+       "wasser"
+      ],
+      [
+       "wasser"
+      ]
+     ],
+     [
+      [
+       "wasser"
+      ],
+      [
+       "wasser"
+      ],
+      [
+       "wasser"
+      ],
+      [
+       "wasser"
+      ],
+      [
+       "wasser"
+      ]
+     ],
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gold"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ]
+    ]
+   },
+   "figuren": [
+    {
+     "name": "Kubi",
+     "x": 0.0,
+     "y": 2.0,
+     "z": 1.0,
+     "richtung": 1,
+     "sagt": null
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "titel": "Die Treppe",
+   "konzept": "Schleife mit Zähler",
+   "text": "Auf dem **goldenen Feld** ist eine Plattform, 5 Blöcke hoch. Kubi kann immer nur **eine Stufe** auf einmal steigen. Baue eine Treppe: Stufe 1 ist 1 Block hoch, Stufe 2 ist 2 Blöcke hoch, Stufe 3 ist 3 Blöcke hoch.\n\nDie Schleifenvariable zählt dir die Stufen:\n\n```python\nfor hoehe in range(1, 4):\n    print(hoehe)   # 1, 2, 3\n```\n\nDu kannst `hoehe` auch als Anzahl für eine zweite Schleife nutzen.",
+   "tipps": [
+    "Eine Schleife in einer Schleife ist erlaubt.",
+    "Zum Schluss ist die Plattform nur noch eine Stufe höher."
+   ],
+   "verlangt": [
+    "schleife"
+   ],
+   "loesung": "for hoehe in range(1, 4):\n    for i in range(hoehe):\n        figur.baue(\"stein\")\n    figur.gehe()\nfigur.gehe()\n",
+   "welt": {
+    "breite": 8,
+    "tiefe": 5,
+    "max_hoehe": 8,
+    "spalten": [
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras",
+       "stein",
+       "stein",
+       "stein",
+       "gold"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ]
+    ]
+   },
+   "figuren": [
+    {
+     "name": "Kubi",
+     "x": 0.0,
+     "y": 2.0,
+     "z": 1.0,
+     "richtung": 1,
+     "sagt": null
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "titel": "Hindernisse",
+   "konzept": "Bedingung (if / while)",
+   "text": "Auf dem Weg zum **goldenen Feld** stehen Mauern aus Stein. Kubi darf nicht wissen, wo sie stehen – das Programm soll **selbst entscheiden**:\n\n```python\nif figur.vorne_frei():\n    figur.gehe()\nelse:\n    figur.baue_ab()\n```\n\n`vorne_frei()` ist `True`, wenn Kubi gehen kann. `baue_ab()` nimmt einen Block weg.\n\n**Knobelaufgabe:** Manche Mauern sind höher als einen Block. Mit `while` kannst du so lange abbauen, bis der Weg frei ist.",
+   "tipps": [
+    "`not` dreht um: `not figur.vorne_frei()` heißt „vorne ist NICHT frei“."
+   ],
+   "verlangt": [
+    "schleife",
+    "bedingung"
+   ],
+   "loesung": "for i in range(8):\n    while not figur.vorne_frei():\n        figur.baue_ab()\n    figur.gehe()\n",
+   "welt": {
+    "breite": 10,
+    "tiefe": 3,
+    "max_hoehe": 8,
+    "spalten": [
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras",
+       "stein",
+       "stein"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ]
+    ]
+   },
+   "figuren": [
+    {
+     "name": "Kubi",
+     "x": 0.0,
+     "y": 1.0,
+     "z": 1.0,
+     "richtung": 1,
+     "sagt": null
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "titel": "Stufen zählen",
+   "konzept": "Variable",
+   "text": "Wie viele Stufen hat die Treppe? Schau nicht nach – lass Kubi **zählen**.\n\nEine **Variable** merkt sich einen Wert:\n\n```python\nanzahl = 0\nanzahl = anzahl + 1\n```\n\nKubi soll die Treppe hinaufsteigen, dabei jede Stufe mitzählen und oben die Anzahl mit `figur.sage(anzahl)` verkünden.\n\nMit `figur.hoehe_vorne()` und `figur.hoehe_hier()` erfährt Kubi die Höhe des Feldes vor sich und unter sich.",
+   "tipps": [
+    "Die Schleife läuft, solange das Feld vor Kubi **höher** ist als das Feld, auf dem Kubi steht."
+   ],
+   "verlangt": [
+    "schleife"
+   ],
+   "loesung": "anzahl = 0\nwhile figur.hoehe_vorne() > figur.hoehe_hier():\n    figur.gehe()\n    anzahl = anzahl + 1\nfigur.sage(anzahl)\n",
+   "welt": {
+    "breite": 10,
+    "tiefe": 3,
+    "max_hoehe": 9,
+    "spalten": [
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras",
+       "stein"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ]
+    ]
+   },
+   "figuren": [
+    {
+     "name": "Kubi",
+     "x": 0.0,
+     "y": 1.0,
+     "z": 1.0,
+     "richtung": 1,
+     "sagt": null
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "titel": "Vier Türme",
+   "konzept": "Funktion",
+   "text": "Kubi soll **vier Türme** aus je 3 Ziegelblöcken bauen, mit einem freien Feld dazwischen. Die Türme stehen auf der Reihe vor Kubi (y = 1).\n\nEinen Turm zu bauen ist immer dasselbe. Gib dieser Handlung einen **Namen** – mit einer Funktion:\n\n```python\ndef turm():\n    for i in range(3):\n        figur.baue(\"ziegel\")\n```\n\nDanach genügt `turm()`, um einen Turm zu bauen.",
+   "tipps": [
+    "Zwischen zwei Türmen: nach links drehen, 2 Schritte gehen, wieder nach rechts drehen."
+   ],
+   "verlangt": [
+    "funktion"
+   ],
+   "loesung": "def turm():\n    for i in range(3):\n        figur.baue(\"ziegel\")\n\nfor i in range(4):\n    turm()\n    figur.drehe_links()\n    figur.gehe(2)\n    figur.drehe_rechts()\n",
+   "welt": {
+    "breite": 10,
+    "tiefe": 4,
+    "max_hoehe": 6,
+    "spalten": [
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ],
+     [
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ],
+      [
+       "gras"
+      ]
+     ]
+    ]
+   },
+   "figuren": [
+    {
+     "name": "Kubi",
+     "x": 0.0,
+     "y": 0.0,
+     "z": 1.0,
+     "richtung": 2,
+     "sagt": null
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,150 @@
+"""Tests für py/laeufer.py mit CPython (im Browser läuft derselbe Code in Pyodide).
+
+    python3 -m unittest discover -s test -p "test_*.py"
+"""
+import json
+import os
+import sys
+import unittest
+
+WURZEL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path[:0] = [os.path.join(WURZEL, "py"), os.path.join(WURZEL, "vendor", "kubix")]
+sys.modules["pygame"] = None        # wie im Browser: kein pygame
+
+import laeufer  # noqa: E402
+
+AUFGABEN = json.load(open(os.path.join(WURZEL, "vendor", "kubix", "aufgaben.json"), encoding="utf-8"))["aufgaben"]
+
+
+def lauf(code, nr=1, **kw):
+    return json.loads(laeufer.lauf(code, nr=nr, **kw))
+
+
+class Bewertung(unittest.TestCase):
+    def test_musterloesungen(self):
+        for a in AUFGABEN:
+            with self.subTest(a["titel"]):
+                r = lauf(a["loesung"], a["nr"])
+                self.assertIsNone(r["fehler"])
+                self.assertTrue(r["bewertung"]["geloest"], r["bewertung"])
+
+    def test_leeres_programm(self):
+        r = lauf("", 1)
+        self.assertFalse(r["bewertung"]["geloest"])
+        self.assertIn("(0|0)", r["bewertung"]["hinweis"])
+
+    def test_ohne_verlangte_schleife(self):
+        code = "figur.gehe()\nfigur.drehe_rechts()\nfigur.gehe()\nfigur.drehe_links()\n" * 6
+        r = lauf(code, 3)
+        self.assertFalse(r["bewertung"]["geloest"])
+        self.assertIn("Schleife", r["bewertung"]["hinweis"])
+        self.assertEqual(r["bewertung"]["fehlende_bausteine"], ["eine Schleife (for oder while)"])
+
+    def test_startbild_und_schritte(self):
+        r = lauf("figur.gehe(2)", 1)
+        bilder = [e for e in r["ereignisse"] if e["art"] == "bild"]
+        self.assertIn("welt", bilder[0])
+        self.assertEqual(bilder[-1]["figuren"][0]["x"], 2.0)
+
+    def test_nur_zeigen(self):
+        r = lauf("figur.gehe(2)", 2, nur_zeigen=True)
+        self.assertIsNone(r["bewertung"])
+        self.assertEqual(len(r["ereignisse"]), 1)
+
+    def test_aufgabe_aus_daten(self):
+        a = AUFGABEN[0]
+        daten = {"format": "kubix-aufgabe", "version": 1, "titel": "Test", "text": "",
+                 "welt": a["welt"], "figur": {"x": 0, "y": 0, "richtung": "osten"},
+                 "ziele": [{"art": "steht_auf", "x": 2, "y": 0}], "verlangt": ["schleife"]}
+        r = json.loads(laeufer.lauf("for i in range(2):\n    figur.gehe()\n", daten=json.dumps(daten)))
+        self.assertTrue(r["bewertung"]["geloest"])
+
+
+class Ausgabe(unittest.TestCase):
+    def test_print_zwischen_bildern(self):
+        r = lauf("print('a')\nfigur.gehe()\nprint('b')\nprint('c')", 1)
+        arten = [e["art"] for e in r["ereignisse"]]
+        self.assertEqual(arten, ["bild", "text", "bild", "text"])
+        self.assertEqual(r["ereignisse"][-1]["text"], "b\nc\n")
+
+    def test_stdout_wird_zurueckgesetzt(self):
+        alt = sys.stdout
+        lauf("print(1)", 1)
+        self.assertIs(sys.stdout, alt)
+
+    def test_input_verboten(self):
+        r = lauf("x = input()", 1)
+        self.assertIn("input()", r["fehler"]["text"])
+
+
+class Fehler(unittest.TestCase):
+    def test_kubix_fehler_mit_zeile(self):
+        r = lauf("figur.gehe(1)\nfigur.drehe_links()\nfigur.gehe()", 1)
+        self.assertEqual(r["fehler"]["art"], "kubix")
+        self.assertIn("zu Ende", r["fehler"]["text"])
+        self.assertEqual(r["fehler"]["zeile"], 3)
+        self.assertIsNone(r["bewertung"])
+
+    def test_tippfehler_im_befehl(self):
+        r = lauf("figur.gehen(3)", 1)
+        self.assertIn("Meintest du „gehe“", r["fehler"]["text"])
+
+    def test_doppelpunkt_fehlt(self):
+        r = lauf("for i in range(3)\n    figur.gehe()", 1)
+        self.assertEqual(r["fehler"]["art"], "syntax")
+        self.assertIn("Doppelpunkt", r["fehler"]["text"])
+        self.assertEqual(r["fehler"]["zeile"], 1)
+        self.assertIn("SyntaxError", r["fehler"]["original"])
+
+    def test_einrueckung_fehlt(self):
+        r = lauf("for i in range(3):\nfigur.gehe()", 1)
+        self.assertIn("eingerückte", r["fehler"]["text"])
+
+    def test_unerwartete_einrueckung(self):
+        r = lauf("figur.gehe()\n    figur.gehe()", 1)
+        self.assertIn("eingerückt", r["fehler"]["text"])
+        self.assertEqual(r["fehler"]["zeile"], 2)
+
+    def test_klammer_offen(self):
+        r = lauf("figur.gehe(3\nfigur.gehe()", 1)
+        self.assertIn("Klammer", r["fehler"]["text"])
+
+    def test_typografische_anfuehrungszeichen(self):
+        r = lauf("figur.baue(„holz“)", 4)
+        self.assertIn("Anführungszeichen", r["fehler"]["text"])
+
+    def test_vergleich_mit_einem_gleich(self):
+        r = lauf("if figur.hoehe_vorne() = 2:\n    figur.gehe()", 7)
+        self.assertIn("==", r["fehler"]["text"])
+
+    def test_befehl_ohne_figur(self):
+        r = lauf("gehe(3)", 1)
+        self.assertIn("figur.gehe", r["fehler"]["text"])
+        self.assertEqual(r["fehler"]["zeile"], 1)
+
+    def test_vertippte_variable(self):
+        r = lauf("anzahl = 0\nanzhal = anzahl + 1\nfigur.sage(anzhl)", 7)
+        self.assertIn("Meintest du", r["fehler"]["text"])
+        self.assertEqual(r["fehler"]["zeile"], 3)
+
+    def test_variable_ohne_wert(self):
+        r = lauf("figur.gehe(schritte)", 1)
+        self.assertIn("einen Wert gegeben", r["fehler"]["text"])
+
+    def test_endlosschleife_mit_kubi(self):
+        r = lauf("while True:\n    figur.drehe_links()", 1)
+        self.assertEqual(r["fehler"]["art"], "endlos")
+        self.assertEqual(r["fehler"]["zeile"], 2)
+
+    def test_falscher_typ(self):
+        r = lauf("figur.gehe('3')", 1)
+        self.assertIn("ganze Zahl", r["fehler"]["text"])
+
+    def test_text_plus_zahl(self):
+        r = lauf("print('Anzahl: ' + 3)", 1)
+        self.assertIn("str(zahl)", r["fehler"]["text"])
+        self.assertIn("TypeError", r["fehler"]["original"])
+
+
+if __name__ == "__main__":
+    unittest.main()

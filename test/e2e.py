@@ -66,8 +66,8 @@ def main():
             roh = json.loads(seite.evaluate("localStorage.getItem('lernumgebung.lernstand.v1')"))
             assert roh["schritte"]["start-willkommen"]["erledigt"] is True
 
-            # Platzhalter für noch nicht umgesetzte Aufgaben
-            seite.goto(url + "#/s/k1")
+            # Platzhalter für noch nicht umgesetzte Schritte
+            seite.goto(url + "#/s/reihenfolge-quiz")
             expect(seite.locator(".kasten-titel")).to_contain_text("In Vorbereitung")
 
             # Lernstand-Seite: Board wählen, exportieren, löschen, importieren
@@ -102,11 +102,66 @@ def main():
             assert nav.bounding_box()["x"] >= 0, "Navigation sollte sichtbar sein"
             foto(seite, "4-schmal")
 
+            # --- kubix-Aufgabe ----------------------------------------------------------------
+            seite.set_viewport_size({"width": 1400, "height": 900})
+            seite.goto(url + "#/s/k1")
+            expect(seite.locator(".aufgabe-text")).to_contain_text("goldene Feld")
+            seite.wait_for_function("document.querySelector('.python-status').textContent === ''", timeout=60000)
+            foto(seite, "5-aufgabe")
+            editor = seite.locator(".code-box textarea")
+            start = seite.get_by_role("button", name="▶ Ausführen")
+
+            # Fehler mit Zeilenangabe
+            editor.fill("figur.gehe(2)\nfigur.gehen(2)\n")
+            start.click()
+            expect(seite.locator(".rueckmeldung")).to_contain_text("Meintest du „gehe“", timeout=20000)
+            expect(seite.locator(".rueckmeldung")).to_contain_text("Zeile 2")
+            expect(seite.locator(".code-nr mark")).to_have_text("2")
+            expect(seite.get_by_role("button", name="⏭ Zum Ende")).to_be_hidden()
+
+            # noch nicht gelöst
+            editor.fill("figur.gehe(2)\n")
+            start.click()
+            expect(seite.locator(".rueckmeldung")).to_contain_text("Noch nicht ganz", timeout=20000)
+            expect(seite.locator(".rueckmeldung")).to_contain_text("(2|0)")
+
+            # Tipp
+            seite.get_by_role("button", name="💡 Tipp anzeigen").click()
+            expect(seite.locator(".tipp-liste li")).to_have_count(1)
+
+            # gelöst (mit Animation und Ausgabe)
+            editor.fill("figur.gehe(4)\nprint('Hallo Kubi')\n")
+            start.click()
+            expect(seite.get_by_role("button", name="⏭ Zum Ende")).to_be_visible()
+            expect(seite.locator(".rueckmeldung")).to_contain_text("Geschafft", timeout=20000)
+            expect(seite.locator(".konsole")).to_have_text("Hallo Kubi\n")
+            expect(seite.locator('.schritt.erledigt a[href="#/s/k1"]')).to_be_visible()
+            foto(seite, "6-geloest")
+            roh = json.loads(seite.evaluate("localStorage.getItem('lernumgebung.lernstand.v1')"))
+            k1 = roh["schritte"]["k1"]
+            assert k1["erledigt"] and k1["versucheBisErfolg"] == 3 and k1["tipps"] == 1, k1
+            assert "Hallo Kubi" in k1["code"]
+
+            # Code bleibt beim Wiederkommen erhalten
+            seite.goto(url + "#/s/k2")
+            seite.goto(url + "#/s/k1")
+            expect(seite.locator(".code-box textarea")).to_have_value("figur.gehe(4)\nprint('Hallo Kubi')\n")
+            expect(seite.locator(".schon-geloest")).to_be_visible()
+
+            # Endlosschleife ohne Kubi-Befehle wird angehalten
+            seite.locator(".code-box textarea").fill("while True:\n    pass\n")
+            seite.get_by_role("button", name="▶ Ausführen").click()
+            expect(seite.locator(".rueckmeldung")).to_contain_text("hört nicht auf", timeout=20000)
+            # … und danach geht es normal weiter
+            seite.locator(".code-box textarea").fill("figur.gehe(4)\n")
+            seite.get_by_role("button", name="▶ Ausführen").click()
+            expect(seite.locator(".rueckmeldung")).to_contain_text("Geschafft", timeout=20000)
+
             # Datenschutz: keine Anfragen an Fremdserver
             fremd = []
             seite.on("request", lambda r: not r.url.startswith(f"http://localhost:{port}") and not r.url.startswith(("data:", "blob:")) and fremd.append(r.url))
             seite.set_viewport_size({"width": 1280, "height": 860})
-            for ziel in ("#/", "#/s/start-willkommen", "#/lernstand", "#/datenschutz"):
+            for ziel in ("#/", "#/s/start-willkommen", "#/lernstand", "#/datenschutz", "#/s/k3"):
                 seite.goto(url + ziel)
                 seite.wait_for_load_state("networkidle")
             assert not fremd, f"Anfragen an Fremdserver: {fremd}"

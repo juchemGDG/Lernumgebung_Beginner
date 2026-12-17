@@ -4,8 +4,14 @@
   "type": "module",
   "description": "Selbstlernkurs für Lehrkräfte: Programmieren mit kubix und MicroPython",
   "scripts": {
-    "test": "node --test \"test/*.test.mjs\"",
+    "setup": "npm install && node tools/hole-pyodide.mjs",
+    "kubix": "python3 tools/hole-kubix.py",
+    "test": "node --test \"test/*.test.mjs\" && python3 -m unittest discover -s test -p \"test_*.py\"",
+    "e2e": "python3 test/e2e.py",
     "start": "python3 serve.py"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "devDependencies": {
+    "pyodide": "314.0.7"
+  }
 }

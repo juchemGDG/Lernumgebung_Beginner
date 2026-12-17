@@ -1,0 +1,227 @@
+"""Führt ein Programm der Lernenden mit kubix aus (im Browser über Pyodide, in Tests mit CPython).
+
+    lauf(code, nr=1)               -> JSON-Text mit Ereignissen, Fehler und Bewertung
+    lauf(code, daten={...})        -> dasselbe für eine Aufgabe aus einer .kubix.json-Struktur
+
+Ereignisse in Reihenfolge: {"art": "bild", ...Schlüsselbild aus kubix.beobachte}
+und {"art": "text", "text": ...} für Ausgaben von print. Die Oberfläche spielt sie ab.
+"""
+import builtins
+import difflib
+import json
+import keyword
+import sys
+
+import kubix
+from kubix import aufgaben as A
+from kubix import datei as D
+from kubix.fehler import KubixFehler
+
+DATEINAME = "<dein Programm>"
+MAX_BILDER = 3000           # mehr Schritte -> vermutlich Endlosschleife
+MAX_TEXT = 20000            # Zeichen Ausgabe
+
+
+class ZuVieleSchritte(Exception):
+    pass
+
+
+class _Ausgabe:
+    """Ersetzt sys.stdout: Text landet als Ereignis zwischen den Bildern."""
+
+    def __init__(self, ereignisse):
+        self.ereignisse = ereignisse
+        self.zeichen = 0
+
+    def write(self, text):
+        if not text or self.zeichen > MAX_TEXT:
+            return len(text or "")
+        self.zeichen += len(text)
+        if self.zeichen > MAX_TEXT:
+            text += "\n… (weitere Ausgaben werden nicht mehr angezeigt)\n"
+        if self.ereignisse and self.ereignisse[-1]["art"] == "text":
+            self.ereignisse[-1]["text"] += text
+        else:
+            self.ereignisse.append({"art": "text", "text": text})
+        return len(text)
+
+    def flush(self):
+        pass
+
+
+def _kein_input(*args, **kwargs):
+    raise KubixFehler("input() – also Eingaben über die Tastatur – gibt es in diesen Aufgaben nicht.")
+
+
+# ---------------------------------------------------------------------------------------------
+# Fehlermeldungen in einfacher Sprache
+
+KUBI_BEFEHLE = ["gehe", "drehe_links", "drehe_rechts", "baue", "baue_ab", "schiebe", "sage",
+                "vorne_frei", "hoehe_hier", "hoehe_vorne", "material_vorne"]
+
+_SYNTAX = [
+    ("expected ':'", "Am Ende dieser Zeile fehlt ein Doppelpunkt „:“. Nach for, while, if, else und def "
+                     "steht immer ein Doppelpunkt."),
+    ("expected an indented block", "Nach einer Zeile mit Doppelpunkt muss mindestens eine eingerückte "
+                                   "Zeile folgen (4 Leerzeichen oder die Tab-Taste)."),
+    ("unexpected indent", "Diese Zeile ist eingerückt, gehört aber zu keinem Block. Entferne die "
+                          "Leerzeichen am Zeilenanfang."),
+    ("unindent does not match", "Die Einrückung dieser Zeile passt zu keiner Zeile darüber. Rücke immer "
+                                "in Schritten von 4 Leerzeichen ein."),
+    ("inconsistent use of tabs", "Hier sind Tabs und Leerzeichen gemischt. Rücke nur mit Leerzeichen ein."),
+    ("was never closed", "Hier wurde eine Klammer geöffnet, aber nicht wieder geschlossen."),
+    ("unmatched", "Hier steht eine schließende Klammer, zu der es keine öffnende gibt."),
+    ("does not match opening parenthesis", "Die schließende Klammer passt nicht zur öffnenden."),
+    ("unterminated string", "Ein Text in Anführungszeichen wurde nicht abgeschlossen. Texte stehen "
+                            "zwischen zwei Anführungszeichen, z. B. \"holz\"."),
+    ("unterminated triple-quoted", "Ein Text in dreifachen Anführungszeichen wurde nicht abgeschlossen."),
+    ("Maybe you meant '==' or ':=' instead of '='", "Für einen Vergleich schreibt man zwei "
+                                                     "Gleichheitszeichen: ==. Ein einzelnes = speichert einen Wert."),
+    ("cannot assign to function call", "Links vom = darf kein Befehl stehen. Willst du vergleichen? "
+                                        "Dann schreibe =="),
+    ("Perhaps you forgot a comma", "Hier fehlt vermutlich ein Komma zwischen zwei Angaben."),
+    ("invalid decimal literal", "Ein Name darf nicht mit einer Ziffer beginnen, und Kommazahlen schreibt "
+                                "man mit Punkt (2.5)."),
+    ("'return' outside function", "return darf nur innerhalb einer Funktion (def) stehen."),
+    ("'break' outside loop", "break darf nur innerhalb einer Schleife stehen."),
+    ("invalid character", "Hier steht ein Zeichen, das Python nicht kennt – oft ein typografisches "
+                          "Anführungszeichen („ “) statt \" oder ein Gedankenstrich statt -."),
+    ("invalid syntax", "Python versteht diese Zeile nicht."),
+]
+
+
+def _syntaxfehler(e):
+    msg = e.msg or ""
+    text = next((t for muster, t in _SYNTAX if muster in msg), "Python versteht diese Zeile nicht.")
+    zeile = e.lineno
+    # „expected ':'“ steht manchmal erst in der nächsten Zeile – Python meldet die Zeile mit dem Problem
+    return {"art": "syntax", "text": text, "original": f"{type(e).__name__}: {msg}", "zeile": zeile}
+
+
+def _zeile_aus(tb):
+    zeile = None
+    while tb is not None:
+        if tb.tb_frame.f_code.co_filename == DATEINAME:
+            zeile = tb.tb_lineno
+        tb = tb.tb_next
+    return zeile
+
+
+def _namensfehler(e, namensraum):
+    name = getattr(e, "name", None)
+    if not name:
+        teile = str(e).split("'")
+        name = teile[1] if len(teile) > 2 else "?"
+    if name in KUBI_BEFEHLE:
+        return f"„{name}“ ist ein Befehl für Kubi. Schreibe figur. davor: figur.{name}(…)"
+    if name in ("Figur", "Kubi", "kubi"):
+        return f"„{name}“ kenne ich nicht. Kubi heißt in deinem Programm figur (klein geschrieben)."
+    if name in ("wahr", "falsch", "true", "false"):
+        return f"„{name}“ kenne ich nicht. In Python heißt es True und False (groß geschrieben)."
+    kandidaten = [n for n in namensraum if not n.startswith("_")] + dir(builtins) + keyword.kwlist
+    vorschlag = difflib.get_close_matches(name, kandidaten, n=1, cutoff=0.7)
+    text = f"Den Namen „{name}“ kenne ich nicht."
+    if vorschlag:
+        text += f" Meintest du „{vorschlag[0]}“?"
+    else:
+        text += (" Ist er falsch geschrieben? Wenn es eine Variable ist: Hast du ihr vorher mit = "
+                 "einen Wert gegeben?")
+    return text
+
+
+def _laufzeitfehler(e, namensraum):
+    original = f"{type(e).__name__}: {e}"
+    if isinstance(e, NameError):
+        text = _namensfehler(e, namensraum)
+    elif isinstance(e, TypeError) and "positional argument" in str(e):
+        text = "Dieser Befehl bekommt zu viele oder zu wenige Angaben in den Klammern."
+    elif isinstance(e, TypeError) and "not callable" in str(e):
+        text = "Hier wird etwas wie ein Befehl mit () aufgerufen, das kein Befehl ist."
+    elif isinstance(e, TypeError) and ("can only concatenate" in str(e) or "unsupported operand" in str(e)):
+        text = ("Hier werden Dinge verknüpft, die nicht zusammenpassen, z. B. eine Zahl und ein Text. "
+                "str(zahl) macht aus einer Zahl einen Text.")
+    elif isinstance(e, TypeError) and "object cannot be interpreted as an integer" in str(e):
+        text = "Hier wird eine ganze Zahl gebraucht, z. B. bei range(…)."
+    elif isinstance(e, ZeroDivisionError):
+        text = "Hier wird durch 0 geteilt – das geht nicht."
+    elif isinstance(e, RecursionError):
+        text = "Eine Funktion ruft sich immer wieder selbst auf und hört nicht auf."
+    elif isinstance(e, AttributeError):
+        text = "Diesen Befehl oder diese Eigenschaft gibt es hier nicht. Prüfe die Schreibweise."
+    elif isinstance(e, (ValueError, IndexError, KeyError)):
+        text = "Hier passt ein Wert nicht."
+    else:
+        text = "Beim Ausführen ist ein Fehler aufgetreten."
+    return {"art": "laufzeit", "text": text, "original": original}
+
+
+# ---------------------------------------------------------------------------------------------
+
+def _aufgabe(nr, daten):
+    if daten is not None:
+        return D.aus_daten(daten, "zusatzaufgabe.kubix.json")
+    if nr not in A._NACH_NR:
+        raise ValueError(f"Aufgabe {nr} gibt es nicht")
+    return A._NACH_NR[nr]
+
+
+def lauf(code, nr=None, daten=None, nur_zeigen=False):
+    """Führt ``code`` aus. ``nur_zeigen``: ohne Bewertung (Startwelt aufbauen)."""
+    if isinstance(daten, str):
+        daten = json.loads(daten)
+    a = _aufgabe(nr, daten)
+    ereignisse = []
+
+    def beobachter(welt, bild):
+        if len(ereignisse) > MAX_BILDER:
+            raise ZuVieleSchritte()
+        bild["art"] = "bild"
+        ereignisse.append(bild)
+
+    fehler = None
+    alt_stdout, alt_input = sys.stdout, builtins.input
+    kubix.beobachte(beobachter)
+    sys.stdout = _Ausgabe(ereignisse)
+    builtins.input = _kein_input
+    namensraum = {"__name__": "__main__"}
+    try:
+        figur = a.aufbau()
+        A._aktuell["aufgabe"], A._aktuell["figur"] = a, figur
+        namensraum["figur"] = figur
+        if not nur_zeigen:
+            try:
+                programm = compile(code, DATEINAME, "exec")
+            except SyntaxError as e:
+                fehler = _syntaxfehler(e)
+            else:
+                try:
+                    exec(programm, namensraum)
+                except KubixFehler as e:
+                    fehler = {"art": "kubix", "text": str(e), "zeile": _zeile_aus(e.__traceback__)}
+                except ZuVieleSchritte as e:
+                    fehler = {"art": "endlos", "zeile": _zeile_aus(e.__traceback__),
+                              "text": f"Kubi hat schon über {MAX_BILDER} Schritte gemacht. Steckt dein "
+                                      "Programm in einer Endlosschleife? Prüfe, ob die Bedingung deiner "
+                                      "while-Schleife irgendwann falsch wird."}
+                except KeyboardInterrupt as e:
+                    fehler = {"art": "endlos", "zeile": _zeile_aus(e.__traceback__),
+                              "text": "Dein Programm lief zu lange und wurde angehalten. Steckt es in "
+                                      "einer Endlosschleife?"}
+                except SystemExit:
+                    pass
+                except Exception as e:      # beliebiger Fehler im Programm der Lernenden
+                    fehler = _laufzeitfehler(e, namensraum)
+                    fehler["zeile"] = _zeile_aus(e.__traceback__)
+    finally:
+        kubix.beobachte(None)
+        sys.stdout, builtins.input = alt_stdout, alt_input
+
+    bewertung = None
+    if not nur_zeigen and fehler is None:
+        figur = A._aktuell["figur"]         # falls das Programm selbst aufgabe(…) aufruft
+        hinweis = A.bewerte(a, figur, code)
+        bewertung = {"geloest": hinweis is None, "hinweis": hinweis,
+                     "fehlende_bausteine": A.fehlende_bausteine(code, a.verlangt)}
+    return json.dumps({"ereignisse": ereignisse, "fehler": fehler, "bewertung": bewertung},
+                      ensure_ascii=False)
+

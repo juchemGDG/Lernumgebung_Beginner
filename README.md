@@ -14,8 +14,9 @@ Der Kurs bereitet auf eine Präsenzfortbildung vor, in der mit echten Boards gea
 Statische Webseite ohne Konto, Cookies, Tracking oder Inhalte von Fremdservern. Der Lernstand wird
 nur im Browser gespeichert (localStorage) und lässt sich als Datei exportieren/importieren.
 
-## Starten
+## Einrichten und starten
 
+    npm run setup      # einmalig: holt Pyodide (Python im Browser) nach ./pyodide
     python3 serve.py
 
 öffnet http://localhost:8766. Ein Server ist nötig, weil die Inhalte nachgeladen werden und Python im
@@ -32,6 +33,13 @@ Browser (Pyodide) besondere Header braucht.
     js/kurs.js                 Aufbau des Kurses (Teile, Kapitel, Schritte) – reine Daten
     js/fortschritt.js          Lernstand: Speichern, Export/Import, Auswertung „Ziel erreicht / Übung empfohlen“
     js/markdown.js             kleiner, sicherer Markdown-Renderer für die Lektionen
+    js/kubix-aufgabe.js        Aufgabenseite: Editor, Würfelwelt, Ausführen, Rückmeldung, Tipps
+    js/kubix-bild.js           Darstellung der Würfelwelt (Canvas), spielt die Schritte ab
+    js/python.js, python-worker.js   Python (Pyodide) im Web Worker
+    js/code-editor.js, js/editor/    Programmeditor (Einrückung und Färbung aus BoardLab)
+    py/laeufer.py              führt Programme aus, übersetzt Fehlermeldungen, bewertet über kubix
+    vendor/kubix/              kubix (ohne pygame) + aufgaben.json – erzeugt mit `npm run kubix`
+    tools/                     hole-pyodide.mjs, hole-kubix.py
     inhalte/<schritt-id>.md    Lektionstexte
     test/                      Tests (node --test)
 

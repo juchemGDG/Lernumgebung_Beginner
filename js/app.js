@@ -4,6 +4,7 @@
 import { KURS, alleSchritte, findeSchritt, nachbarn } from './kurs.js';
 import * as F from './fortschritt.js';
 import { markdown, maskiere } from './markdown.js';
+import { zeigeKubixAufgabe, pythonVorladen } from './kubix-aufgabe.js';
 
 let stand = F.lade();
 const $ = (sel) => document.querySelector(sel);
@@ -111,14 +112,26 @@ function seiteStart() {
 
 async function seiteSchritt(id) {
   const s = findeSchritt(id);
-  if (!s) return `<h1>Seite nicht gefunden</h1><p><a href="#/">Zur Startseite</a></p>`;
+  if (!s) return { html: `<h1>Seite nicht gefunden</h1><p><a href="#/">Zur Startseite</a></p>` };
   const { zurueck, weiter } = nachbarn(id);
   const kopf = `<nav class="pfad" aria-label="Pfad">${maskiere(s.teil.titel)} › ${maskiere(s.kapitel.titel)}</nav>
     <h1><span aria-hidden="true">${TYP_ICON[s.typ]}</span> ${maskiere(s.titel)}${s.pflicht ? '' : ' <span class="etikett">Zusatz</span>'}</h1>`;
 
-  let rumpf;
+  let rumpf, nachher = null;
+  if (s.teil.id === 'teil1') pythonVorladen();
   if (s.typ === 'lektion') {
     rumpf = `<div class="lektion">${await ladeText(s.id)}</div>`;
+  } else if (s.typ === 'aufgabe' && s.werkzeug === 'kubix' && s.kubix) {
+    rumpf = '<div id="aufgabe" class="aufgabe"></div>';
+    nachher = (wurzel) => zeigeKubixAufgabe(wurzel.querySelector('#aufgabe'), {
+      schritt: s, stand, sichern,
+      weiterUrl: weiter ? `#/s/${weiter.id}` : '#/lernstand',
+      geaendert: () => {
+        zeichneNavigation(s.id);
+        const k = document.getElementById('kapitel-rueckmeldung');
+        if (k) k.innerHTML = kapitelRueckmeldung(s.kapitel, s);
+      },
+    });
   } else {
     rumpf = `<aside class="kasten kasten-info"><div class="kasten-titel">In Vorbereitung</div>
       <p>${s.typ === 'quiz' ? 'Die Verständnisfragen' : 'Diese Aufgabe'} werden in einer der nächsten Etappen freigeschaltet.</p></aside>`;
@@ -132,7 +145,11 @@ async function seiteSchritt(id) {
       ${zurueck ? `<a class="knopf" href="#/s/${zurueck.id}">← Zurück</a>` : '<span></span>'}
       ${gelesenKnopf || (weiter ? `<a class="knopf" href="#/s/${weiter.id}">Weiter →</a>` : '')}
     </div>`;
-  return kopf + rumpf + kapitelRueckmeldung(s.kapitel, s) + fuss;
+  return {
+    html: kopf + rumpf + `<div id="kapitel-rueckmeldung">${kapitelRueckmeldung(s.kapitel, s)}</div>` + fuss,
+    nachher,
+    breit: s.typ === 'aufgabe',
+  };
 }
 
 /** Rückmeldung zum Kapitel, sobald alle Pflichtschritte erledigt sind. */
@@ -220,22 +237,41 @@ function seiteDatenschutz() {
 
 // --- Ablauf -----------------------------------------------------------------------------------
 
+let aufraeumen = null;
+let zeigeNr = 0;
+
 async function zeige() {
+  const nr = ++zeigeNr;
   const hash = location.hash || '#/';
   const m = /^#\/s\/([\w-]+)$/.exec(hash);
   const aktuelleId = m ? m[1] : null;
-  let html;
-  if (m) html = await seiteSchritt(m[1]);
-  else if (hash === '#/lernstand') html = seiteLernstand();
-  else if (hash === '#/datenschutz') html = seiteDatenschutz();
-  else html = seiteStart();
-  $('#inhalt').innerHTML = html;
+  let seite;
+  if (m) seite = await seiteSchritt(m[1]);
+  else if (hash === '#/lernstand') seite = { html: seiteLernstand() };
+  else if (hash === '#/datenschutz') seite = { html: seiteDatenschutz() };
+  else seite = { html: seiteStart() };
+  if (nr !== zeigeNr) return;           // inzwischen wurde schon weiter navigiert
+  if (aufraeumen) {
+    aufraeumen();
+    aufraeumen = null;
+  }
+  $('#inhalt').innerHTML = seite.html;
+  $('#inhalt').classList.toggle('breit', !!seite.breit);
   zeichneNavigation(aktuelleId);
   document.body.classList.remove('nav-offen');
   const titel = $('#inhalt h1')?.textContent.trim();
   document.title = titel && hash !== '#/' ? `${titel} – Lernumgebung` : 'Lernumgebung MicroPython';
   $('#inhalt').focus({ preventScroll: true });
   window.scrollTo(0, 0);
+  if (seite.nachher) {
+    try {
+      const weg = await seite.nachher($('#inhalt'));
+      if (nr === zeigeNr) aufraeumen = weg;
+      else weg?.();
+    } catch (e) {
+      meldung(`Die Seite konnte nicht vollständig aufgebaut werden: ${e.message}`, 'achtung');
+    }
+  }
 }
 
 function datumHeute() {

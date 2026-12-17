@@ -24,6 +24,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { scroll-padding-top: 4rem; }
 body {
   margin: 0;
@@ -207,4 +208,70 @@ table.lernstand { width: 100%; border-collapse: collapse; background: var(--flae
 @media print {
   .kopf, .seitenleiste, .schrittfuss, .knopfreihe, .boardwahl { display: none; }
   .rahmen { display: block; }
+}
+
+/* --- Aufgaben (kubix) ------------------------------------------------------------------- */
+main.breit { max-width: 88rem; }
+main.breit .aufgabe-text, main.breit .tipps, main.breit .rueckmeldung, main.breit .schon-geloest { max-width: 52rem; }
+.baustein { color: var(--text-leise); font-size: .92rem; margin: 0 0 .3rem; }
+.schon-geloest { color: var(--erfolg); font-weight: 600; }
+.kubix-arbeitsplatz {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 1.2rem; align-items: start;
+  margin: 1.2rem 0;
+}
+.editor-hinweis { margin: 0 0 .4rem; font-size: .9rem; color: var(--text-leise); }
+.steuerung { margin-top: .7rem; align-items: center; }
+.tempo { display: inline-flex; align-items: center; gap: .4rem; font-size: .9rem; color: var(--text-leise); margin-left: auto; }
+.tempo select { font: inherit; padding: .3rem .4rem; border-radius: 6px; border: 1px solid var(--linie); background: var(--flaeche); }
+.knopf.klein { font-size: .85rem; padding: .3rem .7rem; }
+.knopf:disabled { opacity: .7; cursor: progress; }
+.kubix-welt { background: var(--flaeche); border: 1px solid var(--linie); border-radius: 12px; padding: .5rem; }
+.kubix-welt canvas { display: block; width: 100%; height: auto; max-height: 70vh; object-fit: contain; border-radius: 8px; }
+.welt-leiste { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .4rem .2rem 0; min-height: 2rem; }
+.python-status { font-size: .85rem; color: var(--text-leise); }
+
+/* Editor */
+.code-feld {
+  display: flex; border: 1px solid var(--linie); border-radius: var(--radius); background: #fff; overflow: hidden;
+  height: clamp(14rem, 42vh, 30rem);
+  font-family: var(--mono); font-size: 15px; line-height: 1.55;
+}
+.code-feld:focus-within { border-color: var(--akzent); box-shadow: 0 0 0 3px var(--akzent-hell); }
+.code-nr {
+  margin: 0; padding: 10px 8px 40px; min-width: 2.6em; text-align: right; color: #9aa3b0; background: var(--grund);
+  border-right: 1px solid var(--linie); overflow: hidden; font: inherit; user-select: none;
+}
+.code-nr mark { background: var(--achtung); color: #fff; border-radius: 3px; padding: 0 2px; }
+.code-box { position: relative; flex: 1; min-width: 0; }
+.code-box textarea, .code-hl {
+  position: absolute; inset: 0; margin: 0; border: 0; padding: 10px 12px 40px;
+  font: inherit; white-space: pre; tab-size: 4; letter-spacing: 0; overflow: auto;
+}
+.code-hl { overflow: hidden; pointer-events: none; color: var(--text); }
+.code-box textarea { resize: none; outline: none; background: transparent; color: transparent; caret-color: var(--text); }
+.code-box textarea::placeholder { color: #9aa3b0; }
+.code-box textarea::selection { background: rgb(80 140 255 / .3); color: transparent; }
+.code-fehler { position: absolute; left: 0; right: 0; background: var(--achtung-hell); border-left: 3px solid var(--achtung); pointer-events: none; }
+.code-hl .hk { color: #7f0055; font-weight: bold; } .code-hl .hs { color: #2a00ff; } .code-hl .hc { color: #3f7f5f; }
+.code-hl .hn { color: #000; } .code-hl .hd { color: #646464; } .code-hl .hf { color: #000; font-weight: bold; } .code-hl .hb { color: #94558d; }
+
+/* Rückmeldung, Ausgabe, Tipps */
+.rueckmeldung:empty { display: none; }
+.kasten details.original { margin-top: .4rem; font-size: .88rem; color: var(--text-leise); }
+.kasten details.original code { display: block; margin-top: .3rem; white-space: pre-wrap; }
+.konsole-rahmen { max-width: 52rem; margin: 1rem 0; }
+.konsole-titel { font-size: .85rem; font-weight: 600; color: var(--text-leise); margin-bottom: .2rem; }
+.konsole {
+  margin: 0; max-height: 12rem; overflow: auto; padding: .6rem .8rem; border-radius: var(--radius);
+  background: #1f2430; color: #e8ebf0; font: 14px/1.5 var(--mono); white-space: pre-wrap;
+}
+.tipps { margin: 1rem 0; }
+.tipp-liste { list-style: none; padding: 0; margin: 0 0 .6rem; }
+.tipp-liste li { background: var(--tipp-hell); border-left: 4px solid var(--tipp); border-radius: 0 var(--radius) var(--radius) 0; padding: .4rem .9rem; margin: .4rem 0; }
+.tipp-liste li p { display: inline; margin: 0; }
+.tipp-liste li::before { content: "💡 "; }
+
+@media (max-width: 1100px) {
+  .kubix-arbeitsplatz { grid-template-columns: 1fr; }
+  .kubix-welt { order: -1; }
 }
