@@ -1,0 +1,40 @@
+# Lernumgebung MicroPython – Einstieg
+
+Selbstlernkurs im Browser für Lehrkräfte, die programmieren lernen möchten – ohne Vorkenntnisse.
+
+1. **Grundlagen des Programmierens** mit der Figur Kubi aus [kubix](https://github.com/juchemGDG/kubix):
+   Reihenfolge, Schleife, Bedingung, Variable, Funktion – mit automatischer Rückmeldung.
+2. **Mikrocontroller programmieren**: LEDs an ESP32 oder Raspberry Pi Pico 2 W anschließen und mit
+   MicroPython steuern – im Simulator [BoardLab](https://github.com/juchemGDG/boardlab).
+
+Der Kurs bereitet auf eine Präsenzfortbildung vor, in der mit echten Boards gearbeitet wird.
+
+## Datenschutz
+
+Statische Webseite ohne Konto, Cookies, Tracking oder Inhalte von Fremdservern. Der Lernstand wird
+nur im Browser gespeichert (localStorage) und lässt sich als Datei exportieren/importieren.
+
+## Starten
+
+    python3 serve.py
+
+öffnet http://localhost:8766. Ein Server ist nötig, weil die Inhalte nachgeladen werden und Python im
+Browser (Pyodide) besondere Header braucht.
+
+## Tests
+
+    npm test
+
+## Aufbau
+
+    index.html, css/stil.css   Oberfläche
+    js/app.js                  Navigation und Seiten
+    js/kurs.js                 Aufbau des Kurses (Teile, Kapitel, Schritte) – reine Daten
+    js/fortschritt.js          Lernstand: Speichern, Export/Import, Auswertung „Ziel erreicht / Übung empfohlen“
+    js/markdown.js             kleiner, sicherer Markdown-Renderer für die Lektionen
+    inhalte/<schritt-id>.md    Lektionstexte
+    test/                      Tests (node --test)
+
+## Lizenz
+
+MIT. Verwendete Projekte: kubix (MIT), BoardLab (MIT), Pyodide (MPL-2.0).

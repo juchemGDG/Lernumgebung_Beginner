@@ -1,0 +1,188 @@
+// Lernstand: wird ausschließlich im Browser gespeichert (localStorage), nie an einen Server
+// geschickt. Sichern/Übertragen auf ein anderes Gerät nur über Export/Import einer Datei.
+//
+// Die Bewertungsfunktionen sind rein (ohne DOM/Speicher) und werden in test/ geprüft.
+
+export const SPEICHER_SCHLUESSEL = 'lernumgebung.lernstand.v1';
+export const FORMAT = 'lernumgebung-lernstand';
+export const VERSION = 1;
+
+/** Ab so vielen Prüfungen ohne Erfolg (vor dem ersten Erfolg) gilt eine Aufgabe als „schwer gefallen“. */
+export const VIELE_VERSUCHE = 4;
+/** Ab so vielen aufgedeckten Tipps gilt eine Aufgabe als „schwer gefallen“. */
+export const VIELE_TIPPS = 2;
+/** Anteil richtiger Antworten, ab dem ein Quiz bestanden ist. */
+export const QUIZ_GRENZE = 0.75;
+
+export function leererStand() {
+  return { format: FORMAT, version: VERSION, schritte: {}, einstellungen: { board: 'esp32' } };
+}
+
+/** Prüft einen eingelesenen Stand (z. B. aus einer Importdatei) und bringt ihn in Form. */
+export function normalisiere(roh) {
+  if (!roh || typeof roh !== 'object' || roh.format !== FORMAT)
+    throw new Error('Das ist keine Lernstand-Datei dieser Lernumgebung.');
+  if (typeof roh.version !== 'number' || roh.version > VERSION)
+    throw new Error('Diese Lernstand-Datei stammt aus einer neueren Fassung der Lernumgebung.');
+  const stand = leererStand();
+  const schritte = roh.schritte && typeof roh.schritte === 'object' ? roh.schritte : {};
+  for (const [id, e] of Object.entries(schritte)) {
+    if (!e || typeof e !== 'object') continue;
+    const n = stand.schritte[id] = {
+      erledigt: e.erledigt === true,
+      versuche: zahl(e.versuche),
+      versucheBisErfolg: e.versucheBisErfolg == null ? null : zahl(e.versucheBisErfolg),
+      tipps: zahl(e.tipps),
+      ersterQuizAnteil: e.ersterQuizAnteil == null ? null : anteil(e.ersterQuizAnteil),
+      zuletzt: typeof e.zuletzt === 'string' ? e.zuletzt : null,
+    };
+    if (typeof e.code === 'string') n.code = e.code.slice(0, 20000);
+  }
+  if (roh.einstellungen && ['esp32', 'pico'].includes(roh.einstellungen.board))
+    stand.einstellungen.board = roh.einstellungen.board;
+  return stand;
+}
+
+function zahl(v) {
+  return Number.isFinite(v) && v >= 0 ? Math.floor(v) : 0;
+}
+function anteil(v) {
+  return Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : 0;
+}
+
+function eintrag(stand, id) {
+  return (stand.schritte[id] ||= {
+    erledigt: false, versuche: 0, versucheBisErfolg: null, tipps: 0, ersterQuizAnteil: null, zuletzt: null,
+  });
+}
+
+// --- Änderungen (verändern den übergebenen Stand und geben ihn zurück) ----------------------
+
+export function markiereGelesen(stand, id, jetzt = new Date()) {
+  const e = eintrag(stand, id);
+  e.erledigt = true;
+  e.zuletzt = jetzt.toISOString();
+  return stand;
+}
+
+/** Eine Prüfung einer Aufgabe wurde ausgeführt. */
+export function vermerkeVersuch(stand, id, geloest, jetzt = new Date()) {
+  const e = eintrag(stand, id);
+  e.versuche += 1;
+  if (geloest && !e.erledigt) {
+    e.erledigt = true;
+    e.versucheBisErfolg = e.versuche;
+  }
+  e.zuletzt = jetzt.toISOString();
+  return stand;
+}
+
+export function vermerkeTipp(stand, id) {
+  eintrag(stand, id).tipps += 1;
+  return stand;
+}
+
+/** Ein Quiz wurde abgegeben; nur der erste Durchgang zählt für die Einschätzung. */
+export function vermerkeQuiz(stand, id, richtig, gesamt, jetzt = new Date()) {
+  const e = eintrag(stand, id);
+  const a = gesamt > 0 ? richtig / gesamt : 0;
+  if (e.ersterQuizAnteil == null) e.ersterQuizAnteil = a;
+  e.versuche += 1;
+  if (a >= QUIZ_GRENZE) e.erledigt = true;
+  e.zuletzt = jetzt.toISOString();
+  return stand;
+}
+
+export function merkeCode(stand, id, code) {
+  eintrag(stand, id).code = code;
+  return stand;
+}
+
+// --- Auswertung ------------------------------------------------------------------------------
+
+/**
+ * Einschätzung eines Kapitels.
+ * status: 'offen' | 'begonnen' | 'erreicht' | 'ueben'
+ * hinweise: Sätze für die Rückmeldung, empfohlen: Zusatzschritte, die noch offen sind.
+ */
+export function bewerteKapitel(kapitel, stand) {
+  const schritte = kapitel.schritte.map((s) => ({ ...s, pflicht: s.pflicht !== false }));
+  const pflicht = schritte.filter((s) => s.pflicht);
+  const zusatz = schritte.filter((s) => !s.pflicht);
+  const e = (s) => stand.schritte[s.id];
+  const erledigt = (s) => !!e(s)?.erledigt;
+
+  const angefangen = schritte.some((s) => e(s) && (e(s).erledigt || e(s).versuche > 0));
+  const pflichtErledigt = pflicht.filter(erledigt).length;
+  const ergebnis = {
+    status: 'offen', hinweise: [], empfohlen: [],
+    pflichtErledigt, pflichtGesamt: pflicht.length,
+  };
+  if (!angefangen) return ergebnis;
+  if (pflichtErledigt < pflicht.length) {
+    ergebnis.status = 'begonnen';
+    return ergebnis;
+  }
+
+  for (const s of pflicht) {
+    const x = e(s);
+    if (s.typ === 'aufgabe') {
+      if ((x.versucheBisErfolg ?? 0) >= VIELE_VERSUCHE)
+        ergebnis.hinweise.push(`„${s.titel}“ hat ${x.versucheBisErfolg} Anläufe gebraucht.`);
+      else if (x.tipps >= VIELE_TIPPS)
+        ergebnis.hinweise.push(`Bei „${s.titel}“ hast du ${x.tipps} Tipps gebraucht.`);
+    } else if (s.typ === 'quiz' && x.ersterQuizAnteil != null && x.ersterQuizAnteil < QUIZ_GRENZE) {
+      ergebnis.hinweise.push(`Im ersten Durchgang von „${s.titel}“ waren ${Math.round(x.ersterQuizAnteil * 100)} % richtig.`);
+    }
+  }
+
+  const offeneZusatz = zusatz.filter((s) => !erledigt(s));
+  if (ergebnis.hinweise.length && zusatz.length && offeneZusatz.length === zusatz.length) {
+    ergebnis.status = 'ueben';
+    ergebnis.empfohlen = offeneZusatz;
+  } else {
+    ergebnis.status = 'erreicht';
+  }
+  return ergebnis;
+}
+
+/** Gesamtfortschritt über alle Pflichtschritte. */
+export function gesamtFortschritt(kurs, stand) {
+  let gesamt = 0, fertig = 0;
+  for (const teil of kurs.teile)
+    for (const k of teil.kapitel)
+      for (const s of k.schritte)
+        if (s.pflicht !== false) {
+          gesamt += 1;
+          if (stand.schritte[s.id]?.erledigt) fertig += 1;
+        }
+  return { fertig, gesamt, anteil: gesamt ? fertig / gesamt : 0 };
+}
+
+// --- Speicher ---------------------------------------------------------------------------------
+
+export function lade(speicher = globalThis.localStorage) {
+  try {
+    const text = speicher?.getItem(SPEICHER_SCHLUESSEL);
+    return text ? normalisiere(JSON.parse(text)) : leererStand();
+  } catch {
+    return leererStand();
+  }
+}
+
+export function speichere(stand, speicher = globalThis.localStorage) {
+  try {
+    speicher?.setItem(SPEICHER_SCHLUESSEL, JSON.stringify(stand));
+    return true;
+  } catch {
+    return false; // z. B. privater Modus mit gesperrtem Speicher
+  }
+}
+
+export function loesche(speicher = globalThis.localStorage) {
+  speicher?.removeItem(SPEICHER_SCHLUESSEL);
+}
+
+export function alsDatei(stand) {
+  return JSON.stringify({ ...stand, exportiert: new Date().toISOString() }, null, 2);
+}

@@ -1,0 +1,210 @@
+/* Lernumgebung MicroPython – Gestaltung. Nur Systemschriften (keine Fremdserver). */
+
+:root {
+  --text: #1f2430;
+  --text-leise: #5b6473;
+  --grund: #f6f7f9;
+  --flaeche: #ffffff;
+  --linie: #dde1e7;
+  --akzent: #1d6fb8;
+  --akzent-dunkel: #155a96;
+  --akzent-hell: #e6f0fa;
+  --erfolg: #1e7d4f;
+  --erfolg-hell: #e5f4ec;
+  --tipp: #9a6a00;
+  --tipp-hell: #fdf4dc;
+  --achtung: #b3261e;
+  --achtung-hell: #fbe9e7;
+  --gold: #f4cc40;
+  --radius: 8px;
+  --code-grund: #f2f4f7;
+  --nav-breite: 300px;
+  --schrift: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: 4rem; }
+body {
+  margin: 0;
+  font-family: var(--schrift);
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--grund);
+}
+
+a { color: var(--akzent); }
+a:hover { color: var(--akzent-dunkel); }
+:focus-visible { outline: 3px solid var(--akzent); outline-offset: 2px; }
+
+.vh, .vh-fokus:not(:focus) {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+.vh-fokus:focus { position: fixed; top: .5rem; left: .5rem; z-index: 100; background: var(--flaeche); padding: .5rem 1rem; }
+
+/* --- Kopfzeile -------------------------------------------------------------------------- */
+.kopf {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; gap: 1rem;
+  height: 3.5rem; padding: 0 1rem;
+  background: var(--flaeche); border-bottom: 1px solid var(--linie);
+}
+.marke-titel { display: flex; align-items: center; gap: .6rem; font-weight: 650; color: var(--text); text-decoration: none; }
+.logo {
+  width: 22px; height: 22px; flex: none;
+  background: linear-gradient(135deg, var(--gold) 50%, #c99a1c 50%);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+.kopf-links { margin-left: auto; display: flex; gap: 1.2rem; }
+.kopf-links a { text-decoration: none; color: var(--text-leise); font-weight: 500; }
+.kopf-links a:hover { color: var(--akzent); }
+.menueknopf { display: none; font-size: 1.4rem; background: none; border: 0; cursor: pointer; padding: .2rem .4rem; }
+
+/* --- Rahmen ----------------------------------------------------------------------------- */
+.rahmen { display: grid; grid-template-columns: var(--nav-breite) 1fr; min-height: calc(100vh - 3.5rem); }
+.seitenleiste {
+  position: sticky; top: 3.5rem; align-self: start;
+  height: calc(100vh - 3.5rem); overflow-y: auto;
+  padding: 1rem .75rem 2rem; background: var(--flaeche); border-right: 1px solid var(--linie);
+  font-size: .93rem;
+}
+main { padding: 2rem clamp(1rem, 4vw, 3.5rem) 4rem; max-width: 52rem; width: 100%; min-width: 0; }
+main:focus, main:focus-visible { outline: none; }
+
+/* --- Navigation ------------------------------------------------------------------------- */
+.gesamt { padding: 0 .5rem 1rem; color: var(--text-leise); font-size: .85rem; }
+.balken { height: 8px; border-radius: 4px; background: var(--linie); overflow: hidden; margin: .3rem 0; }
+.balken > div { height: 100%; background: var(--erfolg); transition: width .3s; }
+.teil h2 { font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: var(--text-leise); margin: 1rem .5rem .3rem; }
+.kapitelliste, .schritte { list-style: none; margin: 0; padding: 0; }
+.kapitel summary {
+  display: flex; justify-content: space-between; align-items: center; gap: .5rem;
+  padding: .35rem .5rem; border-radius: 6px; cursor: pointer; font-weight: 600; list-style: none;
+}
+.kapitel summary::-webkit-details-marker { display: none; }
+.kapitel summary::before { content: "▸"; color: var(--text-leise); margin-right: .1rem; transition: transform .15s; }
+.kapitel details[open] summary::before { transform: rotate(90deg); }
+.kapitel-titel { flex: 1; }
+.kapitel summary:hover { background: var(--grund); }
+.kapitel-stand { font-size: .78rem; font-weight: 500; color: var(--text-leise); background: var(--grund); border-radius: 10px; padding: 0 .5rem; }
+.status-erreicht .kapitel-stand { background: var(--erfolg-hell); color: var(--erfolg); }
+.status-ueben .kapitel-stand { background: var(--tipp-hell); color: var(--tipp); }
+.schritt a {
+  display: flex; align-items: center; gap: .5rem;
+  padding: .25rem .5rem .25rem 1.6rem; border-radius: 6px; color: var(--text); text-decoration: none;
+}
+.schritt a:hover { background: var(--grund); }
+.schritt a[aria-current] { background: var(--akzent-hell); color: var(--akzent-dunkel); font-weight: 600; }
+.schritt.zusatz a { color: var(--text-leise); font-style: italic; }
+.marke { width: 14px; height: 14px; flex: none; border-radius: 50%; border: 2px solid #b8bfca; }
+.schritt.begonnen .marke { border-color: var(--akzent); background: linear-gradient(90deg, var(--akzent) 50%, transparent 50%); }
+.schritt.erledigt .marke { border-color: var(--erfolg); background: var(--erfolg); position: relative; }
+.schritt.erledigt .marke::after {
+  content: ""; position: absolute; left: 3px; top: 0; width: 4px; height: 7px;
+  border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+
+/* --- Inhalt ----------------------------------------------------------------------------- */
+h1 { font-size: 1.9rem; line-height: 1.25; margin: .2rem 0 1rem; }
+h2 { font-size: 1.35rem; margin: 2rem 0 .6rem; }
+h3 { font-size: 1.1rem; margin: 1.5rem 0 .4rem; }
+.pfad { font-size: .85rem; color: var(--text-leise); }
+.einleitung { font-size: 1.1rem; color: var(--text-leise); }
+.etikett { font-size: .8rem; vertical-align: middle; background: var(--tipp-hell); color: var(--tipp); border-radius: 10px; padding: .1rem .6rem; font-weight: 600; }
+
+code { font-family: var(--mono); font-size: .9em; background: var(--code-grund); padding: .1em .35em; border-radius: 4px; }
+pre.code {
+  font-family: var(--mono); font-size: .9rem; line-height: 1.5;
+  background: var(--code-grund); border: 1px solid var(--linie); border-radius: var(--radius);
+  padding: .8rem 1rem; overflow-x: auto;
+}
+pre.code code { background: none; padding: 0; font-size: inherit; }
+.lektion img { max-width: 100%; height: auto; }
+
+.kasten {
+  border-left: 4px solid var(--akzent); background: var(--akzent-hell);
+  border-radius: 0 var(--radius) var(--radius) 0; padding: .7rem 1rem; margin: 1.2rem 0;
+}
+.kasten > :first-child { margin-top: 0; }
+.kasten > :last-child { margin-bottom: 0; }
+.kasten-titel { font-weight: 700; margin-bottom: .2rem; }
+.kasten-tipp { border-color: var(--tipp); background: var(--tipp-hell); }
+.kasten-achtung { border-color: var(--achtung); background: var(--achtung-hell); }
+.kasten-merke { border-color: #6b4fbb; background: #efeafb; }
+.kasten-erfolg { border-color: var(--erfolg); background: var(--erfolg-hell); }
+
+/* --- Knöpfe ----------------------------------------------------------------------------- */
+.knopf {
+  display: inline-flex; align-items: center; gap: .4rem;
+  font: inherit; font-weight: 600; font-size: .95rem;
+  padding: .55rem 1.1rem; border-radius: var(--radius);
+  border: 1px solid var(--linie); background: var(--flaeche); color: var(--text);
+  text-decoration: none; cursor: pointer;
+}
+.knopf:hover { border-color: var(--akzent); color: var(--akzent); }
+.knopf.haupt { background: var(--akzent); border-color: var(--akzent); color: #fff; }
+.knopf.haupt:hover { background: var(--akzent-dunkel); color: #fff; }
+.knopf.gefahr { color: var(--achtung); }
+.knopf.gefahr:hover { border-color: var(--achtung); }
+.knopfreihe { display: flex; flex-wrap: wrap; gap: .6rem; }
+.schrittfuss { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2.5rem; padding-top: 1.2rem; border-top: 1px solid var(--linie); }
+
+/* --- Startseite ------------------------------------------------------------------------- */
+.teilkarten { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; margin: 2rem 0; }
+.teilkarte {
+  display: block; padding: 1.1rem 1.2rem; border-radius: 12px;
+  background: var(--flaeche); border: 1px solid var(--linie); color: var(--text); text-decoration: none;
+}
+.teilkarte:hover { border-color: var(--akzent); color: var(--text); box-shadow: 0 2px 10px rgb(0 0 0 / .06); }
+.teilkarte h3 { margin: 0 0 .2rem; font-size: 1.05rem; }
+.teilkarte p { margin: 0 0 .6rem; color: var(--text-leise); }
+.teilkarte small { color: var(--text-leise); }
+
+/* --- Lernstand -------------------------------------------------------------------------- */
+table.lernstand { width: 100%; border-collapse: collapse; background: var(--flaeche); border-radius: var(--radius); overflow: hidden; }
+.lernstand th, .lernstand td { text-align: left; vertical-align: top; padding: .6rem .8rem; border-bottom: 1px solid var(--linie); }
+.lernstand thead th { font-size: .85rem; color: var(--text-leise); background: var(--grund); }
+.lernstand th small { display: block; font-weight: 400; color: var(--text-leise); }
+.lernstand td ul { margin: .4rem 0; padding-left: 1.2rem; font-size: .92rem; }
+.lernstand td p { margin: .2rem 0; font-size: .92rem; }
+.statusmarke { display: inline-block; font-size: .85rem; font-weight: 600; padding: .05rem .6rem; border-radius: 10px; background: var(--grund); color: var(--text-leise); }
+.status-begonnen .statusmarke { background: var(--akzent-hell); color: var(--akzent-dunkel); }
+.status-erreicht .statusmarke { background: var(--erfolg-hell); color: var(--erfolg); }
+.status-ueben .statusmarke { background: var(--tipp-hell); color: var(--tipp); }
+.boardwahl { border: 1px solid var(--linie); border-radius: var(--radius); background: var(--flaeche); padding: .6rem 1rem; }
+.boardwahl label { display: block; padding: .2rem 0; cursor: pointer; }
+
+/* --- Meldung ---------------------------------------------------------------------------- */
+.meldung {
+  position: fixed; right: 1rem; bottom: 1rem; z-index: 50; max-width: 26rem;
+  padding: .8rem 1rem; border-radius: var(--radius); box-shadow: 0 4px 18px rgb(0 0 0 / .15);
+  background: var(--akzent-hell); border-left: 4px solid var(--akzent);
+}
+.meldung-erfolg { background: var(--erfolg-hell); border-color: var(--erfolg); }
+.meldung-achtung { background: var(--achtung-hell); border-color: var(--achtung); }
+.noscript { padding: 2rem; text-align: center; }
+
+/* --- Schmale Bildschirme ---------------------------------------------------------------- */
+@media (max-width: 860px) {
+  .menueknopf { display: block; }
+  .rahmen { grid-template-columns: 1fr; }
+  .seitenleiste {
+    position: fixed; left: 0; top: 3.5rem; z-index: 15; width: min(var(--nav-breite), 85vw);
+    transform: translateX(-100%); transition: transform .2s; box-shadow: 2px 0 12px rgb(0 0 0 / .12);
+  }
+  body.nav-offen .seitenleiste { transform: none; }
+  .kopf { gap: .6rem; padding: 0 .6rem; }
+  .marke-titel { font-size: .95rem; white-space: nowrap; min-width: 0; }
+  .kopf-links { gap: .8rem; font-size: .9rem; }
+  h1 { font-size: 1.55rem; }
+  table.lernstand { display: block; overflow-x: auto; }
+}
+@media (max-width: 460px) {
+  .marke-titel .lang { display: none; }
+}
+
+@media print {
+  .kopf, .seitenleiste, .schrittfuss, .knopfreihe, .boardwahl { display: none; }
+  .rahmen { display: block; }
+}

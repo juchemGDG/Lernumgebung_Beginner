@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lernumgebung MicroPython</title>
+  <meta name="description" content="Selbstlernkurs für Lehrkräfte: Programmieren lernen mit kubix und MicroPython.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23f4cc40' d='M16 2 30 9v14l-14 7-14-7V9z'/%3E%3Cpath fill='%23c99a1c' d='M16 16v14l14-7V9z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/stil.css">
+</head>
+<body>
+  <a class="vh-fokus" href="#inhalt">Zum Inhalt springen</a>
+  <header class="kopf">
+    <button class="menueknopf" data-aktion="menue" aria-label="Kursübersicht ein- oder ausblenden">☰</button>
+    <a class="marke-titel" href="#/"><span class="logo" aria-hidden="true"></span> <span><span class="lang">Lernumgebung </span>MicroPython</span></a>
+    <nav class="kopf-links">
+      <a href="#/lernstand">Lernstand</a>
+      <a href="#/datenschutz">Datenschutz</a>
+    </nav>
+  </header>
+  <div class="rahmen">
+    <nav id="navigation" class="seitenleiste" aria-label="Kursübersicht"></nav>
+    <main id="inhalt" tabindex="-1"></main>
+  </div>
+  <div id="meldung" class="meldung" role="status" hidden></div>
+  <noscript><p class="noscript">Diese Lernumgebung braucht JavaScript.</p></noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

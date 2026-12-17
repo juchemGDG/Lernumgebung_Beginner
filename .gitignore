@@ -1,0 +1,7 @@
+.DS_Store
+._*
+node_modules/
+pyodide/
+dist/
+__pycache__/
+.venv/

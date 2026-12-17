@@ -1,0 +1,136 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import * as F from '../js/fortschritt.js';
+import { KURS, alleSchritte, nachbarn } from '../js/kurs.js';
+
+const kapitel = {
+  id: 'x', titel: 'X', konzept: 'Schleife',
+  schritte: [
+    { id: 'l', typ: 'lektion', titel: 'L' },
+    { id: 'a', typ: 'aufgabe', titel: 'A' },
+    { id: 'q', typ: 'quiz', titel: 'Q' },
+    { id: 'z', typ: 'aufgabe', titel: 'Z', pflicht: false },
+  ],
+};
+
+function alleErledigt(stand, { versuche = 1, tipps = 0, quiz = 1 } = {}) {
+  F.markiereGelesen(stand, 'l');
+  for (let i = 1; i < versuche; i++) F.vermerkeVersuch(stand, 'a', false);
+  F.vermerkeVersuch(stand, 'a', true);
+  for (let i = 0; i < tipps; i++) F.vermerkeTipp(stand, 'a');
+  F.vermerkeQuiz(stand, 'q', Math.round(quiz * 4), 4);
+  if (quiz < F.QUIZ_GRENZE) F.vermerkeQuiz(stand, 'q', 4, 4);
+  return stand;
+}
+
+test('unberührtes Kapitel ist offen', () => {
+  const b = F.bewerteKapitel(kapitel, F.leererStand());
+  assert.equal(b.status, 'offen');
+  assert.equal(b.pflichtGesamt, 3);
+});
+
+test('teilweise erledigt -> begonnen', () => {
+  const s = F.markiereGelesen(F.leererStand(), 'l');
+  assert.equal(F.bewerteKapitel(kapitel, s).status, 'begonnen');
+});
+
+test('fehlgeschlagener Versuch zählt als begonnen', () => {
+  const s = F.vermerkeVersuch(F.leererStand(), 'a', false);
+  assert.equal(F.bewerteKapitel(kapitel, s).status, 'begonnen');
+});
+
+test('glatt durch -> erreicht', () => {
+  const b = F.bewerteKapitel(kapitel, alleErledigt(F.leererStand()));
+  assert.equal(b.status, 'erreicht');
+  assert.deepEqual(b.hinweise, []);
+});
+
+test('viele Versuche -> Übung mit Zusatzaufgabe', () => {
+  const b = F.bewerteKapitel(kapitel, alleErledigt(F.leererStand(), { versuche: F.VIELE_VERSUCHE }));
+  assert.equal(b.status, 'ueben');
+  assert.deepEqual(b.empfohlen.map((s) => s.id), ['z']);
+  assert.match(b.hinweise[0], /Anläufe/);
+});
+
+test('viele Tipps -> Übung', () => {
+  const b = F.bewerteKapitel(kapitel, alleErledigt(F.leererStand(), { tipps: F.VIELE_TIPPS }));
+  assert.equal(b.status, 'ueben');
+});
+
+test('schwacher erster Quizdurchgang -> Übung, auch wenn später bestanden', () => {
+  const s = alleErledigt(F.leererStand(), { quiz: 0.5 });
+  assert.equal(s.schritte.q.erledigt, true);
+  assert.equal(s.schritte.q.ersterQuizAnteil, 0.5);
+  assert.equal(F.bewerteKapitel(kapitel, s).status, 'ueben');
+});
+
+test('nach erledigter Zusatzaufgabe -> erreicht', () => {
+  const s = alleErledigt(F.leererStand(), { versuche: 6 });
+  F.vermerkeVersuch(s, 'z', true);
+  assert.equal(F.bewerteKapitel(kapitel, s).status, 'erreicht');
+});
+
+test('Erfolg nach Erfolg ändert versucheBisErfolg nicht', () => {
+  const s = F.leererStand();
+  F.vermerkeVersuch(s, 'a', false);
+  F.vermerkeVersuch(s, 'a', true);
+  F.vermerkeVersuch(s, 'a', false);
+  assert.equal(s.schritte.a.versucheBisErfolg, 2);
+  assert.equal(s.schritte.a.versuche, 3);
+  assert.equal(s.schritte.a.erledigt, true);
+});
+
+test('Export/Import-Rundreise', () => {
+  const s = alleErledigt(F.leererStand());
+  s.einstellungen.board = 'pico';
+  F.merkeCode(s, 'a', 'figur.gehe(4)\n');
+  const zurueck = F.normalisiere(JSON.parse(F.alsDatei(s)));
+  assert.deepEqual(zurueck.schritte, s.schritte);
+  assert.equal(zurueck.einstellungen.board, 'pico');
+});
+
+test('Import lehnt fremde und neuere Dateien ab', () => {
+  assert.throws(() => F.normalisiere({ foo: 1 }), /keine Lernstand-Datei/);
+  assert.throws(() => F.normalisiere({ format: F.FORMAT, version: F.VERSION + 1 }), /neueren Fassung/);
+});
+
+test('Import bereinigt ungültige Werte', () => {
+  const s = F.normalisiere({
+    format: F.FORMAT, version: 1,
+    schritte: { a: { erledigt: 'ja', versuche: -3, tipps: 2.7, ersterQuizAnteil: 7 }, b: null },
+    einstellungen: { board: 'arduino' },
+  });
+  assert.equal(s.schritte.a.erledigt, false);
+  assert.equal(s.schritte.a.versuche, 0);
+  assert.equal(s.schritte.a.tipps, 2);
+  assert.equal(s.schritte.a.ersterQuizAnteil, 1);
+  assert.equal(s.schritte.b, undefined);
+  assert.equal(s.einstellungen.board, 'esp32');
+});
+
+test('Speicher: laden, speichern, defekte Daten', () => {
+  const mem = new Map();
+  const speicher = { getItem: (k) => mem.get(k) ?? null, setItem: (k, v) => mem.set(k, v), removeItem: (k) => mem.delete(k) };
+  assert.deepEqual(F.lade(speicher), F.leererStand());
+  const s = F.markiereGelesen(F.leererStand(), 'l', new Date('2026-12-17T10:00:00Z'));
+  assert.ok(F.speichere(s, speicher));
+  assert.equal(F.lade(speicher).schritte.l.zuletzt, '2026-12-17T10:00:00.000Z');
+  mem.set(F.SPEICHER_SCHLUESSEL, '{kaputt');
+  assert.deepEqual(F.lade(speicher), F.leererStand());
+});
+
+test('Kurs: eindeutige Schritt-IDs, jedes Konzeptkapitel hat Pflichtschritte', () => {
+  const ids = alleSchritte().map((s) => s.id);
+  assert.equal(new Set(ids).size, ids.length);
+  for (const t of KURS.teile) for (const k of t.kapitel)
+    assert.ok(k.schritte.some((s) => s.pflicht !== false), k.id);
+  const kubix = alleSchritte().filter((s) => s.kubix).map((s) => s.kubix);
+  assert.deepEqual(kubix, [1, 2, 3, 4, 5, 6, 7, 8]);
+});
+
+test('Kurs: Nachbarn', () => {
+  const ids = alleSchritte().map((s) => s.id);
+  assert.equal(nachbarn(ids[0]).zurueck, null);
+  assert.equal(nachbarn(ids[0]).weiter.id, ids[1]);
+  assert.equal(nachbarn(ids.at(-1)).weiter, null);
+});

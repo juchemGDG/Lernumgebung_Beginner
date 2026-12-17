@@ -1,0 +1,167 @@
+// Aufbau des Kurses: reine Daten. Teile -> Kapitel -> Schritte.
+//
+// Schritt-Typen:
+//   lektion  – Erklärtext (Markdown in inhalte/<id>.md), gilt als erledigt, wenn „gelesen“ gedrückt wurde
+//   aufgabe  – Programmieraufgabe (kubix oder boardlab), erledigt, wenn die Prüfung bestanden ist
+//   quiz     – Verständnisfragen (inhalte/<id>.json), erledigt ab der Bestehensgrenze
+//
+// pflicht: false  -> Zusatzaufgabe; wird empfohlen, wenn im Kapitel Übungsbedarf erkannt wird.
+
+export const KURS = {
+  titel: 'Programmieren mit MicroPython – Einstieg',
+  teile: [
+    {
+      id: 'teil1',
+      titel: 'Teil 1: Grundlagen des Programmierens',
+      kurz: 'Mit Kubi in der Würfelwelt',
+      kapitel: [
+        {
+          id: 'start',
+          titel: 'Willkommen',
+          schritte: [
+            { id: 'start-willkommen', typ: 'lektion', titel: 'Worum es geht' },
+            { id: 'start-bedienung', typ: 'lektion', titel: 'So arbeitest du hier' },
+          ],
+        },
+        {
+          id: 'reihenfolge',
+          titel: 'Befehle nacheinander',
+          konzept: 'Reihenfolge (Sequenz)',
+          schritte: [
+            { id: 'reihenfolge-lektion', typ: 'lektion', titel: 'Ein Programm ist eine Folge von Befehlen' },
+            { id: 'k1', typ: 'aufgabe', werkzeug: 'kubix', kubix: 1, titel: 'Erste Schritte' },
+            { id: 'k2', typ: 'aufgabe', werkzeug: 'kubix', kubix: 2, titel: 'Um die Ecke' },
+            { id: 'reihenfolge-fehler', typ: 'lektion', titel: 'Wenn etwas schiefgeht: Fehlermeldungen lesen' },
+            { id: 'reihenfolge-quiz', typ: 'quiz', titel: 'Kurz überprüft' },
+            { id: 'k2b', typ: 'aufgabe', werkzeug: 'kubix', zusatz: 'reihenfolge', pflicht: false, titel: 'Zusatz: Der Umweg' },
+          ],
+        },
+        {
+          id: 'schleife',
+          titel: 'Wiederholen mit Schleifen',
+          konzept: 'Schleife (for)',
+          schritte: [
+            { id: 'schleife-lektion', typ: 'lektion', titel: 'Die for-Schleife' },
+            { id: 'k3', typ: 'aufgabe', werkzeug: 'kubix', kubix: 3, titel: 'Zickzack' },
+            { id: 'k4', typ: 'aufgabe', werkzeug: 'kubix', kubix: 4, titel: 'Die Brücke' },
+            { id: 'k5', typ: 'aufgabe', werkzeug: 'kubix', kubix: 5, titel: 'Die Treppe' },
+            { id: 'schleife-quiz', typ: 'quiz', titel: 'Kurz überprüft' },
+            { id: 'k5b', typ: 'aufgabe', werkzeug: 'kubix', zusatz: 'schleife', pflicht: false, titel: 'Zusatz: Das Quadrat' },
+          ],
+        },
+        {
+          id: 'bedingung',
+          titel: 'Entscheiden mit Bedingungen',
+          konzept: 'Bedingung (if / while)',
+          schritte: [
+            { id: 'bedingung-lektion', typ: 'lektion', titel: 'if, else und while' },
+            { id: 'k6', typ: 'aufgabe', werkzeug: 'kubix', kubix: 6, titel: 'Hindernisse' },
+            { id: 'bedingung-quiz', typ: 'quiz', titel: 'Kurz überprüft' },
+            { id: 'k6b', typ: 'aufgabe', werkzeug: 'kubix', zusatz: 'bedingung', pflicht: false, titel: 'Zusatz: Der Fluss' },
+          ],
+        },
+        {
+          id: 'variable',
+          titel: 'Sich etwas merken: Variablen',
+          konzept: 'Variable',
+          schritte: [
+            { id: 'variable-lektion', typ: 'lektion', titel: 'Variablen' },
+            { id: 'k7', typ: 'aufgabe', werkzeug: 'kubix', kubix: 7, titel: 'Stufen zählen' },
+            { id: 'variable-quiz', typ: 'quiz', titel: 'Kurz überprüft' },
+            { id: 'k7b', typ: 'aufgabe', werkzeug: 'kubix', zusatz: 'variable', pflicht: false, titel: 'Zusatz: Schritte zählen' },
+          ],
+        },
+        {
+          id: 'funktion',
+          titel: 'Eigene Befehle: Funktionen',
+          konzept: 'Funktion',
+          schritte: [
+            { id: 'funktion-lektion', typ: 'lektion', titel: 'Funktionen' },
+            { id: 'k8', typ: 'aufgabe', werkzeug: 'kubix', kubix: 8, titel: 'Vier Türme' },
+            { id: 'funktion-quiz', typ: 'quiz', titel: 'Kurz überprüft' },
+            { id: 'k8b', typ: 'aufgabe', werkzeug: 'kubix', zusatz: 'funktion', pflicht: false, titel: 'Zusatz: Die Mauer' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'teil2',
+      titel: 'Teil 2: Mikrocontroller programmieren',
+      kurz: 'LEDs am ESP32 oder Pico',
+      kapitel: [
+        {
+          id: 'strom',
+          titel: 'Strom, LED und Widerstand',
+          konzept: 'Stromkreis',
+          schritte: [
+            { id: 'strom-lektion', typ: 'lektion', titel: 'Der Stromkreis' },
+            { id: 'strom-led', typ: 'lektion', titel: 'Die LED und ihr Vorwiderstand' },
+            { id: 'strom-quiz', typ: 'quiz', titel: 'Kurz überprüft' },
+          ],
+        },
+        {
+          id: 'board',
+          titel: 'Das Board',
+          konzept: 'Mikrocontroller und Pins',
+          schritte: [
+            { id: 'board-lektion', typ: 'lektion', titel: 'Was ist ein Mikrocontroller?' },
+            { id: 'board-steckbrett', typ: 'lektion', titel: 'Das Steckbrett' },
+            { id: 'board-quiz', typ: 'quiz', titel: 'Kurz überprüft' },
+          ],
+        },
+        {
+          id: 'led',
+          titel: 'Eine LED anschließen und schalten',
+          konzept: 'Ausgang schalten',
+          schritte: [
+            { id: 'led-bruecke', typ: 'lektion', titel: 'Von Kubi zur LED' },
+            { id: 'b1', typ: 'aufgabe', werkzeug: 'boardlab', titel: 'LED anschließen' },
+            { id: 'b2', typ: 'aufgabe', werkzeug: 'boardlab', titel: 'LED einschalten' },
+            { id: 'b3', typ: 'aufgabe', werkzeug: 'boardlab', titel: 'LED blinken lassen' },
+            { id: 'led-quiz', typ: 'quiz', titel: 'Kurz überprüft' },
+          ],
+        },
+        {
+          id: 'mehrere',
+          titel: 'Mehrere LEDs',
+          konzept: 'Schleifen und Funktionen am Board',
+          schritte: [
+            { id: 'mehrere-lektion', typ: 'lektion', titel: 'Mehrere Ausgänge' },
+            { id: 'b4', typ: 'aufgabe', werkzeug: 'boardlab', titel: 'Lauflicht' },
+            { id: 'b5', typ: 'aufgabe', werkzeug: 'boardlab', titel: 'Ampel' },
+            { id: 'mehrere-quiz', typ: 'quiz', titel: 'Kurz überprüft' },
+            { id: 'b5b', typ: 'aufgabe', werkzeug: 'boardlab', pflicht: false, titel: 'Zusatz: Fußgängerampel' },
+          ],
+        },
+        {
+          id: 'abschluss',
+          titel: 'Abschluss',
+          schritte: [
+            { id: 'abschluss-lektion', typ: 'lektion', titel: 'Geschafft – und wie es weitergeht' },
+          ],
+        },
+      ],
+    },
+  ],
+};
+
+/** Alle Schritte in Kursreihenfolge, jeweils mit Verweis auf Teil und Kapitel. */
+export function alleSchritte(kurs = KURS) {
+  const liste = [];
+  for (const teil of kurs.teile)
+    for (const kapitel of teil.kapitel)
+      for (const schritt of kapitel.schritte)
+        liste.push({ ...schritt, pflicht: schritt.pflicht !== false, teil, kapitel });
+  return liste;
+}
+
+export function findeSchritt(id, kurs = KURS) {
+  return alleSchritte(kurs).find((s) => s.id === id) || null;
+}
+
+/** Vorheriger und nächster Schritt (für „Weiter“-Knöpfe). */
+export function nachbarn(id, kurs = KURS) {
+  const liste = alleSchritte(kurs);
+  const i = liste.findIndex((s) => s.id === id);
+  return { zurueck: i > 0 ? liste[i - 1] : null, weiter: i >= 0 && i < liste.length - 1 ? liste[i + 1] : null };
+}

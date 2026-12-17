@@ -1,0 +1,304 @@
+// Oberfläche: Navigation, Seiten (Start, Schritt, Lernstand, Datenschutz).
+// Adressen: #/  ·  #/s/<schritt-id>  ·  #/lernstand  ·  #/datenschutz
+
+import { KURS, alleSchritte, findeSchritt, nachbarn } from './kurs.js';
+import * as F from './fortschritt.js';
+import { markdown, maskiere } from './markdown.js';
+
+let stand = F.lade();
+const $ = (sel) => document.querySelector(sel);
+
+function sichern() {
+  if (!F.speichere(stand))
+    meldung('Der Lernstand konnte im Browser nicht gespeichert werden (privater Modus?). ' +
+      'Sichere ihn über „Lernstand ▸ Exportieren“.', 'achtung');
+}
+
+// --- kleine Helfer ----------------------------------------------------------------------------
+
+const STATUS_TEXT = {
+  offen: 'noch nicht begonnen',
+  begonnen: 'in Arbeit',
+  erreicht: 'Ziel erreicht',
+  ueben: 'Übung empfohlen',
+};
+const TYP_ICON = { lektion: '📖', aufgabe: '🧩', quiz: '❓' };
+
+function schrittStatus(s) {
+  const e = stand.schritte[s.id];
+  if (e?.erledigt) return 'erledigt';
+  if (e && e.versuche > 0) return 'begonnen';
+  return 'offen';
+}
+
+function meldung(text, art = 'info') {
+  const box = $('#meldung');
+  box.className = `meldung meldung-${art}`;
+  box.textContent = text;
+  box.hidden = false;
+  clearTimeout(meldung.t);
+  meldung.t = setTimeout(() => (box.hidden = true), 6000);
+}
+
+/** Erster noch nicht erledigter Pflichtschritt, sonst der erste Schritt. */
+function naechsterOffener() {
+  const liste = alleSchritte();
+  return liste.find((s) => s.pflicht && !stand.schritte[s.id]?.erledigt) || liste[0];
+}
+
+// --- Navigation (Seitenleiste) ----------------------------------------------------------------
+
+function zeichneNavigation(aktuelleId) {
+  const teile = KURS.teile.map((teil) => {
+    const kapitel = teil.kapitel.map((k) => {
+      const b = F.bewerteKapitel(k, stand);
+      const offen = k.schritte.some((s) => s.id === aktuelleId);
+      const schritte = k.schritte.map((s) => {
+        const st = schrittStatus(s);
+        const zusatz = s.pflicht === false ? ' zusatz' : '';
+        const aktiv = s.id === aktuelleId ? ' aria-current="page"' : '';
+        return `<li class="schritt ${st}${zusatz}"><a href="#/s/${s.id}"${aktiv}>
+          <span class="marke" aria-hidden="true"></span>${maskiere(s.titel)}
+          <span class="vh">(${st === 'erledigt' ? 'erledigt' : 'offen'})</span></a></li>`;
+      }).join('');
+      return `<li class="kapitel status-${b.status}">
+        <details${offen ? ' open' : ''}>
+          <summary><span class="kapitel-titel">${maskiere(k.titel)}</span>
+            <span class="kapitel-stand" title="${STATUS_TEXT[b.status]}">${b.pflichtErledigt}/${b.pflichtGesamt}</span></summary>
+          <ol class="schritte">${schritte}</ol>
+        </details></li>`;
+    }).join('');
+    return `<section class="teil"><h2>${maskiere(teil.titel)}</h2><ol class="kapitelliste">${kapitel}</ol></section>`;
+  }).join('');
+  const g = F.gesamtFortschritt(KURS, stand);
+  $('#navigation').innerHTML = `
+    <div class="gesamt" title="Pflichtschritte erledigt">
+      <div class="balken"><div style="width:${Math.round(g.anteil * 100)}%"></div></div>
+      <span>${g.fertig} von ${g.gesamt} Schritten</span>
+    </div>${teile}`;
+}
+
+// --- Seiten -----------------------------------------------------------------------------------
+
+function seiteStart() {
+  const weiter = naechsterOffener();
+  const g = F.gesamtFortschritt(KURS, stand);
+  const karten = KURS.teile.map((teil) => {
+    let fertig = 0, gesamt = 0;
+    for (const k of teil.kapitel) {
+      const b = F.bewerteKapitel(k, stand);
+      fertig += b.pflichtErledigt;
+      gesamt += b.pflichtGesamt;
+    }
+    const erstes = teil.kapitel[0].schritte[0];
+    return `<a class="teilkarte" href="#/s/${erstes.id}">
+      <h3>${maskiere(teil.titel)}</h3><p>${maskiere(teil.kurz)}</p>
+      <div class="balken"><div style="width:${gesamt ? Math.round((fertig / gesamt) * 100) : 0}%"></div></div>
+      <small>${fertig} von ${gesamt} Schritten erledigt</small></a>`;
+  }).join('');
+  return `
+    <h1>${maskiere(KURS.titel)}</h1>
+    <p class="einleitung">Hier lernst du in deinem eigenen Tempo, wie man programmiert – erst mit der Figur
+    Kubi in einer Würfelwelt, dann mit echten Schaltungen aus LEDs an einem Mikrocontroller (im Simulator).
+    Du brauchst keine Vorkenntnisse und keine Hardware.</p>
+    <p><a class="knopf haupt" href="#/s/${weiter.id}">${g.fertig ? 'Weitermachen' : 'Loslegen'}: ${maskiere(weiter.titel)} →</a></p>
+    <div class="teilkarten">${karten}</div>
+    <aside class="kasten kasten-info"><div class="kasten-titel">Deine Daten bleiben bei dir</div>
+    <p>Dein Lernstand wird nur in diesem Browser gespeichert. Es gibt kein Konto und es wird nichts an einen
+    Server geschickt. Unter <a href="#/lernstand">Lernstand</a> kannst du ihn als Datei sichern und auf einem
+    anderen Gerät wieder einlesen.</p></aside>`;
+}
+
+async function seiteSchritt(id) {
+  const s = findeSchritt(id);
+  if (!s) return `<h1>Seite nicht gefunden</h1><p><a href="#/">Zur Startseite</a></p>`;
+  const { zurueck, weiter } = nachbarn(id);
+  const kopf = `<nav class="pfad" aria-label="Pfad">${maskiere(s.teil.titel)} › ${maskiere(s.kapitel.titel)}</nav>
+    <h1><span aria-hidden="true">${TYP_ICON[s.typ]}</span> ${maskiere(s.titel)}${s.pflicht ? '' : ' <span class="etikett">Zusatz</span>'}</h1>`;
+
+  let rumpf;
+  if (s.typ === 'lektion') {
+    rumpf = `<div class="lektion">${await ladeText(s.id)}</div>`;
+  } else {
+    rumpf = `<aside class="kasten kasten-info"><div class="kasten-titel">In Vorbereitung</div>
+      <p>${s.typ === 'quiz' ? 'Die Verständnisfragen' : 'Diese Aufgabe'} werden in einer der nächsten Etappen freigeschaltet.</p></aside>`;
+  }
+
+  const erledigt = stand.schritte[s.id]?.erledigt;
+  const gelesenKnopf = s.typ === 'lektion'
+    ? `<button class="knopf haupt" data-aktion="gelesen" data-id="${s.id}">${erledigt ? '✓ Gelesen – weiter' : 'Gelesen – weiter'}</button>`
+    : '';
+  const fuss = `<div class="schrittfuss">
+      ${zurueck ? `<a class="knopf" href="#/s/${zurueck.id}">← Zurück</a>` : '<span></span>'}
+      ${gelesenKnopf || (weiter ? `<a class="knopf" href="#/s/${weiter.id}">Weiter →</a>` : '')}
+    </div>`;
+  return kopf + rumpf + kapitelRueckmeldung(s.kapitel, s) + fuss;
+}
+
+/** Rückmeldung zum Kapitel, sobald alle Pflichtschritte erledigt sind. */
+function kapitelRueckmeldung(kapitel, schritt) {
+  const b = F.bewerteKapitel(kapitel, stand);
+  const letzterPflicht = [...kapitel.schritte].reverse().find((x) => x.pflicht !== false);
+  if (schritt.id !== letzterPflicht?.id && schritt.pflicht !== false) return '';
+  if (b.status === 'erreicht' && kapitel.konzept)
+    return `<aside class="kasten kasten-erfolg"><div class="kasten-titel">Kapitelziel erreicht</div>
+      <p>Du hast „${maskiere(kapitel.konzept)}“ geübt und alle Pflichtschritte geschafft.</p></aside>`;
+  if (b.status === 'ueben')
+    return `<aside class="kasten kasten-tipp"><div class="kasten-titel">Noch etwas Übung?</div>
+      <p>Du hast alles geschafft – an manchen Stellen aber mit Mühe:</p>
+      <ul>${b.hinweise.map((h) => `<li>${maskiere(h)}</li>`).join('')}</ul>
+      <p>Eine Zusatzaufgabe hilft, das Gelernte zu festigen:
+      ${b.empfohlen.map((z) => `<a href="#/s/${z.id}">${maskiere(z.titel)}</a>`).join(', ')}</p></aside>`;
+  return '';
+}
+
+const textCache = new Map();
+async function ladeText(id) {
+  if (textCache.has(id)) return textCache.get(id);
+  try {
+    const antwort = await fetch(`inhalte/${id}.md`, { cache: 'no-cache' });
+    if (!antwort.ok) throw new Error(antwort.status);
+    const html = markdown(await antwort.text(), { minUeberschrift: 2 });
+    textCache.set(id, html);
+    return html;
+  } catch {
+    return `<aside class="kasten kasten-info"><div class="kasten-titel">In Vorbereitung</div>
+      <p>Dieser Text wird gerade geschrieben.</p></aside>`;
+  }
+}
+
+function seiteLernstand() {
+  const kapitel = KURS.teile.map((teil) => {
+    const zeilen = teil.kapitel.filter((k) => k.konzept).map((k) => {
+      const b = F.bewerteKapitel(k, stand);
+      const extra = b.status === 'ueben'
+        ? `<ul>${b.hinweise.map((h) => `<li>${maskiere(h)}</li>`).join('')}</ul>
+           <p>Empfohlen: ${b.empfohlen.map((z) => `<a href="#/s/${z.id}">${maskiere(z.titel)}</a>`).join(', ')}</p>`
+        : '';
+      return `<tr class="status-${b.status}"><th scope="row"><a href="#/s/${k.schritte[0].id}">${maskiere(k.titel)}</a>
+          <small>${maskiere(k.konzept)}</small></th>
+        <td>${b.pflichtErledigt}/${b.pflichtGesamt}</td>
+        <td><span class="statusmarke">${STATUS_TEXT[b.status]}</span>${extra}</td></tr>`;
+    }).join('');
+    return `<h2>${maskiere(teil.titel)}</h2>
+      <table class="lernstand"><thead><tr><th>Kapitel</th><th>Schritte</th><th>Einschätzung</th></tr></thead>
+      <tbody>${zeilen}</tbody></table>`;
+  }).join('');
+
+  const board = stand.einstellungen.board;
+  return `<h1>Dein Lernstand</h1>
+    <p>„Ziel erreicht“ heißt: Alle Pflichtschritte des Kapitels sind geschafft. Hat eine Aufgabe viele Anläufe
+    oder Tipps gebraucht oder ging das Quiz im ersten Durchgang nicht gut aus, wird eine Zusatzaufgabe empfohlen.</p>
+    ${kapitel}
+    <h2>Einstellungen</h2>
+    <fieldset class="boardwahl"><legend>Welches Board möchtest du in Teil 2 verwenden?</legend>
+      <label><input type="radio" name="board" value="esp32"${board === 'esp32' ? ' checked' : ''}> ESP32 DevKit</label>
+      <label><input type="radio" name="board" value="pico"${board === 'pico' ? ' checked' : ''}> Raspberry Pi Pico 2 W</label>
+    </fieldset>
+    <h2>Sichern und übertragen</h2>
+    <p>Dein Lernstand liegt nur in diesem Browser. Wenn du den Browserverlauf löschst oder das Gerät wechselst,
+    sichere ihn vorher als Datei.</p>
+    <div class="knopfreihe">
+      <button class="knopf" data-aktion="export">⬇ Lernstand exportieren</button>
+      <label class="knopf">⬆ Lernstand importieren <input type="file" accept=".json,application/json" data-aktion="import" hidden></label>
+      <button class="knopf gefahr" data-aktion="loeschen">Lernstand löschen</button>
+    </div>`;
+}
+
+function seiteDatenschutz() {
+  return `<h1>Datenschutz</h1>
+    <p>Diese Lernumgebung ist eine statische Webseite. Sie arbeitet ohne Konto, ohne Cookies, ohne Tracking
+    und ohne Inhalte von fremden Servern (keine eingebundenen Schriften, Skripte oder Videos von Dritten).</p>
+    <ul>
+      <li><strong>Lernstand:</strong> wird ausschließlich im Speicher deines Browsers abgelegt (localStorage)
+      und nie übertragen. Du kannst ihn jederzeit unter <a href="#/lernstand">Lernstand</a> exportieren oder löschen.</li>
+      <li><strong>Programme:</strong> laufen vollständig in deinem Browser; dein Code verlässt das Gerät nicht.</li>
+      <li><strong>Server:</strong> Der Webserver, der diese Seiten ausliefert, kann wie jeder Webserver technisch
+      bedingte Zugriffsdaten (z. B. IP-Adresse) protokollieren. Näheres regelt der Betreiber des Webspace.</li>
+    </ul>`;
+}
+
+// --- Ablauf -----------------------------------------------------------------------------------
+
+async function zeige() {
+  const hash = location.hash || '#/';
+  const m = /^#\/s\/([\w-]+)$/.exec(hash);
+  const aktuelleId = m ? m[1] : null;
+  let html;
+  if (m) html = await seiteSchritt(m[1]);
+  else if (hash === '#/lernstand') html = seiteLernstand();
+  else if (hash === '#/datenschutz') html = seiteDatenschutz();
+  else html = seiteStart();
+  $('#inhalt').innerHTML = html;
+  zeichneNavigation(aktuelleId);
+  document.body.classList.remove('nav-offen');
+  const titel = $('#inhalt h1')?.textContent.trim();
+  document.title = titel && hash !== '#/' ? `${titel} – Lernumgebung` : 'Lernumgebung MicroPython';
+  $('#inhalt').focus({ preventScroll: true });
+  window.scrollTo(0, 0);
+}
+
+function datumHeute() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+document.addEventListener('click', (ev) => {
+  const el = ev.target.closest('[data-aktion]');
+  if (!el) return;
+  const aktion = el.dataset.aktion;
+  if (aktion === 'gelesen') {
+    F.markiereGelesen(stand, el.dataset.id);
+    sichern();
+    const { weiter } = nachbarn(el.dataset.id);
+    location.hash = weiter ? `#/s/${weiter.id}` : '#/lernstand';
+    if (!weiter) zeige();
+  } else if (aktion === 'export') {
+    const blob = new Blob([F.alsDatei(stand)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `lernstand-${datumHeute()}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  } else if (aktion === 'loeschen') {
+    if (confirm('Den gesamten Lernstand in diesem Browser löschen? Das lässt sich nicht rückgängig machen.')) {
+      F.loesche();
+      stand = F.leererStand();
+      zeige();
+      meldung('Der Lernstand wurde gelöscht.');
+    }
+  } else if (aktion === 'menue') {
+    document.body.classList.toggle('nav-offen');
+  }
+});
+
+document.addEventListener('change', async (ev) => {
+  const el = ev.target;
+  if (el.dataset?.aktion === 'import' && el.files?.[0]) {
+    try {
+      const neu = F.normalisiere(JSON.parse(await el.files[0].text()));
+      if (!confirm('Den aktuellen Lernstand durch den aus der Datei ersetzen?')) return;
+      stand = neu;
+      sichern();
+      zeige();
+      meldung('Der Lernstand wurde eingelesen.', 'erfolg');
+    } catch (e) {
+      meldung(e instanceof SyntaxError ? 'Die Datei ist beschädigt oder keine Lernstand-Datei.' : e.message, 'achtung');
+    } finally {
+      el.value = '';
+    }
+  } else if (el.name === 'board') {
+    stand.einstellungen.board = el.value;
+    sichern();
+  }
+});
+
+// Änderungen aus einem anderen Tab übernehmen
+window.addEventListener('storage', (ev) => {
+  if (ev.key === F.SPEICHER_SCHLUESSEL) {
+    stand = F.lade();
+    zeige();
+  }
+});
+
+window.addEventListener('hashchange', zeige);
+zeige();

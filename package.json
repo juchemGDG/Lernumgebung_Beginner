@@ -1,0 +1,11 @@
+{
+  "name": "lernumgebung-beginner",
+  "private": true,
+  "type": "module",
+  "description": "Selbstlernkurs für Lehrkräfte: Programmieren mit kubix und MicroPython",
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "start": "python3 serve.py"
+  },
+  "license": "MIT"
+}
