@@ -1,6 +1,6 @@
 {
  "version": "0.5.0",
- "git": "80fdcf8",
+ "git": "c11eb38",
  "dateien": [
   "__init__.py",
   "aufgaben.py",
@@ -953,7 +953,7 @@
    "nr": 6,
    "titel": "Hindernisse",
    "konzept": "Bedingung (if / while)",
-   "text": "Auf dem Weg zum **goldenen Feld** stehen Mauern aus Stein. Kubi darf nicht wissen, wo sie stehen – das Programm soll **selbst entscheiden**:\n\n```python\nif kubi.vorne_frei():\n    kubi.gehe()\nelse:\n    kubi.baue_ab()\n```\n\n`vorne_frei()` ist `True`, wenn Kubi gehen kann. `baue_ab()` nimmt einen Block weg.\n\n**Knobelaufgabe:** Manche Mauern sind höher als einen Block. Mit `while` kannst du so lange abbauen, bis der Weg frei ist.",
+   "text": "Auf dem Weg zum **goldenen Feld** stehen Mauern aus Stein. Kubi darf nicht wissen, wo sie stehen – das Programm soll **selbst entscheiden**:\n\n```python\nif kubi.vorne_frei():\n    kubi.gehe()\nelse:\n    kubi.baue_ab()\n```\n\n`vorne_frei()` ist `True`, falls Kubi gehen kann. `baue_ab()` nimmt einen Block weg.\n\n**Knobelaufgabe:** Manche Mauern sind höher als einen Block. Mit `while` kannst du so lange abbauen, bis der Weg frei ist.",
    "tipps": [
     "`not` dreht um: `not kubi.vorne_frei()` heißt „vorne ist NICHT frei“."
    ],
@@ -1096,7 +1096,7 @@
    "nr": 7,
    "titel": "Stufen zählen",
    "konzept": "Variable",
-   "text": "Wie viele Stufen hat die Treppe? Schau nicht nach – lass Kubi **zählen**.\n\nEine **Variable** merkt sich einen Wert:\n\n```python\nanzahl = 0\nanzahl = anzahl + 1\n```\n\nKubi soll die Treppe hinaufsteigen, dabei jede Stufe mitzählen und oben die Anzahl mit `kubi.sage(anzahl)` verkünden.\n\nMit `kubi.hoehe_vorne()` und `kubi.hoehe_hier()` erfährt Kubi die Höhe des Feldes vor sich und unter sich.",
+   "text": "Wie viele Stufen hat die Treppe? Schau nicht nach – lass Kubi **zählen**.\n\nIn einer **Variable** legst du einen Wert ab:\n\n```python\nanzahl = 0\nanzahl = anzahl + 1\n```\n\nKubi soll die Treppe hinaufsteigen, dabei jede Stufe mitzählen und oben die Anzahl mit `kubi.sage(anzahl)` verkünden.\n\nMit `kubi.hoehe_vorne()` und `kubi.hoehe_hier()` erfährt Kubi die Höhe des Feldes vor sich und unter sich.",
    "tipps": [
     "Die Schleife läuft, solange das Feld vor Kubi **höher** ist als das Feld, auf dem Kubi steht."
    ],
