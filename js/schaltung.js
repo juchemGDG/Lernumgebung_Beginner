@@ -1,0 +1,210 @@
+// Auswertung einer BoardLab-Schaltung für die Aufgaben in Teil 2 (rein, ohne DOM – geprüft in test/).
+//
+// Eingabe ist der Zustand, den BoardLab im Lernmodus meldet (siehe lernmodus.js in BoardLab):
+//   { bauteile:[{id,typ,farbe?,wert?}], netze:[["D1:A","R1:2"],…], leds:{D1:{hell,zuviel}},
+//     pins:{15:{modus,wert,pwm}}, warnungen:[{stufe,text}], lauf:{laeuft,nr,ende,fehler},
+//     verlauf:[{t,an:[…]}], code }
+// BoardLab simuliert; hier wird nur entschieden, ob die Aufgabe erfüllt ist, und ein Hinweis formuliert.
+
+export const HELL = 0.25;          // ab hier „leuchtet“
+export const MIN_PHASE_MS = 40;    // kürzere Zwischenzustände (zwei Befehle direkt nacheinander) zählen nicht
+
+const FARBE = { red: 'rot', yellow: 'gelb', green: 'grün', blue: 'blau', white: 'weiß' };
+
+/** „B:GPIO15“ → „GPIO15“, „B:GND2“ → „GND“, „B:VBUS“ → „5V“ */
+export function pinName(key) {
+  const p = key.replace(/^B:/, '');
+  if (/^GND\d*$/.test(p)) return 'GND';
+  if (['VIN', 'VBUS', 'VSYS'].includes(p)) return '5V';
+  return p;
+}
+const gpioNr = (pin) => (pin && /^GPIO\d+$/.test(pin) ? Number(pin.slice(4)) : null);
+/** Wie der Pin auf dem gewählten Board beschriftet ist (Pico: GP15). */
+export function pinText(pin, board = 'esp32') {
+  const n = gpioNr(pin);
+  return n == null ? pin : (board === 'pico2w' ? 'GP' : 'GPIO') + n;
+}
+
+/** Für jede LED: woran Anode und Kathode hängen (direkt oder über einen Widerstand). */
+export function analysiere(z) {
+  const netzVon = new Map();
+  (z.netze || []).forEach((g, i) => g.forEach((k) => netzVon.set(k, i)));
+  const pinsIn = (i) => (i == null ? [] : z.netze[i].filter((k) => k.startsWith('B:')).map(pinName));
+  const widerstaende = (z.bauteile || []).filter((b) => b.typ === 'resistor');
+  const bestePin = (pins) => (pins.includes('GND') ? 'GND' : pins.find((p) => gpioNr(p) != null) || pins[0] || null);
+
+  const seite = (term) => {
+    const i = netzVon.get(term);
+    const direkt = pinsIn(i);
+    if (direkt.length) return { pin: bestePin(direkt), pins: direkt, widerstand: null };
+    if (i == null) return { pin: null, pins: [], widerstand: null };
+    for (const r of widerstaende) {
+      for (const [a, b] of [['1', '2'], ['2', '1']]) {
+        if (netzVon.get(`${r.id}:${a}`) !== i) continue;
+        const weiter = pinsIn(netzVon.get(`${r.id}:${b}`));
+        if (weiter.length) return { pin: bestePin(weiter), pins: weiter, widerstand: r };
+      }
+    }
+    const angeschlossenR = widerstaende.find((r) => netzVon.get(`${r.id}:1`) === i || netzVon.get(`${r.id}:2`) === i);
+    return { pin: null, pins: [], widerstand: angeschlossenR || null, offenAmWiderstand: !!angeschlossenR };
+  };
+
+  return (z.bauteile || []).filter((b) => b.typ === 'led').map((b) => {
+    const anode = seite(`${b.id}:A`), kathode = seite(`${b.id}:K`);
+    const nA = netzVon.get(`${b.id}:A`), nK = netzVon.get(`${b.id}:K`);
+    const versorgt = (p) => p === '3V3' || gpioNr(p) != null || p === '5V';
+    let art = 'offen';
+    if (nA != null && nA === nK) art = 'kurz';
+    else if (versorgt(anode.pin) && kathode.pin === 'GND') art = gpioNr(anode.pin) != null ? 'gpio' : anode.pin === '3V3' ? '3v3' : '5v';
+    else if (anode.pin === 'GND' && versorgt(kathode.pin)) art = 'verkehrt';
+    const l = z.leds?.[b.id] || {};
+    return {
+      id: b.id, farbe: b.farbe || 'red', hell: l.hell || 0, zuviel: !!l.zuviel, art,
+      anode, kathode, gpio: art === 'gpio' ? gpioNr(anode.pin) : null,
+      mitWiderstand: !!(anode.widerstand || kathode.widerstand) && art !== 'offen',
+    };
+  });
+}
+
+/** Verlauf in Phasen: zu kurze Zwischenzustände entfernen, gleiche Nachbarn zusammenfassen. */
+export function phasen(verlauf, minMs = MIN_PHASE_MS) {
+  const v = verlauf || [];
+  const lang = v.filter((e, i) => i === v.length - 1 || v[i + 1].t - e.t >= minMs);
+  const out = [];
+  for (const e of lang) {
+    const key = e.an.join(',');
+    if (out.length && out[out.length - 1].key === key) continue;
+    out.push({ t: e.t, an: e.an, key });
+  }
+  return out;
+}
+
+/** Hinweis zur Verdrahtung einer einzelnen LED (oder null, wenn sie richtig an Pin/GND hängt). */
+function verdrahtungsHinweis(l, board, ziel) {
+  const name = `Die LED ${l.id}`;
+  if (l.zuviel) return `${name} bekommt viel zu viel Strom. Es fehlt ein Vorwiderstand (220 Ω) in Reihe zur LED.`;
+  if (l.art === 'kurz') return `${name} ist überbrückt: Beide Beine stecken in derselben Reihe bzw. hängen am selben Draht. Stecke die Beine in zwei verschiedene Reihen.`;
+  if (l.art === 'verkehrt') return `${name} steckt falsch herum. Das lange Bein (Anode, +) gehört zur Seite des ${ziel === '3v3' ? '3V3-Anschlusses' : 'GPIO-Pins'}, das kurze Bein (Kathode, −) zu GND.`;
+  if (l.art === 'offen') {
+    if (!l.anode.pin && !l.kathode.pin) return `${name} ist noch nicht angeschlossen. Verbinde ein Bein über den Widerstand mit dem ${ziel === '3v3' ? '3V3-Anschluss' : 'GPIO-Pin'} und das andere mit GND.`;
+    if (l.kathode.pin !== 'GND' && l.anode.pin !== 'GND') return `Der Stromkreis von ${l.id} ist nicht geschlossen: Das kurze Bein (Kathode) muss mit GND verbunden sein.`;
+    return `Der Stromkreis von ${l.id} ist nicht geschlossen: Das lange Bein (Anode) muss über den Widerstand mit dem ${ziel === '3v3' ? '3V3-Anschluss' : 'GPIO-Pin'} verbunden sein.`;
+  }
+  if (ziel === '3v3' && l.art === 'gpio') return `${name} hängt an ${pinText(l.anode.pin, board)}. Ein GPIO ist ohne Programm aus – für diese Aufgabe gehört das lange Bein (über den Widerstand) an 3V3.`;
+  if (ziel === 'gpio' && (l.art === '3v3' || l.art === '5v')) return `${name} hängt an ${l.anode.pin} und leuchtet damit immer – das Programm kann sie so nicht schalten. Schließe sie (über den Widerstand) an einen GPIO-Pin an, z. B. ${pinText('GPIO16', board)}.`;
+  if (!l.mitWiderstand) return `${name} hat keinen Vorwiderstand. Ohne Widerstand fließt zu viel Strom – setze einen 220-Ω-Widerstand in Reihe zur LED.`;
+  return null;
+}
+
+const ok = () => ({ geloest: true, hinweis: null });
+const nein = (hinweis) => ({ geloest: false, hinweis });
+
+/**
+ * Prüft den Zustand gegen eine Aufgabe.
+ * pruefung: { art: 'leuchtet'|'schalten'|'blinken'|'lauflicht'|'ampel'|'fussgaenger', ... }
+ * Ergebnis: { geloest, hinweis }
+ */
+export function pruefe(pruefung, z, board = 'esp32') {
+  const leds = analysiere(z);
+  const art = pruefung.art;
+  const brauche = { leuchtet: 1, schalten: 1, blinken: 1, lauflicht: 3, ampel: 3, fussgaenger: 5 }[art] || 1;
+  const ziel = art === 'leuchtet' ? '3v3' : 'gpio';
+  const fehlerText = z.lauf?.fehler?.trim();
+
+  if (leds.length < brauche) {
+    const fehlt = brauche - leds.length;
+    return nein(leds.length === 0
+      ? `Zieh ${brauche === 1 ? 'eine LED' : `${brauche} LEDs`} und ${brauche === 1 ? 'einen Widerstand' : 'je einen Widerstand'} aus der Bauteilleiste links auf die Zeichenfläche.`
+      : `Es ${fehlt === 1 ? 'fehlt noch eine LED' : `fehlen noch ${fehlt} LEDs`} (mit Vorwiderstand) – die Aufgabe braucht ${brauche}.`);
+  }
+  for (const l of leds) {
+    const h = verdrahtungsHinweis(l, board, ziel);
+    if (h) return nein(h);
+  }
+  const kurz = (z.warnungen || []).find((w) => w.stufe === 'err');
+  if (kurz) return nein(`BoardLab meldet ein Problem: ${kurz.text}`);
+
+  if (art === 'leuchtet') {
+    return leds[0].hell >= HELL ? ok() : nein('Die Schaltung sieht richtig aus, aber die LED leuchtet nicht. Prüfe, ob alle Drähte wirklich an den Anschlüssen enden.');
+  }
+
+  // ab hier: LEDs an GPIOs, gesteuert vom Programm
+  const pins = leds.map((l) => l.gpio);
+  if (new Set(pins).size < pins.length) return nein('Zwei LEDs hängen am selben GPIO-Pin. Jede LED braucht ihren eigenen Pin, damit das Programm sie einzeln schalten kann.');
+  if (!z.lauf?.nr) return nein(`Die Schaltung ist richtig aufgebaut${leds.length === 1 ? ` (LED an ${pinText(leds[0].anode.pin, board)})` : ''}. Schreibe jetzt das Programm und klicke auf ▶ Start.`);
+  if (fehlerText && !z.lauf.laeuft) return nein('Dein Programm wurde mit einem Fehler beendet – die Meldung steht unten in der Ausgabe von BoardLab (mit Zeilennummer).');
+  const ph = phasen(z.verlauf);
+  const ausgaenge = Object.entries(z.pins || {}).filter(([, p]) => p.modus === 'ausgang').map(([g]) => Number(g));
+  const ohnePin = leds.filter((l) => !ausgaenge.includes(l.gpio));
+  if (ohnePin.length && !ph.some((p) => p.an.length)) {   // hat das Programm schon LEDs geschaltet, zählt der Verlauf
+    const l = ohnePin[0], andere = ausgaenge.filter((g) => !pins.includes(g) && g < 40);
+    return nein(andere.length
+      ? `Dein Programm schaltet ${pinText('GPIO' + andere[0], board)}, die LED ${l.id} hängt aber an ${pinText(l.anode.pin, board)}. Die Zahl in Pin(…) muss zum Anschluss passen.`
+      : `Die LED ${l.id} hängt an ${pinText(l.anode.pin, board)}, aber dein Programm richtet diesen Pin nicht als Ausgang ein: Pin(${l.gpio}, Pin.OUT).`);
+  }
+
+  const anPhasen = (id) => ph.filter((p, i) => p.an.includes(id) && !(i > 0 && ph[i - 1].an.includes(id))).length;
+
+  if (art === 'schalten') {
+    if (leds[0].hell >= HELL) return ok();
+    return nein(`${pinText(leds[0].anode.pin, board)} ist als Ausgang eingerichtet, aber noch aus. Schalte ihn ein: led.on() oder led.value(1).`);
+  }
+
+  if (art === 'blinken') {
+    const n = anPhasen(leds[0].id);
+    const mindestens = pruefung.mindestens || 3;
+    if (n >= mindestens) return ok();
+    if (z.lauf.laeuft) return nein(n === 0 ? 'Das Programm läuft, aber die LED ist noch nicht angegangen.' : n === 1 && ph.length <= 2
+      ? 'Die LED geht an, aber nicht wieder aus. Schalte sie nach einer Pause aus und wiederhole das Ganze in einer Schleife.'
+      : 'Warte noch einen Moment – die LED soll mehrmals an- und ausgehen …');
+    return nein(n <= 1
+      ? 'Die LED blinkt nicht. Zum Blinken: einschalten, sleep(…), ausschalten, sleep(…) – und das in einer Schleife wiederholen.'
+      : `Die LED ist nur ${n}-mal angegangen und dann war das Programm zu Ende. Mit while True: blinkt sie dauerhaft.`);
+  }
+
+  if (art === 'lauflicht') {
+    if (ph.some((p) => p.an.length >= 2) && !ph.some((p) => p.an.length === 1))
+      return nein('Es leuchten mehrere LEDs gleichzeitig. Beim Lauflicht ist immer nur eine an: die eine aus, die nächste an.');
+    const einzeln = ph.filter((p) => p.an.length === 1).map((p) => p.an[0]);
+    const folge = einzeln.filter((id, i) => i === 0 || einzeln[i - 1] !== id);
+    const zaehl = (id) => folge.filter((x) => x === id).length;
+    if (leds.every((l) => zaehl(l.id) >= 2)) return ok();
+    if (z.lauf.laeuft) return nein('Warte noch einen Moment – das Licht soll mindestens zweimal durchlaufen …');
+    const nie = leds.find((l) => zaehl(l.id) === 0);
+    if (nie) return nein(`Die LED ${nie.id} hat nie allein geleuchtet. Jede LED soll einmal an der Reihe sein – und die vorige dabei aus.`);
+    return nein('Das Licht ist nur einmal durchgelaufen. Mit while True: läuft es immer weiter.');
+  }
+
+  if (art === 'ampel') {
+    const nachFarbe = new Map(leds.map((l) => [l.id, l.farbe]));
+    const farben = leds.map((l) => l.farbe).sort().join();
+    if (farben !== 'green,red,yellow') return nein('Eine Ampel braucht eine rote, eine gelbe und eine grüne LED. Klicke eine LED an und wähle unten die Farbe.');
+    const kurzname = { red: 'r', yellow: 'y', green: 'g' };
+    const folge = ph.map((p) => p.an.map((id) => kurzname[nachFarbe.get(id)]).sort((a, b) => 'ryg'.indexOf(a) - 'ryg'.indexOf(b)).join(''));
+    if (folge.some((f) => f.includes('r') && f.includes('g'))) return nein('Rot und Grün leuchten gleichzeitig – das gibt es bei einer Ampel nicht.');
+    const zyklus = ['r', 'ry', 'g', 'y'];
+    const s = folge.filter((f) => f);   // „alles aus“ zwischen zwei Phasen ignorieren
+    for (let i = 0; i + 4 < s.length; i++) {
+      const start = zyklus.indexOf(s[i]);
+      if (start >= 0 && [0, 1, 2, 3, 4].every((k) => s[i + k] === zyklus[(start + k) % 4])) return ok();
+    }
+    if (s.includes('r') && s.includes('g') && !s.includes('ry')) return nein('Fast! Vor Grün leuchten bei der Ampel Rot und Gelb gemeinsam. Die Reihenfolge ist: Rot – Rot+Gelb – Grün – Gelb – Rot.');
+    if (z.lauf.laeuft) return nein('Warte noch, bis die Ampel einmal ganz durchgelaufen ist (Rot – Rot+Gelb – Grün – Gelb – Rot) …');
+    return nein('Die Ampel soll ganz durchlaufen: Rot – Rot+Gelb – Grün – Gelb – und wieder Rot. Mit while True: läuft sie immer weiter.');
+  }
+
+  if (art === 'fussgaenger') {
+    const farben = leds.map((l) => l.farbe).sort().join();
+    if (farben !== 'green,green,red,red,yellow') return nein('Die Fußgängerampel braucht fünf LEDs: Rot, Gelb, Grün für die Autos und Rot, Grün für die Fußgänger. Stelle die Farben ein (LED anklicken).');
+    const gruen = leds.filter((l) => l.farbe === 'green').map((l) => l.id), rot = leds.filter((l) => l.farbe === 'red').map((l) => l.id);
+    if (ph.some((p) => gruen.every((id) => p.an.includes(id)))) return nein('Beide grünen LEDs leuchten gleichzeitig – Autos und Fußgänger hätten zusammen Grün. Das darf nie passieren.');
+    if (ph.some((p) => gruen.some((id) => p.an.includes(id)) && !rot.some((id) => p.an.includes(id))))
+      return nein('Wenn eine Seite Grün hat, muss die andere Rot haben. Es gab einen Moment mit Grün, aber ohne Rot.');
+    const nie = leds.find((l) => anPhasen(l.id) === 0);
+    if (!nie && ph.length >= 4) return ok();
+    if (z.lauf.laeuft) return nein('Warte noch, bis die Ampel einmal ganz durchgelaufen ist …');
+    return nein(nie ? `Die ${FARBE[nie.farbe]}e LED ${nie.id} hat nie geleuchtet. Alle fünf LEDs sollen im Ablauf vorkommen.` : 'Die Ampel soll einmal ganz durchlaufen.');
+  }
+
+  return nein('Diese Aufgabe kann (noch) nicht geprüft werden.');
+}

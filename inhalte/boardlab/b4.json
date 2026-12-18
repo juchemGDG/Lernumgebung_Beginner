@@ -1,0 +1,103 @@
+{
+ "text": "Baue ein **Lauflicht** aus drei LEDs: Erst leuchtet die erste, dann die zweite, dann die dritte – und wieder von vorn. Es leuchtet immer nur eine LED.\n\n1. Schließe drei LEDs mit je einem Widerstand an **GPIO 16, 17 und 18** an (Pico: GP16, GP17, GP18). Alle kurzen Beine kommen an GND.\n2. Richte im Programm drei Ausgänge ein, z. B. `rot1 = Pin(16, Pin.OUT)` usw.\n3. Schalte sie in einer Schleife nacheinander ein und wieder aus.\n\nWenn du magst, schreibe eine **Funktion** `blitz(led)`, die eine LED kurz ein- und wieder ausschaltet – dann wird die Schleife ganz kurz.",
+ "teile": [
+  "breadboard",
+  "led",
+  "resistor"
+ ],
+ "pruefung": {
+  "art": "lauflicht"
+ },
+ "tipps": [
+  "Ein Steckbrett hilft beim Aufbau: Bauteile, die in derselben Fünferreihe stecken, sind verbunden. Die langen Schienen am Rand eignen sich für GND.",
+  "Jede LED braucht ihren eigenen GPIO-Pin, aber alle dürfen sich GND teilen.",
+  "Ablauf in der Schleife: LED 1 an, warten, LED 1 aus – LED 2 an, warten, LED 2 aus – LED 3 an, warten, LED 3 aus.",
+  "Mit einer Funktion:\n\n```python\ndef blitz(led):\n    led.on()\n    sleep(0.3)\n    led.off()\n```"
+ ],
+ "loesung": {
+  "comps": [
+   {
+    "id": "R1",
+    "type": "resistor",
+    "x": 450,
+    "y": 90,
+    "value": 220
+   },
+   {
+    "id": "D1",
+    "type": "led",
+    "x": 570,
+    "y": 52,
+    "color": "red"
+   },
+   {
+    "id": "R2",
+    "type": "resistor",
+    "x": 450,
+    "y": 185,
+    "value": 220
+   },
+   {
+    "id": "D2",
+    "type": "led",
+    "x": 570,
+    "y": 147,
+    "color": "red"
+   },
+   {
+    "id": "R3",
+    "type": "resistor",
+    "x": 450,
+    "y": 280,
+    "value": 220
+   },
+   {
+    "id": "D3",
+    "type": "led",
+    "x": 570,
+    "y": 242,
+    "color": "red"
+   }
+  ],
+  "wires": [
+   {
+    "a": "B:GPIO16",
+    "b": "R1:1"
+   },
+   {
+    "a": "R1:2",
+    "b": "D1:A"
+   },
+   {
+    "a": "D1:K",
+    "b": "B:GND2"
+   },
+   {
+    "a": "B:GPIO17",
+    "b": "R2:1"
+   },
+   {
+    "a": "R2:2",
+    "b": "D2:A"
+   },
+   {
+    "a": "D2:K",
+    "b": "B:GND2"
+   },
+   {
+    "a": "B:GPIO18",
+    "b": "R3:1"
+   },
+   {
+    "a": "R3:2",
+    "b": "D3:A"
+   },
+   {
+    "a": "D3:K",
+    "b": "B:GND2"
+   }
+  ],
+  "code": "from machine import Pin\nfrom time import sleep\n\nled1 = Pin(16, Pin.OUT)\nled2 = Pin(17, Pin.OUT)\nled3 = Pin(18, Pin.OUT)\n\ndef blitz(led):\n    led.on()\n    sleep(0.3)\n    led.off()\n\nwhile True:\n    blitz(led1)\n    blitz(led2)\n    blitz(led3)\n",
+  "text": "GPIO 16, 17, 18 → je ein Widerstand → langes Bein der LED; alle kurzen Beine → GND."
+ }
+}

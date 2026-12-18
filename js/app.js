@@ -5,6 +5,7 @@ import { KURS, alleSchritte, findeSchritt, nachbarn } from './kurs.js';
 import * as F from './fortschritt.js';
 import { markdown, maskiere } from './markdown.js';
 import { zeigeKubixAufgabe, pythonVorladen } from './kubix-aufgabe.js';
+import { zeigeBoardlabAufgabe } from './boardlab-aufgabe.js';
 import { zeigeQuiz } from './quiz.js';
 
 let stand = F.lade();
@@ -122,9 +123,9 @@ async function seiteSchritt(id) {
   if (s.teil.id === 'teil1') pythonVorladen();
   if (s.typ === 'lektion') {
     rumpf = `<div class="lektion">${await ladeText(s.id)}</div>`;
-  } else if ((s.typ === 'aufgabe' && s.werkzeug === 'kubix' && (s.kubix || s.datei)) || s.typ === 'quiz') {
+  } else if ((s.typ === 'aufgabe' && (s.werkzeug === 'boardlab' || (s.werkzeug === 'kubix' && (s.kubix || s.datei)))) || s.typ === 'quiz') {
     rumpf = '<div id="aufgabe" class="aufgabe"></div>';
-    const zeigen = s.typ === 'quiz' ? zeigeQuiz : zeigeKubixAufgabe;
+    const zeigen = s.typ === 'quiz' ? zeigeQuiz : s.werkzeug === 'boardlab' ? zeigeBoardlabAufgabe : zeigeKubixAufgabe;
     nachher = (wurzel) => zeigen(wurzel.querySelector('#aufgabe'), {
       schritt: s, stand, sichern,
       weiterUrl: weiter ? `#/s/${weiter.id}` : '#/lernstand',
@@ -232,6 +233,9 @@ function seiteDatenschutz() {
       <li><strong>Lernstand:</strong> wird ausschließlich im Speicher deines Browsers abgelegt (localStorage)
       und nie übertragen. Du kannst ihn jederzeit unter <a href="#/lernstand">Lernstand</a> exportieren oder löschen.</li>
       <li><strong>Programme:</strong> laufen vollständig in deinem Browser; dein Code verlässt das Gerät nicht.</li>
+      <li><strong>Simulator BoardLab (Teil 2):</strong> wird von diesem Server mit ausgeliefert und läuft ebenfalls nur
+      in deinem Browser. Deine Schaltungen stehen im Lernstand. BoardLab merkt sich außerdem Anzeige-Einstellungen
+      (Zoom, Ton, Breite der Bereiche) im Browser-Speicher; „Lernstand löschen“ entfernt auch diese.</li>
       <li><strong>Server:</strong> Der Webserver, der diese Seiten ausliefert, kann wie jeder Webserver technisch
       bedingte Zugriffsdaten (z. B. IP-Adresse) protokollieren. Näheres regelt der Betreiber des Webspace.</li>
     </ul>`;

@@ -1,0 +1,28 @@
+{
+ "git": "5123bc4",
+ "zweig": "feature_sj/lernmodus",
+ "dateien": [
+  "LICENSE",
+  "app.js",
+  "boards.js",
+  "breadboard.js",
+  "chips.js",
+  "circuit.js",
+  "coi-serviceworker.js",
+  "devices.js",
+  "editor.js",
+  "examples.js",
+  "framebuf.js",
+  "highlight.js",
+  "index.html",
+  "lcdfont.js",
+  "lernmodus.js",
+  "libdialog.js",
+  "libs.js",
+  "runtime.js",
+  "schaltlab.js",
+  "speicher-loeschen.js",
+  "taskfile.js",
+  "worker.js"
+ ]
+}

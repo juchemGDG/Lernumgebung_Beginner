@@ -7,6 +7,7 @@ Startet serve.py auf einem freien Port und prüft die wichtigsten Abläufe.
 """
 import json
 import os
+import re
 import socket
 import subprocess
 import sys
@@ -35,6 +36,7 @@ def main():
     server = subprocess.Popen([sys.executable, os.path.join(WURZEL, "serve.py"), str(port), "--no-browser"])
     url = f"http://localhost:{port}/"
     fehler = []
+    fehlt = []
     try:
         for _ in range(50):
             try:
@@ -46,7 +48,9 @@ def main():
             browser = p.chromium.launch()
             seite = browser.new_page(viewport={"width": 1280, "height": 860}, accept_downloads=True)
             seite.on("pageerror", lambda e: fehler.append(str(e)))
-            seite.on("console", lambda m: m.type == "error" and fehler.append(m.text))
+            # 404 nur für die absichtlich noch fehlende Lektion (Platzhalter-Prüfung); Browser meldet sie in der Konsole
+            seite.on("response", lambda r: r.status >= 400 and fehlt.append(r.url))
+            seite.on("console", lambda m: m.type == "error" and not m.text.startswith("Failed to load resource") and fehler.append(m.text))
 
             seite.goto(url)
             expect(seite.locator("h1")).to_contain_text("Programmieren mit MicroPython")
@@ -66,8 +70,9 @@ def main():
             roh = json.loads(seite.evaluate("localStorage.getItem('lernumgebung.lernstand.v1')"))
             assert roh["schritte"]["start-willkommen"]["erledigt"] is True
 
-            # Platzhalter für noch nicht umgesetzte Schritte
-            seite.goto(url + "#/s/b1")
+            # Platzhalter für noch nicht geschriebene Lektionen
+            seite.goto(url + "#/s/strom-lektion")
+            expect(seite.locator("h1")).to_contain_text("Der Stromkreis")
             expect(seite.locator(".kasten-titel")).to_contain_text("In Vorbereitung")
 
             # Lernstand-Seite: Board wählen, exportieren, löschen, importieren
@@ -232,18 +237,79 @@ def main():
             seite.goto(url + "#/s/k7")
             ausfuehren("while figur.hoehe_vorne() > figur.hoehe_hier():\n    figur.gehe()\nfigur.sage(7)\n", "Variable")
 
+            # --- Teil 2: BoardLab eingebettet (Board aus dem Lernstand: Pico 2 W) -------------------
+            boardlab = seite.frame_locator("iframe.boardlab")
+
+            def boardlab_bereit():
+                expect(boardlab.locator("#statusText")).to_contain_text("Bereit", timeout=90000)
+
+            seite.goto(url + "#/s/b1")
+            boardlab_bereit()
+            expect(seite.locator(".board-info")).to_contain_text("Pico 2 W")
+            expect(seite.locator(".rueckmeldung")).to_contain_text("Zieh eine LED")
+            # Lernmodus: kleine Bauteilleiste, keine Beispiele/Bibliotheken/Board-Auswahl
+            expect(boardlab.locator(".pcard")).to_have_count(3)
+            expect(boardlab.locator("#examples")).to_be_hidden()
+            expect(boardlab.locator("#boardSel")).to_be_hidden()
+            # LED wirklich aus der Leiste auf die Zeichenfläche ziehen
+            karte = boardlab.locator('.pcard[data-type="led"]').bounding_box()
+            flaeche = boardlab.locator("#cv").bounding_box()
+            seite.mouse.move(karte["x"] + 20, karte["y"] + 15)
+            seite.mouse.down()
+            seite.mouse.move(flaeche["x"] + flaeche["width"] * 0.7, flaeche["y"] + 150, steps=8)
+            seite.mouse.up()
+            expect(seite.locator(".rueckmeldung")).to_contain_text("noch nicht angeschlossen", timeout=5000)
+            foto(seite, "9-boardlab-b1")
+
+            # b2: Schaltung steht (wie selbst gebaut), Programm schaltet zuerst den falschen Pin
+            seite.goto(url + "#/s/b2")
+            boardlab_bereit()
+            loesung = json.load(open(os.path.join(WURZEL, "inhalte", "boardlab", "b2.json"), encoding="utf-8"))["loesung"]
+            seite.evaluate("(p) => document.querySelector('iframe.boardlab').contentWindow.postMessage({boardlab: 'laden', projekt: p}, location.origin)",
+                           {"comps": loesung["comps"], "wires": loesung["wires"], "code": "from machine import Pin\nled = Pin(15, Pin.OUT)\nled.on()\n"})
+            expect(seite.locator(".rueckmeldung")).to_contain_text("LED an GP16")
+            boardlab.locator("#bStart").click()
+            expect(seite.locator(".rueckmeldung")).to_contain_text("schaltet GP15", timeout=10000)
+            boardlab.locator("#code").fill("from machine import Pin\nled = Pin(16, Pin.OUT)\nled.on()\n")
+            boardlab.locator("#bStart").click()
+            expect(seite.locator(".rueckmeldung")).to_contain_text("Geschafft", timeout=10000)
+            foto(seite, "10-boardlab-b2")
+            seite.wait_for_timeout(600)                 # Änderungen kommen gebündelt (400 ms)
+            b2 = lies_stand()["schritte"]["b2"]
+            assert b2["erledigt"] and b2["versucheBisErfolg"] == 2, b2
+            assert "Pin(16" in b2["projekt"]["code"] and len(b2["projekt"]["comps"]) == 2, b2
+            # nach dem Neuladen ist die Schaltung wieder da
+            seite.reload()
+            boardlab_bereit()
+            expect(boardlab.locator("#code")).to_have_value(re.compile(r"Pin\(16"))
+            expect(boardlab.locator("#cv")).to_contain_text("R1")
+
+            # b3: Blinken wird am Verlauf erkannt (Musterlösung)
+            seite.goto(url + "#/s/b3")
+            boardlab_bereit()
+            loesung = json.load(open(os.path.join(WURZEL, "inhalte", "boardlab", "b3.json"), encoding="utf-8"))["loesung"]
+            boardlab.locator("#code").fill(loesung["code"])
+            boardlab.locator("#bStart").click()
+            expect(seite.locator(".rueckmeldung")).to_contain_text("Geschafft", timeout=15000)
+            boardlab.locator("#bStop").click()
+
             # Datenschutz: keine Anfragen an Fremdserver
             fremd = []
             seite.on("request", lambda r: not r.url.startswith(f"http://localhost:{port}") and not r.url.startswith(("data:", "blob:")) and fremd.append(r.url))
             seite.set_viewport_size({"width": 1280, "height": 860})
             for ziel in ("#/", "#/s/start-willkommen", "#/lernstand", "#/datenschutz", "#/s/k3"):
                 seite.goto(url + ziel)
-                seite.wait_for_load_state("networkidle")
+                expect(seite.locator("h1")).to_be_visible()
+                seite.wait_for_timeout(800)             # „networkidle“ kommt nach dem Neuladen mit BoardLab-Worker nicht mehr
+            seite.goto(url + "#/s/b4")
+            boardlab_bereit()
+            seite.wait_for_timeout(1000)
             assert not fremd, f"Anfragen an Fremdserver: {fremd}"
             browser.close()
     finally:
         server.terminate()
     assert not fehler, f"Fehler in der Konsole: {fehler}"
+    assert all(u.endswith("inhalte/strom-lektion.md") for u in fehlt), f"Nicht gefunden: {fehlt}"
     print("e2e: alles in Ordnung")
 
 

@@ -1,0 +1,84 @@
+{
+ "text": "Lass die LED an GPIO 16 **blinken**: eine halbe Sekunde an, eine halbe Sekunde aus – immer wieder.\n\nDu kennst schon alles, was du dafür brauchst: Die Schleife `while True:` aus Teil 1 wiederholt ihren eingerückten Block ohne Ende, und `sleep(0.5)` aus dem Modul `time` wartet eine halbe Sekunde.\n\nMit **■ Stopp** beendest du das Programm wieder.",
+ "teile": [
+  "breadboard",
+  "led",
+  "resistor"
+ ],
+ "pruefung": {
+  "art": "blinken",
+  "mindestens": 3
+ },
+ "start": {
+  "comps": [
+   {
+    "id": "R1",
+    "type": "resistor",
+    "x": 450,
+    "y": 90,
+    "value": 220
+   },
+   {
+    "id": "D1",
+    "type": "led",
+    "x": 570,
+    "y": 52,
+    "color": "red"
+   }
+  ],
+  "wires": [
+   {
+    "a": "B:GPIO16",
+    "b": "R1:1"
+   },
+   {
+    "a": "R1:2",
+    "b": "D1:A"
+   },
+   {
+    "a": "D1:K",
+    "b": "B:GND2"
+   }
+  ],
+  "code": "from machine import Pin\nfrom time import sleep\n\nled = Pin(16, Pin.OUT)\n"
+ },
+ "tipps": [
+  "Blinken heißt: einschalten – warten – ausschalten – warten. Diese vier Befehle gehören in die Schleife.",
+  "Achte auf die Einrückung: Alles, was wiederholt werden soll, steht unter `while True:` um vier Leerzeichen eingerückt.",
+  "Ohne das zweite `sleep` geht die LED sofort wieder an – sie wirkt dann, als wäre sie dauernd an."
+ ],
+ "loesung": {
+  "comps": [
+   {
+    "id": "R1",
+    "type": "resistor",
+    "x": 450,
+    "y": 90,
+    "value": 220
+   },
+   {
+    "id": "D1",
+    "type": "led",
+    "x": 570,
+    "y": 52,
+    "color": "red"
+   }
+  ],
+  "wires": [
+   {
+    "a": "B:GPIO16",
+    "b": "R1:1"
+   },
+   {
+    "a": "R1:2",
+    "b": "D1:A"
+   },
+   {
+    "a": "D1:K",
+    "b": "B:GND2"
+   }
+  ],
+  "code": "from machine import Pin\nfrom time import sleep\n\nled = Pin(16, Pin.OUT)\n\nwhile True:\n    led.on()\n    sleep(0.5)\n    led.off()\n    sleep(0.5)\n",
+  "text": "Die Schaltung bleibt wie in der Aufgabe davor."
+ }
+}

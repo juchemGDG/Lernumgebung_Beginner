@@ -34,16 +34,20 @@ Browser (Pyodide) besondere Header braucht.
     js/fortschritt.js          Lernstand: Speichern, Export/Import, Auswertung „Ziel erreicht / Übung empfohlen“
     js/markdown.js             kleiner, sicherer Markdown-Renderer für die Lektionen
     js/kubix-aufgabe.js        Aufgabenseite: Editor, Würfelwelt, Ausführen, Rückmeldung, Tipps, Musterlösung
+    js/boardlab-aufgabe.js     Aufgabenseite Teil 2: eingebettetes BoardLab (Lernmodus), Rückmeldung, Tipps, Musterlösung
+    js/schaltung.js            prüft Schaltung und LED-Verlauf aus BoardLab gegen die Aufgabe
     js/quiz.js                 Verständnisfragen (Auswahl, Zeilen ordnen)
     js/kubix-bild.js           Darstellung der Würfelwelt (Canvas), spielt die Schritte ab
     js/python.js, python-worker.js   Python (Pyodide) im Web Worker
     js/code-editor.js, js/editor/    Programmeditor (Einrückung und Färbung aus BoardLab)
     py/laeufer.py              führt Programme aus, übersetzt Fehlermeldungen, bewertet über kubix
     vendor/kubix/              kubix (ohne pygame) + aufgaben.json – erzeugt mit `npm run kubix`
-    tools/                     hole-pyodide.mjs, hole-kubix.py, baue-zusatzaufgaben.py
+    vendor/boardlab/           BoardLab (ohne Pyodide, nutzt ./pyodide) – erzeugt mit `npm run boardlab`
+    tools/                     hole-pyodide.mjs, hole-kubix.py, hole-boardlab.py, baue-zusatzaufgaben.py
     inhalte/<schritt-id>.md    Lektionstexte
     inhalte/<quiz-id>.json     Verständnisfragen
     inhalte/aufgaben/          Zusatzaufgaben im kubix-Format (.kubix.json, erzeugt mit `npm run zusatz`)
+    inhalte/boardlab/          BoardLab-Aufgaben (Text, Bauteile, Prüfung, Tipps, Start, Musterlösung)
     test/                      Tests (node --test)
 
 ## Lizenz

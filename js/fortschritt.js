@@ -39,10 +39,30 @@ export function normalisiere(roh) {
       zuletzt: typeof e.zuletzt === 'string' ? e.zuletzt : null,
     };
     if (typeof e.code === 'string') n.code = e.code.slice(0, 20000);
+    const projekt = bereinigeProjekt(e.projekt);
+    if (projekt) n.projekt = projekt;
   }
   if (roh.einstellungen && ['esp32', 'pico'].includes(roh.einstellungen.board))
     stand.einstellungen.board = roh.einstellungen.board;
   return stand;
+}
+
+/** Größte gemerkte BoardLab-Schaltung (Zeichen als JSON). */
+export const MAX_PROJEKT = 200000;
+
+/**
+ * BoardLab-Schaltung einer Aufgabe (Bauteile, Drähte, Programm) – nur die bekannten Felder,
+ * damit eine Importdatei nichts Fremdes in den Lernstand schleust. null, wenn unbrauchbar.
+ */
+export function bereinigeProjekt(p) {
+  if (!p || typeof p !== 'object' || !Array.isArray(p.comps) || !Array.isArray(p.wires)) return null;
+  const sauber = {
+    comps: p.comps.filter((c) => c && typeof c === 'object' && typeof c.id === 'string' && typeof c.type === 'string').slice(0, 200),
+    wires: p.wires.filter((w) => w && typeof w.a === 'string' && typeof w.b === 'string').slice(0, 500),
+    code: typeof p.code === 'string' ? p.code.slice(0, 20000) : '',
+  };
+  if (typeof p.hints === 'boolean') sauber.hints = p.hints;
+  return JSON.stringify(sauber).length <= MAX_PROJEKT ? JSON.parse(JSON.stringify(sauber)) : null;
 }
 
 function zahl(v) {
@@ -80,6 +100,20 @@ export function vermerkeVersuch(stand, id, geloest, jetzt = new Date()) {
   return stand;
 }
 
+/**
+ * Eine Aufgabe wurde gelöst, ohne dass ein eigener Prüflauf gezählt wurde (BoardLab: die Schaltung
+ * wird laufend geprüft; Läufe zählen beim Start, der Erfolg kommt danach). Mindestens ein Anlauf.
+ */
+export function vermerkeErfolg(stand, id, jetzt = new Date()) {
+  const e = eintrag(stand, id);
+  if (!e.erledigt) {
+    e.erledigt = true;
+    e.versucheBisErfolg = Math.max(1, e.versuche);
+  }
+  e.zuletzt = jetzt.toISOString();
+  return stand;
+}
+
 /** Die Musterlösung wurde angezeigt. Zählt nur, solange die Aufgabe noch nicht gelöst war. */
 export function vermerkeLoesung(stand, id) {
   const e = eintrag(stand, id);
@@ -105,6 +139,12 @@ export function vermerkeQuiz(stand, id, richtig, gesamt, jetzt = new Date()) {
 
 export function merkeCode(stand, id, code) {
   eintrag(stand, id).code = code;
+  return stand;
+}
+
+export function merkeProjekt(stand, id, projekt) {
+  const p = bereinigeProjekt(projekt);
+  if (p) eintrag(stand, id).projekt = p;
   return stand;
 }
 
@@ -191,8 +231,12 @@ export function speichere(stand, speicher = globalThis.localStorage) {
   }
 }
 
+/** Löscht den Lernstand und die Anzeige-Einstellungen des eingebetteten BoardLab (Schlüssel „boardlab.…“). */
 export function loesche(speicher = globalThis.localStorage) {
   speicher?.removeItem(SPEICHER_SCHLUESSEL);
+  try {
+    for (const k of Object.keys(speicher ?? {})) if (k.startsWith('boardlab.')) speicher.removeItem(k);
+  } catch { /* Speicher gesperrt */ }
 }
 
 export function alsDatei(stand) {

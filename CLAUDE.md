@@ -42,8 +42,17 @@ Präsenzfortbildung** (dort erst echte Boards). Sprache Deutsch, Anrede **du**.
 * Lektionen: Markdown mit Tabellen, ```python-Blöcke werden gefärbt. Jede Lektion endet mit einem Kasten
   „Für deinen Unterricht“. Anrede immer **du** (auch in diesen Kästen).
 * Editor (`js/editor/`) ist aus BoardLab kopiert – dort ändern und neu kopieren.
-* **BoardLab nicht kopieren:** BoardLab bekommt einen Lernmodus (eingeschränkte Bauteile, Aufgabe,
-  Prüfschnittstelle) und wird eingebettet.
+* **BoardLab nicht nachbauen, sondern einbetten:** iframe auf `vendor/boardlab/index.html?lernmodus=1&board=…&teile=…&pyodide=../../pyodide/`
+  (gleiche Herkunft, Pyodide der Lernumgebung). `vendor/boardlab` ist eingecheckt, erzeugt mit `npm run boardlab` aus
+  `../boardlab` (Branch `feature_sj/lernmodus`, noch nicht in BoardLab/main) – nie von Hand ändern, Änderungen gehören
+  nach BoardLab (`lernmodus.js`). Austausch per postMessage: BoardLab meldet `bereit`, `geaendert` (Projekt) und
+  `zustand` (Netze, LEDs, Pins, Warnungen, Lauf, LED-Verlauf); die Lernumgebung schickt `laden`/`stopp`.
+* **Teil-2-Aufgaben** (`werkzeug: 'boardlab'`): Daten in `inhalte/boardlab/<id>.json` (text, teile, pruefung, tipps,
+  start, loesung mit Schaltung+Code). Bewertung in `js/schaltung.js` (`pruefe`, Arten leuchtet/schalten/blinken/
+  lauflicht/ampel/fussgaenger) – BoardLab bleibt aufgabenneutral. Geprüft wird laufend bei jedem Zustand; jeder Start
+  in BoardLab zählt als Lauf, Erfolg über `vermerkeErfolg`. Musterlösungen nutzen GPIO 16–19, 21 (gibt es auf ESP32
+  DevKit und Pico 2 W). Die Schaltung je Aufgabe steht im Lernstand (`projekt`, bereinigt durch `bereinigeProjekt`);
+  „Lernstand löschen“ entfernt auch BoardLabs Anzeige-Einstellungen (`boardlab.*`).
 * Cross-Origin-Isolation (für Pyodide/SharedArrayBuffer): lokal `serve.py`, auf Webspace später
   `coi-serviceworker.js` wie in BoardLab.
 
@@ -53,13 +62,17 @@ Präsenzfortbildung** (dort erst echte Boards). Sprache Deutsch, Anrede **du**.
 1. **Pyodide + kubix im Browser – fertig:** Aufgaben 1–8 lauffähig mit Animation, Prüfung, Tipps, Fehlern
    auf Deutsch mit Zeilenmarkierung, Ausgabe, Tempo; Lernstand zählt Läufe/Tipps.
 2. **Teil 1 inhaltlich – fertig:** 6 Lektionen, 5 Zusatzaufgaben, 5 Quizze, Musterlösung, Variable bei Aufgabe 7.
-3. BoardLab-Lernmodus und Einbettung.
-4. Teil 2 inhaltlich: Stromkreis/LED, Board, LED anschließen/schalten/blinken, Lauflicht, Ampel.
+3. **BoardLab-Lernmodus und Einbettung – fertig:** Lernmodus in BoardLab, Einbettung, Prüfung, Aufgaben b1–b5b
+   mit Tipps und Musterlösung, Schaltung im Lernstand, Tests (Unit + e2e auf dem Pico).
+4. Teil 2 inhaltlich: Lektionen (Stromkreis/LED, Board/Steckbrett, Brücke von Kubi zur LED, mehrere Ausgänge,
+   Abschluss) und Quizze; Aufgabentexte b1–b5b ggf. nachschärfen.
 5. Feinschliff, Veröffentlichung, Erprobung mit Lehrkräften.
 
 ## Arbeiten
 
-* Einrichten: `npm run setup` (holt Pyodide). kubix aktualisieren: `npm run kubix` (braucht `../kubix`).
+* Einrichten: `npm run setup` (holt Pyodide). kubix aktualisieren: `npm run kubix` (braucht `../kubix`),
+  BoardLab: `npm run boardlab` (braucht `../boardlab` auf dem Lernmodus-Branch).
 * Starten: `python3 serve.py` → http://localhost:8766 (Inhalte werden per `fetch` geladen, `file://` geht nicht).
 * Tests: `npm test` (Node ≥ 20 + Python-Tests für `py/laeufer.py` mit `vendor/kubix`, nur Standardbibliothek). Browser: `python test/e2e.py [--bilder ORDNER]`
-  (Playwright/Chromium; prüft u. a. Cross-Origin-Isolation und dass keine Fremdserver angefragt werden).
+  (Playwright/Chromium; prüft u. a. Cross-Origin-Isolation und dass keine Fremdserver angefragt werden; mit eingebettetem
+  BoardLab kommt kein „networkidle“ mehr – dort auf `#statusText` „Bereit“ im iframe warten).

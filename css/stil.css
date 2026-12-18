@@ -215,6 +215,11 @@ main.breit { max-width: 88rem; }
 main.breit .aufgabe-text, main.breit .tipps, main.breit .rueckmeldung, main.breit .schon-geloest { max-width: 52rem; }
 .baustein { color: var(--text-leise); font-size: .92rem; margin: 0 0 .3rem; }
 .schon-geloest { color: var(--erfolg); font-weight: 600; }
+/* BoardLab eingebettet (Teil 2) */
+.board-info { color: var(--text-leise); font-size: .95rem; }
+.boardlab-rahmen { border: 1px solid var(--linie); border-radius: .6rem; overflow: hidden; background: #eef1f5; margin: .5rem 0; }
+iframe.boardlab { display: block; width: 100%; height: max(40rem, calc(100vh - 7rem)); border: 0; }
+.boardlab-leiste { justify-content: flex-end; }
 .kubix-arbeitsplatz {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 1.2rem; align-items: start;
   margin: 1.2rem 0;

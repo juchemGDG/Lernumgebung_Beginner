@@ -1,0 +1,50 @@
+{
+ "text": "Baue einen Stromkreis, in dem eine LED leuchtet – noch ganz ohne Programm.\n\n1. Zieh eine **LED** und einen **Widerstand** (220 Ω) aus der Leiste links auf die Zeichenfläche.\n2. Verbinde den Anschluss **3V3** des Boards mit einem Ende des Widerstands: Zieh dazu mit der Maus von Anschluss zu Anschluss.\n3. Verbinde das andere Ende des Widerstands mit dem **langen Bein** der LED (Anode, +).\n4. Verbinde das **kurze Bein** der LED (Kathode, −) mit einem **GND**-Anschluss.\n\nDie LED leuchtet, sobald der Stromkreis geschlossen ist. Ein Programm brauchst du hier nicht.",
+ "teile": [
+  "breadboard",
+  "led",
+  "resistor"
+ ],
+ "pruefung": {
+  "art": "leuchtet"
+ },
+ "tipps": [
+  "Die Anschlüsse eines Bauteils siehst du als kleine Punkte. Zieh von einem Punkt zum nächsten – so entsteht ein Draht. Einen Draht löschst du, indem du ihn anklickst und **Entf** drückst.",
+  "Bei der LED ist das **linke** Bein die Anode (+, das lange Bein) und das **rechte** die Kathode (−). Der Strom fließt von 3V3 durch Widerstand und LED zu GND.",
+  "3V3 und GND findest du am Rand des Boards – fahr mit der Maus über einen Anschluss, dann siehst du seinen Namen."
+ ],
+ "loesung": {
+  "comps": [
+   {
+    "id": "R1",
+    "type": "resistor",
+    "x": 450,
+    "y": 90,
+    "value": 220
+   },
+   {
+    "id": "D1",
+    "type": "led",
+    "x": 570,
+    "y": 52,
+    "color": "red"
+   }
+  ],
+  "wires": [
+   {
+    "a": "B:3V3",
+    "b": "R1:1"
+   },
+   {
+    "a": "R1:2",
+    "b": "D1:A"
+   },
+   {
+    "a": "D1:K",
+    "b": "B:GND2"
+   }
+  ],
+  "code": "",
+  "text": "3V3 → Widerstand (220 Ω) → langes Bein der LED; kurzes Bein → GND."
+ }
+}

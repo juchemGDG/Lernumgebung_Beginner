@@ -146,3 +146,35 @@ test('Kurs: Nachbarn', () => {
   assert.equal(nachbarn(ids[0]).weiter.id, ids[1]);
   assert.equal(nachbarn(ids.at(-1)).weiter, null);
 });
+
+test('BoardLab-Projekt: nur bekannte Felder, übersteht Export/Import', async () => {
+  const F = await import('../js/fortschritt.js');
+  const stand = F.leererStand();
+  F.merkeProjekt(stand, 'b1', { format: 'boardlab', board: 'esp32', comps: [{ id: 'D1', type: 'led', x: 1, y: 2 }, { kaputt: 1 }],
+    wires: [{ a: 'B:3V3', b: 'R1:1', c: '#f00' }, 'x'], code: 'print(1)', boese: '<script>' });
+  assert.deepEqual(stand.schritte.b1.projekt, { comps: [{ id: 'D1', type: 'led', x: 1, y: 2 }], wires: [{ a: 'B:3V3', b: 'R1:1', c: '#f00' }], code: 'print(1)' });
+  const wieder = F.normalisiere(JSON.parse(F.alsDatei(stand)));
+  assert.deepEqual(wieder.schritte.b1.projekt, stand.schritte.b1.projekt);
+  assert.equal(F.bereinigeProjekt({ comps: 'x', wires: [] }), null);
+  assert.equal(F.bereinigeProjekt({ comps: [{ id: 'D1', type: 'led', n: 'x'.repeat(F.MAX_PROJEKT) }], wires: [] }), null);
+});
+
+test('vermerkeErfolg: Läufe davor zählen, mindestens 1, nur beim ersten Mal', () => {
+  const s = F.leererStand();
+  F.vermerkeErfolg(s, 'b1');
+  assert.equal(s.schritte.b1.versucheBisErfolg, 1);
+  F.vermerkeVersuch(s, 'b2', false); F.vermerkeVersuch(s, 'b2', false); F.vermerkeVersuch(s, 'b2', false);
+  F.vermerkeErfolg(s, 'b2');
+  F.vermerkeVersuch(s, 'b2', false);
+  F.vermerkeErfolg(s, 'b2');
+  assert.equal(s.schritte.b2.versucheBisErfolg, 3);
+  assert.ok(s.schritte.b2.erledigt);
+});
+
+test('loesche entfernt Lernstand und BoardLab-Einstellungen, sonst nichts', () => {
+  const daten = { [F.SPEICHER_SCHLUESSEL]: '{}', 'boardlab.zoom': '1.5', 'boardlab.muted': '1', 'anderes': 'x' };
+  const speicher = Object.create({ removeItem(k) { delete this[k]; } });
+  Object.assign(speicher, daten);
+  F.loesche(speicher);
+  assert.deepEqual(Object.keys(speicher), ['anderes']);
+});
