@@ -12,7 +12,7 @@ blaue Schiene und steckt die kurzen Beine aller LEDs dorthin (oder verbindet sie
 
 ## Mehrere Pins im Programm
 
-Für jede LED gibt es eine eigene Variable:
+Für jede LED gibt es eine eigene Instanz von `Pin`:
 
 ```python
 from machine import Pin
@@ -24,14 +24,14 @@ gruen = Pin(18, Pin.OUT)
 ```
 
 > [!achtung] Keine Umlaute in Namen
-> Schreib `gruen` statt `grün`. MicroPython auf dem echten Board kommt mit Umlauten in Variablennamen
+> Schreib `gruen` statt `grün`. MicroPython auf dem echten Board kommt mit Umlauten in Namen
 > nicht immer zurecht.
 
 ## Funktionen sparen Arbeit
 
 Bei einem Lauflicht wiederholt sich für jede LED dasselbe: an – warten – aus. Genau dafür gibt es
 **Funktionen**. Wie bei `turm(hoehe)` in Teil 1 bekommt die Funktion einen **Parameter** – diesmal
-keine Zahl, sondern die LED, die sie schalten soll.
+keine Zahl, sondern die Instanz, die sie schalten soll.
 
 ```python
 def blitz(led):

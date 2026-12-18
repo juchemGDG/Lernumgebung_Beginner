@@ -1,11 +1,11 @@
 Eine LED (Leuchtdiode) ist ein kleines, sparsames Licht. Zwei Dinge musst du beim Anschließen
-beachten: die **Richtung** und den **Vorwiderstand**.
+beachten: die **Richtung** und den **Schutzwiderstand**.
 
 ## Die LED hat eine Richtung
 
 ![LED mit langem Bein (Anode, +) und kurzem Bein (Kathode, −) und ihr Schaltzeichen](bilder/led.svg)
 
-Eine Diode lässt den Strom nur in **eine** Richtung durch. Deshalb hat die LED zwei verschiedene Beine:
+Eine Diode lässt den Strom nur in **eine** Richtung passieren. Deshalb hat die LED zwei verschiedene Beine:
 
 | Bein | Name | gehört zu |
 |---|---|---|
@@ -18,13 +18,13 @@ schon gekürzt sind.
 
 In BoardLab steht unter den Beinen der LED **A** und **K**. Das linke Bein ist die Anode.
 
-## Warum ein Vorwiderstand?
+## Warum ein Schutzwiderstand?
 
 Eine LED ist kein Glühlämpchen: Ab einer bestimmten Spannung (bei einer roten LED etwa 2 V) lässt sie
-den Strom fast ungebremst durch. Ohne Bremse würde viel zu viel Strom fließen – die LED oder der
+den Strom fast ungebremst durch. Ohne Bremse würde zu viel Strom fließen – die LED oder der
 Anschluss am Board würden überlastet.
 
-Diese Bremse ist der **Vorwiderstand**. Er wird **in Reihe** mit der LED geschaltet, also in denselben
+Diese Bremse ist der **Schutzwiderstand**. Er wird **in Reihe** mit der LED geschaltet, also in denselben
 Weg: 3V3 → Widerstand → LED → GND. Ob er vor oder hinter der LED sitzt, ist egal – Hauptsache, er
 liegt im Kreis.
 
@@ -47,4 +47,4 @@ zusätzlich dabei, zum Beispiel „R1 · 220 Ω“. Klickst du einen Widerstand
 > „Langes Bein = Plus“ ist die Merkregel, die im Klassenzimmer am meisten Fehler verhindert. Wenn
 > eine LED nicht leuchtet, gilt als erste Frage: Steckt sie richtig herum? Als zweite: Ist der Kreis
 > wirklich geschlossen? Im Simulator kannst du die Wirkung des Widerstands zeigen: Ohne Widerstand
-> meldet BoardLab viel zu viel Strom (über 100 mA), mit 10 kΩ ist die LED kaum noch zu sehen.
+> meldet BoardLab zu viel Strom (über 100 mA), mit 10 kΩ ist die LED kaum noch zu sehen.

@@ -97,7 +97,7 @@ export const KURS = {
           konzept: 'Stromkreis',
           schritte: [
             { id: 'strom-lektion', typ: 'lektion', titel: 'Der Stromkreis' },
-            { id: 'strom-led', typ: 'lektion', titel: 'Die LED und ihr Vorwiderstand' },
+            { id: 'strom-led', typ: 'lektion', titel: 'Die LED und ihr Schutzwiderstand' },
             { id: 'strom-quiz', typ: 'quiz', titel: 'Kurz überprüft' },
           ],
         },

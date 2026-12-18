@@ -10,7 +10,7 @@
     "keine"
    ],
    "richtig": 2,
-   "erklaerung": "3V3 liefert immer 3,3 V – LED A leuchtet, sobald das Board Strom hat. Einen **GPIO**-Pin schaltet das Programm, deshalb lässt sich nur LED B steuern."
+   "erklaerung": "3V3 liefert immer 3,3 V – LED A leuchtet, sobald das Board mit Energie versorgt wird. Einen **GPIO**-Pin schaltet das Programm, deshalb lässt sich nur LED B steuern."
   },
   {
    "art": "auswahl",

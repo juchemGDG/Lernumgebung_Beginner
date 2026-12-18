@@ -41,12 +41,12 @@ GPIO steht für *General Purpose Input/Output*: ein Anschluss für allgemeine Zw
 Ausgang sein kann. Was er ist, legt dein Programm fest.
 
 > [!merke] Der Unterschied zwischen 3V3 und GPIO
-> Eine LED an **3V3** leuchtet immer, sobald das Board Strom hat. Eine LED an einem **GPIO** leuchtet
+> Eine LED an **3V3** leuchtet immer, sobald das Board mit Energie versorgt wird. Eine LED an einem **GPIO** leuchtet
 > nur, wenn das Programm diesen Pin einschaltet. Deshalb hängen die LEDs in den Aufgaben ab
 > „LED einschalten“ an GPIO-Pins.
 
 > [!achtung] Nicht jeder Pin passt
-> Beim ESP32 können GPIO 34, 35, 36 und 39 nur Eingang sein – BoardLab zeigt sie gestrichelt. Für die
+> Beim ESP32 können GPIO 34, 35, 36 und 39 nur als Eingang benutzt werden – BoardLab zeigt sie gestrichelt. Für die
 > Aufgaben in diesem Kurs nimmst du GPIO 16, 17, 18, 19 und 21. Die gibt es auf beiden Boards.
 
 > [!tipp] Für deinen Unterricht

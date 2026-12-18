@@ -82,7 +82,7 @@ export function phasen(verlauf, minMs = MIN_PHASE_MS) {
 /** Hinweis zur Verdrahtung einer einzelnen LED (oder null, wenn sie richtig an Pin/GND hängt). */
 function verdrahtungsHinweis(l, board, ziel) {
   const name = `Die LED ${l.id}`;
-  if (l.zuviel) return `${name} bekommt viel zu viel Strom. Es fehlt ein Vorwiderstand (220 Ω) in Reihe zur LED.`;
+  if (l.zuviel) return `${name} bekommt viel zu viel Strom. Es fehlt ein Schutzwiderstand (220 Ω) in Reihe zur LED.`;
   if (l.art === 'kurz') return `${name} ist überbrückt: Beide Beine stecken in derselben Reihe bzw. hängen am selben Draht. Stecke die Beine in zwei verschiedene Reihen.`;
   if (l.art === 'verkehrt') return `${name} steckt falsch herum. Das lange Bein (Anode, +) gehört zur Seite des ${ziel === '3v3' ? '3V3-Anschlusses' : 'GPIO-Pins'}, das kurze Bein (Kathode, −) zu GND.`;
   if (l.art === 'offen') {
@@ -92,7 +92,7 @@ function verdrahtungsHinweis(l, board, ziel) {
   }
   if (ziel === '3v3' && l.art === 'gpio') return `${name} hängt an ${pinText(l.anode.pin, board)}. Ein GPIO ist ohne Programm aus – für diese Aufgabe gehört das lange Bein (über den Widerstand) an 3V3.`;
   if (ziel === 'gpio' && (l.art === '3v3' || l.art === '5v')) return `${name} hängt an ${l.anode.pin} und leuchtet damit immer – das Programm kann sie so nicht schalten. Schließe sie (über den Widerstand) an einen GPIO-Pin an, z. B. ${pinText('GPIO16', board)}.`;
-  if (!l.mitWiderstand) return `${name} hat keinen Vorwiderstand. Ohne Widerstand fließt zu viel Strom – setze einen 220-Ω-Widerstand in Reihe zur LED.`;
+  if (!l.mitWiderstand) return `${name} hat keinen Schutzwiderstand. Ohne Widerstand fließt zu viel Strom – setze einen 220-Ω-Widerstand in Reihe zur LED.`;
   return null;
 }
 
@@ -115,7 +115,7 @@ export function pruefe(pruefung, z, board = 'esp32') {
     const fehlt = brauche - leds.length;
     return nein(leds.length === 0
       ? `Zieh ${brauche === 1 ? 'eine LED' : `${brauche} LEDs`} und ${brauche === 1 ? 'einen Widerstand' : 'je einen Widerstand'} aus der Bauteilleiste links auf die Zeichenfläche.`
-      : `Es ${fehlt === 1 ? 'fehlt noch eine LED' : `fehlen noch ${fehlt} LEDs`} (mit Vorwiderstand) – die Aufgabe braucht ${brauche}.`);
+      : `Es ${fehlt === 1 ? 'fehlt noch eine LED' : `fehlen noch ${fehlt} LEDs`} (mit Schutzwiderstand) – die Aufgabe braucht ${brauche}.`);
   }
   for (const l of leds) {
     const h = verdrahtungsHinweis(l, board, ziel);

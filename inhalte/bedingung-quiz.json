@@ -33,7 +33,7 @@
     "`if kubi.material_vorne() == wasser:`"
    ],
    "richtig": 0,
-   "erklaerung": "Zum **Vergleichen** braucht man zwei Gleichheitszeichen `==`; ein einzelnes `=` speichert einen Wert. Und `\"wasser\"` ist ein Text, also in Anführungszeichen – ohne sie hielte Python `wasser` für den Namen einer Variable."
+   "erklaerung": "Zum **Vergleichen** braucht man zwei Gleichheitszeichen `==`; ein einzelnes `=` legt einen Wert ab. Und `\"wasser\"` ist ein Text, also in Anführungszeichen – ohne sie hielte Python `wasser` für den Namen einer Variable."
   },
   {
    "art": "auswahl",
@@ -49,7 +49,7 @@
   },
   {
    "art": "ordnen",
-   "frage": "Kubi soll 5-mal Folgendes tun: Wenn vorne frei ist, einen Schritt gehen – sonst einen Block abbauen. Bringe die Zeilen in die richtige Reihenfolge.",
+   "frage": "Kubi soll 5-mal Folgendes tun: Falls vorne frei ist, einen Schritt gehen – sonst einen Block abbauen. Bringe die Zeilen in die richtige Reihenfolge.",
    "zeilen": [
     "for i in range(5):",
     "    if kubi.vorne_frei():",

@@ -33,7 +33,7 @@
     "Er sorgt dafür, dass die LED blinkt."
    ],
    "richtig": 0,
-   "erklaerung": "Eine LED bremst den Strom kaum. Der **Vorwiderstand** begrenzt ihn auf ein verträgliches Maß – mit 220 Ω an 3,3 V auf etwa 6 mA."
+   "erklaerung": "Eine LED bremst den Strom kaum. Der **Schutzwiderstand** begrenzt ihn auf ein verträgliches Maß – mit 220 Ω an 3,3 V auf etwa 6 mA."
   },
   {
    "art": "auswahl",

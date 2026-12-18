@@ -1,11 +1,11 @@
-**Schön, dass du da bist!** Dieser Kurs bereitet dich auf die Präsenzfortbildung vor. Du lernst hier in deinem eigenen Tempo
+**Schön, dass du da bist!** Dieser Kurs bereitet dich auf die Präsenzfortbildung Micropython Beginner vor. Du lernst hier in deinem eigenen Tempo
 die Grundlagen des Programmierens – ganz ohne Vorkenntnisse. In der Fortbildung bauen wir darauf auf
 und arbeiten mit echten Boards.
 
 ## Was dich erwartet
 
 **Teil 1: Grundlagen des Programmierens.** Du steuerst die Figur **Kubi** durch eine Würfelwelt.
-Kubi versteht einfache deutsche Befehle wie `kubi.gehe(3)` oder `kubi.baue("holz")`. Daran lernst du
+Kubi versteht einfache Befehle wie `kubi.gehe(3)` oder `kubi.baue("holz")`. Daran lernst du
 die Bausteine kennen, aus denen jedes Programm besteht:
 
 - **Reihenfolge**: Befehle werden nacheinander ausgeführt.
@@ -16,7 +16,7 @@ die Bausteine kennen, aus denen jedes Programm besteht:
 
 **Teil 2: Mikrocontroller programmieren.** Du lernst, wie man eine LED an einen Mikrocontroller
 anschließt und mit **MicroPython** zum Leuchten und Blinken bringt. Das passiert in einem Simulator –
-du brauchst also keine Bauteile und kannst nichts kaputt machen. Am Ende steuerst du mehrere LEDs,
+du brauchst also keine echten Bauteile. Am Ende steuerst du mehrere LEDs,
 zum Beispiel als Lauflicht oder Ampel.
 
 ## Wie lange dauert das?

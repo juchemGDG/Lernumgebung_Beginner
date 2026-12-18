@@ -64,6 +64,16 @@ for reihe in range(2):
 Hier wird 2 × 3 = 6-mal gebaut. Die zweite Einrückungsstufe (8 Leerzeichen) zeigt, was zur inneren
 Schleife gehört.
 
+> [!tipp] Beim Programmieren
+> Man kann die Variable der äußeren Schleife auch in der inneren Schleife verwenden, zum Beispiel in `range(…)`:
+> ```python
+> for j in range(1,4):
+>     for i in range(j):
+>         kubi.baue("stein")
+> ```
+> Beim ersten Durchlauf der äußeren Schleife ist `j` gleich 1, die innere Schleife baut einen Stein; beim zweiten
+> Durchlauf zwei Steine, beim dritten drei.
+
 > [!tipp] Für deinen Unterricht
 > Die häufigste Fehlerquelle bei Schleifen ist die Einrückung: Eine Zeile ist zu viel oder zu wenig
 > eingerückt. Lass vor dem Ausführen vorhersagen: „Was macht Kubi, und wie oft?“ – und dann

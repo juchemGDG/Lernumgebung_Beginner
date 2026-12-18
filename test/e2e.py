@@ -70,7 +70,7 @@ def main():
             assert roh["schritte"]["start-willkommen"]["erledigt"] is True
 
             # Teil 2: alle Lektionen mit Text (und Bildern), alle Quizze mit Fragen – kein Platzhalter mehr
-            for lektion, titel in (("strom-lektion", "Der Stromkreis"), ("strom-led", "Vorwiderstand"),
+            for lektion, titel in (("strom-lektion", "Der Stromkreis"), ("strom-led", "Schutzwiderstand"),
                                    ("board-lektion", "Mikrocontroller"), ("board-steckbrett", "Steckbrett"),
                                    ("led-bruecke", "Von Kubi zur LED"), ("mehrere-lektion", "Mehrere Ausgänge"),
                                    ("abschluss-lektion", "Geschafft")):

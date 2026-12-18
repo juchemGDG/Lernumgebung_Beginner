@@ -9,14 +9,14 @@ weiterarbeiten kann:
 
 | Abfrage | Antwort |
 |---|---|
-| `kubi.vorne_frei()` | `True`, wenn Kubi einen Schritt nach vorne gehen kann, sonst `False` |
+| `kubi.vorne_frei()` | `True`, falls Kubi einen Schritt nach vorne gehen kann, sonst `False` |
 | `kubi.hoehe_vorne()` | wie viele Blöcke auf dem Feld vor Kubi liegen |
 | `kubi.hoehe_hier()` | wie viele Blöcke unter Kubi liegen |
 | `kubi.material_vorne()` | woraus das Feld vor Kubi ist, z. B. `"wasser"` |
 
 `True` und `False` (wahr und falsch) heißen **Wahrheitswerte**. Sie werden in Python großgeschrieben.
 
-## if und else: wenn – sonst
+## if und else: falls – sonst
 
 ```python
 if kubi.vorne_frei():
@@ -25,10 +25,10 @@ else:
     kubi.drehe_links()
 ```
 
-So liest man das: „**Wenn** vorne frei ist, gehe einen Schritt. **Sonst** drehe dich nach links.“
+So liest man das: „**Falls** vorne frei ist, gehe einen Schritt. **Sonst** drehe dich nach links.“
 Es wird immer **genau einer** der beiden Teile ausgeführt. Wie bei der Schleife gehören ein
 Doppelpunkt und die Einrückung dazu. Den `else`-Teil kannst du auch weglassen – dann passiert eben
-nichts, wenn die Bedingung nicht zutrifft.
+nichts, falls die Bedingung nicht zutrifft.
 
 ## Vergleichen
 
@@ -68,5 +68,5 @@ Ist sie falsch, geht es nach der Schleife weiter.
 
 > [!tipp] Für deinen Unterricht
 > Bedingungen sind das Herz jeder Steuerung. Am Mikrocontroller heißt es später zum Beispiel:
-> „Wenn der Taster gedrückt ist, schalte die LED ein, sonst aus.“ Eine gute Übung ist, Alltagsregeln
-> als „wenn – dann – sonst“ zu formulieren.
+> „Falls der Taster gedrückt ist, schalte die LED ein, sonst aus.“ Eine gute Übung ist, Alltagsregeln
+> als „falls – dann – sonst“ zu formulieren.

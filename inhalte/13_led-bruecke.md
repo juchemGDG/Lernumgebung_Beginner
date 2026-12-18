@@ -24,11 +24,10 @@ Zeile für Zeile:
 - `from machine import Pin` – holt den Baustein `Pin` aus dem Modul `machine`. Ein **Modul** ist eine
   Sammlung fertiger Befehle; `machine` enthält alles, was mit der Hardware des Boards zu tun hat. Diese
   Zeile steht oben in fast jedem Mikrocontroller-Programm.
-- `led = Pin(16, Pin.OUT)` – Pin 16 ist ein Ausgang. Das Ergebnis merkst du dir in der **Variable**
-  `led` – genau wie in Teil 1, nur dass jetzt keine Zahl, sondern ein Pin darin steckt.
+- `led = Pin(16, Pin.OUT)` – Pin 16 ist ein Ausgang. Das Ergebnis merkst du dir in der **Instanz von Pin** mit dem Namen `led`.
 - `led.on()` – schaltet den Pin ein: Er liefert 3,3 V, die LED leuchtet.
 
-Den Namen der Variable wählst du selbst: `rot`, `lampe` oder `led1` sind genauso gut. Gute Namen sagen,
+Den Namen der Instanz wählst du selbst: `rot`, `lampe` oder `led1` sind genauso gut. Gute Namen sagen,
 was angeschlossen ist.
 
 > [!merke] Ein- und ausschalten
@@ -39,7 +38,7 @@ was angeschlossen ist.
 
 Kubi bewegte sich sichtbar Schritt für Schritt. Ein Mikrocontroller dagegen arbeitet Millionen Befehle
 pro Sekunde ab. Ein- und Ausschalten direkt hintereinander sieht man gar nicht. Deshalb gibt es
-`sleep`: Das Programm wartet die angegebene Zahl Sekunden.
+`sleep`: Das Programm wartet die angegebene Zahl Sekunden. Diese Funktion findet man im Modul `time`.
 
 ```python
 from machine import Pin
@@ -70,9 +69,6 @@ while True:
 `while True:` wiederholt den eingerückten Block ohne Ende. In BoardLab hältst du das Programm mit
 **■ Stopp** an.
 
-> [!info] Am echten Board
-> Dort speicherst du das Programm später unter dem Namen `main.py` auf dem Board. Dann startet es von
-> selbst, sobald das Board Strom bekommt – auch ohne Computer. Das zeigen wir in der Fortbildung.
 
 > [!tipp] Für deinen Unterricht
 > Die Tabelle „Kubi und LED“ eignet sich als Tafelbild für den Übergang von der Simulation zur Hardware.

@@ -1,14 +1,14 @@
-Fehler gehören zum Programmieren wie Rechtschreibfehler zum Schreiben. Auch erfahrene Leute
-machen sie ständig. Wichtig ist nur, sie **lesen** und **finden** zu können.
+Fehler gehören zum Programmieren wie Rechtschreibfehler zum Schreiben. Auch erfahrene Programmierer
+machen sie. Wichtig ist nur, sie **lesen** und **finden** zu können.
 
 ## Drei Arten von Fehlern
 
 **1. Python versteht das Programm nicht (Syntaxfehler).**
-Das Programm verstößt gegen die „Grammatik“ von Python, zum Beispiel weil eine Klammer fehlt.
+Das Programm verstößt gegen die „Grammatik“ oder „Rechtschreibung“ von Python, zum Beispiel weil eine Klammer fehlt.
 Python führt dann **gar nichts** aus – auch nicht die Zeilen davor.
 
 ```python
-kubi.gehe(3
+kubi.gehe(3          # schließende Klammer fehlt
 ```
 
 **2. Beim Ausführen geht etwas schief (Laufzeitfehler).**
@@ -17,6 +17,7 @@ gegen eine Mauer laufen soll. Die Zeilen davor wurden schon ausgeführt.
 
 ```python
 kubi.gehe(20)      # so groß ist die Welt nicht
+kubi.geh(3)        # Kubi kennt keinen Befehl „geh“
 ```
 
 **3. Das Programm läuft, tut aber nicht das Gewünschte (logischer Fehler).**
@@ -36,8 +37,8 @@ indem du Kubi genau zuschaust und dein Programm Zeile für Zeile mit dem verglei
 |---|---|---|
 | Klammer vergessen | `kubi.drehe_links` | `kubi.drehe_links()` |
 | `kubi.` vergessen | `gehe(3)` | `kubi.gehe(3)` |
-| Groß-/Kleinschreibung | `Figur.Gehe(3)` | `kubi.gehe(3)` |
-| Tippfehler im Befehl | `kubi.gehen(3)` | `kubi.gehe(3)` |
+| Groß-/Kleinschreibung | `Kubi.Gehe(3)` | `kubi.gehe(3)` |
+| Tippfehler im Befehl | `kubi.geh(3)` | `kubi.gehe(3)` |
 | Text ohne Anführungszeichen | `kubi.baue(holz)` | `kubi.baue("holz")` |
 | Leerzeichen am Zeilenanfang | `  kubi.gehe()` | `kubi.gehe()` |
 

@@ -11,18 +11,18 @@
     "anzahl"
    ],
    "richtig": 2,
-   "erklaerung": "Jede Zeile `anzahl = anzahl + 1` nimmt den jetzigen Wert, zählt 1 dazu und speichert das Ergebnis wieder: 0 → 1 → 2."
+   "erklaerung": "Jede Zeile `anzahl = anzahl + 1` nimmt den jetzigen Wert, zählt 1 dazu und legt das Ergebnis wieder ab: 0 → 1 → 2."
   },
   {
    "art": "auswahl",
    "frage": "Was bedeutet `hoehe = 4` in Python?",
    "antworten": [
-    "Speichere den Wert 4 unter dem Namen `hoehe`.",
+    "Lege den Wert 4 unter dem Namen `hoehe` ab.",
     "Prüfe, ob `hoehe` gleich 4 ist.",
     "Kubi baut einen Turm der Höhe 4."
    ],
    "richtig": 0,
-   "erklaerung": "Das einzelne `=` ist ein Befehl zum **Speichern** (eine Zuweisung). Zum Vergleichen schreibt man `==`."
+   "erklaerung": "Das einzelne `=` ist ein Befehl zum **Ablegen** eines Wertes (eine Zuweisung). Zum Vergleichen schreibt man `==`."
   },
   {
    "art": "auswahl",

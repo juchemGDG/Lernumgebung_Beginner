@@ -7,11 +7,12 @@ Geschafft! Du hast in diesem Kurs programmieren gelernt – ohne Vorkenntnisse u
 | Befehle nacheinander | `kubi.gehe()` | `led.on()`, `sleep(1)` |
 | Schleife | `for i in range(4):` | `while True:` – Blinken ohne Ende |
 | Bedingung | `if kubi.vorne_frei():` | (am Board z. B. für Taster) |
-| Variable | `anzahl = anzahl + 1` | `rot = Pin(16, Pin.OUT)` |
+| Variable | `anzahl = anzahl + 1` | (am Board z. B. für Messwerte) |
+| Instanz | `kubi` (schon angelegt) | `rot = Pin(16, Pin.OUT)` |
 | Funktion | `def turm():` | `def blitz(led):`, `def ampel(…):` |
 
 Dazu kommt das Handwerkszeug für Schaltungen: geschlossener Stromkreis, LED mit Anode und Kathode,
-Vorwiderstand, GPIO-Pins und das Steckbrett.
+Schutzwiderstand, GPIO-Pins und das Steckbrett.
 
 ## Wie es in der Fortbildung weitergeht
 
@@ -32,5 +33,6 @@ Deine Programme aus diesem Kurs laufen dort fast unverändert.
 > [!tipp] Für deinen Unterricht
 > Der Weg dieses Kurses – erst die Grundbausteine an einer anschaulichen Figur, dann dieselben Bausteine
 > an echter Hardware – funktioniert auch mit Schülerinnen und Schülern. Die Würfelwelt kubix kannst du
-> im Unterricht mit Thonny einsetzen, BoardLab läuft im Browser. So können alle üben, auch wenn nicht
+> im Unterricht mit Thonny oder Koalino einsetzen, BoardLab läuft im Browser. So können alle üben, auch wenn nicht
 > für jede und jeden ein Board da ist.
+> Beachte aber, dass viele Schülerinnen und Schüler bereits Vorkenntnisse im Python-Programmieren aus dem Informatik-Unterricht mitbringen!

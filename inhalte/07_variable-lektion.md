@@ -7,9 +7,9 @@ hoch ein Turm werden soll oder welcher Messwert gerade anliegt. Dafür gibt es *
 anzahl = 0
 ```
 
-Diese Zeile legt eine Variable mit dem Namen `anzahl` an und speichert darin den Wert `0`. Du kannst
+Diese Zeile legt eine Variable mit dem Namen `anzahl` an und legt darin den Wert `0` ab. Du kannst
 dir eine Variable wie ein **Etikett** vorstellen, das an einem Wert klebt. Überall, wo du später
-`anzahl` schreibst, setzt Python den gespeicherten Wert ein:
+`anzahl` schreibst, setzt Python den abgelegten Wert ein:
 
 ```python
 anzahl = 3
@@ -17,9 +17,9 @@ kubi.gehe(anzahl)         # Kubi geht 3 Felder
 kubi.sage(anzahl)         # Kubi sagt „3“
 ```
 
-> [!achtung] = heißt „speichere“, nicht „ist gleich“
-> In der Mathematik ist `x = 5` eine Aussage. In Python ist es ein **Befehl**: „Speichere 5 unter dem
-> Namen x.“ Gelesen wird von rechts nach links: erst der Wert, dann wohin er kommt.
+> [!achtung] = heißt „ablegen“, nicht „ist gleich“
+> In der Mathematik ist `x = 5` eine Aussage. In Python ist es ein **Befehl**: „Lege 5 unter dem
+> Namen x ab.“ Gelesen wird von rechts nach links: erst der Wert, dann wohin er kommt.
 
 ## Hochzählen
 
@@ -29,8 +29,8 @@ Das Besondere an Variablen: Ihr Wert kann sich ändern. Diese Zeile sieht für M
 anzahl = anzahl + 1
 ```
 
-Python liest sie so: „Nimm den **jetzigen** Wert von `anzahl`, zähle 1 dazu und speichere das
-Ergebnis wieder unter `anzahl`.“ Aus 0 wird 1, aus 1 wird 2 und so weiter. In einer Schleife ist das
+Python liest sie so: „Nimm den **jetzigen** Wert von `anzahl`, zähle 1 dazu und lege das
+Ergebnis wieder unter `anzahl` ab.“ Aus 0 wird 1, aus 1 wird 2 und so weiter. In einer Schleife ist das
 ein **Zähler**:
 
 ```python
@@ -52,7 +52,7 @@ Statt `schritte = schritte + 1` darfst du auch kurz `schritte += 1` schreiben.
 
 ## Zahlen, Texte, Wahrheitswerte
 
-Variablen können verschiedene Arten von Werten speichern:
+Variablen können verschiedene Arten von Werten enthalten:
 
 ```python
 schritte = 6            # eine ganze Zahl
@@ -66,5 +66,5 @@ Achte auf die Anführungszeichen: `print(anzahl)` gibt den **Wert** der Variable
 
 > [!tipp] Für deinen Unterricht
 > Eine Tabelle, in der man Zeile für Zeile den Wert jeder Variable einträgt (eine sogenannte
-> **Trace-Tabelle**), macht sichtbar, was im Programm passiert. Am Mikrocontroller speichern Variablen
-> zum Beispiel Messwerte eines Sensors oder den Pin, an dem eine LED hängt.
+> **Trace-Tabelle**), macht sichtbar, was im Programm passiert. Am Mikrocontroller werden in Variablen
+> zum Beispiel Messwerte eines Sensors oder Zufallszahlen abgelegt.

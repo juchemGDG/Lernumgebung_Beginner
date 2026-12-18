@@ -5,12 +5,12 @@
    "frage": "Was bewirkt die Zeile `led = Pin(16, Pin.OUT)`?",
    "antworten": [
     "Die LED an Pin 16 wird eingeschaltet.",
-    "Pin 16 wird als Ausgang eingerichtet und in der Variable led gemerkt.",
+    "Pin 16 wird als Ausgang eingerichtet; die Instanz von Pin heißt led.",
     "Das Programm wartet 16 Sekunden.",
     "Pin 16 wird ausgeschaltet und gelöscht."
    ],
    "richtig": 1,
-   "erklaerung": "`Pin(16, Pin.OUT)` richtet Pin 16 als **Ausgang** ein. Eingeschaltet wird erst mit `led.on()`. Die Variable `led` brauchst du, um den Pin später anzusprechen – wie `kubi` in Teil 1."
+   "erklaerung": "`Pin(16, Pin.OUT)` richtet Pin 16 als **Ausgang** ein. Eingeschaltet wird erst mit `led.on()`. Über die Instanz `led` sprichst du den Pin später an – wie Kubi über `kubi` in Teil 1."
   },
   {
    "art": "auswahl",

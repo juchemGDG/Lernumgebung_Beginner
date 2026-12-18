@@ -8,7 +8,7 @@ Schritte, kommt etwas anderes heraus.
 ## Kubi, deine Figur
 
 In Teil 1 steuerst du die Figur **Kubi** durch eine Würfelwelt. In deinem Programm schreibst du Kubi
-klein: `kubi`. Ein Befehl für Kubi sieht so aus:
+klein: `kubi`. Ein möglicher Befehl für Kubi sieht so aus:
 
 ```python
 kubi.gehe(3)
@@ -48,7 +48,7 @@ Zeile ist ein Befehl, und jede Zeile fängt ganz links an – ohne Leerzeichen d
 
 > [!info] Felder und Koordinaten
 > Manche Rückmeldungen nennen Felder mit zwei Zahlen, zum Beispiel „Feld (4|0)“. Die erste Zahl zählt
-> nach rechts unten, die zweite nach links unten – beide beginnen bei 0 in der hinteren Ecke. Du
+> nach rechts, die zweite nach unten – beide beginnen bei 0 in der hinteren Ecke. Du
 > brauchst das nicht auswendig zu können; es hilft nur, Kubis Position zu vergleichen.
 
 > [!merke]
