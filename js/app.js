@@ -7,6 +7,7 @@ import { markdown, maskiere } from './markdown.js';
 import { zeigeKubixAufgabe, pythonVorladen } from './kubix-aufgabe.js';
 import { zeigeBoardlabAufgabe } from './boardlab-aufgabe.js';
 import { zeigeQuiz } from './quiz.js';
+import { python } from './python.js';
 
 let stand = F.lade();
 const $ = (sel) => document.querySelector(sel);
@@ -121,6 +122,7 @@ async function seiteSchritt(id) {
 
   let rumpf, nachher = null;
   if (s.teil.id === 'teil1') pythonVorladen();
+  if (s.werkzeug === 'boardlab') python.beenden();   // BoardLab bringt sein eigenes Pyodide mit – nicht beide im Speicher
   if (s.typ === 'lektion') {
     rumpf = `<div class="lektion">${await ladeText(s.id)}</div>`;
   } else if ((s.typ === 'aufgabe' && (s.werkzeug === 'boardlab' || (s.werkzeug === 'kubix' && (s.kubix || s.datei)))) || s.typ === 'quiz') {
@@ -237,6 +239,9 @@ function seiteDatenschutz() {
       <li><strong>Simulator BoardLab (Teil 2):</strong> wird von diesem Server mit ausgeliefert und läuft ebenfalls nur
       in deinem Browser. Deine Schaltungen stehen im Lernstand. BoardLab merkt sich außerdem Anzeige-Einstellungen
       (Zoom, Ton, Breite der Bereiche) im Browser-Speicher; „Lernstand löschen“ entfernt auch diese.</li>
+      <li><strong>Technik:</strong> Damit Python im Browser laufen kann, richtet die Seite auf manchen Servern einen
+      Service Worker ein (ein kleines Skript im Browser, das nur Sicherheits-Header ergänzt). Er speichert und sendet
+      nichts über dich.</li>
       <li><strong>Server:</strong> Der Webserver, der diese Seiten ausliefert, kann wie jeder Webserver technisch
       bedingte Zugriffsdaten (z. B. IP-Adresse) protokollieren. Näheres regelt der Betreiber des Webspace.</li>
     </ul>`;

@@ -3,7 +3,8 @@
 
     python3 tools/hole-boardlab.py [PFAD_ZU_BOARDLAB]      (Standard: ../boardlab)
 
-Kopiert index.html, alle *.js und LICENSE – ohne pyodide/ (die Lernumgebung
+Kopiert index.html, alle *.js und LICENSE – ohne pyodide/ – sowie coi-serviceworker.js in den
+Wurzelordner der Lernumgebung (die Lernumgebung
 gibt BoardLab ihre eigene Pyodide-Kopie mit: ?pyodide=../../pyodide/).
 BoardLab läuft eingebettet im Lernmodus (siehe lernmodus.js in BoardLab).
 Nie von Hand ändern – Änderungen gehören nach BoardLab.
@@ -28,6 +29,9 @@ def main():
                if (n.endswith(".js") or n in ("index.html", "LICENSE")) and not n.startswith("._")]
     for n in dateien:
         shutil.copyfile(os.path.join(QUELLE, n), os.path.join(ZIEL, n))
+    # Der Service Worker für Cross-Origin-Isolation (Webspace ohne eigene Header) muss im Wurzelordner
+    # der Lernumgebung liegen, damit er alle Seiten abdeckt – auch das eingebettete BoardLab.
+    shutil.copyfile(os.path.join(QUELLE, "coi-serviceworker.js"), os.path.join(WURZEL, "coi-serviceworker.js"))
     try:
         stand = subprocess.run(["git", "-C", QUELLE, "describe", "--always", "--dirty"],
                                capture_output=True, text=True, check=True).stdout.strip()

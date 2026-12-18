@@ -234,6 +234,8 @@ body.werkbank main h1 { font-size: 1.45rem; margin: .2rem 0 .6rem; }
 .werkbank-text { font-size: .95rem; min-width: 0; }
 .werkbank-text .aufgabe-text table { font-size: .9em; }
 .werkbank-raster .boardlab-rahmen { position: sticky; top: 4.1rem; height: calc(100vh - 4.8rem); }
+.klein-hinweis { display: none; }
+@media (max-width: 699px) { .klein-hinweis { display: block; } }
 @media (max-width: 1100px) {
   .werkbank-raster { grid-template-columns: 1fr; }
   .werkbank-raster .boardlab-rahmen { position: static; height: 88vh; }

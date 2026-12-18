@@ -3,6 +3,7 @@
 //   await python.bereit()                 – lädt Pyodide (beim ersten Aufruf)
 //   await python.lauf({code, nr | daten}) – {ereignisse, fehler, bewertung}
 //   python.status / python.beiStatus(fn)  – 'aus' | 'laedt' | 'bereit' | 'kaputt'
+//   python.beenden()                      – Worker beenden, Speicher freigeben (lädt beim nächsten Lauf neu)
 
 const ZEITLIMIT_MS = 8000;
 
@@ -83,6 +84,15 @@ class Python {
     } else {
       this.neustart(id);
     }
+  }
+
+  /** Gibt den Speicher frei (z. B. auf BoardLab-Seiten, die ihr eigenes Pyodide laden). */
+  beenden() {
+    if (!this.worker || this.offen.size) return;
+    this.worker.terminate();
+    this.worker = null;
+    this.startVersprechen = null;
+    this.setzeStatus('aus');
   }
 
   neustart(id) {

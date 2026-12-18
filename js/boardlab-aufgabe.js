@@ -62,6 +62,9 @@ export async function zeigeBoardlabAufgabe(wurzel, kontext) {
           <div class="loesung-platz"></div>
         </div>
       </div>
+      <aside class="kasten kasten-achtung klein-hinweis"><div class="kasten-titel">Bildschirm zu schmal</div>
+        <p>Für BoardLab brauchst du einen Computer oder ein Tablet im Querformat. Auf dem Handy lassen sich
+        Schaltungen kaum bauen.</p></aside>
       <div class="boardlab-rahmen">
         <iframe class="boardlab" title="BoardLab – Simulator für Schaltung und Programm" src="${boardlabUrl(board, a.teile)}"></iframe>
       </div>

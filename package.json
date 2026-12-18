@@ -10,7 +10,9 @@
     "test": "node --test \"test/*.test.mjs\" && python3 -m unittest discover -s test -p \"test_*.py\"",
     "e2e": "python3 test/e2e.py",
     "start": "python3 serve.py",
-    "zusatz": "python3 tools/baue-zusatzaufgaben.py"
+    "zusatz": "python3 tools/baue-zusatzaufgaben.py",
+    "dist": "node tools/baue-dist.mjs",
+    "e2e-dist": "python3 test/e2e_dist.py"
   },
   "license": "MIT",
   "devDependencies": {

@@ -24,7 +24,24 @@ Browser (Pyodide) besondere Header braucht.
 
 ## Tests
 
-    npm test
+    npm test                      # Unit-Tests (Node + Python)
+    python3 test/e2e.py           # Browser-Test (Playwright/Chromium)
+    npm run dist && python3 test/e2e_dist.py   # Veröffentlichungsordner auf einem Server ohne Header
+
+## Veröffentlichen
+
+    npm run dist
+
+erzeugt `dist/` (ca. 14 MB, mit Pyodide): auf einen Webspace kopieren. Die mitgelieferte `.htaccess`
+setzt auf Apache die nötigen Header; ohne sie (z. B. GitHub Pages) übernimmt `coi-serviceworker.js` das
+– dann aber nur über https. Für GitHub Pages gibt es den Workflow „Auf GitHub Pages veröffentlichen“,
+der nur von Hand startet (Settings ▸ Pages ▸ Source: GitHub Actions). Ohne Internet: `dist/` auf einen
+USB-Stick, dort `Start.command` (Mac) bzw. `Start.bat` (Windows) doppelklicken.
+
+## Erprobung
+
+Leitfaden mit Ablauf, Datenschutz und Fragebogen: [docs/erprobung.md](docs/erprobung.md).
+Freiwillig abgegebene Lernstand-Dateien wertet `python3 tools/auswertung.py ORDNER` lokal und anonym aus.
 
 ## Aufbau
 
@@ -43,7 +60,9 @@ Browser (Pyodide) besondere Header braucht.
     py/laeufer.py              führt Programme aus, übersetzt Fehlermeldungen, bewertet über kubix
     vendor/kubix/              kubix (ohne pygame) + aufgaben.json – erzeugt mit `npm run kubix`
     vendor/boardlab/           BoardLab (ohne Pyodide, nutzt ./pyodide) – erzeugt mit `npm run boardlab`
-    tools/                     hole-pyodide.mjs, hole-kubix.py, hole-boardlab.py, baue-zusatzaufgaben.py
+    tools/                     hole-pyodide.mjs, hole-kubix.py, hole-boardlab.py, baue-zusatzaufgaben.py,
+                               baue-dist.mjs (npm run dist), auswertung.py (Erprobung)
+    coi-serviceworker.js       Cross-Origin-Isolation auf Webspace ohne eigene Header (aus BoardLab)
     inhalte/<schritt-id>.md    Lektionstexte
     inhalte/<quiz-id>.json     Verständnisfragen
     inhalte/aufgaben/          Zusatzaufgaben im kubix-Format (.kubix.json, erzeugt mit `npm run zusatz`)
