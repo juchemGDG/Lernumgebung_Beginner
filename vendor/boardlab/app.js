@@ -739,7 +739,7 @@ let drag = null, wiring = null, knobDrag = null;
 /* ------------------------------------------------------------------ Zoom */
 const wrap = $('canvasWrap');
 let zoom = 1;
-try { zoom = Math.max(0.5, Math.min(3, +localStorage.getItem('boardlab.zoom') || 1)); } catch (e) { /* ignorieren */ }
+if (!LERN) try { zoom = Math.max(0.5, Math.min(3, +localStorage.getItem('boardlab.zoom') || 1)); } catch (e) { /* ignorieren */ }
 function setZoom(z, cx = null, cy = null) {   // (cx, cy): Bildschirmpunkt, der beim Zoomen an seiner Stelle bleibt
   z = Math.max(0.5, Math.min(3, z));
   const wr = wrap.getBoundingClientRect(), r0 = svg.getBoundingClientRect();
@@ -751,15 +751,43 @@ function setZoom(z, cx = null, cy = null) {   // (cx, cy): Bildschirmpunkt, der 
   wrap.scrollLeft += r1.left + fx * r1.width - ax;
   wrap.scrollTop += r1.top + fy * r1.height - ay;
   $('zVal').textContent = Math.round(z * 100) + ' %';
-  try { localStorage.setItem('boardlab.zoom', String(z)); } catch (e) { /* ignorieren */ }
+  if (!LERN) try { localStorage.setItem('boardlab.zoom', String(z)); } catch (e) { /* ignorieren */ }
+}
+// Lernmodus: Ansicht auf Board und Bauteile einpassen statt auf die ganze (meist leere) Zeichenfläche.
+// Bereich: alles Gezeichnete, mindestens aber das Board plus Platz rechts daneben für neue Bauteile.
+let lernEingepasst = true;   // false, sobald selbst gezoomt wurde – dann passt eine Größenänderung nicht neu ein
+function lernEinpassen() {
+  const ww = wrap.clientWidth, wh = wrap.clientHeight;
+  if (!ww || !wh) return;
+  let box = null;
+  for (const g of [gBoard, gBB, gComps, gWires]) {
+    const b = g.getBBox();
+    if (!b.width && !b.height) continue;
+    box = box ? { x1: Math.min(box.x1, b.x), y1: Math.min(box.y1, b.y), x2: Math.max(box.x2, b.x + b.width), y2: Math.max(box.y2, b.y + b.height) } : { x1: b.x, y1: b.y, x2: b.x + b.width, y2: b.y + b.height };
+  }
+  if (!box) return;
+  box.x2 = Math.max(box.x2, box.x1 + 560);   // Platz für Widerstand und LED neben dem Board
+  const pad = 12, bw = box.x2 - box.x1 + 2 * pad, bh = box.y2 - box.y1 + 2 * pad;
+  const ppu1 = ww / CANVAS_W;                 // Pixel je Einheit bei Zoom 1 (SVG so breit wie der Bereich)
+  setZoom(Math.min(ww / (bw * ppu1), wh / (bh * ppu1)));
+  const ppu = svg.getBoundingClientRect().width / CANVAS_W;
+  wrap.scrollLeft = Math.max(0, (box.x1 - pad) * ppu - Math.max(0, (ww - bw * ppu) / 2));
+  wrap.scrollTop = Math.max(0, (box.y1 - pad) * ppu);
+  lernEingepasst = true;
 }
 setZoom(zoom);
-$('zIn').onclick = () => setZoom(zoom * 1.25);
-$('zOut').onclick = () => setZoom(zoom / 1.25);
-$('zFit').onclick = () => { setZoom(1); wrap.scrollLeft = 0; wrap.scrollTop = 0; };
+$('zIn').onclick = () => { lernEingepasst = false; setZoom(zoom * 1.25); };
+$('zOut').onclick = () => { lernEingepasst = false; setZoom(zoom / 1.25); };
+$('zFit').onclick = () => { if (LERN) { lernEinpassen(); return; } setZoom(1); wrap.scrollLeft = 0; wrap.scrollTop = 0; };
+if (LERN) {
+  $('zFit').title = 'Board und Bauteile einpassen';
+  let rT = null;
+  new ResizeObserver(() => { clearTimeout(rT); rT = setTimeout(() => { if (lernEingepasst) lernEinpassen(); }, 120); }).observe(wrap);
+}
 wrap.addEventListener('wheel', (e) => {   // Strg/⌘ + Mausrad und Trackpad-Spreizen (sendet ctrlKey)
   if (!e.ctrlKey && !e.metaKey) return;
   e.preventDefault();
+  lernEingepasst = false;
   setZoom(zoom * Math.exp(-e.deltaY * 0.01), e.clientX, e.clientY);
 }, { passive: false });
 const touches = new Map();      // Zwei-Finger-Geste (Zoom) auf dem Tablet
@@ -773,7 +801,7 @@ function viewMove(e) {          // true, wenn die Bewegung von Zoom/Verschieben 
   if (touches.size === 2) {
     drag = null; wiring = null; knobDrag = null; pan = null;
     const [a, b] = [...touches.values()], d = Math.hypot(a.x - b.x, a.y - b.y);
-    if (pinchDist) setZoom(zoom * d / pinchDist, (a.x + b.x) / 2, (a.y + b.y) / 2);
+    if (pinchDist) { lernEingepasst = false; setZoom(zoom * d / pinchDist, (a.x + b.x) / 2, (a.y + b.y) / 2); }
     pinchDist = d;
     return true;
   }
@@ -1592,6 +1620,7 @@ function banner(text) { const b = $('banner'); b.textContent = text; b.style.dis
   if (!p || p.format !== 'boardlab') { const ex = EXAMPLES.find((e) => e.id === 'button'); p = { layout: 2, board: 'esp32', comps: ex.comps, wires: ex.wires, code: ex.code }; }
   applyProject(p);
   requestAnimationFrame(frame);
+  if (LERN) requestAnimationFrame(lernEinpassen);
   lernSende({ boardlab: 'bereit', isoliert: !!(shared && window.crossOriginIsolated) });
   if (!shared || !window.crossOriginIsolated) {
     const local = location.protocol === 'file:';
@@ -1628,7 +1657,7 @@ function lernMelden() {
 if (LERN) window.addEventListener('message', (e) => {
   if (e.source !== window.parent || e.origin !== location.origin || !e.data || typeof e.data.boardlab !== 'string') return;
   const m = e.data;
-  if (m.boardlab === 'laden' && m.projekt) { applyProject({ layout: 2, comps: [], wires: [], code: '', ...m.projekt, format: 'boardlab' }); clearCon(); lern.verlauf.neu(performance.now()); lernMelden(); }
+  if (m.boardlab === 'laden' && m.projekt) { applyProject({ layout: 2, comps: [], wires: [], code: '', ...m.projekt, format: 'boardlab' }); clearCon(); lern.verlauf.neu(performance.now()); lernMelden(); requestAnimationFrame(lernEinpassen); }
   else if (m.boardlab === 'zustand?') lernSende({ boardlab: 'zustand', id: m.id, zustand: lernZustand() });
   else if (m.boardlab === 'start') start();
   else if (m.boardlab === 'stopp') stop();
@@ -1637,7 +1666,7 @@ window.__boardlab = { schaltlabJson: () => schaltlabJson(), state, shared, tones
 
 /* ---------------------------------------------------- Trennleisten (Breite/Höhe ändern) */
 {
-  const main = document.querySelector('main'), KEYS = 'boardlab.split.v1';
+  const main = document.querySelector('main'), KEYS = LERN ? 'boardlab.lern.split.v1' : 'boardlab.split.v1';
   let sp = { v: null, h: null };
   try { sp = { ...sp, ...JSON.parse(localStorage.getItem(KEYS) || '{}') }; } catch (e) { /* ignorieren */ }
   const save = () => { try { localStorage.setItem(KEYS, JSON.stringify(sp)); } catch (e) { /* ignorieren */ } };

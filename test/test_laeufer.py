@@ -34,20 +34,20 @@ class Bewertung(unittest.TestCase):
         self.assertIn("(0|0)", r["bewertung"]["hinweis"])
 
     def test_ohne_verlangte_schleife(self):
-        code = "figur.gehe()\nfigur.drehe_rechts()\nfigur.gehe()\nfigur.drehe_links()\n" * 6
+        code = "kubi.gehe()\nkubi.drehe_rechts()\nkubi.gehe()\nkubi.drehe_links()\n" * 6
         r = lauf(code, 3)
         self.assertFalse(r["bewertung"]["geloest"])
         self.assertIn("Schleife", r["bewertung"]["hinweis"])
         self.assertEqual(r["bewertung"]["fehlende_bausteine"], ["eine Schleife (for oder while)"])
 
     def test_startbild_und_schritte(self):
-        r = lauf("figur.gehe(2)", 1)
+        r = lauf("kubi.gehe(2)", 1)
         bilder = [e for e in r["ereignisse"] if e["art"] == "bild"]
         self.assertIn("welt", bilder[0])
         self.assertEqual(bilder[-1]["figuren"][0]["x"], 2.0)
 
     def test_nur_zeigen(self):
-        r = lauf("figur.gehe(2)", 2, nur_zeigen=True)
+        r = lauf("kubi.gehe(2)", 2, nur_zeigen=True)
         self.assertIsNone(r["bewertung"])
         self.assertEqual(len(r["ereignisse"]), 1)
 
@@ -56,21 +56,21 @@ class Bewertung(unittest.TestCase):
         daten = {"format": "kubix-aufgabe", "version": 1, "titel": "Test", "text": "",
                  "welt": a["welt"], "figur": {"x": 0, "y": 0, "richtung": "osten"},
                  "ziele": [{"art": "steht_auf", "x": 2, "y": 0}], "verlangt": ["schleife"]}
-        r = json.loads(laeufer.lauf("for i in range(2):\n    figur.gehe()\n", daten=json.dumps(daten)))
+        r = json.loads(laeufer.lauf("for i in range(2):\n    kubi.gehe()\n", daten=json.dumps(daten)))
         self.assertTrue(r["bewertung"]["geloest"])
 
 
     def test_zusaetzlich_variable_verlangt(self):
-        ohne = "while figur.hoehe_vorne() > figur.hoehe_hier():\n    figur.gehe()\nfigur.sage(7)\n"
+        ohne = "while kubi.hoehe_vorne() > kubi.hoehe_hier():\n    kubi.gehe()\nkubi.sage(7)\n"
         r = lauf(ohne, 7, extra='["variable"]')
         self.assertFalse(r["bewertung"]["geloest"])
         self.assertIn("Variable", r["bewertung"]["hinweis"])
         self.assertTrue(lauf(ohne, 7)["bewertung"]["geloest"])     # ohne Zusatz reicht kubix das
-        mit = "n = 0\nwhile figur.hoehe_vorne() > figur.hoehe_hier():\n    figur.gehe()\n    n += 1\nfigur.sage(n)\n"
+        mit = "n = 0\nwhile kubi.hoehe_vorne() > kubi.hoehe_hier():\n    kubi.gehe()\n    n += 1\nkubi.sage(n)\n"
         self.assertTrue(lauf(mit, 7, extra=["variable"])["bewertung"]["geloest"])
 
     def test_schleifenvariable_zaehlt_nicht_als_variable(self):
-        r = lauf("for i in range(4):\n    figur.gehe()\n", 1, extra=["variable"])
+        r = lauf("for i in range(4):\n    kubi.gehe()\n", 1, extra=["variable"])
         self.assertIn("Variable", r["bewertung"]["hinweis"])
 
 
@@ -90,7 +90,7 @@ class Zusatzaufgaben(unittest.TestCase):
 
 class Ausgabe(unittest.TestCase):
     def test_print_zwischen_bildern(self):
-        r = lauf("print('a')\nfigur.gehe()\nprint('b')\nprint('c')", 1)
+        r = lauf("print('a')\nkubi.gehe()\nprint('b')\nprint('c')", 1)
         arten = [e["art"] for e in r["ereignisse"]]
         self.assertEqual(arten, ["bild", "text", "bild", "text"])
         self.assertEqual(r["ereignisse"][-1]["text"], "b\nc\n")
@@ -107,65 +107,70 @@ class Ausgabe(unittest.TestCase):
 
 class Fehler(unittest.TestCase):
     def test_kubix_fehler_mit_zeile(self):
-        r = lauf("figur.gehe(1)\nfigur.drehe_links()\nfigur.gehe()", 1)
+        r = lauf("kubi.gehe(1)\nkubi.drehe_links()\nkubi.gehe()", 1)
         self.assertEqual(r["fehler"]["art"], "kubix")
         self.assertIn("zu Ende", r["fehler"]["text"])
         self.assertEqual(r["fehler"]["zeile"], 3)
         self.assertIsNone(r["bewertung"])
 
     def test_tippfehler_im_befehl(self):
-        r = lauf("figur.gehen(3)", 1)
+        r = lauf("kubi.gehen(3)", 1)
         self.assertIn("Meintest du „gehe“", r["fehler"]["text"])
 
     def test_doppelpunkt_fehlt(self):
-        r = lauf("for i in range(3)\n    figur.gehe()", 1)
+        r = lauf("for i in range(3)\n    kubi.gehe()", 1)
         self.assertEqual(r["fehler"]["art"], "syntax")
         self.assertIn("Doppelpunkt", r["fehler"]["text"])
         self.assertEqual(r["fehler"]["zeile"], 1)
         self.assertIn("SyntaxError", r["fehler"]["original"])
 
     def test_einrueckung_fehlt(self):
-        r = lauf("for i in range(3):\nfigur.gehe()", 1)
+        r = lauf("for i in range(3):\nkubi.gehe()", 1)
         self.assertIn("eingerückte", r["fehler"]["text"])
 
     def test_unerwartete_einrueckung(self):
-        r = lauf("figur.gehe()\n    figur.gehe()", 1)
+        r = lauf("kubi.gehe()\n    kubi.gehe()", 1)
         self.assertIn("eingerückt", r["fehler"]["text"])
         self.assertEqual(r["fehler"]["zeile"], 2)
 
     def test_klammer_offen(self):
-        r = lauf("figur.gehe(3\nfigur.gehe()", 1)
+        r = lauf("kubi.gehe(3\nkubi.gehe()", 1)
         self.assertIn("Klammer", r["fehler"]["text"])
 
     def test_typografische_anfuehrungszeichen(self):
-        r = lauf("figur.baue(„holz“)", 4)
+        r = lauf("kubi.baue(„holz“)", 4)
         self.assertIn("Anführungszeichen", r["fehler"]["text"])
 
     def test_vergleich_mit_einem_gleich(self):
-        r = lauf("if figur.hoehe_vorne() = 2:\n    figur.gehe()", 7)
+        r = lauf("if kubi.hoehe_vorne() = 2:\n    kubi.gehe()", 7)
         self.assertIn("==", r["fehler"]["text"])
 
     def test_befehl_ohne_figur(self):
         r = lauf("gehe(3)", 1)
-        self.assertIn("figur.gehe", r["fehler"]["text"])
+        self.assertIn("kubi.gehe", r["fehler"]["text"])
+        self.assertEqual(r["fehler"]["zeile"], 1)
+
+    def test_alter_name_figur(self):
+        r = lauf("figur.gehe(3)", 1)
+        self.assertIn("kubi.gehe()", r["fehler"]["text"])
         self.assertEqual(r["fehler"]["zeile"], 1)
 
     def test_vertippte_variable(self):
-        r = lauf("anzahl = 0\nanzhal = anzahl + 1\nfigur.sage(anzhl)", 7)
+        r = lauf("anzahl = 0\nanzhal = anzahl + 1\nkubi.sage(anzhl)", 7)
         self.assertIn("Meintest du", r["fehler"]["text"])
         self.assertEqual(r["fehler"]["zeile"], 3)
 
     def test_variable_ohne_wert(self):
-        r = lauf("figur.gehe(schritte)", 1)
+        r = lauf("kubi.gehe(schritte)", 1)
         self.assertIn("einen Wert gegeben", r["fehler"]["text"])
 
     def test_endlosschleife_mit_kubi(self):
-        r = lauf("while True:\n    figur.drehe_links()", 1)
+        r = lauf("while True:\n    kubi.drehe_links()", 1)
         self.assertEqual(r["fehler"]["art"], "endlos")
         self.assertEqual(r["fehler"]["zeile"], 2)
 
     def test_falscher_typ(self):
-        r = lauf("figur.gehe('3')", 1)
+        r = lauf("kubi.gehe('3')", 1)
         self.assertIn("ganze Zahl", r["fehler"]["text"])
 
     def test_text_plus_zahl(self):

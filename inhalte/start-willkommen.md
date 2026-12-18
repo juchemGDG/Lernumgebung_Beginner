@@ -5,7 +5,7 @@ und arbeiten mit echten Boards.
 ## Was dich erwartet
 
 **Teil 1: Grundlagen des Programmierens.** Du steuerst die Figur **Kubi** durch eine Würfelwelt.
-Kubi versteht einfache deutsche Befehle wie `figur.gehe(3)` oder `figur.baue("holz")`. Daran lernst du
+Kubi versteht einfache deutsche Befehle wie `kubi.gehe(3)` oder `kubi.baue("holz")`. Daran lernst du
 die Bausteine kennen, aus denen jedes Programm besteht:
 
 - **Reihenfolge**: Befehle werden nacheinander ausgeführt.

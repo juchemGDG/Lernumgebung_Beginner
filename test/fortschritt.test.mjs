@@ -95,7 +95,7 @@ test('Erfolg nach Erfolg ändert versucheBisErfolg nicht', () => {
 test('Export/Import-Rundreise', () => {
   const s = alleErledigt(F.leererStand());
   s.einstellungen.board = 'pico';
-  F.merkeCode(s, 'a', 'figur.gehe(4)\n');
+  F.merkeCode(s, 'a', 'kubi.gehe(4)\n');
   const zurueck = F.normalisiere(JSON.parse(F.alsDatei(s)));
   assert.deepEqual(zurueck.schritte, s.schritte);
   assert.equal(zurueck.einstellungen.board, 'pico');

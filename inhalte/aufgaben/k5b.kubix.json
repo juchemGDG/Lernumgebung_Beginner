@@ -4,7 +4,7 @@
  "titel": "Der Zaun",
  "konzept": "Schleife (for)",
  "text": "Kubi soll einen **Zaun aus Holz** bauen: auf den fünf Feldern **links neben** dem Weg, also auf der\nhinteren Reihe, je einen Holzblock.\n\nFür jedes Zaunstück macht Kubi dasselbe: nach links drehen, bauen, zurückdrehen, einen Schritt gehen.\nSchreibe diese vier Befehle nur **einmal** und lass sie mit einer `for`-Schleife wiederholen.",
- "loesung": "for i in range(5):\n    figur.drehe_links()\n    figur.baue(\"holz\")\n    figur.drehe_rechts()\n    figur.gehe()\n",
+ "loesung": "for i in range(5):\n    kubi.drehe_links()\n    kubi.baue(\"holz\")\n    kubi.drehe_rechts()\n    kubi.gehe()\n",
  "tipps": [
   "Was gehört zu einem Zaunstück? Diese Zeilen kommen eingerückt unter das `for`.",
   "Fünf Zaunstücke: `for i in range(5):`"

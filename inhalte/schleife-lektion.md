@@ -6,9 +6,9 @@ Programme können etwas viel Besseres: **wiederholen**.
 
 ```python
 for i in range(4):
-    figur.gehe()
-    figur.drehe_rechts()
-figur.sage("Fertig!")
+    kubi.gehe()
+    kubi.drehe_rechts()
+kubi.sage("Fertig!")
 ```
 
 So liest man das: „**Wiederhole 4-mal:** gehe einen Schritt und drehe dich nach rechts. Danach sage
@@ -19,12 +19,12 @@ Drei Dinge sind wichtig:
 - Die erste Zeile endet mit einem **Doppelpunkt** `:`.
 - Alles, was wiederholt werden soll, ist **eingerückt** – um 4 Leerzeichen (oder einmal die
   Tab-Taste). Diese eingerückten Zeilen nennt man den **Schleifenrumpf**.
-- Die erste Zeile, die wieder ganz links beginnt (`figur.sage(…)`), gehört **nicht** mehr zur
+- Die erste Zeile, die wieder ganz links beginnt (`kubi.sage(…)`), gehört **nicht** mehr zur
   Schleife. Sie wird erst ausgeführt, wenn alle Wiederholungen fertig sind.
 
 > [!merke] Einrückung hat in Python eine Bedeutung
 > In vielen Sprachen ist Einrückung nur Schmuck. In Python legt sie fest, was zusammengehört.
-> Rückt man `figur.sage(…)` oben ein, sagt Kubi viermal „Fertig!“.
+> Rückt man `kubi.sage(…)` oben ein, sagt Kubi viermal „Fertig!“.
 
 Der Editor hilft dir: Nach einer Zeile mit Doppelpunkt rückt er beim Drücken der Eingabetaste
 automatisch ein. Mit der Rücktaste nimmst du eine Stufe Einrückung wieder weg.
@@ -58,7 +58,7 @@ Durchlauf der äußeren komplett durch:
 ```python
 for reihe in range(2):
     for i in range(3):
-        figur.baue("stein")
+        kubi.baue("stein")
 ```
 
 Hier wird 2 × 3 = 6-mal gebaut. Die zweite Einrückungsstufe (8 Leerzeichen) zeigt, was zur inneren

@@ -16,12 +16,12 @@ test('Code inline wird nicht weiter umgesetzt und maskiert', () => {
 });
 
 test('Codeblock bleibt wörtlich', () => {
-  const html = markdown('```\nfor i in range(3):\n    figur.gehe()  # <x>\n```');
-  assert.equal(html, '<pre class="code"><code>for i in range(3):\n    figur.gehe()  # &lt;x&gt;</code></pre>');
+  const html = markdown('```\nfor i in range(3):\n    kubi.gehe()  # <x>\n```');
+  assert.equal(html, '<pre class="code"><code>for i in range(3):\n    kubi.gehe()  # &lt;x&gt;</code></pre>');
 });
 
 test('Python-Codeblock wird gefärbt und bleibt maskiert', () => {
-  const html = markdown('```python\nfor i in range(3):\n    figur.gehe()  # <x>\n```');
+  const html = markdown('```python\nfor i in range(3):\n    kubi.gehe()  # <x>\n```');
   assert.match(html, /^<pre class="code syntax" data-sprache="python"><code><span class="hk">for<\/span>/);
   assert.ok(html.includes('<span class="hc"># &lt;x&gt;</span>'));
 });

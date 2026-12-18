@@ -7,29 +7,29 @@ Schritte, kommt etwas anderes heraus.
 
 ## Kubi, deine Figur
 
-In Teil 1 steuerst du die Figur **Kubi** durch eine Würfelwelt. In deinem Programm heißt Kubi
-`figur`. Ein Befehl für Kubi sieht so aus:
+In Teil 1 steuerst du die Figur **Kubi** durch eine Würfelwelt. In deinem Programm schreibst du Kubi
+klein: `kubi`. Ein Befehl für Kubi sieht so aus:
 
 ```python
-figur.gehe(3)
+kubi.gehe(3)
 ```
 
 Lies das von links nach rechts:
 
-- `figur` – **wer** etwas tun soll: Kubi.
+- `kubi` – **wer** etwas tun soll: Kubi.
 - `.` – der Punkt verbindet: „Kubi, mach Folgendes …“
 - `gehe` – **was** Kubi tun soll.
 - `(3)` – in den Klammern steht eine **Angabe**: wie weit. Auch ohne Angabe gehören die Klammern
-  dazu: `figur.gehe()` geht genau ein Feld.
+  dazu: `kubi.gehe()` geht genau ein Feld.
 
 ## Die ersten Befehle
 
 | Befehl | Wirkung |
 |---|---|
-| `figur.gehe(3)` | 3 Felder nach vorne gehen |
-| `figur.drehe_links()` | sich um 90° nach links drehen |
-| `figur.drehe_rechts()` | sich um 90° nach rechts drehen |
-| `figur.sage("Hallo")` | eine Sprechblase zeigen |
+| `kubi.gehe(3)` | 3 Felder nach vorne gehen |
+| `kubi.drehe_links()` | sich um 90° nach links drehen |
+| `kubi.drehe_rechts()` | sich um 90° nach rechts drehen |
+| `kubi.sage("Hallo")` | eine Sprechblase zeigen |
 
 „Links“ und „rechts“ sind immer **aus Kubis Sicht** gemeint – so, als würdest du selbst in Kubis
 Haut stecken und in seine Blickrichtung schauen. Achte also darauf, wohin Kubis Nase zeigt.
@@ -37,10 +37,10 @@ Haut stecken und in seine Blickrichtung schauen. Achte also darauf, wohin Kubis 
 ## Ein ganzes Programm
 
 ```python
-figur.gehe(2)
-figur.drehe_rechts()
-figur.gehe(1)
-figur.sage("Angekommen!")
+kubi.gehe(2)
+kubi.drehe_rechts()
+kubi.gehe(1)
+kubi.sage("Angekommen!")
 ```
 
 Kubi geht zwei Felder, dreht sich nach rechts, geht ein Feld und sagt dann „Angekommen!“. Jede

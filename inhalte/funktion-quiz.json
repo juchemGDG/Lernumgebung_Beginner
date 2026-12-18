@@ -3,7 +3,7 @@
   {
    "art": "auswahl",
    "frage": "Das Programm besteht nur aus diesen drei Zeilen. Was macht Kubi?",
-   "code": "def turm():\n    figur.baue(\"ziegel\")\n    figur.baue(\"ziegel\")",
+   "code": "def turm():\n    kubi.baue(\"ziegel\")\n    kubi.baue(\"ziegel\")",
    "antworten": [
     "Kubi baut einen Turm aus 2 Ziegeln.",
     "Nichts – die Funktion wird festgelegt, aber nie aufgerufen.",
@@ -15,7 +15,7 @@
   {
    "art": "auswahl",
    "frage": "Wie viele Blöcke baut Kubi?",
-   "code": "def stufe():\n    figur.baue(\"stein\")\n    figur.gehe()\n\nstufe()\nstufe()\nstufe()",
+   "code": "def stufe():\n    kubi.baue(\"stein\")\n    kubi.gehe()\n\nstufe()\nstufe()\nstufe()",
    "antworten": [
     "1",
     "2",
@@ -30,10 +30,10 @@
    "frage": "Lege eine Funktion `zickzack()` fest (einen Schritt gehen, rechts drehen, einen Schritt gehen, links drehen) und rufe sie danach zweimal auf.",
    "zeilen": [
     "def zickzack():",
-    "    figur.gehe()",
-    "    figur.drehe_rechts()",
-    "    figur.gehe()",
-    "    figur.drehe_links()",
+    "    kubi.gehe()",
+    "    kubi.drehe_rechts()",
+    "    kubi.gehe()",
+    "    kubi.drehe_links()",
     "zickzack()",
     "zickzack()"
    ],
@@ -46,10 +46,10 @@
     "`turm()`",
     "`turm`",
     "`def turm()`",
-    "`figur.turm()`"
+    "`kubi.turm()`"
    ],
    "richtig": 0,
-   "erklaerung": "Ein Aufruf ist der Name mit runden Klammern. Ohne Klammern passiert nichts. `figur.` gehört nur vor Kubis eigene Befehle – `turm` ist deine Funktion."
+   "erklaerung": "Ein Aufruf ist der Name mit runden Klammern. Ohne Klammern passiert nichts. `kubi.` gehört nur vor Kubis eigene Befehle – `turm` ist deine Funktion."
   },
   {
    "art": "auswahl",

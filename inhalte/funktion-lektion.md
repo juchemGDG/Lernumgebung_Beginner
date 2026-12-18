@@ -6,9 +6,9 @@ so oft du willst.
 
 ```python
 def turm():
-    figur.baue("ziegel")
-    figur.baue("ziegel")
-    figur.baue("ziegel")
+    kubi.baue("ziegel")
+    kubi.baue("ziegel")
+    kubi.baue("ziegel")
 ```
 
 - `def` (von „define“, festlegen) leitet die Funktion ein.
@@ -23,7 +23,7 @@ def turm():
 
 ```python
 turm()
-figur.gehe(2)
+kubi.gehe(2)
 turm()
 ```
 
@@ -42,12 +42,12 @@ liest das Programm von oben nach unten.
 
 ## Ausblick: Funktionen mit Angaben
 
-Wie `figur.gehe(3)` können auch eigene Funktionen eine Angabe bekommen. Man nennt sie **Parameter**:
+Wie `kubi.gehe(3)` können auch eigene Funktionen eine Angabe bekommen. Man nennt sie **Parameter**:
 
 ```python
 def turm(hoehe):
     for i in range(hoehe):
-        figur.baue("ziegel")
+        kubi.baue("ziegel")
 
 turm(2)
 turm(5)

@@ -6,9 +6,11 @@
 Kopiert das Paket kubix (ohne render.py, das pygame braucht) und schreibt
 vendor/kubix/aufgaben.json: Texte, Tipps, verlangte Bausteine, Musterlösung und
 die Startwelt jeder Aufgabe – damit die Aufgabenseite sofort etwas zeigen kann,
-bevor Python im Browser geladen ist.
+bevor Python im Browser geladen ist. Im Code der Texte, Tipps und Lösungen
+wird aus „figur“ (Name in kubix) „kubi“ (Name in der Lernumgebung, siehe py/laeufer.py).
 """
 import json
+import re
 import os
 import shutil
 import subprocess
@@ -18,6 +20,11 @@ WURZEL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 QUELLE = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(WURZEL, "..", "kubix"))
 ZIEL = os.path.join(WURZEL, "vendor", "kubix")
 WEGLASSEN = {"render.py", "__main__.py"}
+
+
+def kubi(text):
+    """In der Lernumgebung heißt Kubi im Programm „kubi“ statt „figur“ (wie in kubix)."""
+    return re.sub(r"\bfigur\b", "kubi", text)
 
 
 def main():
@@ -47,8 +54,8 @@ def main():
         a.aufbau()
         start = bilder[-1]
         aufgaben.append({
-            "nr": a.nr, "titel": a.titel, "konzept": a.konzept, "text": a.text,
-            "tipps": list(a.tipps), "verlangt": list(a.verlangt), "loesung": a.loesung,
+            "nr": a.nr, "titel": a.titel, "konzept": a.konzept, "text": kubi(a.text),
+            "tipps": [kubi(t) for t in a.tipps], "verlangt": list(a.verlangt), "loesung": kubi(a.loesung),
             "welt": bilder[0]["welt"], "figuren": start["figuren"],
         })
     kubix.beobachte(None)

@@ -217,9 +217,27 @@ main.breit .aufgabe-text, main.breit .tipps, main.breit .rueckmeldung, main.brei
 .schon-geloest { color: var(--erfolg); font-weight: 600; }
 /* BoardLab eingebettet (Teil 2) */
 .board-info { color: var(--text-leise); font-size: .95rem; }
-.boardlab-rahmen { border: 1px solid var(--linie); border-radius: .6rem; overflow: hidden; background: #eef1f5; margin: .5rem 0; }
-iframe.boardlab { display: block; width: 100%; height: max(40rem, calc(100vh - 7rem)); border: 0; }
-.boardlab-leiste { justify-content: flex-end; }
+.boardlab-rahmen { border: 1px solid var(--linie); border-radius: .6rem; overflow: hidden; background: #eef1f5; }
+iframe.boardlab { display: block; width: 100%; height: 100%; min-height: 34rem; border: 0; }
+
+/* Werkbank (BoardLab-Aufgaben): Kursnavigation eingeklappt (☰), Auftrag links, BoardLab füllt den Rest */
+body.werkbank .menueknopf { display: block; }
+body.werkbank .rahmen { grid-template-columns: 1fr; }
+body.werkbank .seitenleiste {
+  position: fixed; left: 0; top: 3.5rem; z-index: 15; width: min(var(--nav-breite), 85vw);
+  transform: translateX(-100%); transition: transform .2s; box-shadow: 2px 0 12px rgb(0 0 0 / .12);
+}
+body.werkbank.nav-offen .seitenleiste { transform: none; }
+body.werkbank main.breit { max-width: none; padding: .8rem 1rem 2rem; }
+body.werkbank main h1 { font-size: 1.45rem; margin: .2rem 0 .6rem; }
+.werkbank-raster { display: grid; grid-template-columns: minmax(16rem, min(23rem, 27vw)) minmax(0, 1fr); gap: 1rem; align-items: start; }
+.werkbank-text { font-size: .95rem; min-width: 0; }
+.werkbank-text .aufgabe-text table { font-size: .9em; }
+.werkbank-raster .boardlab-rahmen { position: sticky; top: 4.1rem; height: calc(100vh - 4.8rem); }
+@media (max-width: 1100px) {
+  .werkbank-raster { grid-template-columns: 1fr; }
+  .werkbank-raster .boardlab-rahmen { position: static; height: 88vh; }
+}
 .kubix-arbeitsplatz {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 1.2rem; align-items: start;
   margin: 1.2rem 0;

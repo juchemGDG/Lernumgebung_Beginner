@@ -3,10 +3,10 @@
  "version": 1,
  "titel": "Bäche überqueren",
  "konzept": "Bedingung (if)",
- "text": "Auf dem Weg zum **goldenen Feld** fließen Bäche. Kubi soll **selbst entscheiden**, ob vor ihm\nWasser ist – und nur dann eine Brücke bauen:\n\n```python\nif figur.material_vorne() == \"wasser\":\n    figur.baue(\"holz\")\n```\n\n`material_vorne()` sagt, woraus das Feld vor Kubi besteht. Mit `==` vergleichst du zwei Werte.\nKombiniere die Bedingung mit einer Schleife, die Kubi Schritt für Schritt nach vorne bringt.",
- "loesung": "for i in range(9):\n    if figur.material_vorne() == \"wasser\":\n        figur.baue(\"holz\")\n    figur.gehe()\n",
+ "text": "Auf dem Weg zum **goldenen Feld** fließen Bäche. Kubi soll **selbst entscheiden**, ob vor ihm\nWasser ist – und nur dann eine Brücke bauen:\n\n```python\nif kubi.material_vorne() == \"wasser\":\n    kubi.baue(\"holz\")\n```\n\n`material_vorne()` sagt, woraus das Feld vor Kubi besteht. Mit `==` vergleichst du zwei Werte.\nKombiniere die Bedingung mit einer Schleife, die Kubi Schritt für Schritt nach vorne bringt.",
+ "loesung": "for i in range(9):\n    if kubi.material_vorne() == \"wasser\":\n        kubi.baue(\"holz\")\n    kubi.gehe()\n",
  "tipps": [
-  "In jedem Schleifendurchlauf: erst nachsehen (und vielleicht bauen), dann gehen. Das `figur.gehe()` gehört also nicht unter das `if`.",
+  "In jedem Schleifendurchlauf: erst nachsehen (und vielleicht bauen), dann gehen. Das `kubi.gehe()` gehört also nicht unter das `if`.",
   "Zum goldenen Feld sind es 9 Schritte."
  ],
  "verlangt": [

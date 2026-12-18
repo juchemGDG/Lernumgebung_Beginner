@@ -117,7 +117,7 @@ def main():
             start = seite.get_by_role("button", name="▶ Ausführen")
 
             # Fehler mit Zeilenangabe
-            editor.fill("figur.gehe(2)\nfigur.gehen(2)\n")
+            editor.fill("kubi.gehe(2)\nkubi.gehen(2)\n")
             start.click()
             expect(seite.locator(".rueckmeldung")).to_contain_text("Meintest du „gehe“", timeout=20000)
             expect(seite.locator(".rueckmeldung")).to_contain_text("Zeile 2")
@@ -125,7 +125,7 @@ def main():
             expect(seite.get_by_role("button", name="⏭ Zum Ende")).to_be_hidden()
 
             # noch nicht gelöst
-            editor.fill("figur.gehe(2)\n")
+            editor.fill("kubi.gehe(2)\n")
             start.click()
             expect(seite.locator(".rueckmeldung")).to_contain_text("Noch nicht ganz", timeout=20000)
             expect(seite.locator(".rueckmeldung")).to_contain_text("(2|0)")
@@ -135,7 +135,7 @@ def main():
             expect(seite.locator(".tipp-liste li")).to_have_count(1)
 
             # gelöst (mit Animation und Ausgabe)
-            editor.fill("figur.gehe(4)\nprint('Hallo Kubi')\n")
+            editor.fill("kubi.gehe(4)\nprint('Hallo Kubi')\n")
             start.click()
             expect(seite.get_by_role("button", name="⏭ Zum Ende")).to_be_visible()
             expect(seite.locator(".rueckmeldung")).to_contain_text("Geschafft", timeout=20000)
@@ -150,7 +150,7 @@ def main():
             # Code bleibt beim Wiederkommen erhalten
             seite.goto(url + "#/s/k2")
             seite.goto(url + "#/s/k1")
-            expect(seite.locator(".code-box textarea")).to_have_value("figur.gehe(4)\nprint('Hallo Kubi')\n")
+            expect(seite.locator(".code-box textarea")).to_have_value("kubi.gehe(4)\nprint('Hallo Kubi')\n")
             expect(seite.locator(".schon-geloest")).to_be_visible()
 
             # Endlosschleife ohne Kubi-Befehle wird angehalten
@@ -158,7 +158,7 @@ def main():
             seite.get_by_role("button", name="▶ Ausführen").click()
             expect(seite.locator(".rueckmeldung")).to_contain_text("hört nicht auf", timeout=20000)
             # … und danach geht es normal weiter
-            seite.locator(".code-box textarea").fill("figur.gehe(4)\n")
+            seite.locator(".code-box textarea").fill("kubi.gehe(4)\n")
             seite.get_by_role("button", name="▶ Ausführen").click()
             expect(seite.locator(".rueckmeldung")).to_contain_text("Geschafft", timeout=20000)
 
@@ -179,12 +179,12 @@ def main():
             seite.goto(url + "#/s/k2")
             loesung_knopf = seite.get_by_role("button", name="Musterlösung anzeigen")
             for _ in range(2):
-                ausfuehren("figur.gehe(4)\n", "Noch nicht ganz")
+                ausfuehren("kubi.gehe(4)\n", "Noch nicht ganz")
                 expect(loesung_knopf).to_be_hidden()
-            ausfuehren("figur.gehe(4)\nfigur.drehe_links()\n", "Noch nicht ganz")
+            ausfuehren("kubi.gehe(4)\nkubi.drehe_links()\n", "Noch nicht ganz")
             seite.once("dialog", lambda d: d.accept())
             loesung_knopf.click()
-            expect(seite.locator(".loesung-platz")).to_contain_text("figur.drehe_rechts()")
+            expect(seite.locator(".loesung-platz")).to_contain_text("kubi.drehe_rechts()")
             seite.once("dialog", lambda d: d.accept())
             seite.get_by_role("button", name="In den Editor übernehmen").click()
             seite.get_by_role("button", name="▶ Ausführen").click()
@@ -227,15 +227,15 @@ def main():
             rueck.get_by_role("link", name="Zusatz: Der Umweg").click()
             expect(seite.locator("h1")).to_contain_text("Der Umweg")
             seite.wait_for_selector(".kubix-welt canvas")
-            ausfuehren("figur.drehe_links()\nfigur.gehe(2)\nfigur.drehe_rechts()\nfigur.gehe(6)\n"
-                       "figur.drehe_rechts()\nfigur.gehe(2)\n", "Geschafft")
+            ausfuehren("kubi.drehe_links()\nkubi.gehe(2)\nkubi.drehe_rechts()\nkubi.gehe(6)\n"
+                       "kubi.drehe_rechts()\nkubi.gehe(2)\n", "Geschafft")
             expect(seite.locator("#kapitel-rueckmeldung")).to_contain_text("Kapitelziel erreicht")
             seite.goto(url + "#/lernstand")
             expect(seite.locator("tr", has_text="Befehle nacheinander")).to_contain_text("Ziel erreicht")
 
             # Variable wird bei Aufgabe 7 zusätzlich verlangt
             seite.goto(url + "#/s/k7")
-            ausfuehren("while figur.hoehe_vorne() > figur.hoehe_hier():\n    figur.gehe()\nfigur.sage(7)\n", "Variable")
+            ausfuehren("while kubi.hoehe_vorne() > kubi.hoehe_hier():\n    kubi.gehe()\nkubi.sage(7)\n", "Variable")
 
             # --- Teil 2: BoardLab eingebettet (Board aus dem Lernstand: Pico 2 W) -------------------
             boardlab = seite.frame_locator("iframe.boardlab")

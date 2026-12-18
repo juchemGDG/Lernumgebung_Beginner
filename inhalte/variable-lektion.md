@@ -13,8 +13,8 @@ dir eine Variable wie ein **Etikett** vorstellen, das an einem Wert klebt. Über
 
 ```python
 anzahl = 3
-figur.gehe(anzahl)         # Kubi geht 3 Felder
-figur.sage(anzahl)         # Kubi sagt „3“
+kubi.gehe(anzahl)         # Kubi geht 3 Felder
+kubi.sage(anzahl)         # Kubi sagt „3“
 ```
 
 > [!achtung] = heißt „speichere“, nicht „ist gleich“
@@ -35,10 +35,10 @@ ein **Zähler**:
 
 ```python
 schritte = 0
-while figur.vorne_frei():
-    figur.gehe()
+while kubi.vorne_frei():
+    kubi.gehe()
     schritte = schritte + 1
-figur.sage(schritte)
+kubi.sage(schritte)
 ```
 
 Statt `schritte = schritte + 1` darfst du auch kurz `schritte += 1` schreiben.

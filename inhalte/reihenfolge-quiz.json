@@ -15,7 +15,7 @@
   {
    "art": "auswahl",
    "frage": "Kubi steht beide Male auf demselben Startfeld und schaut in dieselbe Richtung. Was stimmt?",
-   "code": "# Programm A\nfigur.gehe(2)\nfigur.drehe_rechts()\n\n# Programm B\nfigur.drehe_rechts()\nfigur.gehe(2)",
+   "code": "# Programm A\nkubi.gehe(2)\nkubi.drehe_rechts()\n\n# Programm B\nkubi.drehe_rechts()\nkubi.gehe(2)",
    "antworten": [
     "Beide Programme bringen Kubi auf dasselbe Feld.",
     "Kubi landet auf verschiedenen Feldern, weil die Reihenfolge anders ist.",
@@ -28,28 +28,28 @@
    "art": "ordnen",
    "frage": "Kubi soll zwei Felder gehen, sich nach links drehen, ein Feld gehen und dann „Da!“ sagen. Bringe die Zeilen mit ↑ und ↓ in die richtige Reihenfolge.",
    "zeilen": [
-    "figur.gehe(2)",
-    "figur.drehe_links()",
-    "figur.gehe(1)",
-    "figur.sage(\"Da!\")"
+    "kubi.gehe(2)",
+    "kubi.drehe_links()",
+    "kubi.gehe(1)",
+    "kubi.sage(\"Da!\")"
    ],
    "erklaerung": "Die Befehle stehen in genau der Reihenfolge, in der Kubi sie ausführen soll."
   },
   {
    "art": "auswahl",
    "frage": "Python meldet bei diesem Programm einen Fehler. Woran liegt es?",
-   "code": "figur.gehe(3\nfigur.drehe_links()",
+   "code": "kubi.gehe(3\nkubi.drehe_links()",
    "antworten": [
     "In Zeile 1 fehlt die schließende Klammer.",
     "Kubi darf nicht 3 Felder auf einmal gehen.",
     "`drehe_links` schreibt man mit großem D."
    ],
    "richtig": 0,
-   "erklaerung": "Zu jeder öffnenden Klammer gehört eine schließende: `figur.gehe(3)`. Python bemerkt die fehlende Klammer manchmal erst in der nächsten Zeile – schau bei Fehlermeldungen deshalb immer auch in die Zeile davor."
+   "erklaerung": "Zu jeder öffnenden Klammer gehört eine schließende: `kubi.gehe(3)`. Python bemerkt die fehlende Klammer manchmal erst in der nächsten Zeile – schau bei Fehlermeldungen deshalb immer auch in die Zeile davor."
   },
   {
    "art": "auswahl",
-   "frage": "Was bewirkt `figur.drehe_rechts()`?",
+   "frage": "Was bewirkt `kubi.drehe_rechts()`?",
    "antworten": [
     "Kubi dreht sich um 90° nach rechts – aus Kubis eigener Sicht.",
     "Kubi geht ein Feld nach rechts.",

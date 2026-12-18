@@ -152,6 +152,7 @@ async function seiteSchritt(id) {
     html: kopf + rumpf + `<div id="kapitel-rueckmeldung">${kapitelRueckmeldung(s.kapitel, s)}</div>` + fuss,
     nachher,
     breit: s.typ === 'aufgabe',
+    werkbank: s.typ === 'aufgabe' && s.werkzeug === 'boardlab',   // BoardLab bekommt die ganze Fensterbreite
   };
 }
 
@@ -263,6 +264,7 @@ async function zeige() {
   }
   $('#inhalt').innerHTML = seite.html;
   $('#inhalt').classList.toggle('breit', !!seite.breit);
+  document.body.classList.toggle('werkbank', !!seite.werkbank);
   zeichneNavigation(aktuelleId);
   document.body.classList.remove('nav-offen');
   const titel = $('#inhalt h1')?.textContent.trim();

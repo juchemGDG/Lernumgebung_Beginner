@@ -19,7 +19,7 @@ test('Auswahl und Ordnen bewerten', () => {
   assert.ok(istRichtig(a, 1));
   assert.ok(!istRichtig(a, 0));
   assert.ok(!istRichtig(a, null));
-  const o = { art: 'ordnen', zeilen: ['for i in range(2):', '    figur.gehe()', '    figur.gehe()', 'figur.sage(1)'] };
+  const o = { art: 'ordnen', zeilen: ['for i in range(2):', '    kubi.gehe()', '    kubi.gehe()', 'kubi.sage(1)'] };
   assert.ok(istRichtig(o, [0, 1, 2, 3]));
   assert.ok(istRichtig(o, [0, 2, 1, 3]), 'gleiche Zeilen sind austauschbar');
   assert.ok(!istRichtig(o, [1, 0, 2, 3]));

@@ -19,6 +19,7 @@ from kubix import datei as D
 from kubix.fehler import KubixFehler
 
 DATEINAME = "<dein Programm>"
+NAME = "kubi"                           # so heißt Kubi im Programm der Lernenden (kubix: „figur“)
 MAX_BILDER = 3000           # mehr Schritte -> vermutlich Endlosschleife
 MAX_TEXT = 20000            # Zeichen Ausgabe
 
@@ -114,9 +115,11 @@ def _namensfehler(e, namensraum):
         teile = str(e).split("'")
         name = teile[1] if len(teile) > 2 else "?"
     if name in KUBI_BEFEHLE:
-        return f"„{name}“ ist ein Befehl für Kubi. Schreibe figur. davor: figur.{name}(…)"
-    if name in ("Figur", "Kubi", "kubi"):
-        return f"„{name}“ kenne ich nicht. Kubi heißt in deinem Programm figur (klein geschrieben)."
+        return f"„{name}“ ist ein Befehl für Kubi. Schreibe kubi. davor: kubi.{name}(…)"
+    if name in ("figur", "Figur"):
+        return f"„{name}“ kenne ich nicht. In dieser Lernumgebung heißt Kubi im Programm kubi: kubi.gehe() statt {name}.gehe()."
+    if name in ("Kubi", "KUBI"):
+        return f"„{name}“ kenne ich nicht. Kubi wird im Programm klein geschrieben: kubi."
     if name in ("wahr", "falsch", "true", "false"):
         return f"„{name}“ kenne ich nicht. In Python heißt es True und False (groß geschrieben)."
     kandidaten = [n for n in namensraum if not n.startswith("_")] + dir(builtins) + keyword.kwlist
@@ -215,7 +218,7 @@ def lauf(code, nr=None, daten=None, nur_zeigen=False, extra=None):
     try:
         figur = a.aufbau()
         A._aktuell["aufgabe"], A._aktuell["figur"] = a, figur
-        namensraum["figur"] = figur
+        namensraum[NAME] = figur              # Kubi heißt im Programm „kubi“ (in kubix selbst „figur“)
         if not nur_zeigen:
             try:
                 programm = compile(code, DATEINAME, "exec")

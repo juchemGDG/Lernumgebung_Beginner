@@ -46,12 +46,12 @@ Plane den Weg, bevor du schreibst: Wohin muss Kubi zuerst? Wann muss sich Kubi d
 Richtung? Schreibe dann die Befehle in der richtigen **Reihenfolge** auf.
 """,
     """
-figur.drehe_links()
-figur.gehe(2)
-figur.drehe_rechts()
-figur.gehe(6)
-figur.drehe_rechts()
-figur.gehe(2)
+kubi.drehe_links()
+kubi.gehe(2)
+kubi.drehe_rechts()
+kubi.gehe(6)
+kubi.drehe_rechts()
+kubi.gehe(2)
 """,
     welt(7, 5, felder={**{(3, y): ["gras", "stein", "stein"] for y in range(1, 5)}, (6, 2): ["gold"]}),
     {"x": 0, "y": 2, "richtung": "osten"},
@@ -72,10 +72,10 @@ Schreibe diese vier Befehle nur **einmal** und lass sie mit einer `for`-Schleife
 """,
     """
 for i in range(5):
-    figur.drehe_links()
-    figur.baue("holz")
-    figur.drehe_rechts()
-    figur.gehe()
+    kubi.drehe_links()
+    kubi.baue("holz")
+    kubi.drehe_rechts()
+    kubi.gehe()
 """,
     welt(7, 3),
     {"x": 0, "y": 1, "richtung": "osten"},
@@ -96,8 +96,8 @@ Auf dem Weg zum **goldenen Feld** fließen Bäche. Kubi soll **selbst entscheide
 Wasser ist – und nur dann eine Brücke bauen:
 
 ```python
-if figur.material_vorne() == "wasser":
-    figur.baue("holz")
+if kubi.material_vorne() == "wasser":
+    kubi.baue("holz")
 ```
 
 `material_vorne()` sagt, woraus das Feld vor Kubi besteht. Mit `==` vergleichst du zwei Werte.
@@ -105,15 +105,15 @@ Kombiniere die Bedingung mit einer Schleife, die Kubi Schritt für Schritt nach 
 """,
     """
 for i in range(9):
-    if figur.material_vorne() == "wasser":
-        figur.baue("holz")
-    figur.gehe()
+    if kubi.material_vorne() == "wasser":
+        kubi.baue("holz")
+    kubi.gehe()
 """,
     welt(10, 3, felder={**{(x, y): ["wasser"] for x in (2, 5, 6) for y in range(3)}, (9, 1): ["gold"]}),
     {"x": 0, "y": 1, "richtung": "osten"},
     [{"art": "steht_auf", "x": 9, "y": 1}],
     tipps=("In jedem Schleifendurchlauf: erst nachsehen (und vielleicht bauen), dann gehen. "
-           "Das `figur.gehe()` gehört also nicht unter das `if`.",
+           "Das `kubi.gehe()` gehört also nicht unter das `if`.",
            "Zum goldenen Feld sind es 9 Schritte."),
     verlangt=("schleife", "bedingung"),
 )
@@ -123,24 +123,24 @@ AUFGABEN["k7b"] = aufgabe(
     "Schritte zählen", "Variable",
     """
 Kubi soll bis zur **Mauer** gehen und dabei die **Schritte zählen**. Vor der Mauer bleibt Kubi
-stehen und sagt die Anzahl mit `figur.sage(…)`.
+stehen und sagt die Anzahl mit `kubi.sage(…)`.
 
 Du brauchst eine Variable, die bei 0 anfängt und bei jedem Schritt um 1 größer wird, und eine
-`while`-Schleife, die läuft, solange vor Kubi frei ist (`figur.vorne_frei()`).
+`while`-Schleife, die läuft, solange vor Kubi frei ist (`kubi.vorne_frei()`).
 """,
     """
 schritte = 0
-while figur.vorne_frei():
-    figur.gehe()
+while kubi.vorne_frei():
+    kubi.gehe()
     schritte = schritte + 1
-figur.sage(schritte)
+kubi.sage(schritte)
 """,
     welt(10, 3, felder={(7, y): ["gras", "stein", "stein"] for y in range(3)}),
     {"x": 0, "y": 1, "richtung": "osten"},
     [{"art": "steht_auf", "x": 6, "y": 1, "meldung": "Kubi soll direkt vor der Mauer stehen bleiben."},
      {"art": "sagt", "text": "6", "meldung": "Kubi soll am Ende sagen, wie viele Schritte es waren."}],
-    tipps=("`schritte = schritte + 1` gehört eingerückt in die Schleife – direkt nach `figur.gehe()`.",
-           "Das `figur.sage(schritte)` steht nach der Schleife, also nicht eingerückt."),
+    tipps=("`schritte = schritte + 1` gehört eingerückt in die Schleife – direkt nach `kubi.gehe()`.",
+           "Das `kubi.sage(schritte)` steht nach der Schleife, also nicht eingerückt."),
     verlangt=("schleife",),
 )
 
@@ -156,14 +156,14 @@ bauen, zurückdrehen). Rufe sie dann in einer Schleife viermal auf – mit einem
 """,
     """
 def saeule():
-    figur.drehe_links()
-    figur.baue("ziegel")
-    figur.baue("ziegel")
-    figur.drehe_rechts()
+    kubi.drehe_links()
+    kubi.baue("ziegel")
+    kubi.baue("ziegel")
+    kubi.drehe_rechts()
 
 for i in range(4):
     saeule()
-    figur.gehe()
+    kubi.gehe()
 """,
     welt(6, 3),
     {"x": 0, "y": 1, "richtung": "osten"},

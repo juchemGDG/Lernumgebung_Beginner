@@ -15,12 +15,12 @@
    "nr": 1,
    "titel": "Erste Schritte",
    "konzept": "Reihenfolge von Befehlen",
-   "text": "Kubi steht am linken Rand. Bring Kubi auf das **goldene Feld**.\n\nMit `figur.gehe(3)` geht Kubi drei Felder nach vorne.",
+   "text": "Kubi steht am linken Rand. Bring Kubi auf das **goldene Feld**.\n\nMit `kubi.gehe(3)` geht Kubi drei Felder nach vorne.",
    "tipps": [
     "Zähle die Felder bis zum goldenen Feld."
    ],
    "verlangt": [],
-   "loesung": "figur.gehe(4)\n",
+   "loesung": "kubi.gehe(4)\n",
    "welt": {
     "breite": 8,
     "tiefe": 4,
@@ -155,12 +155,12 @@
    "nr": 2,
    "titel": "Um die Ecke",
    "konzept": "Reihenfolge von Befehlen",
-   "text": "Das goldene Feld liegt nicht mehr geradeaus. Kubi muss sich drehen: `figur.drehe_rechts()` und `figur.drehe_links()`.\n\nDie Reihenfolge deiner Befehle ist wichtig – Kubi führt sie von oben nach unten aus.",
+   "text": "Das goldene Feld liegt nicht mehr geradeaus. Kubi muss sich drehen: `kubi.drehe_rechts()` und `kubi.drehe_links()`.\n\nDie Reihenfolge deiner Befehle ist wichtig – Kubi führt sie von oben nach unten aus.",
    "tipps": [
     "Nach `drehe_rechts()` schaut Kubi in Richtung „süden“ (links unten)."
    ],
    "verlangt": [],
-   "loesung": "figur.gehe(4)\nfigur.drehe_rechts()\nfigur.gehe(3)\n",
+   "loesung": "kubi.gehe(4)\nkubi.drehe_rechts()\nkubi.gehe(3)\n",
    "welt": {
     "breite": 8,
     "tiefe": 6,
@@ -343,14 +343,14 @@
    "nr": 3,
    "titel": "Zickzack",
    "konzept": "Schleife (for)",
-   "text": "Kubi soll im Zickzack zum **goldenen Feld** in der Ecke: ein Schritt, rechts, ein Schritt, links – und das immer wieder.\n\nDu könntest die vier Befehle sechsmal untereinander schreiben. Besser: Lass Python wiederholen!\n\n```python\nfor i in range(6):\n    figur.gehe()\n```\n\nAlles, was **eingerückt** unter dem `for` steht, wird wiederholt.",
+   "text": "Kubi soll im Zickzack zum **goldenen Feld** in der Ecke: ein Schritt, rechts, ein Schritt, links – und das immer wieder.\n\nDu könntest die vier Befehle sechsmal untereinander schreiben. Besser: Lass Python wiederholen!\n\n```python\nfor i in range(6):\n    kubi.gehe()\n```\n\nAlles, was **eingerückt** unter dem `for` steht, wird wiederholt.",
    "tipps": [
     "Die Einrückung (4 Leerzeichen oder Tab) zeigt, was zur Schleife gehört."
    ],
    "verlangt": [
     "schleife"
    ],
-   "loesung": "for i in range(6):\n    figur.gehe()\n    figur.drehe_rechts()\n    figur.gehe()\n    figur.drehe_links()\n",
+   "loesung": "for i in range(6):\n    kubi.gehe()\n    kubi.drehe_rechts()\n    kubi.gehe()\n    kubi.drehe_links()\n",
    "welt": {
     "breite": 8,
     "tiefe": 8,
@@ -581,7 +581,7 @@
    "nr": 4,
    "titel": "Die Brücke",
    "konzept": "Schleife mit Bauen",
-   "text": "Ein Fluss versperrt den Weg. In **Wasser** kann Kubi nicht gehen – aber Kubi kann bauen: `figur.baue(\"holz\")` setzt einen Block auf das Feld vor sich.\n\nBaue eine Brücke über den Fluss und gehe zum **goldenen Feld**. Benutze eine Schleife, statt alles mehrfach hinzuschreiben.",
+   "text": "Ein Fluss versperrt den Weg. In **Wasser** kann Kubi nicht gehen – aber Kubi kann bauen: `kubi.baue(\"holz\")` setzt einen Block auf das Feld vor sich.\n\nBaue eine Brücke über den Fluss und gehe zum **goldenen Feld**. Benutze eine Schleife, statt alles mehrfach hinzuschreiben.",
    "tipps": [
     "Erst bauen, dann gehen – sonst steht Kubi vor dem Wasser.",
     "Wie breit ist der Fluss? Zähle die blauen Felder."
@@ -589,7 +589,7 @@
    "verlangt": [
     "schleife"
    ],
-   "loesung": "figur.gehe(2)\nfor i in range(3):\n    figur.baue(\"holz\")\n    figur.gehe()\nfigur.gehe(3)\n",
+   "loesung": "kubi.gehe(2)\nfor i in range(3):\n    kubi.baue(\"holz\")\n    kubi.gehe()\nkubi.gehe(3)\n",
    "welt": {
     "breite": 10,
     "tiefe": 5,
@@ -790,7 +790,7 @@
    "verlangt": [
     "schleife"
    ],
-   "loesung": "for hoehe in range(1, 4):\n    for i in range(hoehe):\n        figur.baue(\"stein\")\n    figur.gehe()\nfigur.gehe()\n",
+   "loesung": "for hoehe in range(1, 4):\n    for i in range(hoehe):\n        kubi.baue(\"stein\")\n    kubi.gehe()\nkubi.gehe()\n",
    "welt": {
     "breite": 8,
     "tiefe": 5,
@@ -953,15 +953,15 @@
    "nr": 6,
    "titel": "Hindernisse",
    "konzept": "Bedingung (if / while)",
-   "text": "Auf dem Weg zum **goldenen Feld** stehen Mauern aus Stein. Kubi darf nicht wissen, wo sie stehen – das Programm soll **selbst entscheiden**:\n\n```python\nif figur.vorne_frei():\n    figur.gehe()\nelse:\n    figur.baue_ab()\n```\n\n`vorne_frei()` ist `True`, wenn Kubi gehen kann. `baue_ab()` nimmt einen Block weg.\n\n**Knobelaufgabe:** Manche Mauern sind höher als einen Block. Mit `while` kannst du so lange abbauen, bis der Weg frei ist.",
+   "text": "Auf dem Weg zum **goldenen Feld** stehen Mauern aus Stein. Kubi darf nicht wissen, wo sie stehen – das Programm soll **selbst entscheiden**:\n\n```python\nif kubi.vorne_frei():\n    kubi.gehe()\nelse:\n    kubi.baue_ab()\n```\n\n`vorne_frei()` ist `True`, wenn Kubi gehen kann. `baue_ab()` nimmt einen Block weg.\n\n**Knobelaufgabe:** Manche Mauern sind höher als einen Block. Mit `while` kannst du so lange abbauen, bis der Weg frei ist.",
    "tipps": [
-    "`not` dreht um: `not figur.vorne_frei()` heißt „vorne ist NICHT frei“."
+    "`not` dreht um: `not kubi.vorne_frei()` heißt „vorne ist NICHT frei“."
    ],
    "verlangt": [
     "schleife",
     "bedingung"
    ],
-   "loesung": "for i in range(8):\n    while not figur.vorne_frei():\n        figur.baue_ab()\n    figur.gehe()\n",
+   "loesung": "for i in range(8):\n    while not kubi.vorne_frei():\n        kubi.baue_ab()\n    kubi.gehe()\n",
    "welt": {
     "breite": 10,
     "tiefe": 3,
@@ -1096,14 +1096,14 @@
    "nr": 7,
    "titel": "Stufen zählen",
    "konzept": "Variable",
-   "text": "Wie viele Stufen hat die Treppe? Schau nicht nach – lass Kubi **zählen**.\n\nEine **Variable** merkt sich einen Wert:\n\n```python\nanzahl = 0\nanzahl = anzahl + 1\n```\n\nKubi soll die Treppe hinaufsteigen, dabei jede Stufe mitzählen und oben die Anzahl mit `figur.sage(anzahl)` verkünden.\n\nMit `figur.hoehe_vorne()` und `figur.hoehe_hier()` erfährt Kubi die Höhe des Feldes vor sich und unter sich.",
+   "text": "Wie viele Stufen hat die Treppe? Schau nicht nach – lass Kubi **zählen**.\n\nEine **Variable** merkt sich einen Wert:\n\n```python\nanzahl = 0\nanzahl = anzahl + 1\n```\n\nKubi soll die Treppe hinaufsteigen, dabei jede Stufe mitzählen und oben die Anzahl mit `kubi.sage(anzahl)` verkünden.\n\nMit `kubi.hoehe_vorne()` und `kubi.hoehe_hier()` erfährt Kubi die Höhe des Feldes vor sich und unter sich.",
    "tipps": [
     "Die Schleife läuft, solange das Feld vor Kubi **höher** ist als das Feld, auf dem Kubi steht."
    ],
    "verlangt": [
     "schleife"
    ],
-   "loesung": "anzahl = 0\nwhile figur.hoehe_vorne() > figur.hoehe_hier():\n    figur.gehe()\n    anzahl = anzahl + 1\nfigur.sage(anzahl)\n",
+   "loesung": "anzahl = 0\nwhile kubi.hoehe_vorne() > kubi.hoehe_hier():\n    kubi.gehe()\n    anzahl = anzahl + 1\nkubi.sage(anzahl)\n",
    "welt": {
     "breite": 10,
     "tiefe": 3,
@@ -1237,14 +1237,14 @@
    "nr": 8,
    "titel": "Vier Türme",
    "konzept": "Funktion",
-   "text": "Kubi soll **vier Türme** aus je 3 Ziegelblöcken bauen, mit einem freien Feld dazwischen. Die Türme stehen auf der Reihe vor Kubi (y = 1).\n\nEinen Turm zu bauen ist immer dasselbe. Gib dieser Handlung einen **Namen** – mit einer Funktion:\n\n```python\ndef turm():\n    for i in range(3):\n        figur.baue(\"ziegel\")\n```\n\nDanach genügt `turm()`, um einen Turm zu bauen.",
+   "text": "Kubi soll **vier Türme** aus je 3 Ziegelblöcken bauen, mit einem freien Feld dazwischen. Die Türme stehen auf der Reihe vor Kubi (y = 1).\n\nEinen Turm zu bauen ist immer dasselbe. Gib dieser Handlung einen **Namen** – mit einer Funktion:\n\n```python\ndef turm():\n    for i in range(3):\n        kubi.baue(\"ziegel\")\n```\n\nDanach genügt `turm()`, um einen Turm zu bauen.",
    "tipps": [
     "Zwischen zwei Türmen: nach links drehen, 2 Schritte gehen, wieder nach rechts drehen."
    ],
    "verlangt": [
     "funktion"
    ],
-   "loesung": "def turm():\n    for i in range(3):\n        figur.baue(\"ziegel\")\n\nfor i in range(4):\n    turm()\n    figur.drehe_links()\n    figur.gehe(2)\n    figur.drehe_rechts()\n",
+   "loesung": "def turm():\n    for i in range(3):\n        kubi.baue(\"ziegel\")\n\nfor i in range(4):\n    turm()\n    kubi.drehe_links()\n    kubi.gehe(2)\n    kubi.drehe_rechts()\n",
    "welt": {
     "breite": 10,
     "tiefe": 4,

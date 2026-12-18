@@ -3,14 +3,14 @@
   {
    "art": "auswahl",
    "frage": "Wie oft dreht sich Kubi?",
-   "code": "for i in range(4):\n    figur.gehe()\nfigur.drehe_rechts()",
+   "code": "for i in range(4):\n    kubi.gehe()\nkubi.drehe_rechts()",
    "antworten": [
     "einmal",
     "viermal",
     "gar nicht"
    ],
    "richtig": 0,
-   "erklaerung": "Wiederholt wird nur, was unter dem `for` **eingerückt** ist – hier also nur `figur.gehe()`. `figur.drehe_rechts()` steht wieder ganz links und wird einmal ausgeführt, nachdem die Schleife fertig ist."
+   "erklaerung": "Wiederholt wird nur, was unter dem `for` **eingerückt** ist – hier also nur `kubi.gehe()`. `kubi.drehe_rechts()` steht wieder ganz links und wird einmal ausgeführt, nachdem die Schleife fertig ist."
   },
   {
    "art": "auswahl",
@@ -28,7 +28,7 @@
   {
    "art": "auswahl",
    "frage": "Wie viele Blöcke baut Kubi?",
-   "code": "for a in range(2):\n    for b in range(3):\n        figur.baue(\"stein\")",
+   "code": "for a in range(2):\n    for b in range(3):\n        kubi.baue(\"stein\")",
    "antworten": [
     "5",
     "6",
@@ -43,9 +43,9 @@
    "frage": "Kubi soll dreimal hintereinander erst einen Holzblock bauen und dann einen Schritt gehen. Danach sagt Kubi „Fertig“. Bringe die Zeilen in die richtige Reihenfolge.",
    "zeilen": [
     "for i in range(3):",
-    "    figur.baue(\"holz\")",
-    "    figur.gehe()",
-    "figur.sage(\"Fertig\")"
+    "    kubi.baue(\"holz\")",
+    "    kubi.gehe()",
+    "kubi.sage(\"Fertig\")"
    ],
    "erklaerung": "Die Zeile mit `for` steht vor dem eingerückten Schleifenrumpf. „Fertig“ wird nur einmal gesagt – nach der Schleife, deshalb nicht eingerückt."
   },

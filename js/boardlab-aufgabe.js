@@ -43,25 +43,28 @@ export async function zeigeBoardlabAufgabe(wurzel, kontext) {
   const eintrag = () => stand.schritte[schritt.id] || {};
   const board = stand.einstellungen.board;
 
+  // Werkbank: links Auftrag, Rückmeldung und Tipps, rechts BoardLab über die volle Höhe (bleibt beim Scrollen stehen)
   wurzel.innerHTML = `
-    <div class="aufgabe-text">${markdown(a.text, { minUeberschrift: 3 })}</div>
-    <p class="board-info">Board: <strong>${maskiere(BOARD_NAME[board] || board)}</strong>
-      <a href="#/lernstand">(ändern unter Lernstand)</a></p>
-    ${eintrag().erledigt ? '<p class="schon-geloest">✓ Diese Aufgabe hast du schon gelöst. Du kannst gern weiter ausprobieren.</p>' : ''}
-    <div class="rueckmeldung" aria-live="polite"></div>
-    <div class="boardlab-rahmen">
-      <iframe class="boardlab" title="BoardLab – Simulator für Schaltung und Programm" src="${boardlabUrl(board, a.teile)}"></iframe>
-    </div>
-    <div class="knopfreihe boardlab-leiste">
-      <button class="knopf klein" data-k="neu" title="Schaltung und Programm auf den Anfang dieser Aufgabe zurücksetzen">↺ Von vorn beginnen</button>
-    </div>
-    <div class="tipps">
-      <ol class="tipp-liste"></ol>
-      <div class="knopfreihe">
-        <button class="knopf klein" data-k="tipp">💡 Tipp anzeigen</button>
-        <button class="knopf klein" data-k="loesung" hidden>Musterlösung anzeigen</button>
+    <div class="werkbank-raster">
+      <div class="werkbank-text">
+        <div class="aufgabe-text">${markdown(a.text, { minUeberschrift: 3 })}</div>
+        <p class="board-info">Board: <strong>${maskiere(BOARD_NAME[board] || board)}</strong>
+          <a href="#/lernstand">(ändern unter Lernstand)</a></p>
+        ${eintrag().erledigt ? '<p class="schon-geloest">✓ Diese Aufgabe hast du schon gelöst. Du kannst gern weiter ausprobieren.</p>' : ''}
+        <div class="rueckmeldung" aria-live="polite"></div>
+        <div class="tipps">
+          <ol class="tipp-liste"></ol>
+          <div class="knopfreihe">
+            <button class="knopf klein" data-k="tipp">💡 Tipp anzeigen</button>
+            <button class="knopf klein" data-k="loesung" hidden>Musterlösung anzeigen</button>
+            <button class="knopf klein" data-k="neu" title="Schaltung und Programm auf den Anfang dieser Aufgabe zurücksetzen">↺ Von vorn</button>
+          </div>
+          <div class="loesung-platz"></div>
+        </div>
       </div>
-      <div class="loesung-platz"></div>
+      <div class="boardlab-rahmen">
+        <iframe class="boardlab" title="BoardLab – Simulator für Schaltung und Programm" src="${boardlabUrl(board, a.teile)}"></iframe>
+      </div>
     </div>`;
 
   const $ = (s) => wurzel.querySelector(s);

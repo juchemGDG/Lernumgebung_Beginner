@@ -8,7 +8,7 @@ Das Programm verstößt gegen die „Grammatik“ von Python, zum Beispiel weil 
 Python führt dann **gar nichts** aus – auch nicht die Zeilen davor.
 
 ```python
-figur.gehe(3
+kubi.gehe(3
 ```
 
 **2. Beim Ausführen geht etwas schief (Laufzeitfehler).**
@@ -16,7 +16,7 @@ Das Programm ist richtig geschrieben, aber ein Befehl lässt sich nicht ausführ
 gegen eine Mauer laufen soll. Die Zeilen davor wurden schon ausgeführt.
 
 ```python
-figur.gehe(20)      # so groß ist die Welt nicht
+kubi.gehe(20)      # so groß ist die Welt nicht
 ```
 
 **3. Das Programm läuft, tut aber nicht das Gewünschte (logischer Fehler).**
@@ -34,12 +34,12 @@ indem du Kubi genau zuschaust und dein Programm Zeile für Zeile mit dem verglei
 
 | Fehler | Beispiel | Richtig |
 |---|---|---|
-| Klammer vergessen | `figur.drehe_links` | `figur.drehe_links()` |
-| `figur.` vergessen | `gehe(3)` | `figur.gehe(3)` |
-| Groß-/Kleinschreibung | `Figur.Gehe(3)` | `figur.gehe(3)` |
-| Tippfehler im Befehl | `figur.gehen(3)` | `figur.gehe(3)` |
-| Text ohne Anführungszeichen | `figur.baue(holz)` | `figur.baue("holz")` |
-| Leerzeichen am Zeilenanfang | `  figur.gehe()` | `figur.gehe()` |
+| Klammer vergessen | `kubi.drehe_links` | `kubi.drehe_links()` |
+| `kubi.` vergessen | `gehe(3)` | `kubi.gehe(3)` |
+| Groß-/Kleinschreibung | `Figur.Gehe(3)` | `kubi.gehe(3)` |
+| Tippfehler im Befehl | `kubi.gehen(3)` | `kubi.gehe(3)` |
+| Text ohne Anführungszeichen | `kubi.baue(holz)` | `kubi.baue("holz")` |
+| Leerzeichen am Zeilenanfang | `  kubi.gehe()` | `kubi.gehe()` |
 
 > [!achtung] Typografische Anführungszeichen
 > Textprogramme machen aus `"` gern „schöne“ Anführungszeichen wie „ “. Python versteht nur die

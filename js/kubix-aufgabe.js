@@ -79,7 +79,7 @@ export async function zeigeKubixAufgabe(wurzel, kontext) {
     ${eintrag().erledigt ? '<p class="schon-geloest">✓ Diese Aufgabe hast du schon gelöst. Du kannst sie gern noch einmal ausprobieren.</p>' : ''}
     <div class="kubix-arbeitsplatz">
       <section class="kubix-code" aria-label="Programm">
-        <p class="editor-hinweis">Kubi heißt in deinem Programm <code>figur</code>.</p>
+        <p class="editor-hinweis">Kubi heißt in deinem Programm <code>kubi</code>.</p>
         <div class="editor-platz"></div>
         <div class="knopfreihe steuerung">
           <button class="knopf haupt" data-k="start">▶ Ausführen</button>
@@ -116,7 +116,7 @@ export async function zeigeKubixAufgabe(wurzel, kontext) {
   let speicherUhr = null;
   const editor = new CodeEditor($('.editor-platz'), {
     wert: eintrag().code ?? '',
-    platzhalter: 'Schreibe hier dein Programm, zum Beispiel:\nfigur.gehe(1)',
+    platzhalter: 'Schreibe hier dein Programm, zum Beispiel:\nkubi.gehe(1)',
     beiAenderung: (text) => {
       clearTimeout(speicherUhr);
       speicherUhr = setTimeout(() => {

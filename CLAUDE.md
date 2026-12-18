@@ -23,6 +23,9 @@ Präsenzfortbildung** (dort erst echte Boards). Sprache Deutsch, Anrede **du**.
   pygame über `kubix.beobachte()` (seit kubix 0.5): Python liefert Schlüsselbilder, `js/kubix-bild.js` zeichnet
   sie (Übertragung von kubix' `render.py`, gleiche Maße/Farben). Bewertung über `bewerte()` aus kubix'
   `aufgaben.py`, nicht nachbauen. Ausführung, Ausgabe und deutsche Fehlermeldungen: `py/laeufer.py`.
+* **Kubi heißt im Programm `kubi`** (in kubix selbst `figur`): `py/laeufer.py` (`NAME`) legt die Variable an,
+  `tools/hole-kubix.py` ersetzt `figur` in Texten, Tipps und Lösungen, Zusatzaufgaben und Lektionen schreiben `kubi.`.
+  Wer `figur.` schreibt, bekommt einen Hinweis. kubix bleibt dafür unverändert (Thonny/Koalino nutzen `figur`).
 * **kubix ist eingecheckt** in `vendor/kubix` (nur Python-Dateien + `aufgaben.json` mit Texten und Startwelten),
   erzeugt mit `npm run kubix` aus `../kubix`. Nie von Hand ändern – Änderungen gehören nach kubix.
   Aktuell vom Branch `feature_sj/browser` (noch nicht in kubix/main).
@@ -53,6 +56,9 @@ Präsenzfortbildung** (dort erst echte Boards). Sprache Deutsch, Anrede **du**.
   in BoardLab zählt als Lauf, Erfolg über `vermerkeErfolg`. Musterlösungen nutzen GPIO 16–19, 21 (gibt es auf ESP32
   DevKit und Pico 2 W). Die Schaltung je Aufgabe steht im Lernstand (`projekt`, bereinigt durch `bereinigeProjekt`);
   „Lernstand löschen“ entfernt auch BoardLabs Anzeige-Einstellungen (`boardlab.*`).
+* **Werkbank-Layout** für BoardLab-Aufgaben (`body.werkbank`): Kursnavigation eingeklappt (☰), Auftrag/Rückmeldung/
+  Tipps links schmal, BoardLab rechts über die volle Fensterhöhe (sticky). Lesbarkeit kommt aus BoardLabs Lernmodus
+  (Einpassen auf Board und Bauteile).
 * Cross-Origin-Isolation (für Pyodide/SharedArrayBuffer): lokal `serve.py`, auf Webspace später
   `coi-serviceworker.js` wie in BoardLab.
 
