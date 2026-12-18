@@ -48,9 +48,8 @@ def main():
             browser = p.chromium.launch()
             seite = browser.new_page(viewport={"width": 1280, "height": 860}, accept_downloads=True)
             seite.on("pageerror", lambda e: fehler.append(str(e)))
-            # 404 nur für die absichtlich noch fehlende Lektion (Platzhalter-Prüfung); Browser meldet sie in der Konsole
             seite.on("response", lambda r: r.status >= 400 and fehlt.append(r.url))
-            seite.on("console", lambda m: m.type == "error" and not m.text.startswith("Failed to load resource") and fehler.append(m.text))
+            seite.on("console", lambda m: m.type == "error" and fehler.append(m.text))
 
             seite.goto(url)
             expect(seite.locator("h1")).to_contain_text("Programmieren mit MicroPython")
@@ -70,10 +69,23 @@ def main():
             roh = json.loads(seite.evaluate("localStorage.getItem('lernumgebung.lernstand.v1')"))
             assert roh["schritte"]["start-willkommen"]["erledigt"] is True
 
-            # Platzhalter für noch nicht geschriebene Lektionen
-            seite.goto(url + "#/s/strom-lektion")
-            expect(seite.locator("h1")).to_contain_text("Der Stromkreis")
-            expect(seite.locator(".kasten-titel")).to_contain_text("In Vorbereitung")
+            # Teil 2: alle Lektionen mit Text (und Bildern), alle Quizze mit Fragen – kein Platzhalter mehr
+            for lektion, titel in (("strom-lektion", "Der Stromkreis"), ("strom-led", "Vorwiderstand"),
+                                   ("board-lektion", "Mikrocontroller"), ("board-steckbrett", "Steckbrett"),
+                                   ("led-bruecke", "Von Kubi zur LED"), ("mehrere-lektion", "Mehrere Ausgänge"),
+                                   ("abschluss-lektion", "Geschafft")):
+                seite.goto(url + f"#/s/{lektion}")
+                expect(seite.locator("h1")).to_contain_text(titel)
+                expect(seite.locator(".lektion .kasten-titel").last).to_have_text("Für deinen Unterricht")
+                for bild in seite.locator(".lektion img").all():
+                    bild.scroll_into_view_if_needed()
+                    expect(bild).to_have_js_property("complete", True)
+                    assert bild.evaluate("b => b.naturalWidth") > 0, bild.get_attribute("src")
+            foto(seite, "4b-lektion-teil2")
+            for quiz in ("strom-quiz", "board-quiz", "led-quiz", "mehrere-quiz"):
+                seite.goto(url + f"#/s/{quiz}")
+                expect(seite.locator(".frage")).to_have_count(5)
+            expect(seite.locator("text=In Vorbereitung")).to_have_count(0)
 
             # Lernstand-Seite: Board wählen, exportieren, löschen, importieren
             seite.get_by_role("link", name="Lernstand", exact=True).click()
@@ -309,7 +321,7 @@ def main():
     finally:
         server.terminate()
     assert not fehler, f"Fehler in der Konsole: {fehler}"
-    assert all(u.endswith("inhalte/strom-lektion.md") for u in fehlt), f"Nicht gefunden: {fehlt}"
+    assert not fehlt, f"Nicht gefunden: {fehlt}"
     print("e2e: alles in Ordnung")
 
 

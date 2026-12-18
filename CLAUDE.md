@@ -42,6 +42,7 @@ Präsenzfortbildung** (dort erst echte Boards). Sprache Deutsch, Anrede **du**.
   `py/laeufer.py` erst nach kubix' `bewerte()`.
 * **Quiz** (`js/quiz.js`, Inhalte `inhalte/<quiz-id>.json`): Fragearten `auswahl` und `ordnen` (Parsons, mit ↑/↓,
   gleiche Zeilen austauschbar). Bestanden ab 75 %, für die Einschätzung zählt nur der erste Durchgang.
+* Quiz-Antworten (`auswahl`) werden **nicht** gemischt – die richtige Antwort beim Schreiben an wechselnde Stellen setzen.
 * Lektionen: Markdown mit Tabellen, ```python-Blöcke werden gefärbt. Jede Lektion endet mit einem Kasten
   „Für deinen Unterricht“. Anrede immer **du** (auch in diesen Kästen).
 * Editor (`js/editor/`) ist aus BoardLab kopiert – dort ändern und neu kopieren.
@@ -70,8 +71,9 @@ Präsenzfortbildung** (dort erst echte Boards). Sprache Deutsch, Anrede **du**.
 2. **Teil 1 inhaltlich – fertig:** 6 Lektionen, 5 Zusatzaufgaben, 5 Quizze, Musterlösung, Variable bei Aufgabe 7.
 3. **BoardLab-Lernmodus und Einbettung – fertig:** Lernmodus in BoardLab, Einbettung, Prüfung, Aufgaben b1–b5b
    mit Tipps und Musterlösung, Schaltung im Lernstand, Tests (Unit + e2e auf dem Pico).
-4. Teil 2 inhaltlich: Lektionen (Stromkreis/LED, Board/Steckbrett, Brücke von Kubi zur LED, mehrere Ausgänge,
-   Abschluss) und Quizze; Aufgabentexte b1–b5b ggf. nachschärfen.
+4. **Teil 2 inhaltlich – fertig:** 7 Lektionen (Stromkreis, LED/Vorwiderstand, Mikrocontroller/Pins, Steckbrett,
+   Kubi→LED, mehrere Ausgänge, Abschluss) mit eigenen SVG-Bildern in `bilder/`, 4 Quizze. Zahlenangaben zu
+   Strömen sind am BoardLab-Solver nachgerechnet (220 Ω an 3V3 ≈ 6 mA; Warnung erst ab 30 mA).
 5. Feinschliff, Veröffentlichung, Erprobung mit Lehrkräften.
 
 ## Arbeiten

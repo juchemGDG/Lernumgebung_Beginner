@@ -3,8 +3,10 @@ schon erledigt hast. Jedes Kapitel besteht aus drei Arten von Schritten:
 
 - 📖 **Lektion** – ein kurzer Erklärtext mit Beispielen. Wenn du ihn gelesen hast, klickst du unten auf
   „Gelesen – weiter“.
-- 🧩 **Aufgabe** – du schreibst ein kleines Programm. Mit **▶ Ausführen** siehst du, was passiert.
-  Mit **✓ Prüfen** erfährst du, ob die Aufgabe gelöst ist – und wenn nicht, woran es noch hakt.
+- 🧩 **Aufgabe** – du schreibst ein kleines Programm. Mit **▶ Ausführen** siehst du, was passiert,
+  und erfährst gleich, ob die Aufgabe gelöst ist – und wenn nicht, woran es noch hakt.
+  In Teil 2 baust du zusätzlich eine Schaltung im Simulator **BoardLab**; die Rückmeldung steht dort
+  links neben dem Simulator und wird laufend aktualisiert.
   Kommst du nicht weiter, kannst du dir **Tipps** anzeigen lassen. Nach einigen Versuchen kannst du
   dir auch die **Musterlösung** ansehen – und nach dem Lösen deine Lösung mit ihr vergleichen.
 - ❓ **Kurz überprüft** – ein paar Verständnisfragen zum Kapitel. Sie helfen dir einzuschätzen, ob du

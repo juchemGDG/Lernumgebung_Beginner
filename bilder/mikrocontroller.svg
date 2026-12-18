@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 230" width="620" height="230" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Eingänge wie Taster und Sensoren liefern Werte, der Mikrocontroller führt dein Programm aus und schaltet Ausgänge wie LEDs, Summer oder Motoren</title>
+  <rect width="620" height="230" fill="#ffffff"/>
+  <defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#475569"/></marker></defs>
+  <rect x="20" y="50" width="150" height="130" rx="12" fill="#e6f0fa" stroke="#1d6fb8" stroke-width="2"/>
+  <text x="95" y="80" text-anchor="middle" font-size="16" font-weight="700" fill="#155a96">Eingänge</text>
+  <text x="95" y="110" text-anchor="middle" font-size="14" fill="#334155">Taster</text>
+  <text x="95" y="132" text-anchor="middle" font-size="14" fill="#334155">Sensoren</text>
+  <text x="95" y="154" text-anchor="middle" font-size="14" fill="#334155">Potentiometer</text>
+  <rect x="225" y="30" width="170" height="170" rx="12" fill="#1c2a4d"/>
+  <rect x="268" y="58" width="84" height="56" rx="6" fill="#0f172a" stroke="#4b5563"/>
+  <text x="310" y="91" text-anchor="middle" font-size="12" font-weight="700" fill="#e5e7eb">Chip</text>
+  <text x="310" y="142" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Mikrocontroller</text>
+  <text x="310" y="164" text-anchor="middle" font-size="13" fill="#cbd5e1">führt dein Programm</text>
+  <text x="310" y="181" text-anchor="middle" font-size="13" fill="#cbd5e1">immer wieder aus</text>
+  <rect x="450" y="50" width="150" height="130" rx="12" fill="#e5f4ec" stroke="#1e7d4f" stroke-width="2"/>
+  <text x="525" y="80" text-anchor="middle" font-size="16" font-weight="700" fill="#1e7d4f">Ausgänge</text>
+  <text x="525" y="110" text-anchor="middle" font-size="14" fill="#334155">LEDs</text>
+  <text x="525" y="132" text-anchor="middle" font-size="14" fill="#334155">Summer</text>
+  <text x="525" y="154" text-anchor="middle" font-size="14" fill="#334155">Motoren</text>
+  <line x1="172" y1="115" x2="221" y2="115" stroke="#475569" stroke-width="3" marker-end="url(#p)"/>
+  <line x1="397" y1="115" x2="446" y2="115" stroke="#475569" stroke-width="3" marker-end="url(#p)"/>
+  <text x="196" y="105" text-anchor="middle" font-size="12" fill="#475569">Pins</text>
+  <text x="421" y="105" text-anchor="middle" font-size="12" fill="#475569">Pins</text>
+  <text x="310" y="222" text-anchor="middle" font-size="13" fill="#334155">In diesem Kurs: nur Ausgänge – LEDs, die dein Programm ein- und ausschaltet.</text>
+</svg>

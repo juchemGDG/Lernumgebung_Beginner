@@ -1,0 +1,69 @@
+{
+ "fragen": [
+  {
+   "art": "auswahl",
+   "frage": "Was bewirkt die Zeile `led = Pin(16, Pin.OUT)`?",
+   "antworten": [
+    "Die LED an Pin 16 wird eingeschaltet.",
+    "Pin 16 wird als Ausgang eingerichtet und in der Variable led gemerkt.",
+    "Das Programm wartet 16 Sekunden.",
+    "Pin 16 wird ausgeschaltet und gelöscht."
+   ],
+   "richtig": 1,
+   "erklaerung": "`Pin(16, Pin.OUT)` richtet Pin 16 als **Ausgang** ein. Eingeschaltet wird erst mit `led.on()`. Die Variable `led` brauchst du, um den Pin später anzusprechen – wie `kubi` in Teil 1."
+  },
+  {
+   "art": "auswahl",
+   "frage": "Die LED soll blinken, scheint aber dauerhaft zu leuchten. Woran liegt es?",
+   "code": "while True:\n    led.on()\n    sleep(0.5)\n    led.off()",
+   "antworten": [
+    "while True darf man nicht benutzen.",
+    "sleep(0.5) ist zu lang.",
+    "Nach led.off() fehlt ein sleep – die LED geht sofort wieder an.",
+    "Pin.OUT muss Pin.IN heißen."
+   ],
+   "richtig": 2,
+   "erklaerung": "Ohne Pause nach dem Ausschalten geht die LED nach wenigen Mikrosekunden wieder an. Das Auge sieht dann nur „an“. Nach `led.off()` gehört ein `sleep(…)`."
+  },
+  {
+   "art": "ordnen",
+   "frage": "Bring das Blink-Programm in die richtige Reihenfolge.",
+   "zeilen": [
+    "from machine import Pin",
+    "from time import sleep",
+    "led = Pin(16, Pin.OUT)",
+    "while True:",
+    "    led.on()",
+    "    sleep(0.5)",
+    "    led.off()",
+    "    sleep(0.5)"
+   ],
+   "erklaerung": "Zuerst werden die Bausteine geholt (`import`), dann der Pin eingerichtet. In der Schleife: an, warten, aus, warten. Die beiden `sleep`-Zeilen sind austauschbar."
+  },
+  {
+   "art": "auswahl",
+   "frage": "BoardLab meldet: „NameError: name 'sleep' is not defined“. Was fehlt?",
+   "code": "from machine import Pin\n\nled = Pin(16, Pin.OUT)\nled.on()\nsleep(1)\nled.off()",
+   "antworten": [
+    "from time import sleep",
+    "from machine import Pin",
+    "import sleep",
+    "led.sleep()"
+   ],
+   "richtig": 0,
+   "erklaerung": "`sleep` steckt im Modul `time` und muss mit `from time import sleep` geholt werden – so wie `Pin` mit `from machine import Pin`."
+  },
+  {
+   "art": "auswahl",
+   "frage": "Was bewirkt `led.value(0)`?",
+   "antworten": [
+    "Die LED geht an.",
+    "Die LED blinkt einmal.",
+    "Der Pin wird zum Eingang.",
+    "Die LED geht aus."
+   ],
+   "richtig": 3,
+   "erklaerung": "`value(1)` schaltet ein, `value(0)` schaltet aus – wie `on()` und `off()`. Praktisch ist `value(…)`, wenn der gewünschte Zustand in einer Variable steht."
+  }
+ ]
+}

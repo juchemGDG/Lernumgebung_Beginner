@@ -1,0 +1,65 @@
+{
+ "fragen": [
+  {
+   "art": "auswahl",
+   "frage": "Drei LEDs sollen einzeln geschaltet werden. Was dürfen sie sich teilen?",
+   "antworten": [
+    "den GPIO-Pin",
+    "einen gemeinsamen Vorwiderstand",
+    "den GND-Anschluss",
+    "nichts, jede braucht ein eigenes Board"
+   ],
+   "richtig": 2,
+   "erklaerung": "Jede LED braucht ihren eigenen GPIO-Pin (sonst ließe sie sich nicht einzeln schalten) und ihren eigenen Widerstand. **GND** können sich alle teilen, etwa über die blaue Schiene des Steckbretts."
+  },
+  {
+   "art": "auswahl",
+   "frage": "In welcher Reihenfolge leuchten die LEDs?",
+   "code": "def blitz(led):\n    led.on()\n    sleep(0.3)\n    led.off()\n\nwhile True:\n    blitz(gelb)\n    blitz(rot)\n    blitz(gelb)",
+   "antworten": [
+    "gelb, rot, gelb – immer wieder",
+    "rot, gelb, grün – immer wieder",
+    "nur gelb",
+    "alle gleichzeitig"
+   ],
+   "richtig": 0,
+   "erklaerung": "Die Funktion `blitz` schaltet die LED ein, die beim Aufruf übergeben wird. Die Schleife ruft sie nacheinander mit `gelb`, `rot` und noch einmal `gelb` auf. Grün kommt gar nicht vor."
+  },
+  {
+   "art": "auswahl",
+   "frage": "Welche LEDs leuchten nach `ampel(1, 1, 0, 1)`?",
+   "code": "def ampel(r, g, gr, dauer):\n    rot.value(r)\n    gelb.value(g)\n    gruen.value(gr)\n    sleep(dauer)",
+   "antworten": [
+    "nur Rot",
+    "Rot und Gelb",
+    "Gelb und Grün",
+    "alle drei"
+   ],
+   "richtig": 1,
+   "erklaerung": "Die ersten drei Werte gehören zu Rot, Gelb und Grün: 1 = an, 0 = aus. Rot und Gelb sind an – die Phase vor Grün. Der letzte Wert ist die Dauer."
+  },
+  {
+   "art": "ordnen",
+   "frage": "Bring die Funktion `blitz` in die richtige Reihenfolge: Sie soll die übergebene LED kurz einschalten.",
+   "zeilen": [
+    "def blitz(led):",
+    "    led.on()",
+    "    sleep(0.3)",
+    "    led.off()"
+   ],
+   "erklaerung": "Die Zeile mit `def` steht oben und endet mit einem Doppelpunkt. Darunter, eingerückt: einschalten, kurz warten, ausschalten."
+  },
+  {
+   "art": "auswahl",
+   "frage": "Warum schreibt man `gruen` statt `grün`?",
+   "antworten": [
+    "Python unterscheidet nicht zwischen ü und ue.",
+    "Variablennamen müssen genau fünf Buchstaben haben.",
+    "grün ist ein reserviertes Wort.",
+    "MicroPython auf dem Board kommt mit Umlauten in Namen nicht zurecht."
+   ],
+   "richtig": 3,
+   "erklaerung": "Auf dem echten Board verursachen Umlaute in Variablennamen Fehler. Mit `gruen` bist du auf der sicheren Seite – im Simulator und am Board."
+  }
+ ]
+}

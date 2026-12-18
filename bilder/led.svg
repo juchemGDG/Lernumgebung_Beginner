@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" width="560" height="300" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-labelledby="t">
+  <title id="t">LED: langes Bein ist die Anode (+), kurzes Bein die Kathode (−), auf der Kathodenseite ist der Rand abgeflacht</title>
+  <rect width="560" height="300" fill="#ffffff"/>
+  <!-- Bauteil -->
+  <path d="M95 140 V70 A45 45 0 0 1 185 70 V140 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="3"/>
+  <path d="M120 60 A22 22 0 0 1 150 45" fill="none" stroke="#fecaca" stroke-width="5" stroke-linecap="round"/>
+  <path d="M85 140 H185 V156 H85 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="3"/>
+  <line x1="120" y1="156" x2="120" y2="276" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/>
+  <line x1="160" y1="156" x2="160" y2="240" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/>
+  <text x="112" y="290" text-anchor="end" font-size="15" font-weight="700" fill="#b91c1c">Anode +</text>
+  <text x="170" y="254" font-size="15" font-weight="700" fill="#1d4ed8">Kathode −</text>
+  <text x="40" y="230" text-anchor="middle" font-size="13" fill="#334155">langes</text>
+  <text x="40" y="246" text-anchor="middle" font-size="13" fill="#334155">Bein</text>
+  <text x="250" y="200" font-size="13" fill="#334155">kurzes Bein</text>
+  <path d="M248 196 H170" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="206" y="130" font-size="13" fill="#334155">flache Kante</text>
+  <path d="M204 134 L190 146" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <!-- Schaltzeichen -->
+  <text x="430" y="40" text-anchor="middle" font-size="15" font-weight="700" fill="#334155">Schaltzeichen</text>
+  <line x1="430" y1="60" x2="430" y2="110" stroke="#334155" stroke-width="4"/>
+  <path d="M400 110 H460 L430 160 Z" fill="#fde2e2" stroke="#b91c1c" stroke-width="3" stroke-linejoin="round"/>
+  <line x1="398" y1="162" x2="462" y2="162" stroke="#b91c1c" stroke-width="4"/>
+  <line x1="430" y1="162" x2="430" y2="220" stroke="#334155" stroke-width="4"/>
+  <path d="M470 120 l18 -14 m-8 0 h8 v8 M470 140 l18 -14 m-8 0 h8 v8" fill="none" stroke="#b91c1c" stroke-width="2"/>
+  <text x="392" y="92" text-anchor="end" font-size="15" font-weight="700" fill="#b91c1c">A (+)</text>
+  <text x="392" y="200" text-anchor="end" font-size="15" font-weight="700" fill="#1d4ed8">K (−)</text>
+  <text x="430" y="250" text-anchor="middle" font-size="13" fill="#334155">Der Strom fließt nur</text>
+  <text x="430" y="268" text-anchor="middle" font-size="13" fill="#334155">in Pfeilrichtung: von A nach K.</text>
+</svg>

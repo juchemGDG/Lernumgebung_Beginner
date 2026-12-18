@@ -1,0 +1,64 @@
+{
+ "fragen": [
+  {
+   "art": "auswahl",
+   "frage": "LED A hängt (mit Widerstand) an 3V3, LED B an GPIO 16. Welche LED kann dein Programm ein- und ausschalten?",
+   "antworten": [
+    "nur LED A",
+    "beide",
+    "nur LED B",
+    "keine"
+   ],
+   "richtig": 2,
+   "erklaerung": "3V3 liefert immer 3,3 V – LED A leuchtet, sobald das Board Strom hat. Einen **GPIO**-Pin schaltet das Programm, deshalb lässt sich nur LED B steuern."
+  },
+  {
+   "art": "auswahl",
+   "frage": "Welche Spannung liefert ein GPIO-Pin, den das Programm als Ausgang eingeschaltet hat?",
+   "antworten": [
+    "3,3 V",
+    "5 V",
+    "0 V",
+    "230 V"
+   ],
+   "richtig": 0,
+   "erklaerung": "Eingeschaltet liefert ein Ausgang 3,3 V, ausgeschaltet 0 V. Mit 5 V arbeiten nur VIN bzw. VBUS – die brauchst du in diesem Kurs nicht."
+  },
+  {
+   "art": "auswahl",
+   "frage": "Am Pico ist eine LED an den Pin mit der Aufschrift **GP17** angeschlossen. Wie heißt das im Programm?",
+   "antworten": [
+    "Pin(\"GP17\", Pin.OUT)",
+    "Pin(GP17)",
+    "GPIO17.on()",
+    "Pin(17, Pin.OUT)"
+   ],
+   "richtig": 3,
+   "erklaerung": "Im Programm steht nur die **Nummer** des Pins: `Pin(17, Pin.OUT)`. Das ist auf dem ESP32 (Aufschrift GPIO17) und dem Pico (GP17) gleich."
+  },
+  {
+   "art": "auswahl",
+   "frage": "Auf dem Steckbrett steckt das lange Bein einer LED in Loch a5, das kurze in Loch c5. Was ist das Problem?",
+   "antworten": [
+    "Gar keins, so ist es richtig.",
+    "Beide Beine sind über die Spalte verbunden – die LED ist überbrückt.",
+    "Die LED steckt falsch herum.",
+    "Der Mittelsteg unterbricht den Strom."
+   ],
+   "richtig": 1,
+   "erklaerung": "a5 bis e5 sind innen verbunden. Beide Beine liegen also im selben Leiter, der Strom fließt an der LED vorbei. Die Beine gehören in **verschiedene** Spalten."
+  },
+  {
+   "art": "auswahl",
+   "frage": "Welche Löcher sind auf dem Steckbrett mit Loch b3 verbunden?",
+   "antworten": [
+    "b1, b2, b4 … (die ganze Reihe b)",
+    "f3, g3, h3, i3 und j3",
+    "a3, c3, d3 und e3",
+    "alle Löcher des Steckbretts"
+   ],
+   "richtig": 2,
+   "erklaerung": "Verbunden sind die fünf Löcher einer **Spalte** in einer Hälfte: a3 bis e3. Der Mittelsteg trennt sie von f3 bis j3. Nur die Schienen am Rand sind über die ganze Länge verbunden."
+  }
+ ]
+}

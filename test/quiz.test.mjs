@@ -27,7 +27,7 @@ test('Auswahl und Ordnen bewerten', () => {
 });
 
 test('Quizdateien: zu jedem Quiz-Schritt eine gültige Datei', () => {
-  const quizze = alleSchritte().filter((s) => s.typ === 'quiz' && s.teil.id === 'teil1');
+  const quizze = alleSchritte().filter((s) => s.typ === 'quiz');
   for (const s of quizze) {
     const { fragen } = JSON.parse(readFileSync(new URL(`../inhalte/${s.id}.json`, import.meta.url), 'utf8'));
     assert.ok(fragen.length >= 4, s.id);
@@ -45,10 +45,23 @@ test('Quizdateien: zu jedem Quiz-Schritt eine gültige Datei', () => {
   }
 });
 
-test('Lektionen: zu jedem Lektionsschritt von Teil 1 ein Text', () => {
+test('Lektionen: zu jedem Lektionsschritt ein Text, mit „Für deinen Unterricht“ am Ende, Bilder vorhanden', () => {
   const da = new Set(readdirSync(new URL('../inhalte/', import.meta.url)));
-  for (const s of alleSchritte().filter((s) => s.typ === 'lektion' && s.teil.id === 'teil1'))
+  const bilder = new Set(readdirSync(new URL('../bilder/', import.meta.url)));
+  for (const s of alleSchritte().filter((s) => s.typ === 'lektion')) {
     assert.ok(da.has(`${s.id}.md`), s.id);
+    const text = readFileSync(new URL(`../inhalte/${s.id}.md`, import.meta.url), 'utf8');
+    if (!s.id.startsWith('start-')) assert.match(text, /\n> \[!tipp\] Für deinen Unterricht\n/, s.id);
+    for (const [, bild] of text.matchAll(/!\[[^\]]*\]\(bilder\/([^)]+)\)/g)) assert.ok(bilder.has(bild), `${s.id}: ${bild}`);
+  }
+});
+
+test('BoardLab-Aufgaben: Datei mit Text, Prüfung, Tipps und Musterlösung', () => {
+  for (const s of alleSchritte().filter((s) => s.werkzeug === 'boardlab')) {
+    const a = JSON.parse(readFileSync(new URL(`../inhalte/boardlab/${s.id}.json`, import.meta.url), 'utf8'));
+    assert.ok(a.text && a.pruefung?.art && a.tipps.length >= 2, s.id);
+    assert.ok(Array.isArray(a.loesung.comps) && Array.isArray(a.loesung.wires) && typeof a.loesung.code === 'string', s.id);
+  }
 });
 
 test('Zusatzaufgaben: Datei zu jedem Schritt', () => {

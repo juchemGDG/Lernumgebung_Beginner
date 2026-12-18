@@ -1,0 +1,36 @@
+Geschafft! Du hast in diesem Kurs programmieren gelernt – ohne Vorkenntnisse und ohne Hardware.
+
+## Was du jetzt kannst
+
+| Baustein | in Teil 1 | in Teil 2 |
+|---|---|---|
+| Befehle nacheinander | `kubi.gehe()` | `led.on()`, `sleep(1)` |
+| Schleife | `for i in range(4):` | `while True:` – Blinken ohne Ende |
+| Bedingung | `if kubi.vorne_frei():` | (am Board z. B. für Taster) |
+| Variable | `anzahl = anzahl + 1` | `rot = Pin(16, Pin.OUT)` |
+| Funktion | `def turm():` | `def blitz(led):`, `def ampel(…):` |
+
+Dazu kommt das Handwerkszeug für Schaltungen: geschlossener Stromkreis, LED mit Anode und Kathode,
+Vorwiderstand, GPIO-Pins und das Steckbrett.
+
+## Wie es in der Fortbildung weitergeht
+
+In der Präsenzfortbildung arbeitest du mit einem echten Board – einem ESP32 oder einem Raspberry Pi
+Pico 2 W. Dort lernst du,
+
+- wie das Programm vom Computer auf das Board kommt,
+- wie du deine Schaltung auf einem echten Steckbrett aufbaust und
+- wie Eingänge funktionieren: Taster, Sensoren und Bedingungen, die darauf reagieren.
+
+Deine Programme aus diesem Kurs laufen dort fast unverändert.
+
+> [!merke] Deinen Lernstand mitnehmen
+> Dein Lernstand liegt nur in diesem Browser. Willst du ihn auf ein anderes Gerät mitnehmen, sicher ihn
+> unter [Lernstand](#/lernstand) als Datei. Dort siehst du auch noch einmal, wo eine Zusatzaufgabe
+> empfohlen wird.
+
+> [!tipp] Für deinen Unterricht
+> Der Weg dieses Kurses – erst die Grundbausteine an einer anschaulichen Figur, dann dieselben Bausteine
+> an echter Hardware – funktioniert auch mit Schülerinnen und Schülern. Die Würfelwelt kubix kannst du
+> im Unterricht mit Thonny einsetzen, BoardLab läuft im Browser. So können alle üben, auch wenn nicht
+> für jede und jeden ein Board da ist.

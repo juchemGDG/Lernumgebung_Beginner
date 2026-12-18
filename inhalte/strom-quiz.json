@@ -1,0 +1,62 @@
+{
+ "fragen": [
+  {
+   "art": "auswahl",
+   "frage": "Widerstand und LED hängen an 3V3, das kurze Bein der LED ist aber mit nichts verbunden. Was passiert?",
+   "antworten": [
+    "Die LED leuchtet schwach.",
+    "Die LED leuchtet nicht.",
+    "Die LED leuchtet hell.",
+    "Es gibt einen Kurzschluss."
+   ],
+   "richtig": 1,
+   "erklaerung": "Ohne Verbindung zu GND ist der Stromkreis **offen** – es fließt gar kein Strom. Strom fließt nur in einem geschlossenen Kreis von + nach −."
+  },
+  {
+   "art": "auswahl",
+   "frage": "Welches Bein der LED gehört zur Plus-Seite (3V3 oder GPIO-Pin)?",
+   "antworten": [
+    "das kurze Bein (Kathode)",
+    "egal, die LED hat keine Richtung",
+    "das lange Bein (Anode)"
+   ],
+   "richtig": 2,
+   "erklaerung": "Das **lange** Bein ist die Anode (+). Die Kathode (−, kurzes Bein) gehört zu GND. Eine LED lässt Strom nur in einer Richtung durch."
+  },
+  {
+   "art": "auswahl",
+   "frage": "Wozu dient der Widerstand vor der LED?",
+   "antworten": [
+    "Er begrenzt den Strom, damit LED und Board nicht überlastet werden.",
+    "Er macht die LED heller.",
+    "Er speichert Strom für später.",
+    "Er sorgt dafür, dass die LED blinkt."
+   ],
+   "richtig": 0,
+   "erklaerung": "Eine LED bremst den Strom kaum. Der **Vorwiderstand** begrenzt ihn auf ein verträgliches Maß – mit 220 Ω an 3,3 V auf etwa 6 mA."
+  },
+  {
+   "art": "auswahl",
+   "frage": "Eine LED steckt falsch herum im Stromkreis (langes Bein an GND). Was passiert?",
+   "antworten": [
+    "Sie leuchtet in einer anderen Farbe.",
+    "Sie leuchtet trotzdem.",
+    "Es gibt sofort einen Kurzschluss.",
+    "Sie leuchtet nicht, geht aber auch nicht kaputt."
+   ],
+   "richtig": 3,
+   "erklaerung": "In Sperrrichtung lässt die LED keinen Strom durch, sie bleibt dunkel. Bei den kleinen Spannungen am Board nimmt sie dabei keinen Schaden – umdrehen genügt."
+  },
+  {
+   "art": "ordnen",
+   "frage": "Bring die Stationen in die Reihenfolge, in der der Strom sie durchfließt.",
+   "zeilen": [
+    "3V3 (Pluspol)",
+    "Widerstand 220 Ω",
+    "LED: Anode, dann Kathode",
+    "GND (Minuspol)"
+   ],
+   "erklaerung": "Der Strom fließt vom Pluspol über den Widerstand durch die LED von der Anode zur Kathode und zurück zum Minuspol. Widerstand und LED dürften auch die Plätze tauschen – wichtig ist, dass beide im Kreis liegen."
+  }
+ ]
+}
