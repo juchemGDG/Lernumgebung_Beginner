@@ -1,7 +1,7 @@
 // Aufbau des Kurses: reine Daten. Teile -> Kapitel -> Schritte.
 //
 // Schritt-Typen:
-//   lektion  – Erklärtext (Markdown in inhalte/<id>.md), gilt als erledigt, wenn „gelesen“ gedrückt wurde
+//   lektion  – Erklärtext (Markdown in inhalte/<nr>_<id>.md, siehe lektionsDatei), gilt als erledigt, wenn „gelesen“ gedrückt wurde
 //   aufgabe  – Programmieraufgabe (kubix oder boardlab), erledigt, wenn die Prüfung bestanden ist
 //              kubix: Nummer aus der kubix-Sammlung, datei: inhalte/aufgaben/<datei>.kubix.json (Zusatzaufgaben),
 //              verlangt: zusätzlich geforderte Bausteine (z. B. ['variable'], geprüft in py/laeufer.py)
@@ -155,6 +155,14 @@ export function alleSchritte(kurs = KURS) {
       for (const schritt of kapitel.schritte)
         liste.push({ ...schritt, pflicht: schritt.pflicht !== false, teil, kapitel });
   return liste;
+}
+
+// Dateiname einer Lektion: laufende Nummer in Kursreihenfolge + id, z. B. „03_reihenfolge-lektion.md“.
+// Die Nummer dient nur dem Lesen im Ordner; im Lernstand steht weiter die id.
+// Neue oder verschobene Lektion → `npm run nummern` benennt die Dateien passend um.
+export function lektionsDatei(id, kurs = KURS) {
+  const nr = alleSchritte(kurs).filter((s) => s.typ === 'lektion').findIndex((s) => s.id === id) + 1;
+  return nr ? `${String(nr).padStart(2, '0')}_${id}.md` : `${id}.md`;
 }
 
 export function findeSchritt(id, kurs = KURS) {

@@ -63,7 +63,7 @@ Freiwillig abgegebene Lernstand-Dateien wertet `python3 tools/auswertung.py ORDN
     tools/                     hole-pyodide.mjs, hole-kubix.py, hole-boardlab.py, baue-zusatzaufgaben.py,
                                baue-dist.mjs (npm run dist), auswertung.py (Erprobung)
     coi-serviceworker.js       Cross-Origin-Isolation auf Webspace ohne eigene Header (aus BoardLab)
-    inhalte/<schritt-id>.md    Lektionstexte
+    inhalte/NN_<schritt-id>.md Lektionstexte, nummeriert in Kursreihenfolge (`npm run nummern`)
     inhalte/<quiz-id>.json     Verständnisfragen
     inhalte/aufgaben/          Zusatzaufgaben im kubix-Format (.kubix.json, erzeugt mit `npm run zusatz`)
     inhalte/boardlab/          BoardLab-Aufgaben (Text, Bauteile, Prüfung, Tipps, Start, Musterlösung)

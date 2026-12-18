@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { mische, istRichtig, werteAus } from '../js/quiz.js';
-import { alleSchritte } from '../js/kurs.js';
+import { alleSchritte, lektionsDatei } from '../js/kurs.js';
 
 test('mische: fest, vollständig, nie schon richtig sortiert', () => {
   for (let n = 2; n < 8; n++)
@@ -49,10 +49,17 @@ test('Lektionen: zu jedem Lektionsschritt ein Text, mit „Für deinen Unterrich
   const da = new Set(readdirSync(new URL('../inhalte/', import.meta.url)));
   const bilder = new Set(readdirSync(new URL('../bilder/', import.meta.url)));
   for (const s of alleSchritte().filter((s) => s.typ === 'lektion')) {
-    assert.ok(da.has(`${s.id}.md`), s.id);
-    const text = readFileSync(new URL(`../inhalte/${s.id}.md`, import.meta.url), 'utf8');
+    assert.ok(da.has(lektionsDatei(s.id)), `${lektionsDatei(s.id)} fehlt – npm run nummern`);
+    const text = readFileSync(new URL(`../inhalte/${lektionsDatei(s.id)}`, import.meta.url), 'utf8');
     if (!s.id.startsWith('start-')) assert.match(text, /\n> \[!tipp\] Für deinen Unterricht\n/, s.id);
     for (const [, bild] of text.matchAll(/!\[[^\]]*\]\(bilder\/([^)]+)\)/g)) assert.ok(bilder.has(bild), `${s.id}: ${bild}`);
+  }
+});
+
+test('Lektionen: keine Markdown-Datei ohne passenden Schritt (alte Nummer?)', () => {
+  const soll = new Set(alleSchritte().filter((s) => s.typ === 'lektion').map((s) => lektionsDatei(s.id)));
+  for (const f of readdirSync(new URL('../inhalte/', import.meta.url)).filter((f) => f.endsWith('.md'))) {
+    assert.ok(soll.has(f), `${f} gehört zu keiner Lektion – npm run nummern`);
   }
 });
 

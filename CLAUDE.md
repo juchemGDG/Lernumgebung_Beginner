@@ -15,7 +15,9 @@ Präsenzfortbildung** (dort erst echte Boards). Sprache Deutsch, Anrede **du**.
   (`lernumgebung.lernstand.v1`), Übertragung nur per Export/Import einer JSON-Datei.
 * **Statische Seite, Vanilla JS (ES-Module), kein Build-Schritt** – wie BoardLab.
 * **Inhalte getrennt vom Code:** Kursaufbau als Daten in `js/kurs.js`, Lektionen als Markdown in
-  `inhalte/<schritt-id>.md` (eigener kleiner Renderer `js/markdown.js`, maskiert alles HTML).
+  `inhalte/<nr>_<schritt-id>.md` (eigener kleiner Renderer `js/markdown.js`, maskiert alles HTML). Die Nummer
+  (Kursreihenfolge, nur zum Lesen im Ordner) berechnet `lektionsDatei()` in `kurs.js`; nach dem Einfügen/Verschieben
+  einer Lektion `npm run nummern`. Im Lernstand steht weiter nur die id.
 * **Rückmeldung** (`bewerteKapitel` in `js/fortschritt.js`): „Ziel erreicht“, wenn alle Pflichtschritte
   erledigt sind; „Übung empfohlen“ (mit Zusatzaufgabe), wenn eine Aufgabe ≥ 5 Läufe bis zum Erfolg oder ≥ 2 Tipps
   brauchte oder der erste Quizdurchgang < 75 % war – bis eine Zusatzaufgabe des Kapitels erledigt ist.

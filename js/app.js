@@ -1,7 +1,7 @@
 // Oberfläche: Navigation, Seiten (Start, Schritt, Lernstand, Datenschutz).
 // Adressen: #/  ·  #/s/<schritt-id>  ·  #/lernstand  ·  #/datenschutz
 
-import { KURS, alleSchritte, findeSchritt, nachbarn } from './kurs.js';
+import { KURS, alleSchritte, findeSchritt, nachbarn, lektionsDatei } from './kurs.js';
 import * as F from './fortschritt.js';
 import { markdown, maskiere } from './markdown.js';
 import { zeigeKubixAufgabe, pythonVorladen } from './kubix-aufgabe.js';
@@ -179,7 +179,7 @@ const textCache = new Map();
 async function ladeText(id) {
   if (textCache.has(id)) return textCache.get(id);
   try {
-    const antwort = await fetch(`inhalte/${id}.md`, { cache: 'no-cache' });
+    const antwort = await fetch(`inhalte/${lektionsDatei(id)}`, { cache: 'no-cache' });
     if (!antwort.ok) throw new Error(antwort.status);
     const html = markdown(await antwort.text(), { minUeberschrift: 2 });
     textCache.set(id, html);
