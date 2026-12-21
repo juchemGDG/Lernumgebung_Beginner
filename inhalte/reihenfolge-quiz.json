@@ -26,7 +26,7 @@
   },
   {
    "art": "ordnen",
-   "frage": "Kubi soll zwei Felder gehen, sich nach links drehen, ein Feld gehen und dann „Da!“ sagen. Bringe die Zeilen mit ↑ und ↓ in die richtige Reihenfolge.",
+   "frage": "Kubi soll zwei Felder gehen, sich nach links drehen, ein Feld gehen und dann „Da!“ sagen. Bringe die Zeilen in die richtige Reihenfolge.",
    "zeilen": [
     "kubi.gehe(2)",
     "kubi.drehe_links()",

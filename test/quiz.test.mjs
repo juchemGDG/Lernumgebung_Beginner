@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
-import { mische, istRichtig, werteAus } from '../js/quiz.js';
+import { mische, istRichtig, werteAus, startFolge } from '../js/quiz.js';
 import { alleSchritte, lektionsDatei } from '../js/kurs.js';
 
 test('mische: fest, vollständig, nie schon richtig sortiert', () => {
@@ -26,6 +26,30 @@ test('Auswahl und Ordnen bewerten', () => {
   assert.deepEqual(werteAus([a, o], [1, [3, 2, 1, 0]]), { ergebnisse: [true, false], richtig: 1, gesamt: 2 });
 });
 
+test('Ordnen: weitere richtige Reihenfolgen zählen auch', () => {
+  const o = { art: 'ordnen', zeilen: ['3V3', 'Widerstand', 'LED', 'GND'],
+    alternativen: [['3V3', 'LED', 'Widerstand', 'GND']] };
+  assert.ok(istRichtig(o, [0, 1, 2, 3]));
+  assert.ok(istRichtig(o, [0, 2, 1, 3]), 'Alternative');
+  assert.ok(!istRichtig(o, [3, 1, 2, 0]));
+  assert.ok(!istRichtig(o, [0, 2, 1]), 'unvollständig');
+});
+
+test('Ordnen: die Startreihenfolge ist nie schon richtig – auch nicht über gleiche Zeilen oder Alternativen', () => {
+  const o = { art: 'ordnen', zeilen: ['a', 'b', 'b', 'c'], alternativen: [['b', 'a', 'b', 'c'], ['a', 'b', 'c', 'b']] };
+  for (const saat of ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h']) {
+    const folge = startFolge(o, saat);
+    assert.deepEqual([...folge].sort(), [0, 1, 2, 3]);
+    assert.ok(!istRichtig(o, folge), saat);
+    assert.deepEqual(startFolge(o, saat), folge, 'fest');
+  }
+  // die echten Fragen, gemischt wie auf der Seite (Saat: Schritt-id und Nummer der Frage)
+  for (const s of alleSchritte().filter((s) => s.typ === 'quiz')) {
+    const { fragen } = JSON.parse(readFileSync(new URL(`../inhalte/${s.id}.json`, import.meta.url), 'utf8'));
+    fragen.forEach((f, i) => f.art === 'ordnen' && assert.ok(!istRichtig(f, startFolge(f, `${s.id}-${i}`)), `${s.id} ${i}`));
+  }
+});
+
 test('Quizdateien: zu jedem Quiz-Schritt eine gültige Datei', () => {
   const quizze = alleSchritte().filter((s) => s.typ === 'quiz');
   for (const s of quizze) {
@@ -40,6 +64,12 @@ test('Quizdateien: zu jedem Quiz-Schritt eine gültige Datei', () => {
       } else {
         assert.equal(f.art, 'ordnen', wo);
         assert.ok(f.zeilen.length >= 3, wo);
+        // jede Alternative: genau dieselben Zeilen, nur anders angeordnet (Tippfehler fallen hier auf)
+        const sortiert = (zeilen) => JSON.stringify([...zeilen].sort());
+        for (const alt of f.alternativen ?? []) {
+          assert.equal(sortiert(alt), sortiert(f.zeilen), `${wo}: Alternative hat andere Zeilen`);
+          assert.notDeepEqual(alt, f.zeilen, `${wo}: Alternative gleich der Lösung`);
+        }
       }
     }
   }

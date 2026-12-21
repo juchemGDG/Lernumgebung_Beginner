@@ -3,8 +3,13 @@
 // {"fragen": [
 //   {"art": "auswahl", "frage": "Markdown", "code": "optional", "antworten": ["…", "…"], "richtig": 1,
 //    "erklaerung": "Markdown"},
-//   {"art": "ordnen", "frage": "Markdown", "zeilen": ["Zeile in richtiger Reihenfolge", …], "erklaerung": "…"}
+//   {"art": "ordnen", "frage": "Markdown", "zeilen": ["Zeile in richtiger Reihenfolge", …],
+//    "alternativen": [["dieselben Zeilen in einer anderen, auch richtigen Reihenfolge", …]],   (optional)
+//    "erklaerung": "…"}
 // ]}
+//
+// Ordnen: Zeilen ziehen (Maus, Finger oder Stift am Griff) oder mit ↑/↓ verschieben (Tastatur).
+// Zeilen mit gleichem Text sind ohnehin austauschbar; „alternativen“ nur für echte andere Lösungen.
 //
 // Bestanden ab F.QUIZ_GRENZE; für die Einschätzung zählt nur der erste Durchgang.
 
@@ -30,11 +35,21 @@ export function mische(anzahl, saat = 'quiz') {
 /** Ist eine Antwort richtig? auswahl: Index; ordnen: Folge der ursprünglichen Zeilennummern. */
 export function istRichtig(frage, antwort) {
   if (frage.art === 'auswahl') return antwort === frage.richtig;
-  if (frage.art === 'ordnen')
+  if (frage.art === 'ordnen') {
+    if (!Array.isArray(antwort) || antwort.length !== frage.zeilen.length) return false;
     // Zeilen mit gleichem Text sind austauschbar – verglichen wird der Text
-    return Array.isArray(antwort) && antwort.length === frage.zeilen.length &&
-      antwort.every((k, i) => frage.zeilen[k] === frage.zeilen[i]);
+    const text = antwort.map((k) => frage.zeilen[k]);
+    return [frage.zeilen, ...(frage.alternativen ?? [])]
+      .some((folge) => folge.length === text.length && folge.every((z, i) => z === text[i]));
+  }
   return false;
+}
+
+/** Startreihenfolge einer Ordnen-Frage: fest gemischt und nie schon eine richtige Lösung. */
+export function startFolge(frage, saat) {
+  const folge = mische(frage.zeilen.length, saat);
+  for (let n = 0; n < folge.length && istRichtig(frage, folge); n++) folge.push(folge.shift());
+  return folge;
 }
 
 export function werteAus(fragen, antworten) {
@@ -57,7 +72,7 @@ export async function zeigeQuiz(wurzel, kontext) {
   let reihenfolgen;
 
   const aufbauen = () => {
-    reihenfolgen = fragen.map((f, i) => (f.art === 'ordnen' ? mische(f.zeilen.length, `${schritt.id}-${i}`) : null));
+    reihenfolgen = fragen.map((f, i) => (f.art === 'ordnen' ? startFolge(f, `${schritt.id}-${i}`) : null));
     const schon = stand.schritte[schritt.id]?.erledigt;
     wurzel.innerHTML = `
       <p class="quiz-einleitung">${fragen.length} kurze Fragen zu diesem Kapitel. Beantworte alle und klicke dann
@@ -102,7 +117,8 @@ export async function zeigeQuiz(wurzel, kontext) {
       const r = feld.querySelector('.frage-rueck');
       r.hidden = false;
       const loesung = f.art === 'ordnen' && !ergebnisse[i]
-        ? `<p>Richtige Reihenfolge:</p><pre class="code syntax"><code>${highlight(f.zeilen.join('\n'))}</code></pre>` : '';
+        ? `<p>${f.alternativen?.length ? 'Eine richtige Reihenfolge' : 'Richtige Reihenfolge'}:</p>
+           <pre class="code syntax"><code>${highlight(f.zeilen.join('\n'))}</code></pre>` : '';
       r.innerHTML = `<p class="urteil">${ergebnisse[i] ? '✓ Richtig.' : '✗ Leider nicht richtig.'}</p>
         ${loesung}${f.erklaerung ? markdown(f.erklaerung, { begriffe }) : ''}`;
     });
@@ -142,12 +158,75 @@ export async function zeigeQuiz(wurzel, kontext) {
       knopf.focus();
     }
   };
+  // Ziehen: die gezogene Zeile folgt dem Zeiger, die Nachbarn rücken nach, sobald ihre Mitte überquert wird.
+  // Mit der Maus greift man die ganze Zeile, mit Finger oder Stift nur den Griff – sonst ließe sich die Seite
+  // dort nicht mehr scrollen. ↑/↓ bleiben für die Tastatur.
+  let zug = null;
+  const beiDruck = (ev) => {
+    const li = ev.target.closest('.ordnen li');
+    if (zug || !li || ev.button !== 0 || ev.target.closest('button')) return;
+    if (li.closest('.frage').matches('.richtig, .falsch')) return;
+    if (ev.pointerType !== 'mouse' && !ev.target.closest('.ordnen-griff')) return;
+    ev.preventDefault();                      // keine Textauswahl beim Ziehen
+    zug = { li, liste: li.parentElement, id: ev.pointerId, startY: ev.clientY,
+      griff: ev.clientY - li.getBoundingClientRect().top, aktiv: false };
+    window.addEventListener('pointermove', beiZiehen);
+    window.addEventListener('pointerup', beiLoslassen);
+    window.addEventListener('pointercancel', beiLoslassen);
+  };
+  const beiZiehen = (ev) => {
+    if (!zug || ev.pointerId !== zug.id) return;
+    const { li, liste } = zug;
+    if (!zug.aktiv) {
+      if (Math.abs(ev.clientY - zug.startY) < 4) return;   // nur ein Klick
+      zug.aktiv = true;
+      li.classList.add('zieht');
+      liste.classList.add('beim-ziehen');
+    }
+    ev.preventDefault();
+    // Lage in der Liste (offsetTop ist ohne transform, .ordnen ist position: relative)
+    const oben = Math.min(Math.max(ev.clientY - liste.getBoundingClientRect().top - zug.griff, 0),
+      liste.clientHeight - li.offsetHeight);
+    // ≥/≤: am Rand der Liste kommt die Mitte genau auf die Mitte der ersten/letzten Zeile, nicht darüber hinaus
+    const mitte = oben + li.offsetHeight / 2;
+    let n;
+    while ((n = li.nextElementSibling) && mitte >= n.offsetTop + n.offsetHeight / 2) rueckeNach(n, () => li.before(n));
+    while ((n = li.previousElementSibling) && mitte <= n.offsetTop + n.offsetHeight / 2) rueckeNach(n, () => li.after(n));
+    li.style.transform = `translateY(${oben - li.offsetTop}px)`;
+  };
+  const beiLoslassen = (ev) => {
+    if (!zug || ev.pointerId !== zug.id) return;
+    const { li, liste } = zug;
+    zug = null;
+    window.removeEventListener('pointermove', beiZiehen);
+    window.removeEventListener('pointerup', beiLoslassen);
+    window.removeEventListener('pointercancel', beiLoslassen);
+    li.classList.remove('zieht');            // gleitet per CSS-Übergang an ihren Platz
+    li.style.transform = '';
+    liste.classList.remove('beim-ziehen');
+  };
   wurzel.addEventListener('submit', beiSenden);
   wurzel.addEventListener('click', beiKlick);
+  wurzel.addEventListener('pointerdown', beiDruck);
   return () => {
     wurzel.removeEventListener('submit', beiSenden);
     wurzel.removeEventListener('click', beiKlick);
+    wurzel.removeEventListener('pointerdown', beiDruck);
+    window.removeEventListener('pointermove', beiZiehen);
+    window.removeEventListener('pointerup', beiLoslassen);
+    window.removeEventListener('pointercancel', beiLoslassen);
   };
+}
+
+/** Nachbarzeile umstellen und von ihrem alten Platz aus hingleiten lassen (FLIP). */
+function rueckeNach(el, umstellen) {
+  const vorher = el.offsetTop;
+  umstellen();
+  el.style.transition = 'none';
+  el.style.transform = `translateY(${vorher - el.offsetTop}px)`;
+  void el.offsetWidth;                       // Startlage übernehmen, dann per CSS-Übergang zurück auf 0
+  el.style.transition = '';
+  el.style.transform = '';
 }
 
 function frageHtml(f, i, reihenfolge, begriffe) {
@@ -157,8 +236,9 @@ function frageHtml(f, i, reihenfolge, begriffe) {
     antworten = `<div class="antworten">${f.antworten.map((a, k) => `
       <label class="antwort" data-k="${k}"><input type="radio" name="f${i}" value="${k}"> <span>${inline(a)}</span></label>`).join('')}</div>`;
   } else if (f.art === 'ordnen') {
-    antworten = `<ol class="ordnen">${reihenfolge.map((z) => `
-      <li data-z="${z}"><code class="syntax">${highlight(f.zeilen[z]) || '&nbsp;'}</code>
+    antworten = `<p class="ordnen-hinweis">Zieh die Zeilen an ihren Platz – oder verschieb sie mit ↑ und ↓.</p>
+      <ol class="ordnen">${reihenfolge.map((z) => `
+      <li data-z="${z}"><span class="ordnen-griff" aria-hidden="true">⠿</span><code class="syntax">${highlight(f.zeilen[z]) || '&nbsp;'}</code>
         <span class="ordnen-knoepfe">
           <button type="button" class="knopf klein" data-q="hoch" aria-label="Zeile „${maskiere(f.zeilen[z].trim())}“ nach oben">↑</button>
           <button type="button" class="knopf klein" data-q="runter" aria-label="Zeile „${maskiere(f.zeilen[z].trim())}“ nach unten">↓</button>
