@@ -137,3 +137,11 @@ test('Lektionen: „Für deinen Unterricht“ ist nie zugeklappt', () => {
     assert.doesNotMatch(text, /\[![a-z0-9]+\][+-]\s*Für deinen Unterricht/i, s.id);
   }
 });
+
+test('Umlaute in Namen: Konvention, kein Fehler von MicroPython', () => {
+  const ordner = new URL('../inhalte/', import.meta.url);
+  for (const f of readdirSync(ordner).filter((f) => /\.(md|json)$/.test(f))) {
+    const text = readFileSync(new URL(f, ordner), 'utf8');
+    assert.doesNotMatch(text, /Umlaut[^.\n]*(Fehler|nicht (immer )?zurecht)/i, f);
+  }
+});

@@ -13,7 +13,7 @@ export function fuerBoard(wert, board) {
   if (typeof wert === 'string')
     return wert
       .replace(new RegExp(`(^|[^:])GPIO ?${NUMMER}`, 'g'), (_, davor, n) => `${davor}GP${PICO_PIN[n]}`)   // Aufschrift; „B:GPIO25“ bleibt ein BoardLab-Name
-      .replace(new RegExp(`(^|[^\\d.,])${NUMMER}`, 'g'), (_, davor, n) => davor + PICO_PIN[n]);
+      .replace(new RegExp(`(^|[^\\d.,])(?<!ESP)${NUMMER}`, 'g'), (_, davor, n) => davor + PICO_PIN[n]);   // „ESP32“ bleibt
   if (Array.isArray(wert)) return wert.map((w) => fuerBoard(w, board));
   if (wert && typeof wert === 'object') return Object.fromEntries(Object.entries(wert).map(([k, w]) => [k, fuerBoard(w, board)]));
   return wert;

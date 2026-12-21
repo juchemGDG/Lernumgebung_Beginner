@@ -34,8 +34,8 @@ So liest man das: „Richte drei Pins als Ausgänge ein. Die Funktion `blitz` sc
 Lass immer wieder Rot, Gelb und Grün nacheinander blitzen.“
 
 - Zeilen 4–6: Für jede LED gibt es ein eigenes **Objekt** – eine eigene [[Instanz]] von `Pin`.
-- Schreib `gruen` statt `grün`: MicroPython auf dem echten Board kommt mit Umlauten in Namen nicht
-  immer zurecht.
+- Schreib `gruen` statt `grün`: In Namen stehen keine Umlaute. Das ist eine feste Regel, kein Fehler
+  von MicroPython – so klappt dein Programm mit jeder Tastatur, jedem Editor und jedem Zeichensatz.
 - `blitz` bekommt einen [[Parameter]] – diesmal keine Zahl, sondern die LED: Bei `blitz(rot)` steht
   `led` für die rote LED, bei `blitz(gelb)` für die gelbe. So schreibst du den Ablauf nur einmal.
 

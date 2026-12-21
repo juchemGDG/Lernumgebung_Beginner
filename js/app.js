@@ -203,9 +203,15 @@ function kapitelRueckmeldung(kapitel, schritt) {
     return `<aside class="kasten kasten-tipp"><div class="kasten-titel">Noch etwas Übung?</div>
       <p>Du hast alles geschafft – an manchen Stellen aber mit Mühe:</p>
       <ul>${b.hinweise.map((h) => `<li>${maskiere(h)}</li>`).join('')}</ul>
-      <p>Eine Zusatzaufgabe hilft, das Gelernte zu festigen:
-      ${b.empfohlen.map((z) => `<a href="#/s/${z.id}">${maskiere(z.titel)}</a>`).join(', ')}</p></aside>`;
+      ${uebenEmpfehlung(b)}</aside>`;
   return '';
+}
+
+/** Was bei „Übung empfohlen“ hilft: die Zusatzaufgabe oder, wenn das Kapitel keine hat, Wiederholen und Quiz. */
+function uebenEmpfehlung(b) {
+  const links = (liste) => liste.map((z) => `<a href="#/s/${z.id}">${maskiere(z.titel)}</a>`).join(', ');
+  if (b.empfohlen.length) return `<p>Eine Zusatzaufgabe hilft, das Gelernte zu festigen: ${links(b.empfohlen)}</p>`;
+  return `<p>Schau dir noch einmal an: ${links(b.wiederholen)}. Bestehst du das Quiz danach noch einmal, ist das Kapitelziel erreicht.</p>`;
 }
 
 const textCache = new Map();
@@ -232,8 +238,7 @@ function seiteLernstand() {
     const zeilen = teil.kapitel.map((k) => {
       const b = F.bewerteKapitel(k, stand);
       const extra = b.status === 'ueben'
-        ? `<ul>${b.hinweise.map((h) => `<li>${maskiere(h)}</li>`).join('')}</ul>
-           <p>Empfohlen: ${b.empfohlen.map((z) => `<a href="#/s/${z.id}">${maskiere(z.titel)}</a>`).join(', ')}</p>`
+        ? `<ul>${b.hinweise.map((h) => `<li>${maskiere(h)}</li>`).join('')}</ul>${uebenEmpfehlung(b)}`
         : '';
       return `<tr class="status-${b.status}"><th scope="row"><a href="#/s/${k.schritte[0].id}">${maskiere(k.titel)}</a>
           ${k.konzept ? `<small>${maskiere(k.konzept)}</small>` : ''}</th>
@@ -251,7 +256,8 @@ function seiteLernstand() {
   return `<h1>Dein Lernstand</h1>
     ${akkordeon('Was bedeuten die Einschätzungen?', `<p><strong>Ziel erreicht:</strong> Alle Pflichtschritte des Kapitels
     sind geschafft.</p><p><strong>Übung empfohlen:</strong> Du hast viele Anläufe oder Tipps gebraucht, die Musterlösung vor dem
-    Lösen angesehen, oder das Quiz ging im ersten Durchgang nicht gut aus. Dann hilft dir eine Zusatzaufgabe.</p>`)}
+    Lösen angesehen, oder das Quiz ging im ersten Durchgang nicht gut aus. Dann hilft dir eine Zusatzaufgabe. Hat das Kapitel
+    keine, wiederholst du Lektion und Aufgabe und bestehst das Quiz noch einmal.</p>`)}
     ${kapitel}
     <h2>Einstellungen</h2>
     ${boardSchalter('Welches Board möchtest du in Teil 2 verwenden?')}
@@ -453,5 +459,10 @@ window.addEventListener('storage', (ev) => {
 });
 
 window.addEventListener('hashchange', zeige);
+// „Zum Inhalt springen“: Fokus auf <main>, ohne die Adresse zu ändern (#inhalt würde sonst als Seite gelesen)
+document.querySelector('a.vh-fokus')?.addEventListener('click', (ev) => {
+  ev.preventDefault();
+  $('#inhalt').focus();
+});
 richteBegriffeEin();
 zeige();

@@ -31,6 +31,24 @@ test('fuerBoard: Pins in Begriffen und Erklärungen am Wort', () => {
     '**[[GPIO|GP16]]** und [[GP16, 17, 18, 19 und 21::Text]]');
 });
 
+test('fuerBoard: „ESP32“ bleibt, Pins werden weiter übersetzt', () => {
+  assert.equal(fuerBoard('ESP32 DevKit, ESP32-Board, GPIO 25, `Pin(32, Pin.OUT)`, GPIO 25, 26, 27, 32 und 33', 'pico'),
+    'ESP32 DevKit, ESP32-Board, GP16, `Pin(19, Pin.OUT)`, GP16, 17, 18, 19 und 21');
+  assert.deepEqual(fuerBoard({ a: 'B:GPIO32' }, 'pico'), { a: 'B:GPIO19' });
+});
+
+test('Alle Inhalte für den Pico: nirgends „ESP“ mit einer anderen Zahl als 32', () => {
+  const inhalte = new URL('../inhalte/', import.meta.url);
+  const dateien = [
+    ...readdirSync(inhalte).filter((f) => /\.(md|json)$/.test(f)).map((f) => new URL(f, inhalte)),
+    ...readdirSync(ordner).map((f) => new URL(f, ordner)),
+  ];
+  for (const datei of dateien) {
+    const text = fuerBoard(readFileSync(datei, 'utf8'), 'pico');
+    for (const [stelle] of text.matchAll(/ESP\d+/g)) assert.equal(stelle, 'ESP32', `${datei.pathname.split('/').pop()}: ${stelle}`);
+  }
+});
+
 test('svgFuerBoard: nur die Beschriftung, keine Maße', () => {
   const svg = '<svg><circle r="32" cx="25"/><text x="26">GPIO 25</text></svg>';
   assert.equal(svgFuerBoard(svg, 'pico'), '<svg><circle r="32" cx="25"/><text x="26">GP16</text></svg>');

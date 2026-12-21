@@ -6,10 +6,22 @@
 //     verlauf:[{t,an:[…]}], code }
 // BoardLab simuliert; hier wird nur entschieden, ob die Aufgabe erfüllt ist, und ein Hinweis formuliert.
 
+import { PICO_PIN } from './pins.js';
+
 export const HELL = 0.25;          // ab hier „leuchtet“
 export const MIN_PHASE_MS = 40;    // kürzere Zwischenzustände (zwei Befehle direkt nacheinander) zählen nicht
 
 const FARBE = { red: 'rot', yellow: 'gelb', green: 'grün', blue: 'blau', white: 'weiß' };
+
+/** Fußgängerampel (b5b): Rollen über die Pins aus dem Auftrag (ESP32-Nummern, für den Pico übersetzt). */
+const FUSS_ROLLEN = [
+  { gpio: 25, rolle: 'autoRot', farbe: 'red', name: 'rote LED der Autos' },
+  { gpio: 26, rolle: 'autoGelb', farbe: 'yellow', name: 'gelbe LED der Autos' },
+  { gpio: 27, rolle: 'autoGruen', farbe: 'green', name: 'grüne LED der Autos' },
+  { gpio: 32, rolle: 'fussRot', farbe: 'red', name: 'rote LED der Fußgänger' },
+  { gpio: 33, rolle: 'fussGruen', farbe: 'green', name: 'grüne LED der Fußgänger' },
+];
+const rollenGpio = (r, board) => (board === 'pico2w' ? PICO_PIN[r.gpio] : r.gpio);
 
 /** „B:GPIO15“ → „GPIO15“, „B:GND2“ → „GND“, „B:VBUS“ → „5V“ */
 export function pinName(key) {
@@ -163,8 +175,9 @@ export function pruefe(pruefung, z, board = 'esp32') {
   }
 
   if (art === 'lauflicht') {
-    if (ph.some((p) => p.an.length >= 2) && !ph.some((p) => p.an.length === 1))
-      return nein('Es leuchten mehrere LEDs gleichzeitig. Beim Lauflicht ist immer nur eine an: die eine aus, die nächste an.');
+    const mehrere = ph.find((p) => p.an.length >= 2);   // kurze Übergänge hat phasen() schon entfernt
+    if (mehrere)
+      return nein(`Es leuchten mehrere LEDs gleichzeitig (${[...mehrere.an].sort().join(', ').replace(/, ([^,]*)$/, ' und $1')}). Beim Lauflicht ist immer nur eine an: erst die eine aus, dann die nächste an.`);
     const einzeln = ph.filter((p) => p.an.length === 1).map((p) => p.an[0]);
     const folge = einzeln.filter((id, i) => i === 0 || einzeln[i - 1] !== id);
     const zaehl = (id) => folge.filter((x) => x === id).length;
@@ -196,10 +209,27 @@ export function pruefe(pruefung, z, board = 'esp32') {
   if (art === 'fussgaenger') {
     const farben = leds.map((l) => l.farbe).sort().join();
     if (farben !== 'green,green,red,red,yellow') return nein('Die Fußgängerampel braucht fünf LEDs: Rot, Gelb, Grün für die Autos und Rot, Grün für die Fußgänger. Stelle die Farben ein (LED anklicken).');
-    const gruen = leds.filter((l) => l.farbe === 'green').map((l) => l.id), rot = leds.filter((l) => l.farbe === 'red').map((l) => l.id);
-    if (ph.some((p) => gruen.every((id) => p.an.includes(id)))) return nein('Beide grünen LEDs leuchten gleichzeitig – Autos und Fußgänger hätten zusammen Grün. Das darf nie passieren.');
-    if (ph.some((p) => gruen.some((id) => p.an.includes(id)) && !rot.some((id) => p.an.includes(id))))
-      return nein('Wenn eine Seite Grün hat, muss die andere Rot haben. Es gab einen Moment mit Grün, aber ohne Rot.');
+    const nachPin = new Map(leds.map((l) => [l.gpio, l]));
+    const pinListe = FUSS_ROLLEN.map((r) => rollenGpio(r, board));
+    if (!pinListe.every((g) => nachPin.has(g))) {
+      const liste = board === 'pico2w' ? 'GP16, 17, 18, 19 und 21' : 'GPIO 25, 26, 27, 32 und 33';
+      return nein(`Schließe die fünf LEDs an die Pins aus dem Auftrag an: ${liste}. Nur so weiß die Prüfung, welche LED zu den Autos und welche zu den Fußgängern gehört.`);
+    }
+    const id = {};
+    for (const r of FUSS_ROLLEN) {
+      const l = nachPin.get(rollenGpio(r, board));
+      if (l.farbe !== r.farbe) return nein(`An ${pinText('GPIO' + l.gpio, board)} gehört die ${r.name}, dort steckt eine ${FARBE[l.farbe] || l.farbe}e. Klicke die LED an und stelle die Farbe um.`);
+      id[r.rolle] = l.id;
+    }
+    const leuchtet = (p, rolle) => p.an.includes(id[rolle]);
+    const zeitweise = ph.filter((p) => p.an.length);   // „alles aus“ (vor dem Start) zählt nicht als Phase
+    if (zeitweise.some((p) => leuchtet(p, 'autoGruen') && leuchtet(p, 'fussGruen'))) return nein('Beide grünen LEDs leuchten gleichzeitig – Autos und Fußgänger hätten zusammen Grün. Das darf nie passieren.');
+    if (zeitweise.some((p) => leuchtet(p, 'autoRot') && leuchtet(p, 'autoGruen'))) return nein('Rot und Grün der Autos leuchten gleichzeitig – das gibt es bei einer Ampel nicht.');
+    if (zeitweise.some((p) => leuchtet(p, 'fussGruen') && !leuchtet(p, 'autoRot')))
+      return nein('Fußgänger haben nur Grün, während die Autos Rot haben. Es gab einen Moment mit Fußgänger-Grün, aber ohne Rot für die Autos.');
+    if (zeitweise.some((p) => leuchtet(p, 'fussRot') && leuchtet(p, 'fussGruen'))) return nein('Rot und Grün der Fußgänger leuchten gleichzeitig. Die Fußgänger brauchen immer genau ein Signal: Rot oder Grün.');
+    if (zeitweise.some((p) => !leuchtet(p, 'fussRot') && !leuchtet(p, 'fussGruen')))
+      return nein('Es gab einen Moment, in dem die Fußgänger kein Signal hatten. Solange sie nicht Grün haben, leuchtet ihr Rot – auch bei Gelb für die Autos.');
     const nie = leds.find((l) => anPhasen(l.id) === 0);
     if (!nie && ph.length >= 4) return ok();
     if (z.lauf.laeuft) return nein('Warte noch, bis die Ampel einmal ganz durchgelaufen ist …');

@@ -117,6 +117,60 @@ test('fussgaenger (b5b): nie zweimal Grün, Grün nur mit Rot', () => {
   const f = (verlauf, laeuft = true) => pruefe({ art: 'fussgaenger' }, zustand(teile, { lauf: { nr: 1, laeuft, fehler: '' }, pins, verlauf }));
   assert.ok(f(takt([['D3', 'D4'], ['D2', 'D4'], ['D1', 'D4'], ['D1', 'D5'], ['D1', 'D4'], ['D1', 'D2', 'D4'], ['D3', 'D4']])).geloest);
   assert.match(f(takt([['D3', 'D5']])).hinweis, /Beide grünen/);
-  assert.match(f(takt([['D3'], ['D1', 'D4']])).hinweis, /ohne Rot/);
+  assert.match(f(takt([['D3'], ['D1', 'D4']])).hinweis, /kein Signal/);
   assert.match(f(takt([['D3', 'D4'], ['D2', 'D4'], ['D1', 'D4'], ['D3', 'D4']]), false).hinweis, /D5 hat nie/);
+});
+
+test('fussgaenger (b5b): Rollen über die Pins, jede Phase geprüft', () => {
+  const teile = [led(1, 'B:GPIO25', 'B:GND1', 'red'), led(2, 'B:GPIO26', 'B:GND1', 'yellow'), led(3, 'B:GPIO27', 'B:GND1', 'green'),
+    led(4, 'B:GPIO32', 'B:GND1', 'red'), led(5, 'B:GPIO33', 'B:GND1', 'green')];
+  const pins = Object.fromEntries([25, 26, 27, 32, 33].map((g) => [g, { modus: 'ausgang' }]));
+  const f = (verlauf, t = teile, p = pins, board = 'esp32') => pruefe({ art: 'fussgaenger' }, zustand(t, { lauf: { nr: 1, laeuft: false, fehler: '' }, pins: p, verlauf }), board);
+  const gut = [['D3', 'D4'], ['D2', 'D4'], ['D1', 'D4'], ['D1', 'D5'], ['D1', 'D4'], ['D1', 'D2', 'D4'], ['D3', 'D4']];
+  assert.ok(f(takt(gut)).geloest);
+  // Fußgänger Grün, Autos ohne Rot (nur Fußgänger-Rot an)
+  const ohneAutoRot = [['D3', 'D4'], ['D2', 'D4'], ['D4', 'D5'], ['D1', 'D4'], ['D1', 'D2', 'D4'], ['D3', 'D4']];
+  assert.match(f(takt(ohneAutoRot)).hinweis, /nur Grün, während die Autos Rot/);
+  // bei Auto-Gelb kein Fußgänger-Signal
+  const ohneSignal = [['D3', 'D4'], ['D2'], ['D1', 'D4'], ['D1', 'D5'], ['D1', 'D4'], ['D1', 'D2', 'D4'], ['D3', 'D4']];
+  assert.match(f(takt(ohneSignal)).hinweis, /kein Signal/);
+  // Auto-Rot und Auto-Grün zusammen
+  const rotGruen = [['D1', 'D3', 'D4'], ['D2', 'D4'], ['D1', 'D4'], ['D1', 'D5'], ['D1', 'D4'], ['D1', 'D2', 'D4'], ['D3', 'D4']];
+  assert.match(f(takt(rotGruen)).hinweis, /Rot und Grün der Autos/);
+  // Fußgänger Rot und Grün zugleich
+  const beideFuss = [['D3', 'D4'], ['D2', 'D4'], ['D1', 'D4'], ['D1', 'D4', 'D5'], ['D1', 'D4'], ['D1', 'D2', 'D4'], ['D3', 'D4']];
+  assert.match(f(takt(beideFuss)).hinweis, /Rot und Grün der Fußgänger/);
+  // kurze Übergänge (zwei Befehle direkt nacheinander) zählen nicht
+  const mitUebergang = [{ t: 0, an: ['D1', 'D4'] }, { t: 1000, an: ['D1'] }, { t: 1001, an: ['D1', 'D5'] }, { t: 2000, an: ['D1', 'D4'] },
+    { t: 3000, an: ['D1', 'D2', 'D4'] }, { t: 4000, an: ['D3', 'D4'] }, { t: 5000, an: ['D2', 'D4'] }];
+  assert.ok(f(mitUebergang).geloest);
+  // falsche Pins oder Farben an einem Pin
+  const vertauscht = [led(1, 'B:GPIO25', 'B:GND1', 'red'), led(2, 'B:GPIO26', 'B:GND1', 'yellow'), led(3, 'B:GPIO27', 'B:GND1', 'green'),
+    led(4, 'B:GPIO32', 'B:GND1', 'green'), led(5, 'B:GPIO33', 'B:GND1', 'red')];
+  assert.match(f(takt(gut), vertauscht).hinweis, /An GPIO32 gehört die rote LED der Fußgänger, dort steckt eine grüne/);
+  const andererPin = [...teile.slice(0, 4), led(5, 'B:GPIO14', 'B:GND1', 'green')];
+  assert.match(f(takt(gut), andererPin, { ...pins, 14: { modus: 'ausgang' } }).hinweis, /GPIO 25, 26, 27, 32 und 33/);
+  // Pico: dieselben Rollen an GP16, 17, 18, 19, 21
+  const pico = [led(1, 'B:GPIO16', 'B:GND1', 'red'), led(2, 'B:GPIO17', 'B:GND1', 'yellow'), led(3, 'B:GPIO18', 'B:GND1', 'green'),
+    led(4, 'B:GPIO19', 'B:GND1', 'red'), led(5, 'B:GPIO21', 'B:GND1', 'green')];
+  const picoPins = Object.fromEntries([16, 17, 18, 19, 21].map((g) => [g, { modus: 'ausgang' }]));
+  assert.ok(f(takt(gut), pico, picoPins, 'pico2w').geloest);
+  assert.match(f(takt(gut), andererPin, { ...pins, 14: { modus: 'ausgang' } }, 'pico2w').hinweis, /GP16, 17, 18, 19 und 21/);
+});
+
+test('lauflicht (b4): überlappende LEDs geben einen Hinweis, Richtung frei', () => {
+  const teile = [led(1, 'B:GPIO25'), led(2, 'B:GPIO26'), led(3, 'B:GPIO27')];
+  const pins = { 25: { modus: 'ausgang' }, 26: { modus: 'ausgang' }, 27: { modus: 'ausgang' } };
+  const l = (verlauf, laeuft = false) => pruefe({ art: 'lauflicht' }, zustand(teile, { lauf: { nr: 1, laeuft, fehler: '' }, pins, verlauf }));
+  const ueberlapp = [['D1'], ['D1', 'D2'], ['D2'], ['D2', 'D3'], ['D3'], ['D3', 'D1'], ['D1'], ['D1', 'D2'], ['D2'], ['D2', 'D3'], ['D3']];
+  assert.match(l(takt(ueberlapp)).hinweis, /mehrere LEDs gleichzeitig \(D1 und D2\)/);
+  assert.match(l(takt(ueberlapp), true).hinweis, /gleichzeitig/);
+  assert.ok(l(takt([['D3'], ['D2'], ['D1'], ['D3'], ['D2'], ['D1']])).geloest, 'rückwärts');
+  // kurzer Übergang: erst die nächste an, gleich danach die vorige aus
+  const kurz = [];
+  ['D1', 'D2', 'D3', 'D1', 'D2', 'D3'].forEach((id, i, a) => {
+    if (i) kurz.push({ t: i * 500, an: [a[i - 1], id].sort() });
+    kurz.push({ t: i * 500 + 1, an: [id] });
+  });
+  assert.ok(l(kurz).geloest);
 });

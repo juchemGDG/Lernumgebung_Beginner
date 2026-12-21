@@ -25,7 +25,10 @@ Präsenzfortbildung** (dort erst echte Boards). Sprache Deutsch, Anrede **du**.
   einer Lektion `npm run nummern`. Im Lernstand steht weiter nur die id.
 * **Rückmeldung** (`bewerteKapitel` in `js/fortschritt.js`): „Ziel erreicht“, wenn alle Pflichtschritte
   erledigt sind; „Übung empfohlen“ (mit Zusatzaufgabe), wenn eine Aufgabe ≥ 5 Läufe bis zum Erfolg oder ≥ 2 Tipps
-  brauchte oder der erste Quizdurchgang < 75 % war – bis eine Zusatzaufgabe des Kapitels erledigt ist.
+  brauchte oder der erste Quizdurchgang < 75 % war – bis eine Zusatzaufgabe des Kapitels erledigt ist. Kapitel ohne
+  Zusatzaufgabe (strom, board, led) verlinken stattdessen Lektionen, schwierige Aufgaben und Quiz (`wiederholen`); dort
+  endet die Empfehlung, wenn das Quiz ein weiteres Mal bestanden ist (`bestanden` ≥ 2). Die Rückfrage vor der
+  Musterlösung (`loesungsWarnung`) richtet sich danach.
 * **kubix im Browser:** Pyodide im Web Worker (`js/python-worker.js`, Steuerung `js/python.js`), kubix ohne
   pygame über `kubix.beobachte()` (seit kubix 0.5): Python liefert Schlüsselbilder, `js/kubix-bild.js` zeichnet
   sie (Übertragung von kubix' `render.py`, gleiche Maße/Farben). Bewertung über `bewerte()` aus kubix'

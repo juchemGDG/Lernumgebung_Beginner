@@ -22,7 +22,8 @@ Bei jeder Aufgabe erfährst du sofort, ob sie gelöst ist – und wenn nicht, wo
 > - **Ziel erreicht** – du hast alle Pflichtschritte geschafft.
 > - **Übung empfohlen** – du hast alles geschafft, aber an manchen Stellen mit viel Mühe (viele
 >   Anläufe, alle Tipps, die Musterlösung oder ein holpriger erster Quizdurchgang). Dann wird dir eine
->   **Zusatzaufgabe** vorgeschlagen, mit der du das Gelernte festigen kannst.
+>   **Zusatzaufgabe** vorgeschlagen. Hat das Kapitel keine, wiederholst du Lektion und Aufgabe und
+>   bestehst das Quiz noch einmal.
 >
 > Diese Einschätzung ist nur für dich. Niemand sonst sieht sie.
 

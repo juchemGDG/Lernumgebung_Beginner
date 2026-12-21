@@ -51,12 +51,15 @@ def main():
     aufgaben = []
     for a in A.AUFGABEN:
         bilder.clear()
-        a.aufbau()
+        w = a.aufbau().welt
         start = bilder[-1]
         aufgaben.append({
             "nr": a.nr, "titel": a.titel, "konzept": a.konzept, "text": kubi(a.text),
             "tipps": [kubi(t) for t in a.tipps], "verlangt": list(a.verlangt), "loesung": kubi(a.loesung),
-            "welt": bilder[0]["welt"], "figuren": start["figuren"],
+            # die fertig aufgebaute Welt – das erste Schlüsselbild zeigt nur den ersten Schritt des Aufbaus
+            "welt": {"breite": w.breite, "tiefe": w.tiefe, "max_hoehe": w.max_hoehe,
+                     "spalten": [[list(s) for s in spalte] for spalte in w._spalten]},
+            "figuren": start["figuren"],
         })
     kubix.beobachte(None)
 

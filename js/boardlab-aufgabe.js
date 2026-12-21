@@ -98,9 +98,7 @@ export async function zeigeBoardlabAufgabe(wurzel, kontext) {
   };
   zeigeLoesungKnopf();
   const zeigeLoesung = () => {
-    if (!eintrag().erledigt && !confirm('Probier ruhig noch etwas weiter – mit den Tipps klappt es oft.\n\n' +
-      'Wenn du dir die Musterlösung jetzt ansiehst, empfiehlt dir der Kurs am Ende des Kapitels eine ' +
-      'Zusatzaufgabe zum Üben. Musterlösung anzeigen?')) return;
+    if (!eintrag().erledigt && !confirm(F.loesungsWarnung(schritt.kapitel, schritt))) return;
     F.vermerkeLoesung(stand, schritt.id);
     kontext.sichern();
     const l = a.loesung;

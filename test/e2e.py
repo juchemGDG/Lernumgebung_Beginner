@@ -115,6 +115,15 @@ def main():
             for ziel in ("lernstand", "datenschutz", "impressum"):
                 expect(seite.locator(f'.nav-links a[href="#/{ziel}"]')).to_be_visible()
             assert seite.evaluate("(() => { const n = document.querySelector('.nav-links'); return n.scrollWidth <= n.clientWidth; })()"), "Knöpfe unten in der Seitenleiste abgeschnitten"
+            # „Zum Inhalt springen“: Fokus auf <main>, Adresse und Seite bleiben
+            vorher = seite.url
+            sprung = seite.locator("a.vh-fokus")
+            sprung.focus()
+            expect(sprung).to_be_visible()
+            sprung.press("Enter")
+            expect(seite.locator("main#inhalt")).to_be_focused()
+            assert seite.url == vorher, f"Sprunglink ändert die Adresse: {seite.url}"
+            expect(seite.locator("h1")).to_contain_text("So arbeitest du hier")
             # Teil 1 offen mit Summe, Teil 2 zu; Teilfarbe an der Seite
             seite.goto(url + "#/s/reihenfolge-lektion")
             expect(seite.locator("h1")).to_contain_text("Ein Programm")
