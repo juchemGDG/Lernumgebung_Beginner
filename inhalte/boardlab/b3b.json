@@ -9,6 +9,7 @@
   "art": "schneller"
  },
  "tipps": [
+  "Du brauchst eine Variable für die Pause. Lege sie vor der Schleife an: `pause = 1.0`.",
   "`pause = pause - 0.2` nimmt den jetzigen Wert, zieht 0,2 ab und legt das Ergebnis wieder unter `pause` ab – wie das Zählen bei Kubi, nur rückwärts.",
   "`sleep(pause)` wartet so lange, wie gerade in `pause` steht.",
   "Die Bedingung steht in der Schleife, nach dem Verkleinern:\n\n```python\nif pause < 0.3:\n    pause = 1.0\n```"
