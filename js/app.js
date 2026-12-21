@@ -54,11 +54,20 @@ function naechsterOffener() {
 
 // --- Navigation (Seitenleiste) ----------------------------------------------------------------
 
+let navigationFuer;   // Schritt, für den die Navigation zuletzt gezeichnet wurde
+
 function zeichneNavigation(aktuelleId) {
+  // Wird dieselbe Seite neu gezeichnet (neuer Lauf, Tipp …), bleibt Auf- und Zugeklapptes, wie es war.
+  const vorher = new Map(navigationFuer === aktuelleId
+    ? [...$('#navigation').querySelectorAll('details[data-id]')].map((d) => [d.dataset.id, d.open]) : []);
+  navigationFuer = aktuelleId;
   const teile = KURS.teile.map((teil) => {
+    // Offen ist der Teil, in dem man gerade arbeitet; ohne aktuellen Schritt (Start, Lernstand) beide.
+    const teilOffen = vorher.get(teil.id) ?? (!aktuelleId || teil.kapitel.some((k) => k.schritte.some((s) => s.id === aktuelleId)));
+    const t = F.teilFortschritt(teil, stand);
     const kapitel = teil.kapitel.map((k) => {
       const b = F.bewerteKapitel(k, stand);
-      const offen = k.schritte.some((s) => s.id === aktuelleId);
+      const offen = vorher.get(`${teil.id}/${k.id}`) ?? k.schritte.some((s) => s.id === aktuelleId);
       const schritte = k.schritte.map((s) => {
         const st = schrittStatus(s);
         const zusatz = s.pflicht === false ? ' zusatz' : '';
@@ -68,13 +77,18 @@ function zeichneNavigation(aktuelleId) {
           <span class="vh">(${st === 'erledigt' ? 'erledigt' : 'offen'})</span></a></li>`;
       }).join('');
       return `<li class="kapitel status-${b.status}">
-        <details${offen ? ' open' : ''}>
+        <details data-id="${teil.id}/${k.id}"${offen ? ' open' : ''}>
           <summary><span class="kapitel-titel">${maskiere(k.titel)}</span>
             <span class="kapitel-stand" title="${STATUS_TEXT[b.status]}">${b.pflichtErledigt}/${b.pflichtGesamt}</span></summary>
           <ol class="schritte">${schritte}</ol>
         </details></li>`;
     }).join('');
-    return `<section class="teil"><h2>${maskiere(teil.titel)}</h2><ol class="kapitelliste">${kapitel}</ol></section>`;
+    const fertig = t.gesamt && t.fertig === t.gesamt ? ' fertig' : '';
+    return `<section class="teil ${teil.id}${fertig}"><details data-id="${teil.id}"${teilOffen ? ' open' : ''}>
+        <summary class="teil-kopf"><h2>${maskiere(teil.titel)}</h2>
+          <span class="teil-stand" title="Pflichtschritte erledigt">${t.fertig}/${t.gesamt}</span></summary>
+        <ol class="kapitelliste">${kapitel}</ol>
+      </details></section>`;
   }).join('');
   const g = F.gesamtFortschritt(KURS, stand);
   $('#navigation').innerHTML = `
@@ -90,12 +104,7 @@ function seiteStart() {
   const weiter = naechsterOffener();
   const g = F.gesamtFortschritt(KURS, stand);
   const karten = KURS.teile.map((teil) => {
-    let fertig = 0, gesamt = 0;
-    for (const k of teil.kapitel) {
-      const b = F.bewerteKapitel(k, stand);
-      fertig += b.pflichtErledigt;
-      gesamt += b.pflichtGesamt;
-    }
+    const { fertig, gesamt } = F.teilFortschritt(teil, stand);
     const erstes = teil.kapitel[0].schritte[0];
     return `<a class="teilkarte ${teil.id}" href="#/s/${erstes.id}">
       <h3>${maskiere(teil.titel)}</h3><p>${maskiere(teil.kurz)}</p>
@@ -113,7 +122,7 @@ async function seiteSchritt(id) {
   const s = findeSchritt(id);
   if (!s) return { html: `<h1>Seite nicht gefunden</h1><p><a href="#/">Zur Startseite</a></p>` };
   const { zurueck, weiter } = nachbarn(id);
-  const kopf = `<nav class="pfad" aria-label="Pfad">${maskiere(s.teil.titel)} › ${maskiere(s.kapitel.titel)}</nav>
+  const kopf = `<nav class="pfad" aria-label="Pfad"><span class="pfad-teil">${maskiere(s.teil.titel)}</span> › ${maskiere(s.kapitel.titel)}</nav>
     <h1><span aria-hidden="true">${TYP_ICON[s.typ]}</span> ${maskiere(s.titel)}${s.pflicht ? '' : ' <span class="etikett">Zusatz</span>'}</h1>`;
 
   let rumpf, nachher = null;
@@ -153,6 +162,7 @@ async function seiteSchritt(id) {
     nachher,
     breit: s.typ === 'aufgabe',
     werkbank: s.typ === 'aufgabe' && s.werkzeug === 'boardlab',   // BoardLab bekommt die ganze Fensterbreite
+    teil: s.teil.id,                                              // Teilfarbe der ganzen Seite
   };
 }
 
@@ -203,8 +213,10 @@ function seiteLernstand() {
         <td>${b.pflichtErledigt}/${b.pflichtGesamt}</td>
         <td><span class="statusmarke">${STATUS_TEXT[b.status]}</span>${extra}</td></tr>`;
     }).join('');
-    return `<h2>${maskiere(teil.titel)}</h2>
-      <table class="lernstand"><thead><tr><th>Kapitel</th><th>Schritte</th><th>Einschätzung</th></tr></thead>
+    const t = F.teilFortschritt(teil, stand);
+    return `<h2 class="teil-ueberschrift ${teil.id}">${maskiere(teil.titel)}
+        <span class="teil-stand" title="Pflichtschritte erledigt">${t.fertig}/${t.gesamt}</span></h2>
+      <table class="lernstand ${teil.id}"><thead><tr><th>Kapitel</th><th>Schritte</th><th>Einschätzung</th></tr></thead>
       <tbody>${zeilen}</tbody></table>`;
   }).join('');
 
@@ -309,6 +321,7 @@ async function zeige() {
   $('#inhalt').innerHTML = seite.html;
   $('#inhalt').classList.toggle('breit', !!seite.breit);
   document.body.classList.toggle('werkbank', !!seite.werkbank);
+  for (const teil of KURS.teile) document.body.classList.toggle(teil.id, seite.teil === teil.id);
   document.body.classList.toggle('gesperrt', !istFreigeschaltet());
   zeichneNavigation(aktuelleId);
   document.body.classList.remove('nav-offen');

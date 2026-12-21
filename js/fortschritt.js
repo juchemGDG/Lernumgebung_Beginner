@@ -199,15 +199,25 @@ export function bewerteKapitel(kapitel, stand) {
 }
 
 /** Gesamtfortschritt über alle Pflichtschritte. */
+/** Erledigte Pflichtschritte eines Kursteils (Summe über seine Kapitel). */
+export function teilFortschritt(teil, stand) {
+  let gesamt = 0, fertig = 0;
+  for (const k of teil.kapitel)
+    for (const s of k.schritte)
+      if (s.pflicht !== false) {
+        gesamt += 1;
+        if (stand.schritte[s.id]?.erledigt) fertig += 1;
+      }
+  return { fertig, gesamt, anteil: gesamt ? fertig / gesamt : 0 };
+}
+
 export function gesamtFortschritt(kurs, stand) {
   let gesamt = 0, fertig = 0;
-  for (const teil of kurs.teile)
-    for (const k of teil.kapitel)
-      for (const s of k.schritte)
-        if (s.pflicht !== false) {
-          gesamt += 1;
-          if (stand.schritte[s.id]?.erledigt) fertig += 1;
-        }
+  for (const teil of kurs.teile) {
+    const t = teilFortschritt(teil, stand);
+    gesamt += t.gesamt;
+    fertig += t.fertig;
+  }
   return { fertig, gesamt, anteil: gesamt ? fertig / gesamt : 0 };
 }
 

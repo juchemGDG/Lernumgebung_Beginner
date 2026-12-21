@@ -93,6 +93,14 @@ def main():
             expect(seite.locator("h1")).to_contain_text("So arbeitest du hier")
             expect(seite.locator('.schritt.erledigt a[href="#/s/start-willkommen"]')).to_be_visible()
 
+            # Navigation: Teil 1 offen mit Summe, Teil 2 zu; Teilfarbe an der Seite
+            expect(seite.locator("body")).to_have_class(re.compile(r"\bteil1\b"))
+            expect(seite.locator(".teil.teil1 .teil-stand")).to_have_text(re.compile(r"^1/\d+$"))
+            kapitel2 = seite.locator(".teil.teil2 .kapitel-titel").first
+            expect(kapitel2).to_be_hidden()
+            seite.locator(".teil.teil2 .teil-kopf").click()
+            expect(kapitel2).to_be_visible()
+
             # Lernstand liegt im localStorage
             roh = json.loads(seite.evaluate("localStorage.getItem('lernumgebung.lernstand.v1')"))
             assert roh["schritte"]["start-willkommen"]["erledigt"] is True
@@ -111,6 +119,8 @@ def main():
                     bild.scroll_into_view_if_needed()
                     expect(bild).to_have_js_property("complete", True)
                     assert bild.evaluate("b => b.naturalWidth") > 0, bild.get_attribute("src")
+            expect(seite.locator("body")).to_have_class(re.compile(r"\bteil2\b"))
+            expect(seite.locator(".teil.teil1 .kapitel-titel").first).to_be_hidden()
             foto(seite, "4b-lektion-teil2")
             for quiz in ("strom-quiz", "board-quiz", "led-quiz", "mehrere-quiz"):
                 seite.goto(url + f"#/s/{quiz}")

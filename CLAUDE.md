@@ -62,6 +62,9 @@ Präsenzfortbildung** (dort erst echte Boards). Sprache Deutsch, Anrede **du**.
   in BoardLab zählt als Lauf, Erfolg über `vermerkeErfolg`. Musterlösungen nutzen GPIO 16–19, 21 (gibt es auf ESP32
   DevKit und Pico 2 W). Die Schaltung je Aufgabe steht im Lernstand (`projekt`, bereinigt durch `bereinigeProjekt`);
   „Lernstand löschen“ entfernt auch BoardLabs Anzeige-Einstellungen (`boardlab.*`).
+* **Navigation:** Teil → Kapitel → Schritt, Teil und Kapitel einklappbar. Am Teil steht die Summe der erledigten
+  Pflichtschritte (`teilFortschritt` in `js/fortschritt.js`), am Kapitel die des Kapitels. Offen ist der aktuelle Teil
+  und das aktuelle Kapitel; wird dieselbe Seite neu gezeichnet, bleibt die Auf/Zu-Stellung von Hand erhalten.
 * **Werkbank-Layout** für BoardLab-Aufgaben (`body.werkbank`): Kursnavigation eingeklappt (☰), Auftrag/Rückmeldung/
   Tipps links schmal, BoardLab rechts über die volle Fensterhöhe (sticky). Lesbarkeit kommt aus BoardLabs Lernmodus
   (Einpassen auf Board und Bauteile).
@@ -91,8 +94,11 @@ Text überfordert werden – auf den ersten Blick steht nur, was für die nächs
   Erklärung hat. kubix-Aufgabentexte kommen aus kubix und bekommen keine Markierungen.
 * **„Für deinen Unterricht“** steht in jeder Lektion (außer den Start-Seiten), bleibt **immer offen** und ist der
   letzte Kasten – der Bezug zum eigenen Unterricht ist der Kern des Kurses für Lehrkräfte (Test prüft beides).
-* **Farben der Kursteile:** `> [!teil1] …` grünlich, `> [!teil2] …` bläulich umrahmt, auch als Akkordeon und
-  ineinander (`> > [!teil1]- …`). Bisher nur auf „Worum es geht“ und den Karten der Startseite.
+* **Farben der Kursteile:** Teil 1 grünlich, Teil 2 bläulich – im ganzen Kurs. `zeige()` setzt `body.teil1/teil2`,
+  Navigation, Startkarten und Lernstand tragen die Klasse ebenfalls; darin gelten `--farbe`, `--farbe-hell`,
+  `--farbe-rand` (Seitenhintergrund, Pfad, aktueller Schritt, Akkordeons). In Lektionen sind die Farben damit schon da;
+  ausdrücklich nur, wo beide Teile nebeneinander stehen: `> [!teil1] …`/`> [!teil2] …`, auch als Akkordeon und
+  ineinander (`> > [!teil1]- …`), bisher nur auf „Worum es geht“.
 * **Keine Doppelungen:** Jede Information steht an genau einer Stelle. Datenschutz/Lernstand im Browser: in „So
   arbeitest du hier“ (plus Seite Datenschutz); die Startseite zeigt nur Titel, einen Satz, Loslegen und die Teilkarten.
 * **Bilder statt Text**, wo ein Bild es schneller zeigt – nur eigene Dateien aus `bilder/`.

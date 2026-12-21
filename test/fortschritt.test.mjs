@@ -178,3 +178,17 @@ test('loesche entfernt Lernstand und BoardLab-Einstellungen, sonst nichts', () =
   F.loesche(speicher);
   assert.deepEqual(Object.keys(speicher), ['anderes']);
 });
+
+test('teilFortschritt: Summe der Pflichtschritte je Teil, zusammen gleich dem Gesamtfortschritt', () => {
+  const stand = F.leererStand();
+  F.markiereGelesen(stand, 'start-willkommen');
+  F.markiereGelesen(stand, 'strom-lektion');
+  const [t1, t2] = KURS.teile.map((t) => F.teilFortschritt(t, stand));
+  assert.equal(t1.fertig, 1);
+  assert.equal(t2.fertig, 1);
+  const pflicht = (teil) => alleSchritte().filter((s) => s.teil === teil && s.pflicht).length;
+  assert.equal(t1.gesamt, pflicht(KURS.teile[0]));
+  assert.equal(t2.gesamt, pflicht(KURS.teile[1]));
+  const g = F.gesamtFortschritt(KURS, stand);
+  assert.deepEqual([g.fertig, g.gesamt], [t1.fertig + t2.fertig, t1.gesamt + t2.gesamt]);
+});
