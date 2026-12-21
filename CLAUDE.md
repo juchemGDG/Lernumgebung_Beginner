@@ -71,7 +71,8 @@ Präsenzfortbildung** (dort erst echte Boards). Sprache Deutsch, Anrede **du**.
   schreiben GPIO 25, 26, 27, 19, 23 (nicht jedes ESP32-Board hat 16/17; GPIO 32/33 sind beim D1 R32, dem auf
   py.nitbw.de empfohlenen Board, nur Lötpunkte); für den Pico, der 23/25 nicht hat, übersetzt `js/pins.js` sie beim
   Anzeigen in GP16, 17, 18, 19, 21 (Texte, Begriffe, Quizze, Startschaltung, Musterlösung und die Beschriftung der
-  SVG-Bilder in Lektionen, `bilderFuerBoard`). In Teil 2 die Zahlen 19, 23, 25, 26 und 27 **nur als Pin-Nummern**
+  SVG-Bilder in Lektionen, `bilderFuerBoard` beim Anzeigen – je Bild nur eine Datei mit ESP32-Pins, **keine eigenen
+  `*-pico.svg`/`*-esp32.svg`**, so werden neue Bilder ohne weiteren Schritt mit übersetzt). In Teil 2 die Zahlen 19, 23, 25, 26 und 27 **nur als Pin-Nummern**
   verwenden. Gemerkte Schaltungen mit GPIO 32/33 (ältere Fassung) setzt `projektFuerBoard` für den Pico auf GP19/21 um. Die Schaltung je Aufgabe steht im Lernstand (`projekt`, bereinigt durch `bereinigeProjekt`);
   „Lernstand löschen“ entfernt auch BoardLabs Anzeige-Einstellungen (`boardlab.*`).
 * **Willkommen** steht vor, **Abschluss** nach Teil 1 und Teil 2 (erster und letzter Eintrag in `KURS.teile`, beide
