@@ -7,7 +7,7 @@ Geschafft! Du hast in diesem Kurs programmieren gelernt – ohne Vorkenntnisse u
 | Befehle nacheinander | `kubi.gehe()` | `led.on()`, `sleep(1)` |
 | Schleife | `for i in range(4):` | `while True:` – Blinken ohne Ende |
 | Bedingung | `if kubi.vorne_frei():` | (am Board z. B. für Taster) |
-| Variable | `anzahl = anzahl + 1` | (am Board z. B. für Messwerte) |
+| Variable | `schritte = 0` | (am Board z. B. für Messwerte) |
 | Instanz | `kubi` (schon angelegt) | `rot = Pin(25, Pin.OUT)` |
 | Funktion | `def turm():` | `def blitz(led):`, `def ampel(…):` |
 
@@ -23,7 +23,8 @@ Pico 2 W. Dort lernst du,
 - wie du deine Schaltung auf einem echten Steckbrett aufbaust und
 - wie Eingänge funktionieren: Taster, Sensoren und Bedingungen, die darauf reagieren.
 
-Deine Programme aus diesem Kurs laufen dort fast unverändert.
+Deine Programme aus diesem Kurs laufen dort
+[[fast unverändert::Hat dein Board einen Anschluss nicht, nimm einen anderen und passe die Nummer in `Pin(…)` an.]].
 
 > [!merke] Deinen Lernstand mitnehmen
 > Willst du auf einem anderen Gerät weitermachen, sichere deinen Lernstand unter

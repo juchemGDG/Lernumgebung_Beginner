@@ -79,12 +79,14 @@ Freiwillig abgegebene Lernstand-Dateien wertet `python3 tools/auswertung.py ORDN
     vendor/boardlab/           BoardLab (ohne Pyodide, nutzt ./pyodide) – erzeugt mit `npm run boardlab`
     tools/                     hole-pyodide.mjs, hole-kubix.py, hole-boardlab.py, baue-zusatzaufgaben.py,
                                baue-dist.mjs (npm run dist), auswertung.py (Erprobung),
-                               kubix-bilder.mjs + baue-kubix-bilder.py (Bilder der Würfelwelt, `npm run bilder`)
+                               kubix-bilder.mjs + baue-kubix-bilder.py (Bilder der Würfelwelt, `npm run bilder`),
+                               bilder-pico.mjs (Pico-Fassung der Bilder mit Pins, `npm run bilder:pico`)
     coi-serviceworker.js       Cross-Origin-Isolation auf Webspace ohne eigene Header (aus BoardLab)
     inhalte/NN_<schritt-id>.md Lektionstexte, nummeriert in Kursreihenfolge (`npm run nummern`)
     inhalte/<quiz-id>.json     Verständnisfragen
     inhalte/begriffe.json      Erklärungen zu Fachwörtern (im Text [[Begriff]])
-    bilder/                    eigene Bilder (SVG; kubi-*.png erzeugt mit `npm run bilder`)
+    bilder/                    eigene Bilder (SVG; kubi-*.png erzeugt mit `npm run bilder`; mit Pins je Board:
+                               <name>-esp32.svg von Hand, <name>-pico.svg erzeugt mit `npm run bilder:pico`)
     inhalte/aufgaben/          Zusatzaufgaben im kubix-Format (.kubix.json, erzeugt mit `npm run zusatz`)
     inhalte/boardlab/          BoardLab-Aufgaben (Text, Bauteile, Prüfung, Tipps, Start, Musterlösung)
     test/                      Tests (node --test)
