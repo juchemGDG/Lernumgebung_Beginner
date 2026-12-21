@@ -23,9 +23,18 @@ Zeile 7 setzt die Werte ein: nur Rot, 2 Sekunden.
 - Dank der vier [[Parameter]] wird jede Phase der Ampel **ein** Aufruf von `ampel(…)`.
 
 > [!mehr]- Ausblick: Wie geht das mit vielen LEDs?
-> Bei vielen LEDs schreibt man sie in eine **Liste** und geht sie mit einer Schleife durch:
-> `for led in [rot, gelb, gruen]:` – dann ist `led` nacheinander jede der drei LEDs. Das ist ein
-> schöner nächster Schritt, für die Aufgaben aber nicht nötig.
+> Bei vielen LEDs schreibt man sie in eine **Liste** und geht sie mit einer Schleife durch. Das ist
+> ein ganzes Lauflicht:
+>
+> ```python
+> for licht in [rot, gelb, gruen]:
+>     licht.on()
+>     sleep(0.3)
+>     licht.off()
+> ```
+>
+> `licht` ist ein neuer Name: In jedem Durchgang steht er für ein anderes Objekt aus der Liste – erst
+> `rot`, dann `gelb`, dann `gruen`. Das ist ein schöner nächster Schritt, für die Aufgaben aber nicht nötig.
 
 > [!tipp] Für deinen Unterricht
 > Lass die Ampelphasen zuerst als Tabelle (Phase, Rot, Gelb, Grün, Dauer) aufschreiben, bevor

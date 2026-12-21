@@ -5,7 +5,7 @@
   "BoardLab": "Der Simulator in diesem Kurs: Du baust Schaltungen aus Board, LEDs und Widerständen am Bildschirm und lässt dein Programm darauf laufen.",
   "GND": "Der Minuspol des Boards mit 0 Volt, auch „Masse“ (englisch *ground*). Alle GND-Anschlüsse sind innen verbunden.",
   "GPIO": "Ein Anschluss, den dein Programm schalten kann (am Pico heißt er GP). Als Ausgang liefert er eingeschaltet 3,3 V, ausgeschaltet 0 V.",
-  "Instanz": "Ein konkretes Exemplar eines Bausteins: `Pin` beschreibt, was ein Anschluss kann – `led = Pin(16, Pin.OUT)` erzeugt eine Instanz für Pin 16 mit dem Namen `led`.",
+  "Instanz": "Ein konkretes Exemplar eines Bausteins, auch **Objekt** genannt: `Pin` beschreibt, was ein Anschluss kann – `led = Pin(16, Pin.OUT)` erzeugt eine Instanz für Pin 16 mit dem Namen `led`.",
   "Kathode": "Das kurze Bein der LED. Es gehört zur Minus-Seite (GND). In BoardLab steht darunter **K**.",
   "MicroPython": "Eine schlanke Fassung der Programmiersprache Python, die auf Mikrocontrollern läuft.",
   "Mikrocontroller": "Ein winziger Computer auf einem einzigen Chip. Er steckt in vielen Alltagsgeräten – von der Waschmaschine bis zur Fernbedienung – und führt dort ein Programm aus.",

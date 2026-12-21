@@ -128,6 +128,8 @@ def main():
                 seite.goto(url + f"#/s/{lektion}")
                 expect(seite.locator("h1")).to_contain_text(titel)
                 expect(seite.locator(".lektion .kasten-titel").last).to_have_text("Für deinen Unterricht")
+                # Bilder in zugeklappten Kästen (Exkurs) laden erst beim Aufklappen (loading="lazy")
+                seite.eval_on_selector_all(".lektion details.kasten", "d => d.forEach(x => (x.open = true))")
                 for bild in seite.locator(".lektion img").all():
                     bild.scroll_into_view_if_needed()
                     expect(bild).to_have_js_property("complete", True)
@@ -310,6 +312,27 @@ def main():
             # Variable wird bei Aufgabe 7 zusätzlich verlangt
             seite.goto(url + "#/s/k7")
             ausfuehren("while kubi.hoehe_vorne() > kubi.hoehe_hier():\n    kubi.gehe()\nkubi.sage(7)\n", "Variable")
+
+            # Ordnen per Ziehen mit der Maus; die zweite richtige Reihenfolge (LED vor Widerstand) zählt auch
+            seite.goto(url + "#/s/strom-quiz")
+            frage = seite.locator(".frage").nth(4)
+            liste = frage.locator(".ordnen li")
+            expect(liste).to_have_count(4)
+            frage.scroll_into_view_if_needed()
+            soll = ["3V3 (Pluspol)", "LED: Anode, dann Kathode", "Widerstand 220 Ω", "GND (Minuspol)"]
+            for ziel, text in enumerate(soll):
+                q = liste.filter(has_text=text).bounding_box()
+                z = liste.nth(ziel).bounding_box()
+                seite.mouse.move(q["x"] + q["width"] / 2, q["y"] + q["height"] / 2)
+                seite.mouse.down()
+                seite.mouse.move(z["x"] + z["width"] / 2, z["y"] + z["height"] / 2, steps=10)
+                seite.mouse.up()
+                seite.wait_for_timeout(250)             # Zeilen gleiten an ihren Platz
+            expect(liste.locator("code")).to_have_text(soll)
+            for i, k in ((0, 1), (1, 2), (2, 0), (3, 3)):
+                seite.locator(".frage").nth(i).locator(f'input[value="{k}"]').check()
+            seite.get_by_role("button", name="Auswerten").click()
+            expect(seite.locator(".quiz-ergebnis")).to_contain_text("5 von 5 richtig")
 
             # --- Teil 2: BoardLab eingebettet (Board aus dem Lernstand: Pico 2 W) -------------------
             boardlab = seite.frame_locator("iframe.boardlab")

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 236 276" width="236" height="276" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Drei LEDs an GPIO 16, 17 und 18, jede mit eigenem Schutzwiderstand; alle teilen sich GND. Die Marken 14, 15 und 16 zeigen, in welcher Programmzeile welche LED aufblitzt.</title>
+  <rect width="236" height="276" fill="#ffffff"/>
+  <!-- Leuchten -->
+  <circle cx="162" cy="62" r="20" fill="#fecaca" opacity=".7"/>
+  <circle cx="162" cy="122" r="20" fill="#fef08a" opacity=".8"/>
+  <circle cx="162" cy="182" r="20" fill="#bbf7d0" opacity=".8"/>
+  <!-- Leitungen: Pin → Widerstand → LED → gemeinsames GND -->
+  <g fill="none" stroke="#334155" stroke-width="4" stroke-linejoin="round">
+    <path d="M88 62 H150 M88 122 H150 M88 182 H150"/>
+    <path d="M174 62 H222 V236 H88"/>
+    <path d="M174 122 H222 M174 182 H222"/>
+  </g>
+  <g fill="#334155"><circle cx="222" cy="122" r="5"/><circle cx="222" cy="182" r="5"/></g>
+  <!-- Board -->
+  <rect x="4" y="28" width="36" height="232" rx="8" fill="#1c2a4d"/>
+  <text x="22" y="19" text-anchor="middle" font-size="15" font-weight="700" fill="#1c2a4d">Board</text>
+  <g font-size="14" font-weight="700" fill="#fff" text-anchor="middle">
+    <rect x="14" y="48" width="74" height="28" rx="6" fill="#2560a6"/><text x="51" y="67">GPIO 16</text>
+    <rect x="14" y="108" width="74" height="28" rx="6" fill="#2560a6"/><text x="51" y="127">GPIO 17</text>
+    <rect x="14" y="168" width="74" height="28" rx="6" fill="#2560a6"/><text x="51" y="187">GPIO 18</text>
+    <rect x="14" y="222" width="74" height="28" rx="6" fill="#0f172a" stroke="#94a3b8"/><text x="51" y="241">GND</text>
+  </g>
+  <!-- Schutzwiderstände -->
+  <g fill="#fff" stroke="#334155" stroke-width="2.5">
+    <rect x="98" y="52" width="36" height="20" rx="3"/><rect x="98" y="112" width="36" height="20" rx="3"/><rect x="98" y="172" width="36" height="20" rx="3"/>
+  </g>
+  <text x="116" y="43" text-anchor="middle" font-size="13" fill="#334155">220 Ω</text>
+  <!-- LEDs: rot, gelb, grün -->
+  <path d="M150 49 L150 75 L172 62 Z" fill="#ef4444" stroke="#b91c1c" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M174 48 V76" stroke="#b91c1c" stroke-width="4"/>
+  <path d="M150 109 L150 135 L172 122 Z" fill="#facc15" stroke="#a16207" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M174 108 V136" stroke="#a16207" stroke-width="4"/>
+  <path d="M150 169 L150 195 L172 182 Z" fill="#22c55e" stroke="#15803d" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M174 168 V196" stroke="#15803d" stroke-width="4"/>
+  <!-- Marken: Zeilen der Aufrufe blitz(rot), blitz(gelb), blitz(gruen) -->
+  <g font-size="13" font-weight="700" text-anchor="middle">
+    <circle cx="198" cy="40" r="13" fill="#1f2937" stroke="#fff" stroke-width="2"/><text x="198" y="45" fill="#fff">14</text>
+    <circle cx="198" cy="100" r="13" fill="#1f2937" stroke="#fff" stroke-width="2"/><text x="198" y="105" fill="#fff">15</text>
+    <circle cx="198" cy="160" r="13" fill="#1f2937" stroke="#fff" stroke-width="2"/><text x="198" y="165" fill="#fff">16</text>
+  </g>
+  <text x="124" y="270" text-anchor="middle" font-size="13" fill="#475569">GND teilen sich alle LEDs</text>
+</svg>

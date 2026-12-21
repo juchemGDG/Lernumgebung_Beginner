@@ -1,31 +1,77 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 280" width="560" height="280" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-labelledby="t">
-  <title id="t">Stromkreis: von 3V3 über Widerstand und LED zurück nach GND</title>
-  <rect width="560" height="280" fill="#ffffff"/>
-  <!-- Leitungen -->
-  <path d="M110 70 H500 V210 H110" fill="none" stroke="#334155" stroke-width="4" stroke-linejoin="round"/>
-  <!-- Quelle (Board) -->
-  <rect x="30" y="40" width="80" height="200" rx="10" fill="#1c2a4d"/>
-  <text x="70" y="30" text-anchor="middle" font-size="15" font-weight="700" fill="#1c2a4d">Board</text>
-  <rect x="78" y="56" width="44" height="28" rx="6" fill="#c2255c"/>
-  <text x="100" y="75" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">3V3</text>
-  <rect x="78" y="196" width="44" height="28" rx="6" fill="#0f172a" stroke="#94a3b8"/>
-  <text x="100" y="215" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">GND</text>
-  <text x="52" y="132" text-anchor="middle" font-size="22" font-weight="700" fill="#fca5a5">+</text>
-  <text x="52" y="168" text-anchor="middle" font-size="26" font-weight="700" fill="#93c5fd">−</text>
-  <!-- Widerstand -->
-  <rect x="215" y="56" width="90" height="28" rx="4" fill="#fff" stroke="#334155" stroke-width="3"/>
-  <text x="260" y="45" text-anchor="middle" font-size="14" fill="#334155">Widerstand 220 Ω</text>
-  <!-- LED-Symbol senkrecht rechts -->
-  <rect x="482" y="100" width="36" height="80" fill="#fff"/>
-  <path d="M480 118 H520 L500 152 Z" fill="#fde2e2" stroke="#b91c1c" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M478 154 H522" stroke="#b91c1c" stroke-width="4"/>
-  <path d="M528 122 l16 -12 m-7 0 h7 v7 M528 138 l16 -12 m-7 0 h7 v7" fill="none" stroke="#b91c1c" stroke-width="2"/>
-  <text x="470" y="140" text-anchor="end" font-size="14" fill="#334155">LED</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" width="560" height="300" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Geschlossener Stromkreis: vom Pluspol 3V3 des Boards über einen Widerstand mit 220 Ohm und eine leuchtende LED zurück zum Minuspol GND</title>
+  <defs>
+    <radialGradient id="schein">
+      <stop offset="0" stop-color="#f87171" stop-opacity=".75"/>
+      <stop offset=".5" stop-color="#fca5a5" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#fee2e2" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="licht" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10z" fill="#b91c1c"/>
+    </marker>
+  </defs>
+
+  <!-- Karte -->
+  <rect x=".75" y=".75" width="558.5" height="298.5" rx="14" fill="#ffffff" stroke="#a9c5e8" stroke-width="1.5"/>
+
+  <!-- Leitungen: ein geschlossener Kreis -->
+  <path d="M136 80 H454 Q470 80 470 96 V208 Q470 224 454 224 H136" fill="none" stroke="#334155" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Board -->
+  <rect x="70" y="24" width="40" height="18" rx="3" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="28" y="36" width="124" height="214" rx="12" fill="#1c2a4d"/>
+  <rect x="34" y="42" width="112" height="202" rx="8" fill="none" stroke="#2c3e6b" stroke-width="1.5"/>
+  <g stroke="#64748b" stroke-width="2.5">
+    <path d="M52 118 h6 M52 130 h6 M52 142 h6 M52 154 h6 M106 118 h6 M106 130 h6 M106 142 h6 M106 154 h6"/>
+  </g>
+  <rect x="58" y="112" width="48" height="48" rx="4" fill="#0f172a" stroke="#475569" stroke-width="1.5"/>
+  <circle cx="66" cy="120" r="2.5" fill="#475569"/>
+  <text x="82" y="186" text-anchor="middle" font-size="14" font-weight="700" fill="#e2e8f0">Board</text>
+  <!-- Stiftleiste: nur 3V3 und GND sind belegt -->
+  <g fill="#0f172a" stroke="#64748b" stroke-width="2">
+    <circle cx="136" cy="98" r="4.5"/><circle cx="136" cy="116" r="4.5"/><circle cx="136" cy="134" r="4.5"/>
+    <circle cx="136" cy="152" r="4.5"/><circle cx="136" cy="170" r="4.5"/><circle cx="136" cy="188" r="4.5"/>
+    <circle cx="136" cy="206" r="4.5"/>
+  </g>
+  <g fill="#f4cc40" stroke="#a16207" stroke-width="2">
+    <circle cx="136" cy="80" r="6"/><circle cx="136" cy="224" r="6"/>
+  </g>
+  <text x="122" y="85" text-anchor="end" font-size="14" font-weight="700" fill="#ffffff">3V3</text>
+  <text x="122" y="229" text-anchor="end" font-size="14" font-weight="700" fill="#ffffff">GND</text>
+
+  <!-- Pole -->
+  <circle cx="176" cy="56" r="12" fill="#b91c1c"/>
+  <path d="M169 56 h14 M176 49 v14" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="176" cy="248" r="12" fill="#1d4ed8"/>
+  <path d="M169 248 h14" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Widerstand (Schaltzeichen nach DIN: Rechteck) -->
+  <text x="300" y="56" text-anchor="middle" font-size="14" font-weight="600" fill="#334155">Widerstand</text>
+  <rect x="260" y="67" width="80" height="26" rx="3" fill="#ffffff" stroke="#334155" stroke-width="3"/>
+  <text x="300" y="85" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">220 Ω</text>
+
+  <!-- LED (leuchtet): Dreieck in Stromrichtung, Strich auf der Seite zu GND -->
+  <circle cx="470" cy="151" r="46" fill="url(#schein)"/>
+  <path d="M451 136 H489 L470 166 Z" fill="#fecaca" stroke="#b91c1c" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M451 166 H489" stroke="#b91c1c" stroke-width="4" stroke-linecap="round"/>
+  <g stroke="#b91c1c" stroke-width="2.5" stroke-linecap="round">
+    <path d="M494 145 L509 132" marker-end="url(#licht)"/>
+    <path d="M494 159 L509 146" marker-end="url(#licht)"/>
+  </g>
+  <text x="434" y="156" text-anchor="end" font-size="14" font-weight="700" fill="#b91c1c">LED</text>
+
+  <!-- Mitte -->
+  <rect x="196" y="137" width="190" height="30" rx="15" fill="#edf4fc" stroke="#a9c5e8" stroke-width="1.5"/>
+  <text x="291" y="157" text-anchor="middle" font-size="14" font-weight="600" fill="#2560a6">geschlossener Stromkreis</text>
+
   <!-- Stromrichtung -->
   <g fill="#e8590c">
-    <path d="M170 63 l14 7 -14 7z"/><path d="M380 63 l14 7 -14 7z"/>
-    <path d="M493 190 l7 14 7 -14z"/>
-    <path d="M320 203 l-14 7 14 7z"/><path d="M190 203 l-14 7 14 7z"/>
+    <path d="M197 72 L213 80 L197 88Z"/><path d="M392 72 L408 80 L392 88Z"/>
+    <path d="M462 106 L470 122 L478 106Z"/><path d="M462 186 L470 202 L478 186Z"/>
+    <path d="M398 216 L382 224 L398 232Z"/><path d="M233 216 L217 224 L233 232Z"/>
   </g>
-  <text x="300" y="250" text-anchor="middle" font-size="14" fill="#e8590c">Der Strom fließt im Kreis: von + (3V3) durch Widerstand und LED nach − (GND).</text>
+
+  <!-- Legende -->
+  <path d="M186 274 L202 282 L186 290Z" fill="#e8590c"/>
+  <text x="210" y="287" font-size="13" fill="#c2410c">Stromrichtung: von + nach −</text>
 </svg>

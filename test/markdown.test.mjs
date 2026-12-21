@@ -85,6 +85,14 @@ test('Aufklappbarer Kasten (Akkordeon): „-“ zu, „+“ offen', () => {
   assert.match(markdown('> [!mehr] Fest\n> X'), /^<aside class="kasten kasten-mehr">/);
 });
 
+test('Exkurs: Marke „Exkurs“ vor dem eigenen Titel, ohne Titel nur „Exkurs“', () => {
+  assert.equal(markdown('> [!exkurs]- Was haben Tomaten mit `Pin` zu tun?\n> Text'),
+    '<details class="kasten kasten-exkurs"><summary class="kasten-titel"><span class="kasten-marke">Exkurs</span>' +
+    '<span>Was haben Tomaten mit <code>Pin</code> zu tun?</span></summary><p>Text</p></details>');
+  assert.match(markdown('> [!exkurs]-\n> X'), /<summary class="kasten-titel">Exkurs<\/summary>/);
+  assert.equal(lesezeit(`> [!exkurs]- Titel\n> ${'wort '.repeat(500)}`), 1, 'zugeklappt zählt nur der Titel');
+});
+
 test('Begriffe: [[Begriff]] und [[Begriff|Wort]] mit Erklärung, maskiert', () => {
   const begriffe = { Board: 'Eine **Platine** mit `<Pins>`' };
   const html = inline('echte [[board|Boards]] und [[Board]]', begriffe);

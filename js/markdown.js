@@ -7,6 +7,7 @@
 //   > Text …                                    > [!teil1] (grün)   > [!teil2] (blau): Farben der Kursteile
 // Ein normales „> Zitat“ wird als Info-Kasten ohne Titel dargestellt.
 // Aufklappbar (wie in Obsidian): „> [!mehr]- Titel“ ist zugeklappt, „> [!mehr]+ Titel“ aufgeklappt.
+// „> [!exkurs]- Frage?“: Abstecher über den Kurs hinaus – wie „mehr“, mit der Marke „Exkurs“ vor dem Titel.
 // Begriffe mit Erklärung (aus inhalte/begriffe.json, Option „begriffe“): [[Simulator]] oder [[Board|Boards]].
 // Ohne passende Erklärung bleibt nur das Wort stehen.
 // Erklärung direkt am Wort, nur für diese Stelle: [[ganz links::ohne Leerzeichen davor]], auch an Code:
@@ -20,8 +21,10 @@ export const maskiere = (s) => String(s).replace(/[&<>"']/g, (c) => ESC[c]);
 
 const KASTEN = {
   tipp: 'Tipp', achtung: 'Achtung', info: 'Gut zu wissen', merke: 'Merke', mehr: 'Mehr dazu',
-  teil1: 'Teil 1', teil2: 'Teil 2', programm: '',
+  teil1: 'Teil 1', teil2: 'Teil 2', programm: '', exkurs: 'Exkurs',
 };
+// Kastenarten, deren Name als Marke vor einem eigenen Titel steht
+const MARKE = { exkurs: 'Exkurs' };
 
 const AM_WORT = /\[\[([^\]]+?)::([^\]]+)\]\]/g;   // [[Wort::Erklärung]]
 const nurWort = (t) => t.replace(AM_WORT, '$1');      // Überschriften und Kastentitel: ohne Erklärung
@@ -153,21 +156,24 @@ export function markdown(text, { minUeberschrift = 1, begriffe = null } = {}) {
     if (z.startsWith('>')) {
       const inhalt = [];
       while (i < zeilen.length && zeilen[i].startsWith('>')) inhalt.push(zeilen[i++].replace(/^>\s?/, ''));
-      let art = 'info', titel = '', klappe = '';
+      let art = 'info', titel = '', klappe = '', marke = '';
       const kopf = /^\[!(\w+)\]([+-]?)\s*(.*)$/.exec(inhalt[0] || '');
       if (kopf && Object.hasOwn(KASTEN, kopf[1].toLowerCase())) {
         art = kopf[1].toLowerCase();
         klappe = kopf[2];
         titel = kopf[3] || KASTEN[art];
+        if (kopf[3] && MARKE[art]) marke = `<span class="kasten-marke">${MARKE[art]}</span>`;
         inhalt.shift();
       }
       const rumpf = markdown(inhalt.join('\n'), { minUeberschrift, begriffe });
+      // mit Marke: Titel in eigenem span, damit er im Flex-Kopf ein Stück bleibt
+      const titelHtml = marke ? `${marke}<span>${inline(nurWort(titel))}</span>` : inline(nurWort(titel));
       if (klappe) {
         // Akkordeon: Überschrift immer sichtbar, Inhalt auf Klick (keine Begriffe im Titel – Knopf im Knopf)
         aus.push(`<details class="kasten kasten-${art}"${klappe === '+' ? ' open' : ''}>` +
-          `<summary class="kasten-titel">${inline(nurWort(titel))}</summary>${rumpf}</details>`);
+          `<summary class="kasten-titel">${titelHtml}</summary>${rumpf}</details>`);
       } else {
-        const kopfHtml = titel ? `<div class="kasten-titel">${inline(nurWort(titel))}</div>` : '';
+        const kopfHtml = titel ? `<div class="kasten-titel">${titelHtml}</div>` : '';
         aus.push(`<aside class="kasten kasten-${art}">${kopfHtml}${rumpf}</aside>`);
       }
       continue;

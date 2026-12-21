@@ -46,8 +46,12 @@ Präsenzfortbildung** (dort erst echte Boards). Sprache Deutsch, Anrede **du**.
   erzeugt und geprüft mit `npm run zusatz` (`tools/baue-zusatzaufgaben.py` ist die Quelle – dort ändern).
   Zusätzlich verlangte Bausteine, die kubix nicht kennt (`verlangt: ['variable']` in `kurs.js`), prüft
   `py/laeufer.py` erst nach kubix' `bewerte()`.
-* **Quiz** (`js/quiz.js`, Inhalte `inhalte/<quiz-id>.json`): Fragearten `auswahl` und `ordnen` (Parsons, mit ↑/↓,
-  gleiche Zeilen austauschbar). Bestanden ab 75 %, für die Einschätzung zählt nur der erste Durchgang.
+* **Quiz** (`js/quiz.js`, Inhalte `inhalte/<quiz-id>.json`): Fragearten `auswahl` und `ordnen` (Parsons: Zeilen
+  ziehen – Maus an der ganzen Zeile, Finger/Stift am Griff – oder ↑/↓ für die Tastatur; gleiche Zeilen austauschbar).
+  Bestanden ab 75 %, für die Einschätzung zählt nur der erste Durchgang.
+* **Ordnen-Fragen auf weitere Lösungen prüfen:** Gibt es mehr als eine richtige Reihenfolge, alle in `alternativen`
+  eintragen (Liste von Zeilenfolgen; Test prüft, dass es dieselben Zeilen sind) – oder die Frage so eindeutig stellen,
+  dass nur eine bleibt (wie beim Blinken: „gleich zu Beginn angehen“).
 * Quiz-Antworten (`auswahl`) werden **nicht** gemischt – die richtige Antwort beim Schreiben an wechselnde Stellen setzen.
 * Lektionen: Markdown, Regeln im Abschnitt **Lektionen schreiben** unten. Anrede immer **du**.
 * Editor (`js/editor/`) ist aus BoardLab kopiert – dort ändern und neu kopieren.
@@ -100,6 +104,9 @@ Text überfordert werden – auf den ersten Blick steht nur, was für die nächs
   Nachschlagetabellen. Überschrift als **Frage**, die sagt, was drinsteht:
   `> [!mehr]- Woran erkenne ich den Wert eines Widerstands?` (Schreibweise wie Obsidian-Callouts: `-` zu,
   `+` offen, geht mit allen Kastenarten). Was ein Quiz oder eine Aufgabe direkt abfragt, bleibt sichtbar.
+  **Exkurs** für Abstecher über den Kurs hinaus: `> [!exkurs]- Was haben Tomaten mit Objekten zu tun?` (gestrichelt,
+  Marke „Exkurs“ vor der Frage), am liebsten als kleine Geschichte mit eigenen Bildern – Muster: Klassen und
+  Objekte in `inhalte/18_mehrere-lektion.md`.
 * **Begriffe mit Erklärung** für Fachwörter, die auf der Seite benutzt, aber nicht dort erklärt werden:
   `[[Mikrocontroller]]` oder `[[Board|Boards]]` – die Erklärung erscheint bei Maus, Antippen und Tastaturfokus
   (`js/begriffe.js`). Text zentral in `inhalte/begriffe.json`: ein bis zwei Sätze, du-Form. Nur beim ersten Vorkommen
@@ -120,6 +127,9 @@ Text überfordert werden – auf den ersten Blick steht nur, was für die nächs
   nebeneinander, wie in den Aufgaben. Die Bilder `bilder/kubi-*.png` zeichnet `npm run bilder` mit `js/kubix-bild.js`
   (Szenen in `tools/kubix-bilder.mjs`: Welt mit Blöcken, Start, Befehle wie in kubix inkl. `baue`; Marken 1, 2, 3 …
   = Zeilen, Durchgänge oder Werte). Szenen so anlegen, dass Kubi und der Weg nicht hinter hohen Blöcken liegen.
+  In Teil 2 genauso, mit eigener SVG (Schaltung oder Ablauf, Marken = Zeilen): `led-an`, `blinken`, `lauflicht`,
+  `ampel-phase`. Das Bild steht in der schmalen rechten Spalte – kompakt und eher hoch als breit, sonst wird die
+  Schrift winzig. Was ein Bild schon zeigt (flache Kante, Steckbrett-Spalten), steht nicht noch einmal im Text.
 * **Bewusst gewählte Begriffe** (Überarbeitung durch Stephan, nicht zurückändern): Bedingungen mit **falls/sonst**,
   eine Variable **legt einen Wert ab**, im Stromkreis wird **elektrische Energie übertragen**, **Schutzwiderstand**
   (nicht Vorwiderstand), `led` ist eine **Instanz von Pin**, eine Diode lässt den Strom in eine Richtung **passieren**.
