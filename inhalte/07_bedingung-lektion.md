@@ -42,12 +42,14 @@ In jedem Durchgang wird neu geprüft – die Marken im Bild zeigen, welche Zeile
 > | `<=` / `>=` | kleiner oder gleich / größer oder gleich | `kubi.hoehe_vorne() >= 3` |
 
 > [!mehr]- Wie sieht das als Programmablaufplan aus?
-> Ein **Programmablaufplan (PAP)** zeigt den Ablauf mit festen Formen: einen Befehl als Rechteck, eine
-> Bedingung als **Raute** mit zwei Ausgängen, ja und nein. So sieht der `if`-Teil aus dem Programm oben aus:
+> Ein **Programmablaufplan (PAP)** zeigt den Ablauf mit festen Formen: eine Anweisung als Rechteck, eine
+> Bedingung als **Raute** mit den Ausgängen Ja und Nein. Die beiden Wege treffen sich danach im kleinen
+> Kreis. Anfang und Ende der Schleife sind eigene Blöcke. So sieht das Programm oben aus:
 >
-> ![Programmablaufplan des if-Teils: Raute „vorne frei?“, bei ja kubi.gehe(), bei nein kubi.drehe_links(), danach laufen beide Wege zusammen](bilder/pap-falls.svg)
+> ![Programmablaufplan: Start, Schleife „Wiederhole 5-mal“, Raute „vorne frei?“, bei Ja „gehe einen Schritt“, bei Nein „drehe nach links“, beide Wege treffen sich im Kreis, Schleifenende, Stop](bilder/pap-falls.svg)
 >
-> In der Fortbildung planst du Programme so, bevor du sie schreibst.
+> In der Fortbildung planst du Programme so, bevor du sie schreibst – im
+> [PAP-Editor](https://pap.mint-checker.de).
 
 > [!tipp] Für deinen Unterricht
 > Bedingungen sind das Herz jeder Steuerung. Am Mikrocontroller heißt es später zum Beispiel:

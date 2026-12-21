@@ -1,5 +1,5 @@
 {
- "text": "Lass die LED **immer schneller** blinken – und wenn sie ganz schnell ist, wieder langsam von vorn.\n\n1. Lege vor der Schleife eine Variable an: `pause = 1.0`.\n2. In der Schleife: kurz einschalten, ausschalten, `pause` Sekunden warten – und `pause` dann etwas kleiner machen.\n3. Falls `pause` sehr klein geworden ist, setze sie mit `if` wieder auf 1.0.",
+ "text": "Lass die LED **immer schneller** blinken – und wenn sie ganz schnell ist, wieder langsam von vorn.",
  "teile": [
   "breadboard",
   "led",

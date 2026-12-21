@@ -138,8 +138,11 @@ Text überfordert werden – auf den ersten Blick steht nur, was für die nächs
   nebeneinander, wie in den Aufgaben. Die Bilder `bilder/kubi-*.png` zeichnet `npm run bilder` mit `js/kubix-bild.js`
   (Szenen in `tools/kubix-bilder.mjs`: Welt mit Blöcken, Start, Befehle wie in kubix inkl. `baue`; Marken 1, 2, 3 …
   = Zeilen, Durchgänge oder Werte). Szenen so anlegen, dass Kubi und der Weg nicht hinter hohen Blöcken liegen.
-  Programmablaufpläne (wie auf py.nitbw.de, Formen nach DIN 66001) als eigene SVGs `bilder/pap-*.svg` nur im
-  Akkordeon (Lektion 07 Raute, Lektion 08 Schleife) – das Zeichnen selbst gehört in die Präsenz.
+  Programmablaufpläne als eigene SVGs `bilder/pap-*.svg` im Stil des PAP-Editors (pap.mint-checker.de, wie auf
+  py.nitbw.de): Start/Stop grau `#b3b3b3`, Anweisung `#c4606e`, Verzweigung (Raute, Ja rechts, Nein unten)
+  `#b9e0c4` mit Kreis zum Zusammenführen, Schleife auf/zu `#eed79a` mit abgeschrägten Ecken, schwarzer Rand 2 px,
+  fette Helvetica, Texte auf Deutsch („Wiederhole 5-mal“, „Solange …“). Nur im Akkordeon (Lektion 07, 08) – das
+  Zeichnen selbst gehört in die Präsenz.
   In Teil 2 genauso, mit eigener SVG (Schaltung oder Ablauf, Marken = Zeilen): `led-an`, `blinken`, `lauflicht`,
   `fussampel-phase`. Das Bild steht in der schmalen rechten Spalte – kompakt und eher hoch als breit, sonst wird die
   Schrift winzig. Was ein Bild schon zeigt (flache Kante, Steckbrett-Spalten), steht nicht noch einmal im Text.
