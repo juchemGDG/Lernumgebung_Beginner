@@ -9,8 +9,9 @@
 //
 // pflicht: false  -> Zusatzaufgabe; wird empfohlen, wenn im Kapitel Übungsbedarf erkannt wird.
 //
-// Der erste Eintrag in „teile“ ist der Einstieg (einstieg: true): ein Kapitel vor Teil 1 und Teil 2,
-// ohne Teilkopf in der Navigation, ohne Teilfarbe und ohne Karte auf der Startseite.
+// Willkommen (erster Eintrag in „teile“) und Abschluss (letzter) stehen außerhalb der Teile (ohneTeil: true):
+// ein Kapitel vor bzw. nach Teil 1 und Teil 2, ohne Teilkopf in der Navigation, ohne Teilfarbe und ohne
+// Karte auf der Startseite.
 
 export const KURS = {
   titel: 'Programmieren mit MicroPython – Einstieg',
@@ -18,7 +19,7 @@ export const KURS = {
     {
       id: 'einstieg',
       titel: 'Willkommen',
-      einstieg: true,
+      ohneTeil: true,
       kapitel: [
         {
           id: 'start',
@@ -150,6 +151,13 @@ export const KURS = {
             { id: 'b5b', typ: 'aufgabe', werkzeug: 'boardlab', pflicht: false, titel: 'Zusatz: Fußgängerampel' },
           ],
         },
+      ],
+    },
+    {
+      id: 'ausklang',
+      titel: 'Abschluss',
+      ohneTeil: true,
+      kapitel: [
         {
           id: 'abschluss',
           titel: 'Abschluss',

@@ -62,14 +62,17 @@ Präsenzfortbildung** (dort erst echte Boards). Sprache Deutsch, Anrede **du**.
   in BoardLab zählt als Lauf, Erfolg über `vermerkeErfolg`. Musterlösungen nutzen GPIO 16–19, 21 (gibt es auf ESP32
   DevKit und Pico 2 W). Die Schaltung je Aufgabe steht im Lernstand (`projekt`, bereinigt durch `bereinigeProjekt`);
   „Lernstand löschen“ entfernt auch BoardLabs Anzeige-Einstellungen (`boardlab.*`).
-* **Willkommen** steht vor Teil 1 und Teil 2 (erster Eintrag in `KURS.teile` mit `einstieg: true`): ohne Teilkopf,
-  ohne Teilfarbe, ohne Startkarte; im Lernstand eine Tabelle ohne Überschrift. Der Lernstand zeigt alle Kapitel.
+* **Willkommen** steht vor, **Abschluss** nach Teil 1 und Teil 2 (erster und letzter Eintrag in `KURS.teile`, beide
+  `ohneTeil: true`): ohne Teilkopf, ohne Teilfarbe, ohne Startkarte, ohne Teil im Pfad; im Lernstand je eine Tabelle
+  ohne Überschrift. Der Lernstand zeigt alle Kapitel.
 * **Board-Wahl** (ESP32 DevKit / Pico 2 W) als Schiebeschalter auf der Startseite und unter Lernstand
   (`boardSchalter()` in `app.js`, zwei Radioknöpfe, der Schieber dazwischen schaltet um).
-* **Lernstand und Datenschutz** stehen unten in der Seitenleiste (nicht mehr in der Kopfzeile); die Passwortseite
-  verlinkt Datenschutz selbst.
-* **Aufgabenseite Teil 1:** Editor und Würfelwelt in einem Rahmen in der Teilfarbe („Dein Programm“ | „Kubis Welt“),
-  Befehle im Auftragstext (`code`) als Marken in der Teilfarbe hervorgehoben.
+* **Lernstand und Datenschutz** sind zwei Knöpfe, unten an die Seitenleiste angeheftet (`.nav-links`: `margin-top:
+  auto` + `sticky`) – sie wandern beim Auf- und Zuklappen nicht. Die Passwortseite verlinkt Datenschutz selbst.
+* **Aufgabenseite Teil 1:** Editor und Würfelwelt in einem Rahmen in der Teilfarbe („Dein Programm“ | „Kubis Welt“).
+  Beide Spalten teilen sich drei Zeilen (CSS-Subgrid): Kopflinien, Editor/Welt und Knöpfe (alle `--platz-knopf` hoch)
+  liegen auf gleicher Höhe. Der Himmel ist Hintergrund der `.welt-buehne` (`new KubixBild(canvas, { himmel: false })`),
+  so füllt die Welt dieselbe Höhe wie der Editor. Befehle im Auftragstext (`code`) als Marken in der Teilfarbe.
 * **Navigation:** Teil → Kapitel → Schritt, Teil und Kapitel einklappbar. Am Teil steht die Summe der erledigten
   Pflichtschritte (`teilFortschritt` in `js/fortschritt.js`), am Kapitel die des Kapitels. Offen ist der aktuelle Teil
   und das aktuelle Kapitel; wird dieselbe Seite neu gezeichnet, bleibt die Auf/Zu-Stellung von Hand erhalten.
@@ -115,7 +118,8 @@ Text überfordert werden – auf den ersten Blick steht nur, was für die nächs
 * **Bilder statt Text**, wo ein Bild es schneller zeigt – nur eigene Dateien aus `bilder/`. In Teil 1 zeigt
   jede Lektion mit Programm-Beispiel Kubis Welt: `> [!programm]` mit Python-Block (bekommt Zeilennummern) und Bild
   nebeneinander, wie in den Aufgaben. Die Bilder `bilder/kubi-*.png` zeichnet `npm run bilder` mit `js/kubix-bild.js`
-  (Szenen in `tools/kubix-bilder.mjs`: Welt, Start, Befehle; Marken 1, 2, 3 … = Zeilen oder Durchgänge).
+  (Szenen in `tools/kubix-bilder.mjs`: Welt mit Blöcken, Start, Befehle wie in kubix inkl. `baue`; Marken 1, 2, 3 …
+  = Zeilen, Durchgänge oder Werte). Szenen so anlegen, dass Kubi und der Weg nicht hinter hohen Blöcken liegen.
 * **Bewusst gewählte Begriffe** (Überarbeitung durch Stephan, nicht zurückändern): Bedingungen mit **falls/sonst**,
   eine Variable **legt einen Wert ab**, im Stromkreis wird **elektrische Energie übertragen**, **Schutzwiderstand**
   (nicht Vorwiderstand), `led` ist eine **Instanz von Pin**, eine Diode lässt den Strom in eine Richtung **passieren**.

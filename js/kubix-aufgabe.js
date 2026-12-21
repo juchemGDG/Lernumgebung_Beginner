@@ -94,10 +94,10 @@ export async function zeigeKubixAufgabe(wurzel, kontext) {
       </section>
       <section class="kubix-welt" aria-label="Würfelwelt">
         <div class="platz-kopf"><span class="platz-titel">Kubis Welt</span></div>
-        <canvas role="img" aria-label="Würfelwelt mit Kubi"></canvas>
+        <div class="welt-buehne"><canvas role="img" aria-label="Würfelwelt mit Kubi"></canvas></div>
         <div class="welt-leiste">
           <span class="python-status" aria-live="polite"></span>
-          <button class="knopf klein" data-k="zuruecksetzen" title="Welt in den Anfangszustand">↺ Neu aufbauen</button>
+          <button class="knopf" data-k="zuruecksetzen" title="Welt in den Anfangszustand">↺ Neu aufbauen</button>
         </div>
       </section>
     </div>
@@ -113,7 +113,7 @@ export async function zeigeKubixAufgabe(wurzel, kontext) {
     </div>`;
 
   const $ = (s) => wurzel.querySelector(s);
-  const bild = new KubixBild($('canvas'));
+  const bild = new KubixBild($('canvas'), { himmel: false });   // Himmel: .welt-buehne in stil.css
   const startZeigen = () => bild.zeige(a.welt, a.figuren);
   startZeigen();
 

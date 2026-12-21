@@ -184,14 +184,18 @@ test('teilFortschritt: Summe der Pflichtschritte je Teil, zusammen gleich dem Ge
   F.markiereGelesen(stand, 'start-willkommen');
   F.markiereGelesen(stand, 'strom-lektion');
   F.markiereGelesen(stand, 'reihenfolge-lektion');
-  const [t0, t1, t2] = KURS.teile.map((t) => F.teilFortschritt(t, stand));
-  assert.ok(KURS.teile[0].einstieg, 'Willkommen steht vor Teil 1 und Teil 2');
+  F.markiereGelesen(stand, 'abschluss-lektion');
+  const [t0, t1, t2, t3] = KURS.teile.map((t) => F.teilFortschritt(t, stand));
+  assert.deepEqual(KURS.teile.map((t) => t.id), ['einstieg', 'teil1', 'teil2', 'ausklang']);
+  assert.deepEqual(KURS.teile.map((t) => !!t.ohneTeil), [true, false, false, true],
+    'Willkommen steht vor, Abschluss nach Teil 1 und Teil 2');
   assert.deepEqual([t0.fertig, t0.gesamt], [1, 2]);
   assert.equal(t1.fertig, 1);
   assert.equal(t2.fertig, 1);
+  assert.deepEqual([t3.fertig, t3.gesamt], [1, 1]);
   const pflicht = (teil) => alleSchritte().filter((s) => s.teil === teil && s.pflicht).length;
   assert.equal(t1.gesamt, pflicht(KURS.teile[1]));
   assert.equal(t2.gesamt, pflicht(KURS.teile[2]));
   const g = F.gesamtFortschritt(KURS, stand);
-  assert.deepEqual([g.fertig, g.gesamt], [3, t0.gesamt + t1.gesamt + t2.gesamt]);
+  assert.deepEqual([g.fertig, g.gesamt], [4, t0.gesamt + t1.gesamt + t2.gesamt + t3.gesamt]);
 });

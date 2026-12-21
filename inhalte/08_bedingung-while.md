@@ -3,14 +3,16 @@ nimmst du `while` – eine Schleife mit einer Bedingung.
 
 ## while: wiederholen, solange …
 
-```python
-while kubi.vorne_frei():
-    kubi.gehe()
-kubi.sage("Hier geht es nicht weiter.")
-```
+> [!programm]
+> ```python
+> while kubi.vorne_frei():
+>     kubi.gehe()
+> kubi.sage("Hier geht es nicht weiter.")
+> ```
+> ![Kubi geht Schritt für Schritt bis vor eine Mauer – die Marken 1 bis 3 zählen die Durchgänge – und sagt dann „Hier geht es nicht weiter.“](bilder/kubi-solange.png)
 
-„**Solange** vorne frei ist, gehe einen Schritt.“ Vor jedem Durchlauf wird die Bedingung neu geprüft.
-Ist sie falsch, geht es nach der Schleife weiter.
+„**Solange** vorne frei ist, gehe einen Schritt.“ Vor jedem Durchgang wird die Bedingung neu geprüft.
+Vor der Mauer ist sie falsch: Nach drei Durchgängen endet die Schleife, und es geht mit Zeile 3 weiter.
 
 Mit `not` geht es auch umgekehrt: `while not kubi.vorne_frei():` wiederholt, solange vorne **nicht**
 frei ist.

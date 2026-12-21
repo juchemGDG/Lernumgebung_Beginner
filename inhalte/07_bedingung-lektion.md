@@ -15,17 +15,20 @@ gibt es **Bedingungen**.
 
 ## if und else: falls – sonst
 
-```python
-if kubi.vorne_frei():
-    kubi.gehe()
-else:
-    kubi.drehe_links()
-```
+> [!programm]
+> ```python
+> for i in range(5):
+>     if kubi.vorne_frei():
+>         kubi.gehe()
+>     else:
+>         kubi.drehe_links()
+> ```
+> ![Kubi geht zwei Felder bis vor eine Mauer (Zeile 3), dreht sich dort nach links (Zeile 5) und geht zwei Felder weiter auf das goldene Feld (Zeile 3)](bilder/kubi-falls.png)
 
 So liest man das: „**Falls** vorne frei ist, gehe einen Schritt. **Sonst** drehe dich nach links.“
-Es wird immer **genau einer** der beiden Teile ausgeführt. Doppelpunkt und Einrückung kennst du schon
-von der Schleife. Den `else`-Teil kannst du auch weglassen – dann passiert eben nichts, falls die
-Bedingung nicht zutrifft.
+In jedem Durchgang wird neu geprüft, und es wird immer **genau einer** der beiden Teile ausgeführt –
+die Marken im Bild zeigen, welche Zeile. Den `else`-Teil darfst du auch
+[[weglassen::Dann passiert eben nichts, falls die Bedingung nicht zutrifft.]].
 
 ## Vergleichen
 

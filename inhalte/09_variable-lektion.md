@@ -22,34 +22,28 @@ Achte auf die Anführungszeichen: `print(anzahl)` gibt den **Wert** der Variable
 
 ## Hochzählen
 
-Der Wert einer Variable kann sich ändern. Diese Zeile sieht für Mathematiker seltsam aus:
+Der Wert einer Variable kann sich ändern. `anzahl = anzahl + 1` sieht für Mathematiker seltsam aus.
+Python liest es so: „Nimm den **jetzigen** Wert von `anzahl`, zähle 1 dazu und lege das Ergebnis
+wieder unter `anzahl` ab.“ In einer Schleife ist das ein **Zähler**:
 
-```python
-anzahl = anzahl + 1
-```
+> [!programm]
+> ```python
+> schritte = 0
+> while kubi.vorne_frei():
+>     kubi.gehe()
+>     schritte = schritte + 1
+> kubi.sage(schritte)
+> ```
+> ![Kubi geht bis an den Rand der Welt. Die Marken zeigen den Wert von schritte nach jedem Schritt: 1, 2, 3, 4. Dann sagt Kubi „4“](bilder/kubi-zaehler.png)
 
-Python liest sie so: „Nimm den **jetzigen** Wert von `anzahl`, zähle 1 dazu und lege das Ergebnis
-wieder unter `anzahl` ab.“ Aus 0 wird 1, aus 1 wird 2 und so weiter. In einer Schleife ist das ein
-**Zähler**:
-
-```python
-schritte = 0
-while kubi.vorne_frei():
-    kubi.gehe()
-    schritte = schritte + 1
-kubi.sage(schritte)
-```
-
-Statt `schritte = schritte + 1` darfst du auch kurz `schritte += 1` schreiben.
+Die Marken im Bild zeigen, welcher Wert nach jedem Schritt in `schritte` abgelegt ist. Statt
+`schritte = schritte + 1` darfst du auch kurz `schritte += 1` schreiben.
 
 ## Regeln für Namen
 
 Namen bestehen aus Buchstaben, Ziffern und `_`, beginnen **nicht** mit einer Ziffer und enthalten
-**keine Leerzeichen**: `anzahl_stufen` statt `anzahl stufen`.
-
-> [!mehr]- Worauf sollte ich bei Namen noch achten?
-> - Groß- und Kleinschreibung zählt: `Anzahl` und `anzahl` sind zwei verschiedene Variablen.
-> - Wähle **sprechende Namen**: `hoehe` sagt mehr als `h` oder `x`.
+**keine Leerzeichen**: `anzahl_stufen` statt `anzahl stufen`. Wähle
+[[sprechende Namen::`hoehe` sagt mehr als `h` oder `x`. Und Achtung: Groß- und Kleinschreibung zählt – `Anzahl` und `anzahl` sind zwei verschiedene Variablen.]].
 
 > [!mehr]- Welche Arten von Werten kann eine Variable enthalten?
 > ```python

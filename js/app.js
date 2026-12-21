@@ -83,7 +83,7 @@ function zeichneNavigation(aktuelleId) {
           <ol class="schritte">${schritte}</ol>
         </details></li>`;
     }).join('');
-    if (teil.einstieg) return `<ol class="kapitelliste einstieg">${kapitel}</ol>`;   // ohne Teilkopf
+    if (teil.ohneTeil) return `<ol class="kapitelliste ohne-teil">${kapitel}</ol>`;   // Willkommen, Abschluss: ohne Teilkopf
     const fertig = t.gesamt && t.fertig === t.gesamt ? ' fertig' : '';
     return `<section class="teil ${teil.id}${fertig}"><details data-id="${teil.id}"${teilOffen ? ' open' : ''}>
         <summary class="teil-kopf"><h2>${maskiere(teil.titel)}</h2>
@@ -120,7 +120,7 @@ function boardSchalter(frage) {
 function seiteStart() {
   const weiter = naechsterOffener();
   const g = F.gesamtFortschritt(KURS, stand);
-  const karten = KURS.teile.filter((teil) => !teil.einstieg).map((teil) => {
+  const karten = KURS.teile.filter((teil) => !teil.ohneTeil).map((teil) => {
     const { fertig, gesamt } = F.teilFortschritt(teil, stand);
     const erstes = teil.kapitel[0].schritte[0];
     return `<a class="teilkarte ${teil.id}" href="#/s/${erstes.id}">
@@ -144,12 +144,12 @@ async function seiteSchritt(id) {
   const s = findeSchritt(id);
   if (!s) return { html: `<h1>Seite nicht gefunden</h1><p><a href="#/">Zur Startseite</a></p>` };
   const { zurueck, weiter } = nachbarn(id);
-  const pfadTeil = s.teil.einstieg ? '' : `<span class="pfad-teil">${maskiere(s.teil.titel)}</span> › `;
+  const pfadTeil = s.teil.ohneTeil ? '' : `<span class="pfad-teil">${maskiere(s.teil.titel)}</span> › `;
   const kopf = `<nav class="pfad" aria-label="Pfad">${pfadTeil}${maskiere(s.kapitel.titel)}</nav>
     <h1><span aria-hidden="true">${TYP_ICON[s.typ]}</span> ${maskiere(s.titel)}${s.pflicht ? '' : ' <span class="etikett">Zusatz</span>'}</h1>`;
 
   let rumpf, nachher = null;
-  if (s.teil.id === 'teil1' || s.teil.einstieg) pythonVorladen();   // Python steht bereit, wenn Aufgabe 1 kommt
+  if (s.teil.id === 'teil1' || s.teil.id === 'einstieg') pythonVorladen();   // Python steht bereit, wenn Aufgabe 1 kommt
   if (s.werkzeug === 'boardlab') python.beenden();   // BoardLab bringt sein eigenes Pyodide mit – nicht beide im Speicher
   if (s.typ === 'lektion') {
     const text = await ladeText(s.id);
@@ -237,10 +237,10 @@ function seiteLernstand() {
         <td><span class="statusmarke">${STATUS_TEXT[b.status]}</span>${extra}</td></tr>`;
     }).join('');
     const t = F.teilFortschritt(teil, stand);
-    const ueberschrift = teil.einstieg ? '' : `<h2 class="teil-ueberschrift ${teil.id}">${maskiere(teil.titel)}
+    const ueberschrift = teil.ohneTeil ? '' : `<h2 class="teil-ueberschrift ${teil.id}">${maskiere(teil.titel)}
         <span class="teil-stand" title="Pflichtschritte erledigt">${t.fertig}/${t.gesamt}</span></h2>`;
     return `${ueberschrift}
-      <table class="lernstand ${teil.id}"><thead><tr><th>Kapitel</th><th>Schritte</th><th>Einschätzung</th></tr></thead>
+      <table class="lernstand ${teil.ohneTeil ? 'ohne-teil' : teil.id}"><thead><tr><th>Kapitel</th><th>Schritte</th><th>Einschätzung</th></tr></thead>
       <tbody>${zeilen}</tbody></table>`;
   }).join('');
 

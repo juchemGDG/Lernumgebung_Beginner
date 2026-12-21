@@ -3,8 +3,9 @@ Schleifen lassen sich **ineinander** setzen.
 
 ## Die Zählvariable
 
-Das `i` in `for i in range(4)` ist eine **Zählvariable**. Sie zählt mit, im wievielten Durchlauf die
-Schleife gerade ist – und zwar, wie in der Informatik üblich, **ab 0**:
+Das [[`i`::Den Namen darfst du frei wählen – `stufe` ist oft verständlicher als `i`.]] in
+`for i in range(4)` ist eine **Zählvariable**. Sie zählt mit, im wievielten Durchgang die Schleife
+gerade ist – und zwar, wie in der Informatik üblich, **ab 0**:
 
 ```python
 for i in range(4):
@@ -19,32 +20,25 @@ for stufe in range(1, 4):
     print(stufe)    # gibt 1, 2, 3 aus
 ```
 
-Den Namen der Zählvariable darfst du frei wählen – `stufe` ist oft verständlicher als `i`.
-
 ## Schleifen in Schleifen
 
-Im Schleifenrumpf darf wieder eine Schleife stehen. Die innere Schleife läuft dann bei **jedem**
-Durchlauf der äußeren komplett durch:
-
-```python
-for reihe in range(2):
-    for i in range(3):
-        kubi.baue("stein")
-```
-
-Hier wird 2 × 3 = 6-mal gebaut. Die zweite Einrückungsstufe (8 Leerzeichen) zeigt, was zur inneren
-Schleife gehört.
-
-> [!mehr]- Kann die innere Schleife von der äußeren abhängen?
-> Ja – die Zählvariable der äußeren Schleife lässt sich in der inneren verwenden, zum Beispiel in
-> `range(…)`:
+> [!programm]
 > ```python
-> for j in range(1, 4):
->     for i in range(j):
+> for seite in range(2):
+>     for i in range(3):
 >         kubi.baue("stein")
+>         kubi.gehe()
+>     kubi.drehe_links()
 > ```
-> Beim ersten Durchlauf der äußeren Schleife ist `j` gleich 1, die innere Schleife baut einen Stein;
-> beim zweiten Durchlauf zwei Steine, beim dritten drei.
+> ![Kubi baut einen Weg aus Steinen um die Ecke: dreimal bauen und daraufsteigen, links drehen, noch einmal dreimal. Die Marken 1 und 2 zählen die Durchgänge der äußeren Schleife](bilder/kubi-verschachtelt.png)
+
+Die innere Schleife (Zeilen 3 und 4) baut einen Stein und steigt darauf – dreimal. Die äußere Schleife
+wiederholt das Ganze zweimal, mit einer Drehung dazwischen: 2 × 3 = 6 Steine. Die Marken im Bild
+zählen die Durchgänge der äußeren Schleife.
+
+Was zur inneren Schleife gehört, steht [[eine Stufe weiter eingerückt::also 8 Leerzeichen oder zweimal die Tab-Taste]].
+Die innere Schleife darf sogar die Zählvariable der äußeren benutzen –
+[[zum Beispiel als Anzahl::Außen `for j in range(1, 4):`, innen `for i in range(j):` – dann läuft die innere Schleife im ersten Durchgang einmal, im zweiten zweimal, im dritten dreimal.]].
 
 > [!tipp] Für deinen Unterricht
 > Dass Python ab 0 zählt und das Ende von `range` nicht mitzählt, überrascht viele Lernende. Lass vor

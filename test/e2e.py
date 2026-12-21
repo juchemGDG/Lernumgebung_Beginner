@@ -102,7 +102,7 @@ def main():
             expect(seite.locator('.schritt.erledigt a[href="#/s/start-willkommen"]')).to_be_visible()
 
             # Navigation: Willkommen vor den Teilen (ohne Teilfarbe), Lernstand und Datenschutz darunter
-            expect(seite.locator(".kapitelliste.einstieg .kapitel-stand")).to_have_text("1/2")
+            expect(seite.locator(".kapitelliste.ohne-teil .kapitel-stand").first).to_have_text("1/2")
             expect(seite.locator("body")).not_to_have_class(re.compile(r"\bteil[12]\b"))
             expect(seite.locator('.nav-links a[href="#/lernstand"]')).to_be_visible()
             # Teil 1 offen mit Summe, Teil 2 zu; Teilfarbe an der Seite
@@ -124,8 +124,7 @@ def main():
                                    ("board-lektion", "Mikrocontroller"), ("board-pins", "Anschlüsse"),
                                    ("board-steckbrett", "Steckbrett"), ("led-bruecke", "Von Kubi zur LED"),
                                    ("led-blinken", "Warten und wiederholen"), ("mehrere-lektion", "Mehrere Ausgänge"),
-                                   ("mehrere-ampel", "Ampelphasen"),
-                                   ("abschluss-lektion", "Geschafft")):
+                                   ("mehrere-ampel", "Ampelphasen")):
                 seite.goto(url + f"#/s/{lektion}")
                 expect(seite.locator("h1")).to_contain_text(titel)
                 expect(seite.locator(".lektion .kasten-titel").last).to_have_text("Für deinen Unterricht")
@@ -136,6 +135,13 @@ def main():
             expect(seite.locator("body")).to_have_class(re.compile(r"\bteil2\b"))
             expect(seite.locator(".teil.teil1 .kapitel-titel").first).to_be_hidden()
             foto(seite, "4b-lektion-teil2")
+            # Abschluss steht wie Willkommen außerhalb der Teile: ohne Teilfarbe, ohne Teil im Pfad
+            seite.goto(url + "#/s/abschluss-lektion")
+            expect(seite.locator("h1")).to_contain_text("Geschafft")
+            expect(seite.locator(".lektion .kasten-titel").last).to_have_text("Für deinen Unterricht")
+            expect(seite.locator("body")).not_to_have_class(re.compile(r"\bteil[12]\b"))
+            expect(seite.locator(".kapitelliste.ohne-teil").last).to_contain_text("Abschluss")
+            expect(seite.locator(".pfad-teil")).to_have_count(0)
             for quiz in ("strom-quiz", "board-quiz", "led-quiz", "mehrere-quiz"):
                 seite.goto(url + f"#/s/{quiz}")
                 expect(seite.locator(".frage")).to_have_count(5)
