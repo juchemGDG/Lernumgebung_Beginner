@@ -190,7 +190,7 @@ def main():
     os.makedirs(ZIEL, exist_ok=True)
     for nr, daten in AUFGABEN.items():
         pruefe(nr, daten)
-        with open(os.path.join(ZIEL, f"{nr}.kubix.json"), "w", encoding="utf-8") as f:
+        with open(os.path.join(ZIEL, f"{nr}.kubix.json"), "w", encoding="utf-8", newline="\n") as f:
             json.dump(daten, f, ensure_ascii=False, indent=1)
         print(f"✓ {nr}: {daten['titel']}")
 

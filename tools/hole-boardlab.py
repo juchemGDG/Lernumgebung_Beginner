@@ -39,7 +39,7 @@ def main():
                                capture_output=True, text=True, check=True).stdout.strip()
     except (OSError, subprocess.CalledProcessError):
         stand, zweig = "unbekannt", "unbekannt"
-    with open(os.path.join(ZIEL, "stand.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(ZIEL, "stand.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump({"git": stand, "zweig": zweig, "dateien": dateien}, f, ensure_ascii=False, indent=1)
     print(f"BoardLab ({zweig} {stand}) übernommen: {len(dateien)} Dateien")
 

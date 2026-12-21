@@ -17,7 +17,7 @@ nur im Browser gespeichert (localStorage) und lässt sich als Datei exportieren/
 ## Einrichten und starten
 
     npm run setup      # einmalig: holt Pyodide (Python im Browser) nach ./pyodide
-    python3 serve.py
+    npm start          # oder direkt: python3 serve.py (Windows: python serve.py)
 
 öffnet http://localhost:8766. Ein Server ist nötig, weil die Inhalte nachgeladen werden und Python im
 Browser (Pyodide) besondere Header braucht.

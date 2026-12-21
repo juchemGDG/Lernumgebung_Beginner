@@ -92,7 +92,11 @@ Präsenzfortbildung** (dort erst echte Boards). Sprache Deutsch, Anrede **du**.
 
 * Einrichten: `npm run setup` (holt Pyodide). kubix aktualisieren: `npm run kubix` (braucht `../kubix`),
   BoardLab: `npm run boardlab` (braucht `../boardlab` auf dem Lernmodus-Branch).
-* Starten: `python3 serve.py` → http://localhost:8766 (Inhalte werden per `fetch` geladen, `file://` geht nicht).
+* Starten: `npm start` (oder `python3 serve.py`) → http://localhost:8766 (Inhalte werden per `fetch` geladen, `file://` geht nicht).
+* **Windows:** npm-Skripte starten Python über `tools/python.mjs` (python3, sonst python oder py -3 – dort ist
+  `python3` oft nur ein Verweis auf den Microsoft Store). `.gitattributes` erzwingt LF beim Auschecken (Tests lesen
+  Lektionen zeilenweise); die Werkzeuge schreiben JSON mit `newline="\n"`, damit `npm run kubix/boardlab/zusatz`
+  unter Windows keine Scheinänderungen erzeugt. In `../kubix` und `../boardlab` dafür `core.autocrlf input` setzen.
 * Tests: `npm test` (Node ≥ 20 + Python-Tests für `py/laeufer.py` mit `vendor/kubix`, nur Standardbibliothek). Browser: `python test/e2e.py [--bilder ORDNER]`
   (Playwright/Chromium; prüft u. a. Cross-Origin-Isolation und dass keine Fremdserver angefragt werden; mit eingebettetem
   BoardLab kommt kein „networkidle“ mehr – dort auf `#statusText` „Bereit“ im iframe warten).

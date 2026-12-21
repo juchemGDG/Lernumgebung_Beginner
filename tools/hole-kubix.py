@@ -66,7 +66,7 @@ def main():
     except (OSError, subprocess.CalledProcessError):
         stand = "unbekannt"
     info = {"version": kubix.__version__, "git": stand, "dateien": dateien, "aufgaben": aufgaben}
-    with open(os.path.join(ZIEL, "aufgaben.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(ZIEL, "aufgaben.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(info, f, ensure_ascii=False, indent=1)
     print(f"kubix {kubix.__version__} ({stand}) übernommen: {len(dateien)} Dateien, {len(aufgaben)} Aufgaben")
 
