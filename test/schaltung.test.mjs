@@ -34,11 +34,11 @@ test('pinName/pinText', () => {
 });
 
 test('analysiere: Anschlüsse, Richtung, Widerstand', () => {
-  const [l] = analysiere(zustand([led(1, 'B:GPIO16')]));
-  assert.equal(l.art, 'gpio'); assert.equal(l.gpio, 16); assert.ok(l.mitWiderstand);
+  const [l] = analysiere(zustand([led(1, 'B:GPIO25')]));
+  assert.equal(l.art, 'gpio'); assert.equal(l.gpio, 25); assert.ok(l.mitWiderstand);
   assert.equal(analysiere(zustand([led(1, 'B:3V3')]))[0].art, '3v3');
-  assert.equal(analysiere(zustand([led(1, 'B:GPIO16', 'B:GND1', 'red', { verkehrt: true })]))[0].art, 'verkehrt');
-  const ohne = analysiere(zustand([led(1, 'B:GPIO16', 'B:GND1', 'red', { ohneR: true })]))[0];
+  assert.equal(analysiere(zustand([led(1, 'B:GPIO25', 'B:GND1', 'red', { verkehrt: true })]))[0].art, 'verkehrt');
+  const ohne = analysiere(zustand([led(1, 'B:GPIO25', 'B:GND1', 'red', { ohneR: true })]))[0];
   assert.equal(ohne.art, 'gpio'); assert.equal(ohne.mitWiderstand, false);
   // Widerstand auf der Kathodenseite zählt auch
   const z = { bauteile: [{ id: 'D1', typ: 'led' }, { id: 'R1', typ: 'resistor' }], netze: [['B:GPIO4', 'D1:A'], ['D1:K', 'R1:1'], ['R1:2', 'B:GND1']] };
@@ -56,7 +56,7 @@ test('phasen: kurze Zwischenzustände fallen weg, Gleiches wird zusammengefasst'
 
 test('leuchtet (b1): an 3V3 mit Widerstand', () => {
   assert.match(pruefe({ art: 'leuchtet' }, zustand([])).hinweis, /Zieh eine LED/);
-  assert.match(pruefe({ art: 'leuchtet' }, zustand([led(1, 'B:GPIO16')])).hinweis, /ohne Programm aus/);
+  assert.match(pruefe({ art: 'leuchtet' }, zustand([led(1, 'B:GPIO25')])).hinweis, /ohne Programm aus/);
   assert.match(pruefe({ art: 'leuchtet' }, zustand([led(1, 'B:3V3', 'B:GND1', 'red', { verkehrt: true })])).hinweis, /falsch herum/);
   assert.match(pruefe({ art: 'leuchtet' }, zustand([led(1, 'B:3V3', 'B:GND1', 'red', { ohneR: true })], { leds: { D1: { hell: 1, zuviel: true } } })).hinweis, /zu viel Strom/);
   const z = zustand([led(1, 'B:3V3')], { leds: { D1: { hell: 0.9 } } });
@@ -76,8 +76,8 @@ test('schalten (b2): GPIO-Ausgang, Pin passt zum Programm', () => {
 });
 
 test('blinken (b3): mehrmals an und aus', () => {
-  const b = (verlauf, laeuft = true) => pruefe({ art: 'blinken', mindestens: 3 }, zustand([led(1, 'B:GPIO16')],
-    { lauf: { nr: 1, laeuft, fehler: '' }, pins: { 16: { modus: 'ausgang', wert: 0 } }, verlauf }));
+  const b = (verlauf, laeuft = true) => pruefe({ art: 'blinken', mindestens: 3 }, zustand([led(1, 'B:GPIO25')],
+    { lauf: { nr: 1, laeuft, fehler: '' }, pins: { 25: { modus: 'ausgang', wert: 0 } }, verlauf }));
   assert.ok(b(takt([[], ['D1'], [], ['D1'], [], ['D1']])).geloest);
   assert.match(b(takt([[], ['D1']])).hinweis, /nicht wieder aus/);
   assert.match(b(takt([['D1'], [], ['D1'], []]), false).hinweis, /2-mal.*while True/);
@@ -87,33 +87,33 @@ test('blinken (b3): mehrmals an und aus', () => {
 });
 
 test('lauflicht (b4): drei LEDs nacheinander, zweimal durch', () => {
-  const teile = [led(1, 'B:GPIO16'), led(2, 'B:GPIO17'), led(3, 'B:GPIO18')];
-  const pins = { 16: { modus: 'ausgang' }, 17: { modus: 'ausgang' }, 18: { modus: 'ausgang' } };
+  const teile = [led(1, 'B:GPIO25'), led(2, 'B:GPIO26'), led(3, 'B:GPIO27')];
+  const pins = { 25: { modus: 'ausgang' }, 26: { modus: 'ausgang' }, 27: { modus: 'ausgang' } };
   const l = (verlauf, laeuft = true) => pruefe({ art: 'lauflicht' }, zustand(teile, { lauf: { nr: 1, laeuft, fehler: '' }, pins, verlauf }));
   assert.ok(l(takt([['D1'], ['D2'], ['D3'], ['D1'], ['D2'], ['D3']])).geloest);
   assert.match(l(takt([['D1', 'D2', 'D3'], []]), false).hinweis, /mehrere LEDs gleichzeitig/);
   assert.match(l(takt([['D1'], ['D2'], ['D1'], ['D2']]), false).hinweis, /D3 hat nie allein/);
-  assert.match(pruefe({ art: 'lauflicht' }, zustand([led(1, 'B:GPIO16'), led(2, 'B:GPIO16')])).hinweis, /fehlt noch eine LED/);
-  const doppelt = zustand([led(1, 'B:GPIO16'), led(2, 'B:GPIO17'), led(3, 'B:GPIO16')]);
+  assert.match(pruefe({ art: 'lauflicht' }, zustand([led(1, 'B:GPIO25'), led(2, 'B:GPIO25')])).hinweis, /fehlt noch eine LED/);
+  const doppelt = zustand([led(1, 'B:GPIO25'), led(2, 'B:GPIO26'), led(3, 'B:GPIO25')]);
   assert.match(pruefe({ art: 'lauflicht' }, doppelt).hinweis, /selben GPIO/);
 });
 
 test('ampel (b5): Farben und Reihenfolge', () => {
-  const teile = [led(1, 'B:GPIO16', 'B:GND1', 'red'), led(2, 'B:GPIO17', 'B:GND1', 'yellow'), led(3, 'B:GPIO18', 'B:GND1', 'green')];
-  const pins = { 16: { modus: 'ausgang' }, 17: { modus: 'ausgang' }, 18: { modus: 'ausgang' } };
+  const teile = [led(1, 'B:GPIO25', 'B:GND1', 'red'), led(2, 'B:GPIO26', 'B:GND1', 'yellow'), led(3, 'B:GPIO27', 'B:GND1', 'green')];
+  const pins = { 25: { modus: 'ausgang' }, 26: { modus: 'ausgang' }, 27: { modus: 'ausgang' } };
   const a = (verlauf, laeuft = true, t = teile) => pruefe({ art: 'ampel' }, zustand(t, { lauf: { nr: 1, laeuft, fehler: '' }, pins, verlauf }));
   assert.ok(a(takt([['D1'], ['D1', 'D2'], ['D3'], ['D2'], ['D1']])).geloest);
   assert.ok(a(takt([['D3'], ['D2'], [], ['D1'], ['D1', 'D2'], ['D3']])).geloest, 'Start bei Grün, kurz alles aus');
   assert.match(a(takt([['D1'], ['D3'], ['D2'], ['D1']]), false).hinweis, /Rot und Gelb gemeinsam/);
   assert.match(a(takt([['D1', 'D3']])).hinweis, /gleichzeitig/);
-  const grau = [led(1, 'B:GPIO16'), led(2, 'B:GPIO17'), led(3, 'B:GPIO18')];
+  const grau = [led(1, 'B:GPIO25'), led(2, 'B:GPIO26'), led(3, 'B:GPIO27')];
   assert.match(a([], true, grau).hinweis, /rote, eine gelbe und eine grüne/);
 });
 
 test('fussgaenger (b5b): nie zweimal Grün, Grün nur mit Rot', () => {
-  const teile = [led(1, 'B:GPIO16', 'B:GND1', 'red'), led(2, 'B:GPIO17', 'B:GND1', 'yellow'), led(3, 'B:GPIO18', 'B:GND1', 'green'),
-    led(4, 'B:GPIO19', 'B:GND1', 'red'), led(5, 'B:GPIO21', 'B:GND1', 'green')];
-  const pins = Object.fromEntries([16, 17, 18, 19, 21].map((g) => [g, { modus: 'ausgang' }]));
+  const teile = [led(1, 'B:GPIO25', 'B:GND1', 'red'), led(2, 'B:GPIO26', 'B:GND1', 'yellow'), led(3, 'B:GPIO27', 'B:GND1', 'green'),
+    led(4, 'B:GPIO32', 'B:GND1', 'red'), led(5, 'B:GPIO33', 'B:GND1', 'green')];
+  const pins = Object.fromEntries([25, 26, 27, 32, 33].map((g) => [g, { modus: 'ausgang' }]));
   const f = (verlauf, laeuft = true) => pruefe({ art: 'fussgaenger' }, zustand(teile, { lauf: { nr: 1, laeuft, fehler: '' }, pins, verlauf }));
   assert.ok(f(takt([['D3', 'D4'], ['D2', 'D4'], ['D1', 'D4'], ['D1', 'D5'], ['D1', 'D4'], ['D1', 'D2', 'D4'], ['D3', 'D4']])).geloest);
   assert.match(f(takt([['D3', 'D5']])).hinweis, /Beide grünen/);

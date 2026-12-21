@@ -10,6 +10,7 @@
 
 import { markdown, inline, maskiere } from './markdown.js';
 import { highlight } from './editor/highlight.js';
+import { fuerBoard } from './pins.js';
 import * as F from './fortschritt.js';
 
 /** Fester Zufall: dieselbe Frage wird immer gleich gemischt (aber nie in der richtigen Reihenfolge). */
@@ -51,7 +52,8 @@ export async function zeigeQuiz(wurzel, kontext) {
       <p>Die Fragen zu diesem Kapitel werden gerade geschrieben.</p></aside>`;
     return () => {};
   }
-  const { fragen } = await antwort.json();
+  const daten = await antwort.json();
+  const { fragen } = schritt.teil?.id === 'teil2' ? fuerBoard(daten, stand.einstellungen.board) : daten;
   let reihenfolgen;
 
   const aufbauen = () => {

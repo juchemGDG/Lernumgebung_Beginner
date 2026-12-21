@@ -18,9 +18,9 @@ Für jede LED gibt es eine eigene Instanz von `Pin`:
 from machine import Pin
 from time import sleep
 
-rot = Pin(16, Pin.OUT)
-gelb = Pin(17, Pin.OUT)
-gruen = Pin(18, Pin.OUT)
+rot = Pin(25, Pin.OUT)
+gelb = Pin(26, Pin.OUT)
+gruen = Pin(27, Pin.OUT)
 ```
 
 > [!achtung] Keine Umlaute in Namen

@@ -17,13 +17,14 @@ unter [Lernstand](#/lernstand) ein.
 | | ESP32 DevKit | Raspberry Pi Pico 2 W |
 |---|---|---|
 | Chip | ESP32 | RP2350 |
-| Pins heißen auf dem Board | GPIO16, GPIO17 … | GP16, GP17 … |
-| im Programm | `Pin(16, Pin.OUT)` | `Pin(16, Pin.OUT)` |
+| Pins heißen auf dem Board | GPIO4, GPIO13 … | GP4, GP13 … |
+| im Programm | `Pin(4, Pin.OUT)` | `Pin(4, Pin.OUT)` |
 | eingebaute LED | an GPIO 2 | `Pin("LED", Pin.OUT)` |
 
 Beide werden mit **MicroPython** programmiert – einer Fassung von Python für Mikrocontroller. Alles,
 was du in Teil 1 gelernt hast (Schleifen, Bedingungen, Variablen, Funktionen), gilt hier genauso.
-Im Programm steht immer nur die **Nummer** des Pins, auf beiden Boards gleich.
+Im Programm steht immer nur die **Nummer** des Pins – das ist auf beiden Boards gleich. Welche Nummern es
+gibt, ist aber von Board zu Board verschieden.
 
 ## Die Anschlüsse
 
@@ -47,7 +48,9 @@ Ausgang sein kann. Was er ist, legt dein Programm fest.
 
 > [!achtung] Nicht jeder Pin passt
 > Beim ESP32 können GPIO 34, 35, 36 und 39 nur als Eingang benutzt werden – BoardLab zeigt sie gestrichelt. Für die
-> Aufgaben in diesem Kurs nimmst du GPIO 16, 17, 18, 19 und 21. Die gibt es auf beiden Boards.
+> Aufgaben in diesem Kurs nimmst du GPIO 25, 26, 27, 32 und 33. Der Kurs zeigt immer Pins, die es auf dem Board
+> gibt, das du unter [Lernstand](#/lernstand) gewählt hast. Hat dein echtes Board einen Pin nicht, nimm einen anderen
+> und passe die Nummer im Programm an.
 
 > [!tipp] Für deinen Unterricht
 > Lass zuerst entdecken: Was ist auf dem Board zu sehen, welche Anschlüsse wiederholen sich? Der

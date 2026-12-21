@@ -91,7 +91,7 @@ function verdrahtungsHinweis(l, board, ziel) {
     return `Der Stromkreis von ${l.id} ist nicht geschlossen: Das lange Bein (Anode) muss über den Widerstand mit dem ${ziel === '3v3' ? '3V3-Anschluss' : 'GPIO-Pin'} verbunden sein.`;
   }
   if (ziel === '3v3' && l.art === 'gpio') return `${name} hängt an ${pinText(l.anode.pin, board)}. Ein GPIO ist ohne Programm aus – für diese Aufgabe gehört das lange Bein (über den Widerstand) an 3V3.`;
-  if (ziel === 'gpio' && (l.art === '3v3' || l.art === '5v')) return `${name} hängt an ${l.anode.pin} und leuchtet damit immer – das Programm kann sie so nicht schalten. Schließe sie (über den Widerstand) an einen GPIO-Pin an, z. B. ${pinText('GPIO16', board)}.`;
+  if (ziel === 'gpio' && (l.art === '3v3' || l.art === '5v')) return `${name} hängt an ${l.anode.pin} und leuchtet damit immer – das Programm kann sie so nicht schalten. Schließe sie (über den Widerstand) an einen GPIO-Pin an, z. B. ${board === 'pico2w' ? 'GP16' : 'GPIO25'}.`;
   if (!l.mitWiderstand) return `${name} hat keinen Schutzwiderstand. Ohne Widerstand fließt zu viel Strom – setze einen 220-Ω-Widerstand in Reihe zur LED.`;
   return null;
 }

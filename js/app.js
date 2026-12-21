@@ -6,6 +6,7 @@ import * as F from './fortschritt.js';
 import { markdown, maskiere } from './markdown.js';
 import { zeigeKubixAufgabe, pythonVorladen } from './kubix-aufgabe.js';
 import { zeigeBoardlabAufgabe } from './boardlab-aufgabe.js';
+import { fuerBoard } from './pins.js';
 import { zeigeQuiz } from './quiz.js';
 import { python } from './python.js';
 import { istFreigeschaltet, schalteFrei } from './zugang.js';
@@ -125,7 +126,7 @@ async function seiteSchritt(id) {
   if (s.teil.id === 'teil1') pythonVorladen();
   if (s.werkzeug === 'boardlab') python.beenden();   // BoardLab bringt sein eigenes Pyodide mit – nicht beide im Speicher
   if (s.typ === 'lektion') {
-    rumpf = `<div class="lektion">${await ladeText(s.id)}</div>`;
+    rumpf = `<div class="lektion">${await ladeText(s.id, s.teil.id === 'teil2' ? stand.einstellungen.board : '')}</div>`;
   } else if ((s.typ === 'aufgabe' && (s.werkzeug === 'boardlab' || (s.werkzeug === 'kubix' && (s.kubix || s.datei)))) || s.typ === 'quiz') {
     rumpf = '<div id="aufgabe" class="aufgabe"></div>';
     const zeigen = s.typ === 'quiz' ? zeigeQuiz : s.werkzeug === 'boardlab' ? zeigeBoardlabAufgabe : zeigeKubixAufgabe;
@@ -177,13 +178,15 @@ function kapitelRueckmeldung(kapitel, schritt) {
 }
 
 const textCache = new Map();
-async function ladeText(id) {
-  if (textCache.has(id)) return textCache.get(id);
+/** Lektionstext als HTML; in Teil 2 mit den Pins des gewählten Boards. */
+async function ladeText(id, board) {
+  const schluessel = `${id}|${board}`;
+  if (textCache.has(schluessel)) return textCache.get(schluessel);
   try {
     const antwort = await fetch(`inhalte/${lektionsDatei(id)}`, { cache: 'no-cache' });
     if (!antwort.ok) throw new Error(antwort.status);
-    const html = markdown(await antwort.text(), { minUeberschrift: 2 });
-    textCache.set(id, html);
+    const html = markdown(fuerBoard(await antwort.text(), board), { minUeberschrift: 2 });
+    textCache.set(schluessel, html);
     return html;
   } catch {
     return `<aside class="kasten kasten-info"><div class="kasten-titel">In Vorbereitung</div>

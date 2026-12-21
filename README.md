@@ -64,6 +64,7 @@ Freiwillig abgegebene Lernstand-Dateien wertet `python3 tools/auswertung.py ORDN
     js/kubix-aufgabe.js        Aufgabenseite: Editor, Würfelwelt, Ausführen, Rückmeldung, Tipps, Musterlösung
     js/boardlab-aufgabe.js     Aufgabenseite Teil 2: eingebettetes BoardLab (Lernmodus), Rückmeldung, Tipps, Musterlösung
     js/schaltung.js            prüft Schaltung und LED-Verlauf aus BoardLab gegen die Aufgabe
+    js/pins.js                 Pins der Aufgaben je Board (Inhalte: ESP32, für den Pico übersetzt)
     js/quiz.js                 Verständnisfragen (Auswahl, Zeilen ordnen)
     js/kubix-bild.js           Darstellung der Würfelwelt (Canvas), spielt die Schritte ab
     js/python.js, python-worker.js   Python (Pyodide) im Web Worker

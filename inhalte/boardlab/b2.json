@@ -1,5 +1,5 @@
 {
- "text": "Jetzt soll das **Programm** die LED einschalten.\n\n1. Baue die LED mit Widerstand wieder auf – diesmal aber nicht an 3V3, sondern an **GPIO 16** (beim Pico heißt der Anschluss **GP16**). Das kurze Bein kommt wieder an GND.\n2. Schreibe rechts ein Programm, das Pin 16 als Ausgang einrichtet und einschaltet.\n3. Klicke auf **▶ Start**.\n\n```python\nfrom machine import Pin\n\nled = Pin(16, Pin.OUT)\nled.on()\n```",
+ "text": "Jetzt soll das **Programm** die LED einschalten.\n\n1. Baue die LED mit Widerstand wieder auf – diesmal aber nicht an 3V3, sondern an **GPIO 25**. Das kurze Bein kommt wieder an GND.\n2. Schreibe rechts ein Programm, das Pin 25 als Ausgang einrichtet und einschaltet.\n3. Klicke auf **▶ Start**.\n\n```python\nfrom machine import Pin\n\nled = Pin(25, Pin.OUT)\nled.on()\n```",
  "teile": [
   "breadboard",
   "led",
@@ -10,7 +10,7 @@
  },
  "tipps": [
   "Ein GPIO-Pin ist ein Anschluss, den das Programm ein- und ausschalten kann. Ohne Programm ist er aus – deshalb leuchtet die LED erst nach dem Start.",
-  "`Pin(16, Pin.OUT)` heißt: „Pin 16 ist ein Ausgang.“ Die Zahl muss zu dem Anschluss passen, an dem dein Draht steckt.",
+  "`Pin(25, Pin.OUT)` heißt: „Pin 25 ist ein Ausgang.“ Die Zahl muss zu dem Anschluss passen, an dem dein Draht steckt.",
   "`led.on()` schaltet ein, `led.off()` schaltet aus. Groß- und Kleinschreibung ist wichtig: `Pin` mit großem P."
  ],
  "loesung": {
@@ -32,7 +32,7 @@
   ],
   "wires": [
    {
-    "a": "B:GPIO16",
+    "a": "B:GPIO25",
     "b": "R1:1"
    },
    {
@@ -44,7 +44,7 @@
     "b": "B:GND2"
    }
   ],
-  "code": "from machine import Pin\n\nled = Pin(16, Pin.OUT)\nled.on()\n",
-  "text": "GPIO 16 → Widerstand → langes Bein der LED; kurzes Bein → GND."
+  "code": "from machine import Pin\n\nled = Pin(25, Pin.OUT)\nled.on()\n",
+  "text": "GPIO 25 → Widerstand → langes Bein der LED; kurzes Bein → GND."
  }
 }

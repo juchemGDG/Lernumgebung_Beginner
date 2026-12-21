@@ -296,8 +296,11 @@ def main():
             seite.goto(url + "#/s/b2")
             boardlab_bereit()
             loesung = json.load(open(os.path.join(WURZEL, "inhalte", "boardlab", "b2.json"), encoding="utf-8"))["loesung"]
+            # auf dem Pico heißt der Pin 16 statt 25 (js/pins.js)
+            draehte = json.loads(json.dumps(loesung["wires"]).replace("GPIO25", "GPIO16"))
+            expect(seite.locator(".aufgabe-text")).to_contain_text("GP16")
             seite.evaluate("(p) => document.querySelector('iframe.boardlab').contentWindow.postMessage({boardlab: 'laden', projekt: p}, location.origin)",
-                           {"comps": loesung["comps"], "wires": loesung["wires"], "code": "from machine import Pin\nled = Pin(15, Pin.OUT)\nled.on()\n"})
+                           {"comps": loesung["comps"], "wires": draehte, "code": "from machine import Pin\nled = Pin(15, Pin.OUT)\nled.on()\n"})
             expect(seite.locator(".rueckmeldung")).to_contain_text("LED an GP16")
             boardlab.locator("#bStart").click()
             expect(seite.locator(".rueckmeldung")).to_contain_text("schaltet GP15", timeout=10000)
@@ -319,7 +322,7 @@ def main():
             seite.goto(url + "#/s/b3")
             boardlab_bereit()
             loesung = json.load(open(os.path.join(WURZEL, "inhalte", "boardlab", "b3.json"), encoding="utf-8"))["loesung"]
-            boardlab.locator("#code").fill(loesung["code"])
+            boardlab.locator("#code").fill(loesung["code"].replace("Pin(25", "Pin(16"))
             boardlab.locator("#bStart").click()
             expect(seite.locator(".rueckmeldung")).to_contain_text("Geschafft", timeout=15000)
             boardlab.locator("#bStop").click()

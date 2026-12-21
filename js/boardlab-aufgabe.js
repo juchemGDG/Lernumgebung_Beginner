@@ -10,6 +10,7 @@ import { markdown, maskiere } from './markdown.js';
 import { highlight } from './editor/highlight.js';
 import { pruefe } from './schaltung.js';
 import { LOESUNG_AB_LAEUFEN } from './kubix-aufgabe.js';
+import { fuerBoard, projektFuerBoard } from './pins.js';
 import * as F from './fortschritt.js';
 
 export const BOARDLAB_BOARD = { esp32: 'esp32', pico: 'pico2w' };
@@ -35,13 +36,13 @@ export function boardlabUrl(board, teile) {
  */
 export async function zeigeBoardlabAufgabe(wurzel, kontext) {
   const { schritt, stand } = kontext;
-  const a = await ladeBoardlabAufgabe(schritt.id);
+  const board = stand.einstellungen.board;
+  const a = fuerBoard(await ladeBoardlabAufgabe(schritt.id), board);
   if (!a) {
     wurzel.innerHTML = '<p>Diese Aufgabe gibt es (noch) nicht.</p>';
     return () => {};
   }
   const eintrag = () => stand.schritte[schritt.id] || {};
-  const board = stand.einstellungen.board;
 
   // Werkbank: links Auftrag, Rückmeldung und Tipps, rechts BoardLab über die volle Höhe (bleibt beim Scrollen stehen)
   wurzel.innerHTML = `
@@ -159,7 +160,7 @@ export async function zeigeBoardlabAufgabe(wurzel, kontext) {
     if (!m || typeof m.boardlab !== 'string') return;
     if (m.boardlab === 'bereit') {
       gezaehlt = 0;
-      sende({ boardlab: 'laden', projekt: projektFuer(eintrag().projekt || a.start || leer) });
+      sende({ boardlab: 'laden', projekt: projektFuer(projektFuerBoard(eintrag().projekt, board) || a.start || leer) });
       if (!m.isoliert) rueck.innerHTML = kasten('achtung', 'Simulator nicht startbar',
         '<p>Der Browser hat die Seite ohne „Cross-Origin-Isolation“ geladen. Lade die Seite bitte einmal neu.</p>');
     } else if (m.boardlab === 'geaendert' && m.projekt) {

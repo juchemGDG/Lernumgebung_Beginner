@@ -60,8 +60,10 @@ Präsenzfortbildung** (dort erst echte Boards). Sprache Deutsch, Anrede **du**.
 * **Teil-2-Aufgaben** (`werkzeug: 'boardlab'`): Daten in `inhalte/boardlab/<id>.json` (text, teile, pruefung, tipps,
   start, loesung mit Schaltung+Code). Bewertung in `js/schaltung.js` (`pruefe`, Arten leuchtet/schalten/blinken/
   lauflicht/ampel/fussgaenger) – BoardLab bleibt aufgabenneutral. Geprüft wird laufend bei jedem Zustand; jeder Start
-  in BoardLab zählt als Lauf, Erfolg über `vermerkeErfolg`. Musterlösungen nutzen GPIO 16–19, 21 (gibt es auf ESP32
-  DevKit und Pico 2 W). Die Schaltung je Aufgabe steht im Lernstand (`projekt`, bereinigt durch `bereinigeProjekt`);
+  in BoardLab zählt als Lauf, Erfolg über `vermerkeErfolg`. **Pins:** Alle Inhalte von Teil 2
+  schreiben GPIO 25, 26, 27, 32, 33 (nicht jedes ESP32-Board hat 16/17); für den Pico, der 25/32/33 nicht hat, übersetzt
+  `js/pins.js` sie beim Anzeigen in GP16–19, 21 (Texte, Quizze, Startschaltung, Musterlösung). In Teil 2 daher keine
+  anderen Zahlen 25/26/27/32/33 verwenden. Die Schaltung je Aufgabe steht im Lernstand (`projekt`, bereinigt durch `bereinigeProjekt`);
   „Lernstand löschen“ entfernt auch BoardLabs Anzeige-Einstellungen (`boardlab.*`).
 * **Werkbank-Layout** für BoardLab-Aufgaben (`body.werkbank`): Kursnavigation eingeklappt (☰), Auftrag/Rückmeldung/
   Tipps links schmal, BoardLab rechts über die volle Fensterhöhe (sticky). Lesbarkeit kommt aus BoardLabs Lernmodus

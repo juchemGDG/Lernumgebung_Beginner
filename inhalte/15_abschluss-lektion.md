@@ -8,7 +8,7 @@ Geschafft! Du hast in diesem Kurs programmieren gelernt – ohne Vorkenntnisse u
 | Schleife | `for i in range(4):` | `while True:` – Blinken ohne Ende |
 | Bedingung | `if kubi.vorne_frei():` | (am Board z. B. für Taster) |
 | Variable | `anzahl = anzahl + 1` | (am Board z. B. für Messwerte) |
-| Instanz | `kubi` (schon angelegt) | `rot = Pin(16, Pin.OUT)` |
+| Instanz | `kubi` (schon angelegt) | `rot = Pin(25, Pin.OUT)` |
 | Funktion | `def turm():` | `def blitz(led):`, `def ampel(…):` |
 
 Dazu kommt das Handwerkszeug für Schaltungen: geschlossener Stromkreis, LED mit Anode und Kathode,

@@ -2,15 +2,15 @@
  "fragen": [
   {
    "art": "auswahl",
-   "frage": "Was bewirkt die Zeile `led = Pin(16, Pin.OUT)`?",
+   "frage": "Was bewirkt die Zeile `led = Pin(25, Pin.OUT)`?",
    "antworten": [
-    "Die LED an Pin 16 wird eingeschaltet.",
-    "Pin 16 wird als Ausgang eingerichtet; die Instanz von Pin heißt led.",
-    "Das Programm wartet 16 Sekunden.",
-    "Pin 16 wird ausgeschaltet und gelöscht."
+    "Die LED an Pin 25 wird eingeschaltet.",
+    "Pin 25 wird als Ausgang eingerichtet; die Instanz von Pin heißt led.",
+    "Das Programm wartet 25 Sekunden.",
+    "Pin 25 wird ausgeschaltet und gelöscht."
    ],
    "richtig": 1,
-   "erklaerung": "`Pin(16, Pin.OUT)` richtet Pin 16 als **Ausgang** ein. Eingeschaltet wird erst mit `led.on()`. Über die Instanz `led` sprichst du den Pin später an – wie Kubi über `kubi` in Teil 1."
+   "erklaerung": "`Pin(25, Pin.OUT)` richtet Pin 25 als **Ausgang** ein. Eingeschaltet wird erst mit `led.on()`. Über die Instanz `led` sprichst du den Pin später an – wie Kubi über `kubi` in Teil 1."
   },
   {
    "art": "auswahl",
@@ -31,7 +31,7 @@
    "zeilen": [
     "from machine import Pin",
     "from time import sleep",
-    "led = Pin(16, Pin.OUT)",
+    "led = Pin(25, Pin.OUT)",
     "while True:",
     "    led.on()",
     "    sleep(0.5)",
@@ -43,7 +43,7 @@
   {
    "art": "auswahl",
    "frage": "BoardLab meldet: „NameError: name 'sleep' is not defined“. Was fehlt?",
-   "code": "from machine import Pin\n\nled = Pin(16, Pin.OUT)\nled.on()\nsleep(1)\nled.off()",
+   "code": "from machine import Pin\n\nled = Pin(25, Pin.OUT)\nled.on()\nsleep(1)\nled.off()",
    "antworten": [
     "from time import sleep",
     "from machine import Pin",

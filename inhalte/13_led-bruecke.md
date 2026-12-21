@@ -5,7 +5,7 @@ Gute Nachricht: Für die LED brauchst du kaum Neues. Das Programm sieht fast so 
 | | Kubi | LED |
 |---|---|---|
 | Wer soll etwas tun? | `kubi` | `led` |
-| Woher kommt es? | ist schon da | `led = Pin(16, Pin.OUT)` |
+| Woher kommt es? | ist schon da | `led = Pin(25, Pin.OUT)` |
 | Befehl | `kubi.gehe()` | `led.on()` |
 | noch ein Befehl | `kubi.drehe_rechts()` | `led.off()` |
 
@@ -15,7 +15,7 @@ an welchem Pin sie hängt und dass dieser Pin ein **Ausgang** ist.
 ```python
 from machine import Pin
 
-led = Pin(16, Pin.OUT)
+led = Pin(25, Pin.OUT)
 led.on()
 ```
 
@@ -24,7 +24,7 @@ Zeile für Zeile:
 - `from machine import Pin` – holt den Baustein `Pin` aus dem Modul `machine`. Ein **Modul** ist eine
   Sammlung fertiger Befehle; `machine` enthält alles, was mit der Hardware des Boards zu tun hat. Diese
   Zeile steht oben in fast jedem Mikrocontroller-Programm.
-- `led = Pin(16, Pin.OUT)` – Pin 16 ist ein Ausgang. Das Ergebnis merkst du dir in der **Instanz von Pin** mit dem Namen `led`.
+- `led = Pin(25, Pin.OUT)` – Pin 25 ist ein Ausgang. Das Ergebnis merkst du dir in der **Instanz von Pin** mit dem Namen `led`.
 - `led.on()` – schaltet den Pin ein: Er liefert 3,3 V, die LED leuchtet.
 
 Den Namen der Instanz wählst du selbst: `rot`, `lampe` oder `led1` sind genauso gut. Gute Namen sagen,
@@ -44,7 +44,7 @@ pro Sekunde ab. Ein- und Ausschalten direkt hintereinander sieht man gar nicht. 
 from machine import Pin
 from time import sleep
 
-led = Pin(16, Pin.OUT)
+led = Pin(25, Pin.OUT)
 led.on()
 sleep(1)      # 1 Sekunde warten
 led.off()
