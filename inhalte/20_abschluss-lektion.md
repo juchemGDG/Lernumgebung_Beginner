@@ -10,13 +10,14 @@ Geschafft! Du hast programmieren gelernt – ohne Vorkenntnisse und ohne Hardwar
 > | Befehle nacheinander | `kubi.gehe()` | `led.on()`, `sleep(1)` |
 > | Schleife | `for i in range(4):` | `while True:` – Blinken ohne Ende |
 > | Bedingung | `if kubi.vorne_frei():` | (am Board z. B. für Taster) |
-> | Variable | `anzahl = anzahl + 1` | (am Board z. B. für Messwerte) |
+> | Variable | `schritte = 0` | (am Board z. B. für Messwerte) |
 > | Instanz | `kubi` (schon angelegt) | `rot = Pin(25, Pin.OUT)` |
 > | Funktion | `def turm():` | `def blitz(led):`, `def ampel(…):` |
 
 ## Wie es in der Fortbildung weitergeht
 
-Dort arbeitest du mit einem echten Board. Deine Programme aus diesem Kurs laufen darauf fast unverändert.
+Dort arbeitest du mit einem echten Board. Deine Programme aus diesem Kurs laufen darauf
+[[fast unverändert::Hat dein Board einen Anschluss nicht, nimm einen anderen und passe die Nummer in `Pin(…)` an.]].
 Neu dazu kommen:
 
 - Programme planen: erst eine Story, dann ein Programmablaufplan (PAP), dann der Code,
