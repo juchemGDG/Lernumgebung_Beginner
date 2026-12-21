@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { markdown, inline } from '../js/markdown.js';
+import { markdown, inline, lesezeit } from '../js/markdown.js';
 
 test('Überschriften, Absätze, Hervorhebung', () => {
   const html = markdown('# Titel\n\nEin **fetter** und *kursiver*\nText.');
@@ -84,4 +84,20 @@ test('Begriffe in Absätzen, Listen und Kästen, nicht in Überschriften', () =>
   const html = markdown('## Die [[LED]]\n\n- eine [[LED]]\n\n> [!mehr]- Mehr\n> Die [[LED]] leuchtet.', { begriffe });
   assert.equal((html.match(/class="begriff"/g) || []).length, 2);
   assert.match(html, /^<h2>Die LED<\/h2>/);
+});
+
+test('Kästen der Kursteile: teil1 und teil2, auch aufklappbar und ineinander', () => {
+  assert.match(markdown('> [!teil1] Teil 1 – Kubi\n> Text'), /^<aside class="kasten kasten-teil1"><div class="kasten-titel">Teil 1 – Kubi<\/div>/);
+  const html = markdown('> [!teil2] Teil 2\n> Text\n>\n> > [!teil2]- Mehr?\n> > Innen');
+  assert.match(html, /^<aside class="kasten kasten-teil2">.*<details class="kasten kasten-teil2"><summary class="kasten-titel">Mehr\?<\/summary><p>Innen<\/p><\/details><\/aside>$/s);
+});
+
+test('Lesezeit: sichtbare Wörter, ohne zugeklappte Akkordeons, mindestens 1 Minute', () => {
+  const wort = (n) => Array(n).fill('Wort').join(' ');
+  assert.equal(lesezeit('kurz'), 1);
+  assert.equal(lesezeit(wort(300)), 2);
+  assert.equal(lesezeit(wort(301)), 3);
+  assert.equal(lesezeit(`${wort(140)}\n\n> [!mehr]- Titel\n> ${wort(500)}\n\n${wort(10)}`), 2, 'Titel zählt, Inhalt nicht');
+  assert.equal(lesezeit(`> [!teil1] T\n> ${wort(100)}\n>\n> > [!teil1]- Innen\n> > ${wort(500)}\n> ${wort(48)}`), 1);
+  assert.equal(lesezeit(`> [!mehr]+ Offen\n> ${wort(200)}`), 2, 'aufgeklappt zählt mit');
 });

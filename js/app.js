@@ -3,7 +3,7 @@
 
 import { KURS, alleSchritte, findeSchritt, nachbarn, lektionsDatei } from './kurs.js';
 import * as F from './fortschritt.js';
-import { markdown, maskiere } from './markdown.js';
+import { markdown, maskiere, lesezeit } from './markdown.js';
 import { zeigeKubixAufgabe, pythonVorladen } from './kubix-aufgabe.js';
 import { zeigeBoardlabAufgabe } from './boardlab-aufgabe.js';
 import { zeigeQuiz } from './quiz.js';
@@ -97,22 +97,16 @@ function seiteStart() {
       gesamt += b.pflichtGesamt;
     }
     const erstes = teil.kapitel[0].schritte[0];
-    return `<a class="teilkarte" href="#/s/${erstes.id}">
+    return `<a class="teilkarte ${teil.id}" href="#/s/${erstes.id}">
       <h3>${maskiere(teil.titel)}</h3><p>${maskiere(teil.kurz)}</p>
       <div class="balken"><div style="width:${gesamt ? Math.round((fertig / gesamt) * 100) : 0}%"></div></div>
       <small>${fertig} von ${gesamt} Schritten erledigt</small></a>`;
   }).join('');
   return `
     <h1>${maskiere(KURS.titel)}</h1>
-    <p class="einleitung">Hier lernst du in deinem eigenen Tempo, wie man programmiert – erst mit der Figur
-    Kubi in einer Würfelwelt, dann mit echten Schaltungen aus LEDs an einem Mikrocontroller (im Simulator).
-    Du brauchst keine Vorkenntnisse und keine Hardware.</p>
+    <p class="einleitung">Programmieren lernen in deinem Tempo – ohne Vorkenntnisse und ohne Hardware.</p>
     <p><a class="knopf haupt" href="#/s/${weiter.id}">${g.fertig ? 'Weitermachen' : 'Loslegen'}: ${maskiere(weiter.titel)} →</a></p>
-    <div class="teilkarten">${karten}</div>
-    <aside class="kasten kasten-info"><div class="kasten-titel">Deine Daten bleiben bei dir</div>
-    <p>Dein Lernstand wird nur in diesem Browser gespeichert. Es gibt kein Konto und es wird nichts an einen
-    Server geschickt. Unter <a href="#/lernstand">Lernstand</a> kannst du ihn als Datei sichern und auf einem
-    anderen Gerät wieder einlesen.</p></aside>`;
+    <div class="teilkarten">${karten}</div>`;
 }
 
 async function seiteSchritt(id) {
@@ -126,7 +120,9 @@ async function seiteSchritt(id) {
   if (s.teil.id === 'teil1') pythonVorladen();
   if (s.werkzeug === 'boardlab') python.beenden();   // BoardLab bringt sein eigenes Pyodide mit – nicht beide im Speicher
   if (s.typ === 'lektion') {
-    rumpf = `<div class="lektion">${await ladeText(s.id)}</div>`;
+    const text = await ladeText(s.id);
+    const zeit = text.minuten ? `<p class="lesezeit">⏱ ${text.minuten === 1 ? '1 Minute' : `${text.minuten} Minuten`} Lesezeit</p>` : '';
+    rumpf = `${zeit}<div class="lektion">${text.html}</div>`;
   } else if ((s.typ === 'aufgabe' && (s.werkzeug === 'boardlab' || (s.werkzeug === 'kubix' && (s.kubix || s.datei)))) || s.typ === 'quiz') {
     rumpf = '<div id="aufgabe" class="aufgabe"></div>';
     const zeigen = s.typ === 'quiz' ? zeigeQuiz : s.werkzeug === 'boardlab' ? zeigeBoardlabAufgabe : zeigeKubixAufgabe;
@@ -178,17 +174,19 @@ function kapitelRueckmeldung(kapitel, schritt) {
 }
 
 const textCache = new Map();
+/** Lektionstext als HTML und die Lesezeit des sichtbaren Teils in Minuten. */
 async function ladeText(id) {
   if (textCache.has(id)) return textCache.get(id);
   try {
     const antwort = await fetch(`inhalte/${lektionsDatei(id)}`, { cache: 'no-cache' });
     if (!antwort.ok) throw new Error(antwort.status);
-    const html = markdown(await antwort.text(), { minUeberschrift: 2, begriffe: await ladeBegriffe() });
-    textCache.set(id, html);
-    return html;
+    const quelle = await antwort.text();
+    const text = { html: markdown(quelle, { minUeberschrift: 2, begriffe: await ladeBegriffe() }), minuten: lesezeit(quelle) };
+    textCache.set(id, text);
+    return text;
   } catch {
-    return `<aside class="kasten kasten-info"><div class="kasten-titel">In Vorbereitung</div>
-      <p>Dieser Text wird gerade geschrieben.</p></aside>`;
+    return { html: `<aside class="kasten kasten-info"><div class="kasten-titel">In Vorbereitung</div>
+      <p>Dieser Text wird gerade geschrieben.</p></aside>`, minuten: 0 };
   }
 }
 

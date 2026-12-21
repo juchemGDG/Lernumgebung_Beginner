@@ -9,6 +9,7 @@
 // Bestanden ab F.QUIZ_GRENZE; für die Einschätzung zählt nur der erste Durchgang.
 
 import { markdown, inline, maskiere } from './markdown.js';
+import { ladeBegriffe } from './begriffe.js';
 import { highlight } from './editor/highlight.js';
 import * as F from './fortschritt.js';
 
@@ -52,6 +53,7 @@ export async function zeigeQuiz(wurzel, kontext) {
     return () => {};
   }
   const { fragen } = await antwort.json();
+  const begriffe = await ladeBegriffe();   // Erklärungen in Fragen und Rückmeldungen, nicht in den Antworten
   let reihenfolgen;
 
   const aufbauen = () => {
@@ -61,7 +63,7 @@ export async function zeigeQuiz(wurzel, kontext) {
       <p class="quiz-einleitung">${fragen.length} kurze Fragen zu diesem Kapitel. Beantworte alle und klicke dann
         auf „Auswerten“. ${schon ? '<strong>Du hast dieses Quiz schon bestanden</strong> – du kannst es gern wiederholen.' : ''}</p>
       <form class="quiz" novalidate>
-        ${fragen.map((f, i) => frageHtml(f, i, reihenfolgen[i])).join('')}
+        ${fragen.map((f, i) => frageHtml(f, i, reihenfolgen[i], begriffe)).join('')}
         <div class="knopfreihe"><button class="knopf haupt" type="submit">Auswerten</button></div>
       </form>
       <div class="quiz-ergebnis" aria-live="polite"></div>`;
@@ -94,7 +96,7 @@ export async function zeigeQuiz(wurzel, kontext) {
     fragen.forEach((f, i) => {
       const feld = wurzel.querySelector(`.frage[data-i="${i}"]`);
       feld.classList.add(ergebnisse[i] ? 'richtig' : 'falsch');
-      feld.querySelectorAll('input, button').forEach((el) => (el.disabled = true));
+      feld.querySelectorAll('input, button:not(.begriff-wort)').forEach((el) => (el.disabled = true));
       if (f.art === 'auswahl')
         feld.querySelector(`.antwort[data-k="${f.richtig}"]`)?.classList.add('loesung');
       const r = feld.querySelector('.frage-rueck');
@@ -102,7 +104,7 @@ export async function zeigeQuiz(wurzel, kontext) {
       const loesung = f.art === 'ordnen' && !ergebnisse[i]
         ? `<p>Richtige Reihenfolge:</p><pre class="code syntax"><code>${highlight(f.zeilen.join('\n'))}</code></pre>` : '';
       r.innerHTML = `<p class="urteil">${ergebnisse[i] ? '✓ Richtig.' : '✗ Leider nicht richtig.'}</p>
-        ${loesung}${f.erklaerung ? markdown(f.erklaerung) : ''}`;
+        ${loesung}${f.erklaerung ? markdown(f.erklaerung, { begriffe }) : ''}`;
     });
     wurzel.querySelector('form.quiz button[type="submit"]').hidden = true;
 
@@ -148,7 +150,7 @@ export async function zeigeQuiz(wurzel, kontext) {
   };
 }
 
-function frageHtml(f, i, reihenfolge) {
+function frageHtml(f, i, reihenfolge, begriffe) {
   const code = f.code ? `<pre class="code syntax"><code>${highlight(f.code.trimEnd())}</code></pre>` : '';
   let antworten = '';
   if (f.art === 'auswahl') {
@@ -164,7 +166,7 @@ function frageHtml(f, i, reihenfolge) {
   }
   return `<fieldset class="frage" data-i="${i}">
       <legend>Frage ${i + 1}</legend>
-      <div class="frage-text">${markdown(f.frage)}</div>${code}${antworten}
+      <div class="frage-text">${markdown(f.frage, { begriffe })}</div>${code}${antworten}
       <div class="frage-rueck" hidden></div>
     </fieldset>`;
 }

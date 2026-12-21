@@ -6,6 +6,7 @@ import { CodeEditor } from './code-editor.js';
 import { KubixBild } from './kubix-bild.js';
 import { python } from './python.js';
 import { markdown, maskiere } from './markdown.js';
+import { ladeBegriffe } from './begriffe.js';
 import { highlight } from './editor/highlight.js';
 import * as F from './fortschritt.js';
 
@@ -65,6 +66,7 @@ let tempoWahl = '1';
 export async function zeigeKubixAufgabe(wurzel, kontext) {
   const { schritt, stand } = kontext;
   const a = await ladeAufgabe(schritt);
+  const begriffe = await ladeBegriffe();
   if (!a) {
     wurzel.innerHTML = '<p>Diese Aufgabe gibt es (noch) nicht.</p>';
     return () => {};
@@ -74,7 +76,7 @@ export async function zeigeKubixAufgabe(wurzel, kontext) {
   wurzel.innerHTML = `
     <div class="aufgabe-text">
       ${a.konzept ? `<p class="baustein">Baustein: <strong>${maskiere(a.konzept)}</strong></p>` : ''}
-      ${markdown(a.text, { minUeberschrift: 3 })}
+      ${markdown(a.text, { minUeberschrift: 3, begriffe })}
     </div>
     ${eintrag().erledigt ? '<p class="schon-geloest">✓ Diese Aufgabe hast du schon gelöst. Du kannst sie gern noch einmal ausprobieren.</p>' : ''}
     <div class="kubix-arbeitsplatz">
@@ -138,7 +140,7 @@ export async function zeigeKubixAufgabe(wurzel, kontext) {
   // --- Tipps -------------------------------------------------------------------------------
   const zeigeTipps = () => {
     const n = Math.min(eintrag().tipps || 0, a.tipps.length);
-    $('.tipp-liste').innerHTML = a.tipps.slice(0, n).map((t) => `<li>${markdown(t)}</li>`).join('');
+    $('.tipp-liste').innerHTML = a.tipps.slice(0, n).map((t) => `<li>${markdown(t, { begriffe })}</li>`).join('');
     const knopf = $('[data-k="tipp"]');
     knopf.hidden = n >= a.tipps.length;
     knopf.textContent = n ? '💡 Noch ein Tipp' : '💡 Tipp anzeigen';

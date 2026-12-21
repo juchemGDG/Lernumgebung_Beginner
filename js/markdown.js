@@ -4,7 +4,7 @@
 // Unterstützt: # Überschriften (1-4), Absätze, **fett**, *kursiv*, `Code`, ```python-Blöcke```,
 // Tabellen (| a | b | mit Trennzeile |---|---|), Listen (- und 1.), [Links](https://…), ![Bild](bilder/x.svg) und Hinweiskästen:
 //   > [!tipp] Titel        > [!achtung]        > [!info]        > [!merke]        > [!mehr]
-//   > Text …
+//   > Text …                                    > [!teil1] (grün)   > [!teil2] (blau): Farben der Kursteile
 // Ein normales „> Zitat“ wird als Info-Kasten ohne Titel dargestellt.
 // Aufklappbar (wie in Obsidian): „> [!mehr]- Titel“ ist zugeklappt, „> [!mehr]+ Titel“ aufgeklappt.
 // Begriffe mit Erklärung (aus inhalte/begriffe.json, Option „begriffe“): [[Simulator]] oder [[Board|Boards]].
@@ -15,7 +15,29 @@ import { highlight } from './editor/highlight.js';
 const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 export const maskiere = (s) => String(s).replace(/[&<>"']/g, (c) => ESC[c]);
 
-const KASTEN = { tipp: 'Tipp', achtung: 'Achtung', info: 'Gut zu wissen', merke: 'Merke', mehr: 'Mehr dazu' };
+const KASTEN = {
+  tipp: 'Tipp', achtung: 'Achtung', info: 'Gut zu wissen', merke: 'Merke', mehr: 'Mehr dazu',
+  teil1: 'Teil 1', teil2: 'Teil 2',
+};
+
+/** Lesezeit in Minuten für das, was beim Öffnen sichtbar ist (ohne zugeklappte Akkordeons). */
+export function lesezeit(text, woerterProMinute = 150) {
+  let woerter = 0;
+  let zuTiefe = 0;   // > 0: Zeilen eines zugeklappten Kastens dieser Tiefe werden übersprungen
+  for (const zeile of String(text).split(/\r?\n/)) {
+    const tiefe = (/^(?:\s*>)*/.exec(zeile)[0].match(/>/g) || []).length;
+    let rest = zeile.replace(/^(?:\s*>)*\s?/, '');
+    if (zuTiefe && tiefe >= zuTiefe) continue;
+    zuTiefe = 0;
+    const kopf = /^\[!\w+\]([+-]?)\s*(.*)$/.exec(rest);
+    if (kopf) {
+      if (kopf[1] === '-') zuTiefe = tiefe;
+      rest = kopf[2];
+    }
+    woerter += rest.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+  }
+  return Math.max(1, Math.ceil(woerter / woerterProMinute));
+}
 
 function sichereUrl(url) {
   return /^(https:\/\/|#|bilder\/|\.\/bilder\/)/.test(url) && !/["'<>\s]/.test(url) ? url : null;
