@@ -91,6 +91,23 @@ export function phasen(verlauf, minMs = MIN_PHASE_MS) {
   return out;
 }
 
+/**
+ * Abgeschlossene An- und Aus-Phasen einer LED mit Dauer in Sekunden. Die Aus-Phase vor dem ersten Einschalten
+ * und die laufende letzte Phase zählen nicht.
+ */
+export function zeiten(ph, id) {
+  const out = [];
+  for (let i = 0; i + 1 < ph.length; i++) {
+    const an = ph[i].an.includes(id);
+    if (!out.length && !an) continue;
+    const dauer = (ph[i + 1].t - ph[i].t) / 1000;
+    const letzte = out[out.length - 1];
+    if (letzte && letzte.an === an) letzte.dauer += dauer; else out.push({ an, dauer });
+  }
+  return out;
+}
+const sek = (s) => `${s.toFixed(1).replace('.', ',')} s`;
+
 /** Hinweis zur Verdrahtung einer einzelnen LED (oder null, wenn sie richtig an Pin/GND hängt). */
 function verdrahtungsHinweis(l, board, ziel) {
   const name = `Die LED ${l.id}`;
@@ -119,7 +136,7 @@ const nein = (hinweis) => ({ geloest: false, hinweis });
 export function pruefe(pruefung, z, board = 'esp32') {
   const leds = analysiere(z);
   const art = pruefung.art;
-  const brauche = { leuchtet: 1, schalten: 1, blinken: 1, lauflicht: 3, ampel: 3, fussgaenger: 5 }[art] || 1;
+  const brauche = { leuchtet: 1, schalten: 1, blinken: 1, schneller: 1, lauflicht: 3, ampel: 3, fussgaenger: 5 }[art] || 1;
   const ziel = art === 'leuchtet' ? '3v3' : 'gpio';
   const fehlerText = z.lauf?.fehler?.trim();
 
@@ -165,6 +182,16 @@ export function pruefe(pruefung, z, board = 'esp32') {
   if (art === 'blinken') {
     const n = anPhasen(leds[0].id);
     const mindestens = pruefung.mindestens || 3;
+    if (pruefung.an || pruefung.aus) {   // Zeiten in Sekunden [min, max], geprüft an jeder abgeschlossenen Phase
+      const [anMin, anMax] = pruefung.an || [0, Infinity], [ausMin, ausMax] = pruefung.aus || [0, Infinity];
+      const zt = zeiten(ph, leds[0].id);
+      const an = zt.find((p) => p.an && (p.dauer < anMin || p.dauer > anMax));
+      if (an) return nein(an.dauer > anMax
+        ? `Die LED leuchtet ${sek(an.dauer)} lang. Ein Blitz ist kurz: höchstens ${sek(anMax)}, zum Beispiel sleep(0.1).`
+        : `Die LED leuchtet nur ${sek(an.dauer)} – das sieht man kaum. Lass sie etwas länger an.`);
+      const aus = zt.find((p) => !p.an && (p.dauer < ausMin || p.dauer > ausMax));
+      if (aus) return nein(`Die Pause zwischen zwei Blitzen dauert ${sek(aus.dauer)}. Bis zum nächsten Blitz sollen etwa ${Math.round((ausMin + ausMax) / 2)} Sekunden vergehen.`);
+    }
     if (n >= mindestens) return ok();
     if (z.lauf.laeuft) return nein(n === 0 ? 'Das Programm läuft, aber die LED ist noch nicht angegangen.' : n === 1 && ph.length <= 2
       ? 'Die LED geht an, aber nicht wieder aus. Schalte sie nach einer Pause aus und wiederhole das Ganze in einer Schleife.'
@@ -172,6 +199,22 @@ export function pruefe(pruefung, z, board = 'esp32') {
     return nein(n <= 1
       ? 'Die LED blinkt nicht. Zum Blinken: einschalten, sleep(…), ausschalten, sleep(…) – und das in einer Schleife wiederholen.'
       : `Die LED ist nur ${n}-mal angegangen und dann war das Programm zu Ende. Mit while True: blinkt sie dauerhaft.`);
+  }
+
+  if (art === 'schneller') {
+    // Pausen werden kürzer (je mindestens 50 ms) und springen dann wieder deutlich nach oben (mindestens 0,3 s)
+    const STUFE = 0.05;
+    const pausen = zeiten(ph, leds[0].id).filter((p) => !p.an).map((p) => p.dauer);
+    for (let k = 2; k + 1 < pausen.length; k++)
+      if (pausen[k - 2] - pausen[k - 1] >= STUFE && pausen[k - 1] - pausen[k] >= STUFE && pausen[k + 1] - pausen[k] >= 0.3) return ok();
+    const kuerzer = pausen.some((p, i) => i > 0 && pausen[i - 1] - p >= STUFE);
+    const laenger = pausen.some((p, i) => i > 0 && p - pausen[i - 1] >= STUFE);
+    if (!pausen.length && !z.lauf.laeuft) return nein('Die LED blinkt nicht. Zum Blinken: einschalten, sleep(…), ausschalten, sleep(pause) – und das in einer Schleife wiederholen.');
+    if (pausen.length >= 3 && laenger && !kuerzer) return nein('Die Pausen werden länger statt kürzer. Ziehe in jedem Durchgang etwas ab: pause = pause - 0.2.');
+    if (pausen.length >= 3 && !kuerzer) return nein('Die Pausen bleiben gleich lang. Mach die Pause in jedem Durchgang kürzer, zum Beispiel mit pause = pause - 0.2.');
+    if (pausen.length >= 5 && kuerzer) return nein('Die Pausen werden kürzer, aber das Blinken fängt nie von vorn an. Setze die Pause mit if wieder auf den Anfangswert, sobald sie klein geworden ist.');
+    if (z.lauf.laeuft) return nein('Warte noch einen Moment – die LED soll einige Male blinken …');
+    return nein('Das Programm war zu Ende, bevor die Pausen wieder von vorn begonnen haben. Mit while True: blinkt die LED dauerhaft.');
   }
 
   if (art === 'lauflicht') {

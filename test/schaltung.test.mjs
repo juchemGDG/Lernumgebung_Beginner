@@ -174,3 +174,38 @@ test('lauflicht (b4): überlappende LEDs geben einen Hinweis, Richtung frei', ()
   });
   assert.ok(l(kurz).geloest);
 });
+
+// Verlauf aus Dauern in Sekunden: [[an?, dauer], …], beginnend bei t = 0 mit „aus“
+const dauern = (folge, id = 'D1') => {
+  let t = 0;
+  return folge.map(([an, s]) => { const e = { t, an: an ? [id] : [] }; t += s * 1000; return e; });
+};
+
+test('blinken mit Zeiten (b3): kurzer Blitz alle zwei Sekunden', () => {
+  const pruefung = { art: 'blinken', mindestens: 3, an: [0.03, 0.3], aus: [1.5, 2.5] };
+  const b = (verlauf, laeuft = true) => pruefe(pruefung, zustand([led(1, 'B:GPIO25')],
+    { lauf: { nr: 1, laeuft, fehler: '' }, pins: { 25: { modus: 'ausgang', wert: 0 } }, verlauf }));
+  const blitz = (an, aus, n = 3) => [[false, 0.2], ...Array.from({ length: n }, () => [[true, an], [false, aus]]).flat(), [true, an]];
+  assert.ok(b(dauern(blitz(0.1, 1.9))).geloest);
+  assert.match(b(dauern(blitz(0.5, 0.5))).hinweis, /0,5 s.*kurz/);
+  assert.match(b(dauern(blitz(0.1, 0.5))).hinweis, /Pause.*0,5 s.*2 Sekunden/);
+  assert.match(b(dauern(blitz(0.1, 3))).hinweis, /Pause.*3,0 s/);
+  assert.match(b(dauern([[false, 0.2], [true, 0.5]])).hinweis, /nicht wieder aus|kurz/);
+  // ohne Zeitangaben in der Prüfung: jedes Tempo zählt (wie bisher)
+  assert.ok(pruefe({ art: 'blinken', mindestens: 3 }, zustand([led(1, 'B:GPIO25')],
+    { lauf: { nr: 1, laeuft: true, fehler: '' }, pins: { 25: { modus: 'ausgang' } }, verlauf: dauern(blitz(0.5, 0.5)) })).geloest);
+});
+
+test('schneller (Zusatz b3b): Pausen werden kürzer und beginnen wieder von vorn', () => {
+  const s = (verlauf, laeuft = true) => pruefe({ art: 'schneller' }, zustand([led(1, 'B:GPIO25')],
+    { lauf: { nr: 1, laeuft, fehler: '' }, pins: { 25: { modus: 'ausgang', wert: 0 } }, verlauf }));
+  const mit = (pausen) => [[false, 0.2], ...pausen.flatMap((p) => [[true, 0.1], [false, p]]), [true, 0.1]];
+  assert.ok(s(dauern(mit([1.0, 0.8, 0.6, 0.4, 1.0]))).geloest);
+  assert.ok(s(dauern(mit([0.5, 0.4, 0.3, 0.2, 0.1, 0.5]))).geloest);
+  assert.match(s(dauern(mit([0.5, 0.5, 0.5, 0.5]))).hinweis, /gleich lang.*kürzer/);
+  assert.match(s(dauern(mit([1.0, 0.8, 0.6, 0.4, 0.3, 0.2]))).hinweis, /von vorn.*if/);
+  assert.match(s(dauern(mit([1.0]))).hinweis, /Warte/);
+  assert.match(s(dauern([[false, 0.2], [true, 0.5]]), false).hinweis, /blinkt nicht/);
+  // Pause wird länger statt kürzer
+  assert.match(s(dauern(mit([0.2, 0.4, 0.6, 0.8]))).hinweis, /länger.*kürzer/);
+});

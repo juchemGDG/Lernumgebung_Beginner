@@ -1,5 +1,5 @@
 {
- "text": "Lass die LED an GPIO 25 **blinken**: eine halbe Sekunde an, eine halbe Sekunde aus – immer wieder.\n\nMit **■ Stopp** beendest du das Programm.\n\n> [!mehr]- Welche Befehle brauche ich dafür?\n> `while True:` wiederholt den eingerückten Block ohne Ende. `sleep(0.5)` aus dem [[Modul]] `time` wartet eine halbe Sekunde.",
+ "text": "Lass die LED an GPIO 25 blinken wie eine **Batteriewarnung**: ein kurzer Blitz, dann knapp zwei Sekunden Pause – immer wieder.\n\nMit **■ Stopp** beendest du das Programm.\n\n> [!mehr]- Welche Befehle brauche ich dafür?\n> `while True:` wiederholt den eingerückten Block ohne Ende. `sleep(…)` aus dem [[Modul]] `time` wartet so viele Sekunden, wie in den Klammern steht – auch Kommazahlen mit Punkt.",
  "teile": [
   "breadboard",
   "led",
@@ -7,7 +7,15 @@
  ],
  "pruefung": {
   "art": "blinken",
-  "mindestens": 3
+  "mindestens": 3,
+  "an": [
+   0.03,
+   0.3
+  ],
+  "aus": [
+   1.5,
+   2.5
+  ]
  },
  "start": {
   "comps": [
@@ -43,9 +51,9 @@
   "code": "from machine import Pin\nfrom time import sleep\n\nled = Pin(25, Pin.OUT)\n"
  },
  "tipps": [
-  "Blinken heißt: einschalten – warten – ausschalten – warten. Diese vier Befehle gehören in die Schleife.",
+  "Ein Blitz heißt: einschalten – kurz warten – ausschalten – lange warten. Diese vier Befehle gehören in die Schleife.",
   "Achte auf die Einrückung: Alles, was wiederholt werden soll, steht unter `while True:` um vier Leerzeichen eingerückt.",
-  "Ohne das zweite `sleep` geht die LED sofort wieder an – sie wirkt dann, als wäre sie dauernd an."
+  "Die beiden Wartezeiten sind verschieden: zum Beispiel `sleep(0.1)` nach dem Einschalten und `sleep(1.9)` nach dem Ausschalten."
  ],
  "loesung": {
   "comps": [
@@ -78,7 +86,7 @@
     "b": "B:GND2"
    }
   ],
-  "code": "from machine import Pin\nfrom time import sleep\n\nled = Pin(25, Pin.OUT)\n\nwhile True:\n    led.on()\n    sleep(0.5)\n    led.off()\n    sleep(0.5)\n",
+  "code": "from machine import Pin\nfrom time import sleep\n\nled = Pin(25, Pin.OUT)\n\nwhile True:\n    led.on()\n    sleep(0.1)\n    led.off()\n    sleep(1.9)\n",
   "text": "Die Schaltung bleibt wie in der Aufgabe davor."
  }
 }

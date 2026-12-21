@@ -26,7 +26,7 @@ Präsenzfortbildung** (dort erst echte Boards). Sprache Deutsch, Anrede **du**.
 * **Rückmeldung** (`bewerteKapitel` in `js/fortschritt.js`): „Ziel erreicht“, wenn alle Pflichtschritte
   erledigt sind; „Übung empfohlen“ (mit Zusatzaufgabe), wenn eine Aufgabe ≥ 5 Läufe bis zum Erfolg oder ≥ 2 Tipps
   brauchte oder der erste Quizdurchgang < 75 % war – bis eine Zusatzaufgabe des Kapitels erledigt ist. Kapitel ohne
-  Zusatzaufgabe (strom, board, led) verlinken stattdessen Lektionen, schwierige Aufgaben und Quiz (`wiederholen`); dort
+  Zusatzaufgabe (strom, board) verlinken stattdessen Lektionen, schwierige Aufgaben und Quiz (`wiederholen`); dort
   endet die Empfehlung, wenn das Quiz ein weiteres Mal bestanden ist (`bestanden` ≥ 2). Die Rückfrage vor der
   Musterlösung (`loesungsWarnung`) richtet sich danach.
 * **kubix im Browser:** Pyodide im Web Worker (`js/python-worker.js`, Steuerung `js/python.js`), kubix ohne
@@ -65,8 +65,8 @@ Präsenzfortbildung** (dort erst echte Boards). Sprache Deutsch, Anrede **du**.
   nach BoardLab (`lernmodus.js`). Austausch per postMessage: BoardLab meldet `bereit`, `geaendert` (Projekt) und
   `zustand` (Netze, LEDs, Pins, Warnungen, Lauf, LED-Verlauf); die Lernumgebung schickt `laden`/`stopp`.
 * **Teil-2-Aufgaben** (`werkzeug: 'boardlab'`): Daten in `inhalte/boardlab/<id>.json` (text, teile, pruefung, tipps,
-  start, loesung mit Schaltung+Code). Bewertung in `js/schaltung.js` (`pruefe`, Arten leuchtet/schalten/blinken/
-  lauflicht/ampel/fussgaenger) – BoardLab bleibt aufgabenneutral. Geprüft wird laufend bei jedem Zustand; jeder Start
+  start, loesung mit Schaltung+Code). Bewertung in `js/schaltung.js` (`pruefe`, Arten leuchtet/schalten/blinken (optional mit
+  Zeiten `an`/`aus` in s)/schneller/lauflicht/ampel/fussgaenger) – BoardLab bleibt aufgabenneutral. Geprüft wird laufend bei jedem Zustand; jeder Start
   in BoardLab zählt als Lauf, Erfolg über `vermerkeErfolg`. **Pins:** Alle Inhalte von Teil 2
   schreiben GPIO 25, 26, 27, 19, 23 (nicht jedes ESP32-Board hat 16/17; GPIO 32/33 sind beim D1 R32, dem auf
   py.nitbw.de empfohlenen Board, nur Lötpunkte); für den Pico, der 23/25 nicht hat, übersetzt `js/pins.js` sie beim

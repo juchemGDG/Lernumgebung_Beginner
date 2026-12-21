@@ -136,6 +136,7 @@ export const KURS = {
             { id: 'led-blinken', typ: 'lektion', titel: 'Warten und wiederholen' },
             { id: 'b3', typ: 'aufgabe', werkzeug: 'boardlab', titel: 'LED blinken lassen' },
             { id: 'led-quiz', typ: 'quiz', titel: 'Kurz überprüft' },
+            { id: 'b3b', typ: 'aufgabe', werkzeug: 'boardlab', pflicht: false, titel: 'Zusatz: Immer schneller' },
           ],
         },
         {

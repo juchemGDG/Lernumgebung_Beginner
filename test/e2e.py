@@ -409,7 +409,16 @@ def main():
             loesung = json.load(open(os.path.join(WURZEL, "inhalte", "boardlab", "b3.json"), encoding="utf-8"))["loesung"]
             boardlab.locator("#code").fill(loesung["code"].replace("Pin(25", "Pin(16"))
             boardlab.locator("#bStart").click()
-            expect(seite.locator(".rueckmeldung")).to_contain_text("Geschafft", timeout=15000)
+            expect(seite.locator(".rueckmeldung")).to_contain_text("Geschafft", timeout=20000)
+            boardlab.locator("#bStop").click()
+
+            # b3b (Zusatz): Pausen werden kürzer und beginnen von vorn – Startschaltung steht schon
+            seite.goto(url + "#/s/b3b")
+            boardlab_bereit()
+            loesung = json.load(open(os.path.join(WURZEL, "inhalte", "boardlab", "b3b.json"), encoding="utf-8"))["loesung"]
+            boardlab.locator("#code").fill(loesung["code"].replace("Pin(25", "Pin(16"))
+            boardlab.locator("#bStart").click()
+            expect(seite.locator(".rueckmeldung")).to_contain_text("Geschafft", timeout=20000)
             boardlab.locator("#bStop").click()
 
             # Lektion auf dem Pico: Pins auch in den Bildern übersetzt (js/pins.js)
