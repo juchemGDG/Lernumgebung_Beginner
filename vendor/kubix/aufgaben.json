@@ -1,6 +1,6 @@
 {
  "version": "0.5.0",
- "git": "c11eb38",
+ "git": "63cc91b",
  "dateien": [
   "__init__.py",
   "aufgaben.py",
@@ -782,7 +782,7 @@
    "nr": 5,
    "titel": "Die Treppe",
    "konzept": "Schleife mit Zähler",
-   "text": "Auf dem **goldenen Feld** ist eine Plattform, 5 Blöcke hoch. Kubi kann immer nur **eine Stufe** auf einmal steigen. Baue eine Treppe: Stufe 1 ist 1 Block hoch, Stufe 2 ist 2 Blöcke hoch, Stufe 3 ist 3 Blöcke hoch.\n\nDie Schleifenvariable zählt dir die Stufen:\n\n```python\nfor hoehe in range(1, 4):\n    print(hoehe)   # 1, 2, 3\n```\n\nDu kannst `hoehe` auch als Anzahl für eine zweite Schleife nutzen.",
+   "text": "Auf dem **goldenen Feld** ist eine Plattform, 4 Blöcke hoch. Kubi kann immer nur **eine Stufe** auf einmal steigen. Baue eine Treppe: Stufe 1 ist 1 Block hoch, Stufe 2 ist 2 Blöcke hoch, Stufe 3 ist 3 Blöcke hoch.\n\nDie Schleifenvariable zählt dir die Stufen:\n\n```python\nfor hoehe in range(1, 4):\n    print(hoehe)   # 1, 2, 3\n```\n\nDu kannst `hoehe` auch als Anzahl für eine zweite Schleife nutzen.",
    "tipps": [
     "Eine Schleife in einer Schleife ist erlaubt.",
     "Zum Schluss ist die Plattform nur noch eine Stufe höher."
@@ -953,7 +953,7 @@
    "nr": 6,
    "titel": "Hindernisse",
    "konzept": "Bedingung (if / while)",
-   "text": "Auf dem Weg zum **goldenen Feld** stehen Mauern aus Stein. Kubi darf nicht wissen, wo sie stehen – das Programm soll **selbst entscheiden**:\n\n```python\nif kubi.vorne_frei():\n    kubi.gehe()\nelse:\n    kubi.baue_ab()\n```\n\n`vorne_frei()` ist `True`, falls Kubi gehen kann. `baue_ab()` nimmt einen Block weg.\n\n**Knobelaufgabe:** Manche Mauern sind höher als einen Block. Mit `while` kannst du so lange abbauen, bis der Weg frei ist.",
+   "text": "Auf dem Weg zum **goldenen Feld** stehen Mauern aus Stein. Kubi weiß nicht, wo sie stehen – das Programm soll **selbst entscheiden**:\n\n```python\nif kubi.vorne_frei():\n    kubi.gehe()\nelse:\n    kubi.baue_ab()\n```\n\n`vorne_frei()` ist `True`, falls Kubi gehen kann. `baue_ab()` nimmt einen Block weg.\n\n**Knobelaufgabe:** Manche Mauern sind höher als einen Block. Mit `while` kannst du so lange abbauen, bis der Weg frei ist.",
    "tipps": [
     "`not` dreht um: `not kubi.vorne_frei()` heißt „vorne ist NICHT frei“."
    ],
