@@ -21,11 +21,11 @@ led.on()
 
 Zeile für Zeile:
 
-- `from machine import Pin` – holt den Baustein `Pin` aus dem Modul `machine`. Ein **Modul** ist eine
-  Sammlung fertiger Befehle; `machine` enthält alles, was mit der Hardware des Boards zu tun hat. Diese
-  Zeile steht oben in fast jedem Mikrocontroller-Programm.
-- `led = Pin(16, Pin.OUT)` – Pin 16 ist ein Ausgang. Das Ergebnis merkst du dir in der **Instanz von Pin** mit dem Namen `led`.
-- `led.on()` – schaltet den Pin ein: Er liefert 3,3 V, die LED leuchtet.
+- `from machine import Pin` – holt den Baustein `Pin` aus dem [[Modul]] `machine`. Diese Zeile steht
+  oben in fast jedem Mikrocontroller-Programm.
+- `led = Pin(16, Pin.OUT)` – Pin 16 ist ein Ausgang. Das Ergebnis merkst du dir in der
+  **[[Instanz]] von Pin** mit dem Namen `led`.
+- `led.on()` – schaltet den Pin ein: Er liefert 3,3 V, die LED leuchtet.
 
 Den Namen der Instanz wählst du selbst: `rot`, `lampe` oder `led1` sind genauso gut. Gute Namen sagen,
 was angeschlossen ist.
@@ -34,43 +34,8 @@ was angeschlossen ist.
 > `led.on()` und `led.value(1)` schalten ein, `led.off()` und `led.value(0)` schalten aus.
 > `value(…)` ist praktisch, wenn der Zustand in einer Variable steht.
 
-## Warten: sleep
-
-Kubi bewegte sich sichtbar Schritt für Schritt. Ein Mikrocontroller dagegen arbeitet Millionen Befehle
-pro Sekunde ab. Ein- und Ausschalten direkt hintereinander sieht man gar nicht. Deshalb gibt es
-`sleep`: Das Programm wartet die angegebene Zahl Sekunden. Diese Funktion findet man im Modul `time`.
-
-```python
-from machine import Pin
-from time import sleep
-
-led = Pin(16, Pin.OUT)
-led.on()
-sleep(1)      # 1 Sekunde warten
-led.off()
-```
-
-Auch Kommazahlen gehen, mit **Punkt** geschrieben: `sleep(0.5)` wartet eine halbe Sekunde.
-
-## Programme, die nie enden
-
-Kubis Programme waren irgendwann fertig. Ein Mikrocontroller soll dagegen meist **immer weiter**
-arbeiten – eine Ampel hört ja auch nicht nach einem Durchlauf auf. Dafür kennst du schon die richtige
-Schleife:
-
-```python
-while True:
-    led.on()
-    sleep(0.5)
-    led.off()
-    sleep(0.5)
-```
-
-`while True:` wiederholt den eingerückten Block ohne Ende. In BoardLab hältst du das Programm mit
-**■ Stopp** an.
-
-
 > [!tipp] Für deinen Unterricht
 > Die Tabelle „Kubi und LED“ eignet sich als Tafelbild für den Übergang von der Simulation zur Hardware.
-> Ein typischer Fehler ist ein fehlendes `sleep` nach dem Ausschalten: Die LED wirkt dann, als wäre sie
-> dauerhaft an. Lass vorhersagen, was ohne die letzte `sleep`-Zeile passiert, und dann ausprobieren.
+> Hier lässt sich auch der Begriff **Instanz** anbahnen: `Pin` beschreibt, was ein Anschluss kann;
+> `led = Pin(16, Pin.OUT)` erzeugt ein konkretes Exemplar für Pin 16. Mehrere LEDs bekommen später
+> mehrere Instanzen.

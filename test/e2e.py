@@ -78,6 +78,15 @@ def main():
             seite.get_by_role("link", name="Loslegen").click()
             expect(seite.locator("h1")).to_contain_text("Worum es geht")
             expect(seite.locator(".lektion h2").first).to_be_visible()
+            expect(seite.locator(".lesezeit")).to_contain_text("Lesezeit")
+            expect(seite.locator(".lektion .kasten-teil1").first).to_be_visible()
+            expect(seite.locator(".lektion .kasten-teil2").first).to_be_visible()
+            erklaerung = seite.locator(".begriff-text").first
+            expect(erklaerung).to_be_hidden()
+            seite.locator(".begriff-wort").first.hover()
+            expect(erklaerung).to_be_visible()
+            seite.keyboard.press("Escape")
+            expect(erklaerung).to_be_hidden()
             foto(seite, "2-lektion")
 
             seite.get_by_role("button", name="Gelesen – weiter").click()
@@ -90,8 +99,10 @@ def main():
 
             # Teil 2: alle Lektionen mit Text (und Bildern), alle Quizze mit Fragen – kein Platzhalter mehr
             for lektion, titel in (("strom-lektion", "Der Stromkreis"), ("strom-led", "Schutzwiderstand"),
-                                   ("board-lektion", "Mikrocontroller"), ("board-steckbrett", "Steckbrett"),
-                                   ("led-bruecke", "Von Kubi zur LED"), ("mehrere-lektion", "Mehrere Ausgänge"),
+                                   ("board-lektion", "Mikrocontroller"), ("board-pins", "Anschlüsse"),
+                                   ("board-steckbrett", "Steckbrett"), ("led-bruecke", "Von Kubi zur LED"),
+                                   ("led-blinken", "Warten und wiederholen"), ("mehrere-lektion", "Mehrere Ausgänge"),
+                                   ("mehrere-ampel", "Ampelphasen"),
                                    ("abschluss-lektion", "Geschafft")):
                 seite.goto(url + f"#/s/{lektion}")
                 expect(seite.locator("h1")).to_contain_text(titel)
@@ -204,6 +215,8 @@ def main():
 
             for lektion in ("reihenfolge-lektion", "reihenfolge-fehler"):
                 seite.goto(url + f"#/s/{lektion}")
+                if lektion == "reihenfolge-fehler":   # die Beispiele stehen dort im Akkordeon
+                    seite.locator("summary", has_text="Welche Arten von Fehlern gibt es?").click()
                 expect(seite.locator(".lektion pre.syntax").first).to_be_visible()
                 seite.get_by_role("button", name="Gelesen – weiter").click()
 

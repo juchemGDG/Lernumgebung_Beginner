@@ -9,7 +9,7 @@
   "art": "lauflicht"
  },
  "tipps": [
-  "Ein Steckbrett hilft beim Aufbau: Bauteile, die in derselben Fünferreihe stecken, sind verbunden. Die langen Schienen am Rand eignen sich für GND.",
+  "Ein [[Steckbrett]] hilft beim Aufbau: Bauteile, die in derselben Fünferreihe stecken, sind verbunden. Die langen Schienen am Rand eignen sich für GND.",
   "Jede LED braucht ihren eigenen GPIO-Pin, aber alle dürfen sich GND teilen.",
   "Ablauf in der Schleife: LED 1 an, warten, LED 1 aus – LED 2 an, warten, LED 2 aus – LED 3 an, warten, LED 3 aus.",
   "Mit einer Funktion:\n\n```python\ndef blitz(led):\n    led.on()\n    sleep(0.3)\n    led.off()\n```"

@@ -26,13 +26,12 @@ Pico 2 W. Dort lernst du,
 Deine Programme aus diesem Kurs laufen dort fast unverändert.
 
 > [!merke] Deinen Lernstand mitnehmen
-> Dein Lernstand liegt nur in diesem Browser. Willst du ihn auf ein anderes Gerät mitnehmen, sicher ihn
-> unter [Lernstand](#/lernstand) als Datei. Dort siehst du auch noch einmal, wo eine Zusatzaufgabe
-> empfohlen wird.
+> Willst du auf einem anderen Gerät weitermachen, sichere deinen Lernstand unter
+> [Lernstand](#/lernstand) als Datei. Dort siehst du auch, wo eine Zusatzaufgabe empfohlen wird.
 
 > [!tipp] Für deinen Unterricht
 > Der Weg dieses Kurses – erst die Grundbausteine an einer anschaulichen Figur, dann dieselben Bausteine
 > an echter Hardware – funktioniert auch mit Schülerinnen und Schülern. Die Würfelwelt kubix kannst du
-> im Unterricht mit Thonny oder Koalino einsetzen, BoardLab läuft im Browser. So können alle üben, auch wenn nicht
+> im Unterricht mit [[Thonny]] oder Koalino einsetzen, BoardLab läuft im Browser. So können alle üben, auch wenn nicht
 > für jede und jeden ein Board da ist.
 > Beachte aber, dass viele Schülerinnen und Schüler bereits Vorkenntnisse im Python-Programmieren aus dem Informatik-Unterricht mitbringen!

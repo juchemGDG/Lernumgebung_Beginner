@@ -76,13 +76,29 @@ test('Zusatzaufgaben: Datei zu jedem Schritt', () => {
   for (const s of alleSchritte().filter((s) => s.datei)) assert.ok(da.has(`${s.datei}.kubix.json`), s.id);
 });
 
-test('Begriffe: jedes [[…]] in den Lektionen hat eine Erklärung in inhalte/begriffe.json', () => {
+test('Begriffe: jedes [[…]] in Lektionen, BoardLab-Aufgaben und Quizzen hat eine Erklärung in inhalte/begriffe.json', () => {
   const begriffe = JSON.parse(readFileSync(new URL('../inhalte/begriffe.json', import.meta.url), 'utf8'));
   for (const [name, text] of Object.entries(begriffe)) assert.ok(typeof text === 'string' && text.trim(), name);
   const bekannt = new Set(Object.keys(begriffe).map((b) => b.toLowerCase()));
+  const dateien = [
+    ...alleSchritte().filter((s) => s.typ === 'lektion').map((s) => lektionsDatei(s.id)),
+    ...alleSchritte().filter((s) => s.typ === 'quiz').map((s) => `${s.id}.json`),
+    ...alleSchritte().filter((s) => s.werkzeug === 'boardlab').map((s) => `boardlab/${s.id}.json`),
+  ];
+  let gefunden = 0;
+  for (const datei of dateien) {
+    const text = readFileSync(new URL(`../inhalte/${datei}`, import.meta.url), 'utf8');
+    for (const [, name] of text.matchAll(/\[\[([^\]|]+)(?:\|[^\]]+)?\]\]/g)) {
+      gefunden++;
+      assert.ok(bekannt.has(name.trim().toLowerCase()), `${datei}: „${name}“ fehlt in begriffe.json`);
+    }
+  }
+  assert.ok(gefunden > 10, 'Begriffe werden benutzt');
+});
+
+test('Lektionen: „Für deinen Unterricht“ ist nie zugeklappt', () => {
   for (const s of alleSchritte().filter((s) => s.typ === 'lektion')) {
     const text = readFileSync(new URL(`../inhalte/${lektionsDatei(s.id)}`, import.meta.url), 'utf8');
-    for (const [, name] of text.matchAll(/\[\[([^\]|]+)(?:\|[^\]]+)?\]\]/g))
-      assert.ok(bekannt.has(name.trim().toLowerCase()), `${s.id}: „${name}“ fehlt in begriffe.json`);
+    assert.doesNotMatch(text, /\[![a-z0-9]+\][+-]\s*Für deinen Unterricht/i, s.id);
   }
 });

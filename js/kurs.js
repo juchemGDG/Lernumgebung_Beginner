@@ -46,6 +46,7 @@ export const KURS = {
             { id: 'schleife-lektion', typ: 'lektion', titel: 'Die for-Schleife' },
             { id: 'k3', typ: 'aufgabe', werkzeug: 'kubix', kubix: 3, titel: 'Zickzack' },
             { id: 'k4', typ: 'aufgabe', werkzeug: 'kubix', kubix: 4, titel: 'Die Brücke' },
+            { id: 'schleife-zaehlen', typ: 'lektion', titel: 'Zählen und verschachteln' },
             { id: 'k5', typ: 'aufgabe', werkzeug: 'kubix', kubix: 5, titel: 'Die Treppe' },
             { id: 'schleife-quiz', typ: 'quiz', titel: 'Kurz überprüft' },
             { id: 'k5b', typ: 'aufgabe', werkzeug: 'kubix', datei: 'k5b', pflicht: false, titel: 'Zusatz: Der Zaun' },
@@ -56,7 +57,8 @@ export const KURS = {
           titel: 'Entscheiden mit Bedingungen',
           konzept: 'Bedingung (if / while)',
           schritte: [
-            { id: 'bedingung-lektion', typ: 'lektion', titel: 'if, else und while' },
+            { id: 'bedingung-lektion', typ: 'lektion', titel: 'if und else: falls – sonst' },
+            { id: 'bedingung-while', typ: 'lektion', titel: 'while: wiederholen, solange …' },
             { id: 'k6', typ: 'aufgabe', werkzeug: 'kubix', kubix: 6, titel: 'Hindernisse' },
             { id: 'bedingung-quiz', typ: 'quiz', titel: 'Kurz überprüft' },
             { id: 'k6b', typ: 'aufgabe', werkzeug: 'kubix', datei: 'k6b', pflicht: false, titel: 'Zusatz: Bäche überqueren' },
@@ -107,6 +109,7 @@ export const KURS = {
           konzept: 'Mikrocontroller und Pins',
           schritte: [
             { id: 'board-lektion', typ: 'lektion', titel: 'Was ist ein Mikrocontroller?' },
+            { id: 'board-pins', typ: 'lektion', titel: 'Die Anschlüsse des Boards' },
             { id: 'board-steckbrett', typ: 'lektion', titel: 'Das Steckbrett' },
             { id: 'board-quiz', typ: 'quiz', titel: 'Kurz überprüft' },
           ],
@@ -119,6 +122,7 @@ export const KURS = {
             { id: 'led-bruecke', typ: 'lektion', titel: 'Von Kubi zur LED' },
             { id: 'b1', typ: 'aufgabe', werkzeug: 'boardlab', titel: 'LED anschließen' },
             { id: 'b2', typ: 'aufgabe', werkzeug: 'boardlab', titel: 'LED einschalten' },
+            { id: 'led-blinken', typ: 'lektion', titel: 'Warten und wiederholen' },
             { id: 'b3', typ: 'aufgabe', werkzeug: 'boardlab', titel: 'LED blinken lassen' },
             { id: 'led-quiz', typ: 'quiz', titel: 'Kurz überprüft' },
           ],
@@ -130,6 +134,7 @@ export const KURS = {
           schritte: [
             { id: 'mehrere-lektion', typ: 'lektion', titel: 'Mehrere Ausgänge' },
             { id: 'b4', typ: 'aufgabe', werkzeug: 'boardlab', titel: 'Lauflicht' },
+            { id: 'mehrere-ampel', typ: 'lektion', titel: 'Ampelphasen beschreiben' },
             { id: 'b5', typ: 'aufgabe', werkzeug: 'boardlab', titel: 'Ampel' },
             { id: 'mehrere-quiz', typ: 'quiz', titel: 'Kurz überprüft' },
             { id: 'b5b', typ: 'aufgabe', werkzeug: 'boardlab', pflicht: false, titel: 'Zusatz: Fußgängerampel' },

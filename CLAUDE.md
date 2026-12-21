@@ -49,14 +49,7 @@ Präsenzfortbildung** (dort erst echte Boards). Sprache Deutsch, Anrede **du**.
 * **Quiz** (`js/quiz.js`, Inhalte `inhalte/<quiz-id>.json`): Fragearten `auswahl` und `ordnen` (Parsons, mit ↑/↓,
   gleiche Zeilen austauschbar). Bestanden ab 75 %, für die Einschätzung zählt nur der erste Durchgang.
 * Quiz-Antworten (`auswahl`) werden **nicht** gemischt – die richtige Antwort beim Schreiben an wechselnde Stellen setzen.
-* Lektionen: Markdown mit Tabellen, ```python-Blöcke werden gefärbt. Jede Lektion endet mit einem Kasten
-  „Für deinen Unterricht“. Anrede immer **du** (auch in diesen Kästen).
-* **Weniger ist mehr:** Lektionen sind Webseiten, keine Arbeitsblätter – auf den ersten Blick nur das Nötigste.
-  Vertiefendes in Akkordeons mit Frage als Überschrift (`> [!mehr]- Was lerne ich genau?`, Schreibweise wie
-  Obsidian-Callouts: `-` zu, `+` offen, geht mit allen Kastenarten). Fachwörter als `[[Begriff]]` bzw.
-  `[[Begriff|Wortform]]`: Erklärung erscheint bei Maus, Antippen und Tastaturfokus (`js/begriffe.js`), Text zentral in
-  `inhalte/begriffe.json` (Test prüft, dass jede Stelle eine Erklärung hat). Keine Begriffe in Überschriften und
-  Akkordeon-Titeln (dort bleibt nur das Wort). Muster: `inhalte/01_start-willkommen.md`.
+* Lektionen: Markdown, Regeln im Abschnitt **Lektionen schreiben** unten. Anrede immer **du**.
 * Editor (`js/editor/`) ist aus BoardLab kopiert – dort ändern und neu kopieren.
 * **BoardLab nicht nachbauen, sondern einbetten:** iframe auf `vendor/boardlab/index.html?lernmodus=1&board=…&teile=…&pyodide=../../pyodide/`
   (gleiche Herkunft, Pyodide der Lernumgebung). `vendor/boardlab` ist eingecheckt, erzeugt mit `npm run boardlab` aus
@@ -74,6 +67,39 @@ Präsenzfortbildung** (dort erst echte Boards). Sprache Deutsch, Anrede **du**.
   (Einpassen auf Board und Bauteile).
 * Cross-Origin-Isolation (für Pyodide/SharedArrayBuffer): lokal `serve.py`, auf Webspace später
   `coi-serviceworker.js` wie in BoardLab.
+
+## Lektionen schreiben
+
+Leitsatz: **Weniger ist mehr.** Eine Lektion ist eine Webseite, kein Arbeitsblatt. Wer sie öffnet, darf nicht von
+Text überfordert werden – auf den ersten Blick steht nur, was für die nächste Aufgabe nötig ist.
+
+* **Länge:** sichtbarer Text höchstens etwa 2–3 Minuten (rund 300 Wörter; die Lesezeit unter dem Titel rechnet
+  `lesezeit()` in `js/markdown.js` aus, ohne zugeklappte Akkordeons). Absätze höchstens 3–4 Zeilen.
+* **Lange Lektionen teilen:** ein Gedanke pro Lektion. Wird es mehr, in zwei Schritte teilen und den zweiten **direkt
+  vor die Aufgabe** setzen, die ihn braucht (Beispiele: „Zählen und verschachteln“ vor der Treppe k5, „Warten und
+  wiederholen“ vor dem Blinken b3, „Ampelphasen beschreiben“ vor der Ampel b5). Neuer Schritt in `js/kurs.js`, dann
+  `npm run nummern`. Jede Lektion braucht ihren eigenen Kasten „Für deinen Unterricht“.
+* **Akkordeons** für alles, was man nicht sofort braucht: Hintergrund, Nachrechnen, Sonderfälle, Ausblick,
+  Nachschlagetabellen. Überschrift als **Frage**, die sagt, was drinsteht:
+  `> [!mehr]- Woran erkenne ich den Wert eines Widerstands?` (Schreibweise wie Obsidian-Callouts: `-` zu,
+  `+` offen, geht mit allen Kastenarten). Was ein Quiz oder eine Aufgabe direkt abfragt, bleibt sichtbar.
+* **Begriffe mit Erklärung** für Fachwörter, die auf der Seite benutzt, aber nicht dort erklärt werden:
+  `[[Mikrocontroller]]` oder `[[Board|Boards]]` – die Erklärung erscheint bei Maus, Antippen und Tastaturfokus
+  (`js/begriffe.js`). Text zentral in `inhalte/begriffe.json`: ein bis zwei Sätze, du-Form. Nur beim ersten Vorkommen
+  auf einer Seite, nie in Überschriften und Akkordeon-Titeln. Wirkt in Lektionen, BoardLab-Aufgaben, Tipps und
+  Quizfragen; in Quizfragen nur, wenn die Erklärung die Antwort nicht verrät. Ein Test prüft, dass jede Stelle eine
+  Erklärung hat. kubix-Aufgabentexte kommen aus kubix und bekommen keine Markierungen.
+* **„Für deinen Unterricht“** steht in jeder Lektion (außer den Start-Seiten), bleibt **immer offen** und ist der
+  letzte Kasten – der Bezug zum eigenen Unterricht ist der Kern des Kurses für Lehrkräfte (Test prüft beides).
+* **Farben der Kursteile:** `> [!teil1] …` grünlich, `> [!teil2] …` bläulich umrahmt, auch als Akkordeon und
+  ineinander (`> > [!teil1]- …`). Bisher nur auf „Worum es geht“ und den Karten der Startseite.
+* **Keine Doppelungen:** Jede Information steht an genau einer Stelle. Datenschutz/Lernstand im Browser: in „So
+  arbeitest du hier“ (plus Seite Datenschutz); die Startseite zeigt nur Titel, einen Satz, Loslegen und die Teilkarten.
+* **Bilder statt Text**, wo ein Bild es schneller zeigt – nur eigene Dateien aus `bilder/`.
+* **Bewusst gewählte Begriffe** (Überarbeitung durch Stephan, nicht zurückändern): Bedingungen mit **falls/sonst**,
+  eine Variable **legt einen Wert ab**, im Stromkreis wird **elektrische Energie übertragen**, **Schutzwiderstand**
+  (nicht Vorwiderstand), `led` ist eine **Instanz von Pin**, eine Diode lässt den Strom in eine Richtung **passieren**.
+* Muster: `inhalte/01_start-willkommen.md` (Teilkästen, Akkordeons, Begriffe), `inhalte/12_strom-led.md`.
 
 ## Etappen
 
@@ -93,6 +119,9 @@ Präsenzfortbildung** (dort erst echte Boards). Sprache Deutsch, Anrede **du**.
    beendet (`python.beenden()`), Hinweis bei Bildschirmen unter 700 px, `docs/erprobung.md` und
    `tools/auswertung.py` (liest kurs.js per Regex – Test vergleicht mit `alleSchritte()`).
    Offen: Impressum/Betreiberangaben für die Veröffentlichung, Erprobung selbst, Merge der Feature-Branches.
+6. **Weniger Text – fertig (Branch `feature/weniger-text`):** Akkordeons, Begriffe mit Erklärung, Lesezeit,
+   Teilfarben, schmalere Textspalte (`--textbreite`), alle Lektionen gekürzt, fünf lange Lektionen geteilt
+   (jetzt 20 Lektionen), Doppelungen gestrichen. Regeln: Abschnitt „Lektionen schreiben“.
 
 ## Arbeiten
 

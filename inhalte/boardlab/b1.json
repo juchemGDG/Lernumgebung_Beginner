@@ -1,5 +1,5 @@
 {
- "text": "Baue einen Stromkreis, in dem eine LED leuchtet – noch ganz ohne Programm.\n\n1. Zieh eine **LED** und einen **Widerstand** (220 Ω) aus der Leiste links auf die Zeichenfläche.\n2. Verbinde den Anschluss **3V3** des Boards mit einem Ende des Widerstands: Zieh dazu mit der Maus von Anschluss zu Anschluss.\n3. Verbinde das andere Ende des Widerstands mit dem **langen Bein** der LED (Anode, +).\n4. Verbinde das **kurze Bein** der LED (Kathode, −) mit einem **GND**-Anschluss.\n\nDie LED leuchtet, sobald der Stromkreis geschlossen ist. Ein Programm brauchst du hier nicht.",
+ "text": "Baue einen Stromkreis, in dem eine LED leuchtet – noch ganz ohne Programm.\n\n1. Zieh eine **LED** und einen **[[Schutzwiderstand|Widerstand]]** (220 Ω) aus der Leiste links auf die Zeichenfläche.\n2. Verbinde den Anschluss **[[3V3]]** des Boards mit einem Ende des Widerstands: Zieh dazu mit der Maus von Anschluss zu Anschluss.\n3. Verbinde das andere Ende des Widerstands mit dem **langen Bein** der LED ([[Anode]], +).\n4. Verbinde das **kurze Bein** der LED ([[Kathode]], −) mit einem **[[GND]]**-Anschluss.\n\nDie LED leuchtet, sobald der Stromkreis geschlossen ist. Ein Programm brauchst du hier nicht.",
  "teile": [
   "breadboard",
   "led",
