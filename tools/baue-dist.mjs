@@ -26,11 +26,23 @@ if (!existsSync(join(wurzel, 'pyodide', 'pyodide.mjs'))) {
   process.exit(1);
 }
 
+// Das Impressum mit den echten Angaben liegt nicht in Git, nur lokal
+const impressum = join(wurzel, 'inhalte', 'seiten', 'impressum.md');
+if (!existsSync(impressum)) {
+  console.error('inhalte/seiten/impressum.md fehlt – impressum.vorlage.md kopieren und die Angaben eintragen.');
+  process.exit(1);
+}
+const luecken = readFileSync(impressum, 'utf8').match(/\[\[.*?\]\]/g);
+if (luecken) {
+  console.error(`Im Impressum fehlen noch Angaben (inhalte/seiten/impressum.md):\n  ${luecken.join('\n  ')}`);
+  process.exit(1);
+}
+
 rmSync(ziel, { recursive: true, force: true });
 mkdirSync(ziel);
-const ohneMacMuell = (quelle) => !/(^|\/)(\._[^/]*|\.DS_Store|__pycache__)$/.test(quelle);
+const ohneMacMuell = (quelle) => !/(^|\/)(\._[^/]*|\.DS_Store|__pycache__|impressum\.vorlage\.md)$/.test(quelle);
 for (const ordner of ['css', 'js', 'py', 'inhalte', 'bilder', 'vendor', 'pyodide'])
-  cpSync(join(wurzel, ordner), join(ziel, ordner), { recursive: true, filter: ohneMacMuell });
+  cpSync(join(wurzel, ordner), join(ziel, ordner), { recursive: true, dereference: true, filter: ohneMacMuell });
 for (const datei of ['index.html', 'coi-serviceworker.js', 'LICENSE', 'serve.py'])
   copyFileSync(join(wurzel, datei), join(ziel, datei));
 

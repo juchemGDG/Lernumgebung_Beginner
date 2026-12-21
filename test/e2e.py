@@ -8,6 +8,7 @@ Startet serve.py auf einem freien Port und prüft die wichtigsten Abläufe.
 import json
 import os
 import re
+import shutil
 import socket
 import subprocess
 import sys
@@ -39,6 +40,10 @@ def schalte_frei(seite):
 
 
 def main():
+    # Das Impressum liegt nicht in Git: im frischen Klon die Vorlage verwenden
+    seiten = os.path.join(WURZEL, "inhalte", "seiten")
+    if not os.path.isfile(os.path.join(seiten, "impressum.md")):
+        shutil.copyfile(os.path.join(seiten, "impressum.vorlage.md"), os.path.join(seiten, "impressum.md"))
     port = freier_port()
     server = subprocess.Popen([sys.executable, os.path.join(WURZEL, "serve.py"), str(port), "--no-browser"])
     url = f"http://localhost:{port}/"
@@ -68,6 +73,9 @@ def main():
             foto(seite, "0-passwort")
             seite.goto(url + "#/datenschutz")
             expect(seite.locator("h1")).to_have_text("Datenschutz")
+            seite.get_by_role("link", name="Impressum").first.click()
+            expect(seite.locator("h1")).to_have_text("Impressum")
+            expect(seite.locator(".lektion")).to_contain_text("§ 5 DDG")
             schalte_frei(seite)
             seite.goto(url)
             seite.reload()

@@ -1,5 +1,5 @@
-// Oberfläche: Navigation, Seiten (Start, Schritt, Lernstand, Datenschutz).
-// Adressen: #/  ·  #/s/<schritt-id>  ·  #/lernstand  ·  #/datenschutz
+// Oberfläche: Navigation, Seiten (Start, Schritt, Lernstand, Datenschutz, Impressum).
+// Adressen: #/  ·  #/s/<schritt-id>  ·  #/lernstand  ·  #/datenschutz  ·  #/impressum
 
 import { KURS, alleSchritte, findeSchritt, nachbarn, lektionsDatei } from './kurs.js';
 import * as F from './fortschritt.js';
@@ -232,10 +232,24 @@ function seiteLernstand() {
     </div>`;
 }
 
+/** Impressum: Text in inhalte/seiten/impressum.md */
+async function seiteImpressum() {
+  let html;
+  try {
+    const antwort = await fetch('inhalte/seiten/impressum.md', { cache: 'no-cache' });
+    if (!antwort.ok) throw new Error(antwort.status);
+    html = markdown(await antwort.text(), { minUeberschrift: 2 });
+  } catch {
+    html = '<p>Das Impressum konnte nicht geladen werden. Lade die Seite bitte neu.</p>';
+  }
+  return `<h1>Impressum</h1><div class="lektion">${html}</div>`;
+}
+
 function seiteDatenschutz() {
   return `<h1>Datenschutz</h1>
     <p>Diese Lernumgebung ist eine statische Webseite. Sie arbeitet ohne Konto, ohne Cookies, ohne Tracking
     und ohne Inhalte von fremden Servern (keine eingebundenen Schriften, Skripte oder Videos von Dritten).</p>
+    <p>Verantwortlich für diese Seite ist die im <a href="#/impressum">Impressum</a> genannte Stelle.</p>
     <ul>
       <li><strong>Lernstand:</strong> wird ausschließlich im Speicher deines Browsers abgelegt (localStorage)
       und nie übertragen. Du kannst ihn jederzeit unter <a href="#/lernstand">Lernstand</a> exportieren oder löschen.</li>
@@ -298,12 +312,13 @@ async function zeige() {
   const hash = location.hash || '#/';
   const m = /^#\/s\/([\w-]+)$/.exec(hash);
   const aktuelleId = m ? m[1] : null;
-  const gesperrt = !istFreigeschaltet() && hash !== '#/datenschutz';   // Datenschutz bleibt ohne Passwort lesbar
+  const gesperrt = !istFreigeschaltet() && !['#/datenschutz', '#/impressum'].includes(hash);   // beide bleiben ohne Passwort lesbar
   let seite;
   if (gesperrt) seite = seiteZugang();
   else if (m) seite = await seiteSchritt(m[1]);
   else if (hash === '#/lernstand') seite = { html: seiteLernstand() };
   else if (hash === '#/datenschutz') seite = { html: seiteDatenschutz() };
+  else if (hash === '#/impressum') seite = { html: await seiteImpressum() };
   else seite = { html: seiteStart() };
   if (nr !== zeigeNr) return;           // inzwischen wurde schon weiter navigiert
   if (aufraeumen) {

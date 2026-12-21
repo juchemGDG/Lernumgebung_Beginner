@@ -201,8 +201,12 @@ table.lernstand { width: 100%; border-collapse: collapse; background: var(--flae
   h1 { font-size: 1.55rem; }
   table.lernstand { display: block; overflow-x: auto; }
 }
-@media (max-width: 460px) {
+@media (max-width: 600px) {
   .marke-titel .lang { display: none; }
+}
+@media (max-width: 460px) {
+  /* drei Links in der Kopfzeile: vom Titel bleibt das Logo, der Text nur für Vorleseprogramme */
+  body:not(.gesperrt) .marke-titel > span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 
 @media print {

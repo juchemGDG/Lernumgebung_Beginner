@@ -48,6 +48,10 @@ weil manche Server (z. B. nginx unter Plesk) `.mjs` nicht als JavaScript auslief
 der nur von Hand startet (Settings ▸ Pages ▸ Source: GitHub Actions). Ohne Internet: `dist/` auf einen
 USB-Stick, dort `Start.command` (Mac) bzw. `Start.bat` (Windows) doppelklicken.
 
+**Impressum:** Die Betreiberangaben liegen nicht in Git. Einmalig `inhalte/seiten/impressum.vorlage.md` nach
+`inhalte/seiten/impressum.md` kopieren und die `[[…]]` ersetzen; ohne diese Datei bricht `npm run dist` ab (deshalb
+läuft auch der Pages-Workflow nicht durch).
+
 ## Erprobung
 
 Leitfaden mit Ablauf, Datenschutz und Fragebogen: [docs/erprobung.md](docs/erprobung.md).

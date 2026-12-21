@@ -5,3 +5,5 @@ pyodide/
 dist/
 __pycache__/
 .venv/
+# echte Betreiberangaben nur lokal und auf dem Server (Vorlage: impressum.vorlage.md)
+inhalte/seiten/impressum.md

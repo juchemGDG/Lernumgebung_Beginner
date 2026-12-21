@@ -16,7 +16,8 @@ Präsenzfortbildung** (dort erst echte Boards). Sprache Deutsch, Anrede **du**.
 * **Zugang:** ein gemeinsames Passwort (kein Konto) vor dem Kurs, geprüft im Browser (`js/zugang.js`, PBKDF2-Hash,
   Freischaltung in `sessionStorage`). Kein echter Schutz, die Dateien bleiben abrufbar. Das Repo ist öffentlich:
   Passwort **nie im Klartext** in Code, Tests oder Doku schreiben. Ändern: `npm run passwort -- "…"`. Datenschutzseite
-  bleibt ohne Passwort lesbar. Browsertests schalten über `schalte_frei()` (Hash in `sessionStorage`) frei.
+  und Impressum (`inhalte/seiten/impressum.md`, **nicht in Git**, Vorlage `impressum.vorlage.md`; `npm run dist` bricht ab, wenn sie
+  fehlt oder `[[Lücken]]` hat) bleiben ohne Passwort lesbar. Browsertests schalten über `schalte_frei()` (Hash in `sessionStorage`) frei.
 * **Statische Seite, Vanilla JS (ES-Module), kein Build-Schritt** – wie BoardLab.
 * **Inhalte getrennt vom Code:** Kursaufbau als Daten in `js/kurs.js`, Lektionen als Markdown in
   `inhalte/<nr>_<schritt-id>.md` (eigener kleiner Renderer `js/markdown.js`, maskiert alles HTML). Die Nummer
