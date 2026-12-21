@@ -8,8 +8,8 @@ for stufe in range(1, 4):
     print(stufe)    # gibt 1, 2, 3 aus
 ```
 
-`stufe` ist eine **Zählvariable**: Sie zählt die Durchgänge mit. Den Namen wählst du selbst – oft
-heißt sie einfach `i`. Zwei Dinge überraschen am Anfang:
+`print` schreibt etwas in das Feld **Ausgabe** unter dem Editor. `stufe` ist eine **Zählvariable**:
+Sie zählt die Durchgänge mit. Den Namen wählst du selbst – oft heißt sie einfach `i`. Zwei Dinge überraschen am Anfang:
 
 - `range(1, 4)` hört **vor** der 4 auf – das Ende ist nicht mehr dabei.
 - Ohne Anfang zählt Python **ab 0**: `range(4)` liefert 0, 1, 2, 3.

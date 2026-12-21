@@ -442,6 +442,19 @@ def main():
             b5b_musterloesung("Rot an GPIO 19, Grün an GPIO 23")
             expect(boardlab.locator("#code")).to_have_value(re.compile(r"Pin\(23, Pin\.OUT\)"))
 
+            # Handy (390 px): keine Lektion und kein Quiz breiter als der Bildschirm – Tabellen und Code scrollen in sich
+            seite.set_viewport_size({"width": 390, "height": 800})
+            ordner = os.path.join(WURZEL, "inhalte")
+            ids = [re.sub(r"^\d+_|\.md$", "", f) for f in sorted(os.listdir(ordner)) if re.match(r"^\d+_.*\.md$", f)]
+            ids += [f[:-5] for f in sorted(os.listdir(ordner)) if f.endswith("-quiz.json")]
+            zu_breit = []
+            for schritt in ids:
+                seite.goto(url + "#/s/" + schritt)
+                expect(seite.locator(".lektion, .quiz-einleitung, .frage").first).to_be_visible()
+                if seite.evaluate("document.documentElement.scrollWidth > document.documentElement.clientWidth"):
+                    zu_breit.append(schritt)
+            assert not zu_breit, f"Auf 390 px breiter als der Bildschirm: {zu_breit}"
+
             # Datenschutz: keine Anfragen an Fremdserver
             fremd = []
             seite.on("request", lambda r: not r.url.startswith(f"http://localhost:{port}") and not r.url.startswith(("data:", "blob:")) and fremd.append(r.url))

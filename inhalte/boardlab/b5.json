@@ -10,7 +10,7 @@
  },
  "tipps": [
   "Überlege für jede Phase: Welche LEDs müssen an sein, welche aus? Schalte zu Beginn jeder Phase alles passend und warte dann.",
-  "Eine Funktion spart Schreibarbeit: `def ampel(r, g, gr):` setzt alle drei LEDs auf einmal, z. B. mit `rot.value(r)`.",
+  "Eine Funktion spart Schreibarbeit: `def ampel(r, g, gr, dauer):` setzt alle drei LEDs auf einmal, z. B. mit `rot.value(r)`, und wartet dann `sleep(dauer)`.",
   "`value(1)` schaltet ein, `value(0)` aus – praktisch, wenn der Zustand in einer Variablen steht."
  ],
  "loesung": {

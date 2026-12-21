@@ -22,7 +22,7 @@
     "Programm B führt zu einem Fehler, weil man sich vor dem Gehen nicht drehen darf."
    ],
    "richtig": 1,
-   "erklaerung": "Bei A geht Kubi erst geradeaus und dreht sich danach, bei B ist es umgekehrt. (Zeilen, die mit `#` beginnen, sind **Kommentare** – Notizen für Menschen, die Python überspringt.)"
+   "erklaerung": "Bei A geht Kubi erst geradeaus und dreht sich danach, bei B ist es umgekehrt."
   },
   {
    "art": "ordnen",

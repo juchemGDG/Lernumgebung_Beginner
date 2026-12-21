@@ -262,8 +262,9 @@ function seiteLernstand() {
     <h2>Einstellungen</h2>
     ${boardSchalter('Welches Board möchtest du in Teil 2 verwenden?')}
     <h2>Sichern und übertragen</h2>
-    <p>Dein Lernstand liegt nur in diesem Browser. Wenn du den Browserverlauf löschst oder das Gerät wechselst,
-    sichere ihn vorher als Datei.</p>
+    <p>Dein Lernstand liegt nur in diesem Browser, bei den Websitedaten dieser Seite. Wenn du die Websitedaten
+    löschst oder das Gerät wechselst, sichere ihn vorher als Datei. Safari löscht die Daten einer Seite, die du
+    7 Tage lang nicht besucht hast – sichere deinen Lernstand dort vor längeren Pausen.</p>
     <div class="knopfreihe">
       <button class="knopf" data-aktion="export">⬇ Lernstand exportieren</button>
       <label class="knopf">⬆ Lernstand importieren <input type="file" accept=".json,application/json" data-aktion="import" hidden></label>

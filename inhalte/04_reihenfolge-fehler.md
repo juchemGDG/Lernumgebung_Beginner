@@ -4,8 +4,9 @@ ist nur, sie **lesen** und **finden** zu können.
 ## So zeigt dir die Lernumgebung Fehler
 
 Die **Zeilennummer** des Fehlers wird links im Editor **rot markiert**. Darunter erklärt dir eine
-Meldung in einfachen Worten, was los ist – und darunter steht die
+Meldung in einfachen Worten, was los ist. Meldet Python selbst den Fehler, steht darunter auch die
 [[Originalmeldung von Python::Sie ist englisch. Genau so meldet sich später auch der echte Mikrocontroller – es lohnt sich, sie wiederzuerkennen.]].
+Kommt nur Kubi nicht weiter, etwa an einer Wand, gibt es keine.
 
 ## Die häufigsten Fehler am Anfang
 
@@ -15,8 +16,8 @@ Meldung in einfachen Worten, was los ist – und darunter steht die
 | `kubi.` vergessen | `gehe(3)` | `kubi.gehe(3)` |
 | großgeschrieben | `Kubi.Gehe(3)` | `kubi.gehe(3)` |
 | Tippfehler | `kubi.geh(3)` | `kubi.gehe(3)` |
-| Anführungszeichen vergessen | `kubi.baue(holz)` | `kubi.baue("holz")` |
-| [[„schöne“ Anführungszeichen::Textprogramme machen aus `"` gern „ “. Python versteht nur gerade `"` oder `'` – Vorsicht, wenn du Code aus einem Textdokument kopierst.]] | `kubi.baue(„holz“)` | `kubi.baue("holz")` |
+| Anführungszeichen vergessen | `kubi.sage(Hallo)` | `kubi.sage("Hallo")` |
+| [[„schöne“ Anführungszeichen::Textprogramme machen aus `"` gern „ “. Python versteht nur gerade `"` oder `'` – Vorsicht, wenn du Code aus einem Textdokument kopierst.]] | `kubi.sage(„Hallo“)` | `kubi.sage("Hallo")` |
 | [[Leerzeichen am Zeilenanfang::Jeder Punkt · steht hier für ein Leerzeichen. Ohne Schleife davor beginnt jede Zeile ganz links.]] | `··kubi.gehe()` | `kubi.gehe()` |
 
 > [!merke] So findest du Fehler
@@ -24,6 +25,9 @@ Meldung in einfachen Worten, was los ist – und darunter steht die
 > 2. **Schau in die markierte Zeile und in die davor.** Eine fehlende Klammer fällt Python manchmal
 >    erst eine Zeile später auf.
 > 3. **Ändere nur eine Sache** und probiere es erneut.
+>
+> Mit `#` beginnt ein **Kommentar**: eine Notiz für Menschen, die Python überspringt. Mit `#` am
+> Zeilenanfang schaltest du eine Zeile zum Ausprobieren ab.
 
 > [!mehr]- Welche Arten von Fehlern gibt es?
 > **Syntaxfehler – Python versteht das Programm nicht.** Das Programm verstößt gegen die „Grammatik“

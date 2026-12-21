@@ -1,5 +1,5 @@
-Links siehst du alle Kapitel; ein Häkchen zeigt, was du schon erledigt hast. Jedes Kapitel besteht
-aus drei Arten von Schritten:
+Links siehst du alle Kapitel; ein Häkchen zeigt, was du schon erledigt hast. Es gibt drei Arten von
+Schritten:
 
 | | Schritt | Was du tust |
 |---|---|---|
@@ -14,7 +14,7 @@ Bei jeder Aufgabe erfährst du sofort, ob sie gelöst ist – und wenn nicht, wo
 > **Musterlösung** ansehen, und nach dem Lösen deine Lösung mit ihr vergleichen.
 >
 > In Teil 2 baust du zusätzlich eine Schaltung im Simulator [[BoardLab]]. Die Rückmeldung steht dort
-> links neben dem Simulator und wird laufend aktualisiert.
+> beim Auftrag und wird laufend aktualisiert.
 
 > [!mehr]- Was bedeutet „Übung empfohlen“?
 > Unter **Lernstand** (links unten) siehst du für jedes Kapitel eine Einschätzung:
@@ -28,7 +28,7 @@ Bei jeder Aufgabe erfährst du sofort, ob sie gelöst ist – und wenn nicht, wo
 > Diese Einschätzung ist nur für dich. Niemand sonst sieht sie.
 
 > [!info] Deine Daten bleiben auf deinem Gerät
-> Es gibt kein Konto und keine Anmeldung. Dein Lernstand liegt nur in diesem Browser. Unter
+> Es gibt kein Benutzerkonto, nur ein gemeinsames Passwort für den Kurs. Dein Lernstand liegt nur in diesem Browser. Unter
 > **Lernstand** kannst du ihn als Datei sichern und auf einem anderen Gerät wieder einlesen.
 
 > [!mehr]- Welcher Browser eignet sich?

@@ -152,23 +152,31 @@ Text überfordert werden – auf den ersten Blick steht nur, was für die nächs
 0. **Grundgerüst – fertig:** Navigation, Lektionen, Lernstand mit Export/Import, Auswertung, Tests.
 1. **Pyodide + kubix im Browser – fertig:** Aufgaben 1–8 lauffähig mit Animation, Prüfung, Tipps, Fehlern
    auf Deutsch mit Zeilenmarkierung, Ausgabe, Tempo; Lernstand zählt Läufe/Tipps.
-2. **Teil 1 inhaltlich – fertig:** 6 Lektionen, 5 Zusatzaufgaben, 5 Quizze, Musterlösung, Variable bei Aufgabe 7.
+2. **Teil 1 inhaltlich – fertig:** 8 Lektionen (seit Etappe 6), 5 Zusatzaufgaben, 5 Quizze, Musterlösung,
+   Variable bei Aufgabe 7.
 3. **BoardLab-Lernmodus und Einbettung – fertig:** Lernmodus in BoardLab, Einbettung, Prüfung, Aufgaben b1–b5b
    mit Tipps und Musterlösung, Schaltung im Lernstand, Tests (Unit + e2e auf dem Pico).
-4. **Teil 2 inhaltlich – fertig:** 7 Lektionen (Stromkreis, LED/Vorwiderstand, Mikrocontroller/Pins, Steckbrett,
-   Kubi→LED, mehrere Ausgänge, Abschluss) mit eigenen SVG-Bildern in `bilder/`, 4 Quizze. Zahlenangaben zu
-   Strömen sind am BoardLab-Solver nachgerechnet (220 Ω an 3V3 ≈ 6 mA; Warnung erst ab 30 mA).
+4. **Teil 2 inhaltlich – fertig:** 9 Lektionen (seit Etappe 6: Stromkreis, LED und Schutzwiderstand,
+   Mikrocontroller, Pins, Steckbrett, Kubi→LED, Warten und wiederholen, mehrere Ausgänge, Ampelphasen) mit eigenen
+   SVG-Bildern in `bilder/`, 4 Quizze; dazu die Abschlusslektion. Zahlenangaben zu Strömen sind am BoardLab-Solver
+   nachgerechnet (220 Ω an 3V3 ≈ 6 mA; Warnung erst ab 30 mA).
 5. **Feinschliff, Veröffentlichung, Erprobung – vorbereitet:** `npm run dist` (dist/ mit Pyodide, `.htaccess`,
    `.nojekyll`, Pyodide dort als `.js` statt `.mjs` (nginx/Plesk kennt `.mjs` nicht), Start-Skripte für den USB-Stick, `version.json`; Cache: `no-cache` statt Versionsmarken),
    `coi-serviceworker.js` im Wurzelordner (Kopie aus BoardLab über `npm run boardlab`), Pages-Workflow nur
    `workflow_dispatch`, `test/e2e_dist.py` (dist auf Server ohne Header), kubix-Python wird auf BoardLab-Seiten
    beendet (`python.beenden()`), Hinweis bei Bildschirmen unter 700 px, `docs/erprobung.md` und
    `tools/auswertung.py` (liest kurs.js per Regex – Test vergleicht mit `alleSchritte()`).
-   Offen: Impressum/Betreiberangaben für die Veröffentlichung, Erprobung selbst, Merge der Feature-Branches.
+   Impressum als eigene Seite (`inhalte/seiten/impressum.md`, nicht in Git). Offen: Betreiberangaben dort
+   eintragen, `dist/` neu bauen, Erprobung selbst, Merge der Feature-Branches (auch in kubix und BoardLab).
 6. **Weniger Text – fertig (Branch `feature/weniger-text`):** Akkordeons, Begriffe mit Erklärung, Lesezeit,
    Teilfarben, schmalere Textspalte (`--textbreite`), alle Lektionen gekürzt, fünf lange Lektionen geteilt
    (jetzt 20 Lektionen), Doppelungen gestrichen. Danach auch BoardLab-Aufträge, Zusatzaufgaben, Quiz-Erklärungen,
    Abschluss, Datenschutz und Lernstand. Regeln: Abschnitt „Lektionen schreiben“.
+7. **Korrekturen und Anschluss an py.nitbw.de – fertig (Branch `feature/weniger-text`):** Fehler behoben (ESP32 beim
+   Pico, Startwelt k6/k7, „Übung empfohlen“ ohne Zusatzaufgabe, Prüfung Lauflicht/Fußgängerampel, Sprunglink),
+   Rückmeldungen für fehlende Klammern/Anführungszeichen und großgeschriebene Schlüsselwörter, Fußgängerampel an
+   GPIO 19/23 (D1 R32), „Fünferreihe“ wie auf py.nitbw.de, Abschluss mit den Themen der Präsenz und Vorbereitung
+   zu Hause, Begriffe von py.nitbw.de (zuweisen, definieren, Bibliothek) je einmal genannt, Handy-Breite geprüft.
 
 ## Arbeiten
 

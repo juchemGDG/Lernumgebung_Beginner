@@ -29,9 +29,11 @@ In jedem Durchgang wird neu geprüft – die Marken im Bild zeigen, welche Zeile
 > [!mehr]- Was kann Kubi noch nachsehen, und wie vergleiche ich Zahlen?
 > | Abfrage | Antwort |
 > |---|---|
-> | `kubi.hoehe_vorne()` | wie viele Blöcke auf dem Feld vor Kubi liegen |
-> | `kubi.hoehe_hier()` | wie viele Blöcke unter Kubi liegen |
+> | `kubi.hoehe_vorne()` | wie hoch das Feld vor Kubi ist |
+> | `kubi.hoehe_hier()` | wie hoch das Feld unter Kubi ist |
 > | `kubi.material_vorne()` | woraus das Feld vor Kubi ist, z. B. `"wasser"` |
+>
+> Bei der Höhe zählt der Boden mit: Leeres Gras hat die Höhe 1, ein Stein darauf die Höhe 2.
 >
 > | Zeichen | Bedeutung | Beispiel |
 > |---|---|---|

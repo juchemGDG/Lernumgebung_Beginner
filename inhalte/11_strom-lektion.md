@@ -1,6 +1,6 @@
-In Teil 1 hast du Kubi gesteuert. Jetzt schaltet dein Programm etwas in der echten Welt: eine
-Leuchtdiode (LED). Damit sie leuchtet, muss elektrische Energie zu ihr übertragen werden – und das geht
-nur in einem **geschlossenen Stromkreis**.
+In Teil 1 hast du Kubi gesteuert. Jetzt schaltet dein Programm eine Leuchtdiode (LED) – vorerst im
+Simulator, in der Fortbildung dann am echten Board. Damit sie leuchtet, muss elektrische Energie zu ihr
+übertragen werden – und das geht nur in einem **geschlossenen Stromkreis**.
 
 ## Der Stromkreis
 

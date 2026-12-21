@@ -499,6 +499,7 @@ body.werkbank main h1 { font-size: 1.45rem; margin: .2rem 0 .6rem; }
 .frage {
   border: 1px solid var(--linie); border-radius: 12px; background: var(--flaeche);
   padding: .6rem 1.2rem 1rem; margin: 0 0 1.2rem;
+  min-width: 0;                     /* fieldset wird sonst so breit wie sein Inhalt (Code, Tabellen) */
 }
 .frage legend { font-weight: 700; font-size: .85rem; color: var(--text-leise); padding: 0 .4rem; }
 .frage-text > :first-child { margin-top: .2rem; }
@@ -545,8 +546,11 @@ body.werkbank main h1 { font-size: 1.45rem; margin: .2rem 0 .6rem; }
 .frage.richtig .urteil { color: var(--erfolg); }
 .frage.falsch .urteil { color: var(--achtung); }
 
-/* Tabellen in Lektionen */
-.lektion table, .aufgabe-text table { border-collapse: collapse; margin: 1rem 0; background: var(--flaeche); font-size: .95rem; }
+/* Tabellen in Lektionen, Aufträgen und Quizfragen – zu breite scrollen in sich, nicht die ganze Seite */
+.lektion table, .aufgabe-text table, .frage table {
+  border-collapse: collapse; margin: 1rem 0; background: var(--flaeche); font-size: .95rem;
+  display: block; max-width: 100%; overflow-x: auto;
+}
 .lektion th, .lektion td, .aufgabe-text th, .aufgabe-text td { border: 1px solid var(--linie); padding: .4rem .7rem; text-align: left; vertical-align: top; }
 .lektion th, .aufgabe-text th { background: var(--grund); }
 

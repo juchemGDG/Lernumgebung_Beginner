@@ -25,8 +25,8 @@ Vorkenntnisse. So bist du gut vorbereitet auf die Präsenzfortbildung, in der wi
 > > Du schließt eine LED an einen Mikrocontroller an und bringst sie mit [[MicroPython]] zum Leuchten
 > > und Blinken. Am Ende steuerst du mehrere LEDs – zum Beispiel als Lauflicht oder Ampel.
 
-Zusammen passt das gut in einen Nachmittag. Du kannst aber jederzeit unterbrechen und später dort
-weitermachen, wo du aufgehört hast.
+Plane dafür zwei Sitzungen ein: eine für Teil 1, eine für Teil 2. Du kannst jederzeit unterbrechen und
+später dort weitermachen, wo du aufgehört hast.
 
 > [!merke] Ausprobieren ist ausdrücklich erwünscht
 > Fehler gehören zum Programmieren dazu – auch bei Profis. Du kannst hier nichts kaputt machen.

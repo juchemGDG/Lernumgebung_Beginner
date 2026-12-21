@@ -1,5 +1,5 @@
-An den Rändern des Boards liegen die Anschlüsse, die **Pins**. Fahr in BoardLab mit der Maus über
-einen Pin, dann siehst du seinen Namen und seinen Zustand.
+An den Rändern des Boards liegen die Anschlüsse, die **Pins**. Fährst du in BoardLab mit der Maus über
+einen Pin, siehst du seinen Namen und seinen Zustand.
 
 ## Die wichtigsten Pins
 
