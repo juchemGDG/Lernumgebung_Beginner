@@ -224,6 +224,19 @@ export function pruefe(pruefung, z, board = 'esp32') {
     const einzeln = ph.filter((p) => p.an.length === 1).map((p) => p.an[0]);
     const folge = einzeln.filter((id, i) => i === 0 || einzeln[i - 1] !== id);
     const zaehl = (id) => folge.filter((x) => x === id).length;
+    if (pruefung.hinUndZurueck) {
+      // x – y – z – y – x – y – z: an beiden Enden umgekehrt, alle drei LEDs dabei; die Richtung ist frei
+      for (let i = 0; i + 6 < folge.length; i++) {
+        const [x, y, zz] = folge.slice(i, i + 3);
+        if (new Set([x, y, zz]).size === 3 && [y, x, y, zz].every((id, k) => folge[i + 3 + k] === id)) return ok();
+      }
+      const kehrt = folge.some((id, i) => folge[i + 2] === id);
+      if (folge.length >= 5 && !kehrt) return nein('Das Licht läuft nur in eine Richtung. Es soll hin und zurück laufen: 1 – 2 – 3 – 2 – 1 – 2 – 3 …');
+      if (z.lauf.laeuft) return nein('Warte noch einen Moment – das Licht soll hin und zurück laufen …');
+      const nie = leds.find((l) => zaehl(l.id) === 0);
+      if (nie) return nein(`Die LED ${nie.id} hat nie allein geleuchtet. Jede LED soll an der Reihe sein – und die vorige dabei aus.`);
+      return nein('Das Licht soll immer wieder hin und zurück laufen: 1 – 2 – 3 – 2 – 1 … Mit while True: läuft es weiter.');
+    }
     if (leds.every((l) => zaehl(l.id) >= 2)) return ok();
     if (z.lauf.laeuft) return nein('Warte noch einen Moment – das Licht soll mindestens zweimal durchlaufen …');
     const nie = leds.find((l) => zaehl(l.id) === 0);

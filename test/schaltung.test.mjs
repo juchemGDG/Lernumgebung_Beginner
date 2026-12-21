@@ -209,3 +209,16 @@ test('schneller (Zusatz b3b): Pausen werden kürzer und beginnen wieder von vorn
   // Pause wird länger statt kürzer
   assert.match(s(dauern(mit([0.2, 0.4, 0.6, 0.8]))).hinweis, /länger.*kürzer/);
 });
+
+test('lauflicht hin und zurück (b4)', () => {
+  const teile = [led(1, 'B:GPIO25'), led(2, 'B:GPIO26'), led(3, 'B:GPIO27')];
+  const pins = { 25: { modus: 'ausgang' }, 26: { modus: 'ausgang' }, 27: { modus: 'ausgang' } };
+  const l = (folge, laeuft = true) => pruefe({ art: 'lauflicht', hinUndZurueck: true },
+    zustand(teile, { lauf: { nr: 1, laeuft, fehler: '' }, pins, verlauf: takt(folge.map((n) => (n ? [`D${n}`] : []))) }));
+  assert.ok(l([1, 2, 3, 2, 1, 2, 3]).geloest);
+  assert.ok(l([3, 0, 2, 0, 1, 0, 2, 0, 3, 0, 2, 0, 1]).geloest, 'andere Richtung, mit Pausen');
+  assert.match(l([1, 2, 3, 1, 2, 3]).hinweis, /nur in eine Richtung.*zurück/);
+  assert.match(l([1, 2, 3, 2, 1]).hinweis, /Warte/);
+  assert.match(l([1, 2, 1, 2, 1, 2, 1], false).hinweis, /D3 hat nie allein/);
+  assert.match(l([1, 2, 3, 2, 1], false).hinweis, /hin und zurück/);
+});

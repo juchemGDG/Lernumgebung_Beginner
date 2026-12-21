@@ -428,9 +428,9 @@ def main():
             expect(bild).to_have_attribute("src", re.compile(r"^data:image/svg\+xml,.*GP16"))
             assert bild.evaluate("b => b.decode().then(() => b.naturalWidth)") > 0
 
-            # b5b: Musterlösung über die Oberfläche laden und laufen lassen – Pico (GP19/GP21), dann ESP32 (GPIO 19/23)
-            def b5b_musterloesung(pins_im_text):
-                seite.goto(url + "#/s/b5b")
+            # Musterlösung über die Oberfläche laden und laufen lassen; b5b auf dem Pico (GP19/GP21), dann ESP32 (GPIO 19/23)
+            def musterloesung(schritt, pins_im_text):
+                seite.goto(url + "#/s/" + schritt)
                 boardlab_bereit()
                 expect(seite.locator(".aufgabe-text")).to_contain_text(pins_im_text)
                 tipp = seite.locator('[data-k="tipp"]')
@@ -444,12 +444,14 @@ def main():
                 expect(seite.locator(".rueckmeldung")).to_contain_text("Geschafft", timeout=30000)
                 boardlab.locator("#bStop").click()
                 seite.remove_listener("dialog", zustimmen)
-            b5b_musterloesung("Rot an GP19, Grün an GP21")
+            musterloesung("b5b", "Rot an GP19, Grün an GP21")
             expect(boardlab.locator("#code")).to_have_value(re.compile(r"Pin\(21, Pin\.OUT\)"))
             seite.goto(url + "#/lernstand")
             seite.get_by_label("ESP32 DevKit").check()
-            b5b_musterloesung("Rot an GPIO 19, Grün an GPIO 23")
+            musterloesung("b5b", "Rot an GPIO 19, Grün an GPIO 23")
             expect(boardlab.locator("#code")).to_have_value(re.compile(r"Pin\(23, Pin\.OUT\)"))
+            musterloesung("b4", "GPIO 25, 26 und 27")     # Lauflicht hin und zurück
+            musterloesung("b5", "GPIO 25, 26 und 27")
 
             # Handy (390 px): keine Lektion und kein Quiz breiter als der Bildschirm – Tabellen und Code scrollen in sich
             seite.set_viewport_size({"width": 390, "height": 800})
