@@ -31,6 +31,13 @@ def foto(seite, name):
         seite.screenshot(path=os.path.join(BILDER, f"{name}.png"), full_page=False)
 
 
+def schalte_frei(seite):
+    """Überspringt die Passwortseite: Hash aus js/zugang.js in sessionStorage (das Passwort steht nicht im Repo)."""
+    quelle = open(os.path.join(WURZEL, "js", "zugang.js"), encoding="utf-8").read()
+    wert = re.search(r"HASH = '(\w+)'", quelle).group(1)
+    seite.add_init_script(f"sessionStorage.setItem('lernumgebung.zugang', '{wert}')")
+
+
 def main():
     port = freier_port()
     server = subprocess.Popen([sys.executable, os.path.join(WURZEL, "serve.py"), str(port), "--no-browser"])
@@ -51,7 +58,19 @@ def main():
             seite.on("response", lambda r: r.status >= 400 and fehlt.append(r.url))
             seite.on("console", lambda m: m.type == "error" and fehler.append(m.text))
 
+            # Passwortseite: falsches Passwort bleibt gesperrt, Datenschutz ist trotzdem lesbar
+            seite.goto(url + "#/s/k1")
+            seite.get_by_label("Passwort").fill("sicher-falsch")
+            seite.get_by_role("button", name="Kurs starten").click()
+            expect(seite.locator("#zugang-fehler")).to_contain_text("stimmt nicht")
+            expect(seite.locator("#navigation")).to_be_hidden()
+            assert seite.locator(".code-box").count() == 0
+            foto(seite, "0-passwort")
+            seite.goto(url + "#/datenschutz")
+            expect(seite.locator("h1")).to_have_text("Datenschutz")
+            schalte_frei(seite)
             seite.goto(url)
+            seite.reload()
             expect(seite.locator("h1")).to_contain_text("Programmieren mit MicroPython")
             assert seite.evaluate("crossOriginIsolated"), "Seite ist nicht cross-origin-isoliert"
             foto(seite, "1-start")

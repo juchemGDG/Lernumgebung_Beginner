@@ -22,6 +22,15 @@ nur im Browser gespeichert (localStorage) und lässt sich als Datei exportieren/
 öffnet http://localhost:8766. Ein Server ist nötig, weil die Inhalte nachgeladen werden und Python im
 Browser (Pyodide) besondere Header braucht.
 
+## Passwort
+
+Vor dem Kurs steht ein gemeinsames Passwort (ohne Konto). Ändern:
+
+    npm run passwort -- "neues Passwort"
+
+In `js/zugang.js` steht nur der Hash. Geprüft wird im Browser: Das hält Zufallsbesuch fern, die Dateien
+selbst bleiben aber abrufbar. Für echten Schutz den Ordner zusätzlich auf dem Webserver sperren.
+
 ## Tests
 
     npm test                      # Unit-Tests (Node + Python)
@@ -47,6 +56,7 @@ Freiwillig abgegebene Lernstand-Dateien wertet `python3 tools/auswertung.py ORDN
 
     index.html, css/stil.css   Oberfläche
     js/app.js                  Navigation und Seiten
+    js/zugang.js               Passwortabfrage vor dem Kurs (Hash; ändern mit `npm run passwort`)
     js/kurs.js                 Aufbau des Kurses (Teile, Kapitel, Schritte) – reine Daten
     js/fortschritt.js          Lernstand: Speichern, Export/Import, Auswertung „Ziel erreicht / Übung empfohlen“
     js/markdown.js             kleiner, sicherer Markdown-Renderer für die Lektionen

@@ -341,3 +341,12 @@ body.werkbank main h1 { font-size: 1.45rem; margin: .2rem 0 .6rem; }
 .lektion table, .aufgabe-text table { border-collapse: collapse; margin: 1rem 0; background: var(--flaeche); font-size: .95rem; }
 .lektion th, .lektion td, .aufgabe-text th, .aufgabe-text td { border: 1px solid var(--linie); padding: .4rem .7rem; text-align: left; vertical-align: top; }
 .lektion th, .aufgabe-text th { background: var(--grund); }
+
+/* --- Zugang (Passwortseite) -------------------------------------------------------------- */
+body.gesperrt .rahmen { display: block; }
+body.gesperrt .seitenleiste, body.gesperrt .menueknopf, body.gesperrt .kopf-links a[href="#/lernstand"] { display: none; }
+body.gesperrt main { margin: 0 auto; }
+.zugang { max-width: 24rem; padding: 1.4rem; background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--radius); }
+.zugang label { display: block; font-weight: 600; margin-bottom: .3rem; }
+.zugang input { width: 100%; font: inherit; padding: .5rem .7rem; border: 1px solid var(--text-leise); border-radius: var(--radius); }
+.zugang-fehler { margin: .5rem 0; min-height: 1.6em; color: var(--achtung); font-size: .95rem; }

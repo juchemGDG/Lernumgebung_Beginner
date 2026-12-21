@@ -18,6 +18,8 @@ bleiben und wie lange sie brauchen.
 **Geräte:** Computer oder Tablet im Querformat mit aktuellem Chrome, Edge, Firefox oder Safari. Auf
 dem Handy ist Teil 2 (BoardLab) nicht sinnvoll bedienbar.
 
+**Passwort:** Der Kurs fragt beim Start nach einem gemeinsamen Passwort. Den Teilnehmenden vorab mitteilen.
+
 **Vorher selbst testen:** einmal Aufgabe 1 (kubix) und „LED blinken lassen“ (BoardLab) durchspielen,
 auf dem Gerätetyp, den die Teilnehmenden nutzen.
 

@@ -8,6 +8,7 @@ import { zeigeKubixAufgabe, pythonVorladen } from './kubix-aufgabe.js';
 import { zeigeBoardlabAufgabe } from './boardlab-aufgabe.js';
 import { zeigeQuiz } from './quiz.js';
 import { python } from './python.js';
+import { istFreigeschaltet, schalteFrei } from './zugang.js';
 
 let stand = F.lade();
 const $ = (sel) => document.querySelector(sel);
@@ -235,6 +236,8 @@ function seiteDatenschutz() {
     <ul>
       <li><strong>Lernstand:</strong> wird ausschließlich im Speicher deines Browsers abgelegt (localStorage)
       und nie übertragen. Du kannst ihn jederzeit unter <a href="#/lernstand">Lernstand</a> exportieren oder löschen.</li>
+      <li><strong>Passwort:</strong> wird nur in deinem Browser geprüft und nicht übertragen. Bis du den Tab schließt, merkt
+      sich der Browser (sessionStorage), dass der Kurs freigeschaltet ist.</li>
       <li><strong>Programme:</strong> laufen vollständig in deinem Browser; dein Code verlässt das Gerät nicht.</li>
       <li><strong>Simulator BoardLab (Teil 2):</strong> wird von diesem Server mit ausgeliefert und läuft ebenfalls nur
       in deinem Browser. Deine Schaltungen stehen im Lernstand. BoardLab merkt sich außerdem Anzeige-Einstellungen
@@ -247,6 +250,41 @@ function seiteDatenschutz() {
     </ul>`;
 }
 
+/** Passwortseite; nach dem Freischalten erscheint die ursprünglich aufgerufene Seite. */
+function seiteZugang() {
+  return {
+    html: `<h1>${maskiere(KURS.titel)}</h1>
+      <form class="zugang">
+        <label for="passwort">Passwort</label>
+        <input type="password" id="passwort" autocomplete="current-password" required aria-describedby="zugang-fehler">
+        <p id="zugang-fehler" class="zugang-fehler" role="alert"></p>
+        <button class="knopf haupt">Kurs starten</button>
+      </form>`,
+    nachher(wurzel) {
+      const feld = wurzel.querySelector('#passwort');
+      const fehler = wurzel.querySelector('#zugang-fehler');
+      const knopf = wurzel.querySelector('button');
+      feld.focus();
+      wurzel.querySelector('form').addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        fehler.textContent = '';
+        knopf.disabled = true;
+        try {
+          if (await schalteFrei(feld.value)) {
+            zeige();
+            return;
+          }
+          fehler.textContent = 'Das Passwort stimmt nicht. Versuche es noch einmal.';
+          feld.select();
+        } catch {
+          fehler.textContent = 'Das Passwort kann hier nicht geprüft werden. Rufe die Seite über https:// auf.';
+        }
+        knopf.disabled = false;
+      });
+    },
+  };
+}
+
 // --- Ablauf -----------------------------------------------------------------------------------
 
 let aufraeumen = null;
@@ -257,8 +295,10 @@ async function zeige() {
   const hash = location.hash || '#/';
   const m = /^#\/s\/([\w-]+)$/.exec(hash);
   const aktuelleId = m ? m[1] : null;
+  const gesperrt = !istFreigeschaltet() && hash !== '#/datenschutz';   // Datenschutz bleibt ohne Passwort lesbar
   let seite;
-  if (m) seite = await seiteSchritt(m[1]);
+  if (gesperrt) seite = seiteZugang();
+  else if (m) seite = await seiteSchritt(m[1]);
   else if (hash === '#/lernstand') seite = { html: seiteLernstand() };
   else if (hash === '#/datenschutz') seite = { html: seiteDatenschutz() };
   else seite = { html: seiteStart() };
@@ -270,10 +310,11 @@ async function zeige() {
   $('#inhalt').innerHTML = seite.html;
   $('#inhalt').classList.toggle('breit', !!seite.breit);
   document.body.classList.toggle('werkbank', !!seite.werkbank);
+  document.body.classList.toggle('gesperrt', !istFreigeschaltet());
   zeichneNavigation(aktuelleId);
   document.body.classList.remove('nav-offen');
   const titel = $('#inhalt h1')?.textContent.trim();
-  document.title = titel && hash !== '#/' ? `${titel} – Lernumgebung` : 'Lernumgebung MicroPython';
+  document.title = titel && hash !== '#/' && !gesperrt ? `${titel} – Lernumgebung` : 'Lernumgebung MicroPython';
   $('#inhalt').focus({ preventScroll: true });
   window.scrollTo(0, 0);
   if (seite.nachher) {

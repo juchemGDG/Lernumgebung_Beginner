@@ -8,6 +8,7 @@ kubix (Teil 1) und BoardLab (Teil 2) laufen und keine Fremdserver angefragt werd
 """
 import json
 import os
+import re
 import socket
 import subprocess
 import sys
@@ -23,6 +24,13 @@ def freier_port():
     with socket.socket() as s:
         s.bind(("127.0.0.1", 0))
         return s.getsockname()[1]
+
+
+def schalte_frei(seite):
+    """Überspringt die Passwortseite: Hash aus js/zugang.js in sessionStorage (das Passwort steht nicht im Repo)."""
+    quelle = open(os.path.join(DIST, "js", "zugang.js"), encoding="utf-8").read()
+    wert = re.search(r"HASH = '(\w+)'", quelle).group(1)
+    seite.add_init_script(f"sessionStorage.setItem('lernumgebung.zugang', '{wert}')")
 
 
 def main():
@@ -47,6 +55,7 @@ def main():
             seite.on("pageerror", lambda e: fehler.append(str(e)))
             seite.on("request", lambda r: not r.url.startswith(url) and not r.url.startswith(("data:", "blob:")) and fremd.append(r.url))
 
+            schalte_frei(seite)
             seite.goto(url)
             # der Service Worker lädt die Seite einmal neu, danach ist sie isoliert
             seite.wait_for_function("window.crossOriginIsolated === true", timeout=20000)
