@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 230" width="330" height="230" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Der Aufruf fussampel(0, 1, 2): r ist 0, also ist Rot aus; gr ist 1, also ist Grün an; danach wartet die Ampel 2 Sekunden.</title>
+  <rect width="330" height="230" fill="#ffffff"/>
+  <defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#475569"/></marker></defs>
+  <text x="20" y="30" font-family="ui-monospace, Consolas, monospace" font-size="17" font-weight="700" fill="#1f2937">fussampel(0, 1, 2)</text>
+  <!-- Werte der Parameter -->
+  <g font-family="ui-monospace, Consolas, monospace" font-size="15" text-anchor="middle">
+    <rect x="20" y="63" width="96" height="34" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+    <text x="68" y="85" fill="#334155">r = 0</text>
+    <rect x="20" y="133" width="96" height="34" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+    <text x="68" y="155" fill="#14532d" font-weight="700">gr = 1</text>
+  </g>
+  <g stroke="#475569" stroke-width="2.5" marker-end="url(#p)">
+    <line x1="120" y1="80" x2="214" y2="80"/><line x1="120" y1="150" x2="214" y2="150"/>
+  </g>
+  <g font-size="14" text-anchor="middle">
+    <text x="166" y="72" fill="#64748b">aus</text>
+    <text x="166" y="142" fill="#15803d" font-weight="700">an</text>
+  </g>
+  <!-- Fußgängerampel: oben Rot, unten Grün -->
+  <rect x="220" y="44" width="80" height="142" rx="14" fill="#1f2937"/>
+  <circle cx="260" cy="80" r="26" fill="#57534e" stroke="#78716c" stroke-width="2"/>
+  <circle cx="260" cy="150" r="35" fill="#bbf7d0" opacity=".55"/>
+  <circle cx="260" cy="150" r="26" fill="#22c55e" stroke="#86efac" stroke-width="2"/>
+  <text x="20" y="218" font-size="14" fill="#334155"><tspan font-family="ui-monospace, Consolas, monospace" font-weight="700">dauer = 2</tspan>: danach 2 Sekunden warten</text>
+</svg>

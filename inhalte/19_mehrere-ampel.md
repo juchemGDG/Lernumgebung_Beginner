@@ -1,26 +1,28 @@
-Beim Lauflicht wird eine LED nach der anderen geschaltet. Bei der Ampel gibt es **Phasen**, in denen
-bestimmte LEDs **gleichzeitig** an sind.
+Beim Lauflicht wird eine LED nach der anderen geschaltet. Bei einer Ampel gibt es **Phasen**, in denen
+bestimmte LEDs zur gleichen Zeit an oder aus sind. Am einfachsten zeigt das eine Fußgängerampel mit Rot
+und Grün.
 
 ## Eine Phase in einer Zeile
 
 > [!programm]
 > ```python
-> def ampel(r, g, gr, dauer):
+> def fussampel(r, gr, dauer):
 >     rot.value(r)
->     gelb.value(g)
 >     gruen.value(gr)
 >     sleep(dauer)
 >
-> ampel(1, 0, 0, 2)
+> fussampel(1, 0, 3)
+> fussampel(0, 1, 2)
 > ```
-> ![Der Aufruf ampel(1, 0, 0, 2): r = 1 schaltet Rot an, g = 0 und gr = 0 lassen Gelb und Grün aus. Danach wartet das Programm 2 Sekunden.](bilder/ampel-phase.svg)
+> ![Der Aufruf fussampel(0, 1, 2) aus Zeile 7: r = 0 lässt Rot aus, gr = 1 schaltet Grün an. Danach wartet das Programm 2 Sekunden.](bilder/fussampel-phase.svg)
 
-So liest man das: „Schalte Rot auf `r`, Gelb auf `g`, Grün auf `gr` und warte `dauer` Sekunden.“
-Zeile 7 setzt die Werte ein: nur Rot, 2 Sekunden.
+So liest man das: „Schalte Rot auf `r` und Grün auf `gr` und warte `dauer` Sekunden.“ Zeile 6 setzt
+die Werte ein: Rot, 3 Sekunden. Zeile 7: Grün, 2 Sekunden – das zeigt das Bild.
 
-- `value(1)` schaltet ein, `value(0)` schaltet aus. So stehen die Zustände der drei LEDs als Zahlen im
+- `value(1)` schaltet ein, `value(0)` schaltet aus. So stehen die Zustände der beiden LEDs als Zahlen im
   Aufruf.
-- Dank der vier [[Parameter]] wird jede Phase der Ampel **ein** Aufruf von `ampel(…)`.
+- Dank der drei [[Parameter]] wird jede Phase **ein** Aufruf von `fussampel(…)`.
+- Die Auto-Ampel in der nächsten Aufgabe hat drei Lichter. Überlege, was sich an der Funktion ändert.
 
 > [!mehr]- Ausblick: Wie geht das mit vielen LEDs?
 > Bei vielen LEDs schreibt man sie in eine **Liste** und geht sie mit einer Schleife durch. Das ist
@@ -38,5 +40,5 @@ Zeile 7 setzt die Werte ein: nur Rot, 2 Sekunden.
 
 > [!tipp] Für deinen Unterricht
 > Lass die Ampelphasen zuerst als Tabelle aufschreiben (Phase, Rot, Gelb, Grün, Dauer). Sie lässt sich fast
-> Zeile für Zeile in Aufrufe von `ampel(…)` übersetzen. Einfacher für den Einstieg: je Phase eine eigene
+> Zeile für Zeile in Funktionsaufrufe übersetzen. Einfacher für den Einstieg: je Phase eine eigene
 > Funktion ohne Parameter, `phase1()` bis `phase4()`. Das Programm wird länger, ist aber leichter zu lesen.
