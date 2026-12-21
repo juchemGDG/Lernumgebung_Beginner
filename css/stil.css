@@ -357,6 +357,7 @@ table.lernstand.ohne-teil { margin-top: 1.5rem; }
   h1 { font-size: 1.55rem; }
   table.lernstand { display: block; overflow-x: auto; }
 }
+/* Kopfzeile nur mit Menü und Titel (Lernstand, Datenschutz, Impressum stehen unten in der Seitenleiste) */
 @media (max-width: 460px) {
   .marke-titel .lang { display: none; }
 }

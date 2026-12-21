@@ -2,7 +2,7 @@
  "fragen": [
   {
    "art": "auswahl",
-   "frage": "LED A hängt (mit Widerstand) an 3V3, LED B an GPIO 16. Welche LED kann dein Programm ein- und ausschalten?",
+   "frage": "LED A hängt (mit Widerstand) an 3V3, LED B an GPIO 25. Welche LED kann dein Programm ein- und ausschalten?",
    "antworten": [
     "nur LED A",
     "beide",
@@ -26,15 +26,15 @@
   },
   {
    "art": "auswahl",
-   "frage": "Am Pico ist eine LED an den Pin mit der Aufschrift **GP17** angeschlossen. Wie heißt das im Programm?",
+   "frage": "Am Pico ist eine LED an den Pin mit der Aufschrift **GP13** angeschlossen. Wie heißt das im Programm?",
    "antworten": [
-    "Pin(\"GP17\", Pin.OUT)",
-    "Pin(GP17)",
-    "GPIO17.on()",
-    "Pin(17, Pin.OUT)"
+    "Pin(\"GP13\", Pin.OUT)",
+    "Pin(GP13)",
+    "GPIO13.on()",
+    "Pin(13, Pin.OUT)"
    ],
    "richtig": 3,
-   "erklaerung": "Im Programm steht nur die **Nummer** des Pins: `Pin(17, Pin.OUT)`. Das ist auf dem ESP32 (Aufschrift GPIO17) und dem Pico (GP17) gleich."
+   "erklaerung": "Im Programm steht nur die **Nummer** des Pins: `Pin(13, Pin.OUT)`. Das ist auf dem ESP32 (Aufschrift GPIO13) und dem Pico (GP13) gleich."
   },
   {
    "art": "auswahl",

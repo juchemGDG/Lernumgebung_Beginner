@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 250" width="360" height="250" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Zeile 3 richtet Pin 16 als Ausgang ein, Zeile 4 schaltet ihn ein: Pin 16 liefert 3,3 Volt, der Strom fließt über den Schutzwiderstand durch die LED nach GND, und die LED leuchtet</title>
+  <rect width="360" height="250" fill="#ffffff"/>
+  <!-- Leuchten der LED -->
+  <circle cx="310" cy="120" r="32" fill="#fde68a" opacity=".65"/>
+  <!-- Leitungen -->
+  <path d="M118 62 H310 V104" fill="none" stroke="#334155" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M310 138 V182 H118" fill="none" stroke="#334155" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Board -->
+  <rect x="20" y="34" width="62" height="180" rx="10" fill="#1c2a4d"/>
+  <text x="51" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1c2a4d">Board</text>
+  <rect x="48" y="48" width="72" height="28" rx="6" fill="#c2255c"/>
+  <text x="84" y="67" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">GP16</text>
+  <text x="51" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="#fecdd3">an:</text>
+  <text x="51" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="#fecdd3">3,3 V</text>
+  <rect x="48" y="168" width="72" height="28" rx="6" fill="#0f172a" stroke="#94a3b8"/>
+  <text x="84" y="187" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">GND</text>
+  <!-- Schutzwiderstand -->
+  <rect x="166" y="49" width="70" height="26" rx="4" fill="#fff" stroke="#334155" stroke-width="3"/>
+  <text x="201" y="40" text-anchor="middle" font-size="13" fill="#334155">220 Ω</text>
+  <!-- LED (leuchtet) -->
+  <path d="M292 104 H328 L310 136 Z" fill="#ef4444" stroke="#b91c1c" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M290 138 H330" stroke="#b91c1c" stroke-width="4"/>
+  <path d="M334 106 l16 -12 m-7 0 h7 v7 M334 122 l16 -12 m-7 0 h7 v7" fill="none" stroke="#d97706" stroke-width="2.5"/>
+  <text x="282" y="126" text-anchor="end" font-size="14" font-weight="700" fill="#334155">LED</text>
+  <!-- Stromrichtung -->
+  <g fill="#e8590c">
+    <path d="M136 55 l14 7 -14 7z"/><path d="M256 55 l14 7 -14 7z"/>
+    <path d="M303 156 l7 14 7 -14z"/>
+    <path d="M246 175 l-14 7 14 7z"/><path d="M160 175 l-14 7 14 7z"/>
+  </g>
+  <!-- Marken: Zeile 3 (Ausgang einrichten) und Zeile 4 (einschalten) -->
+  <g font-size="13" font-weight="700" text-anchor="middle">
+    <circle cx="132" cy="36" r="11" fill="#1f2937" stroke="#fff" stroke-width="2"/>
+    <text x="132" y="41" fill="#fff">3</text>
+    <circle cx="344" cy="152" r="11" fill="#1f2937" stroke="#fff" stroke-width="2"/>
+    <text x="344" y="157" fill="#fff">4</text>
+  </g>
+  <text x="190" y="232" text-anchor="middle" font-size="13" fill="#334155"><tspan font-family="ui-monospace, Consolas, monospace" font-weight="700">led.on()</tspan>: Pin 16 liefert 3,3 V – die LED leuchtet.</text>
+</svg>

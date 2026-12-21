@@ -48,6 +48,10 @@ weil manche Server (z. B. nginx unter Plesk) `.mjs` nicht als JavaScript auslief
 der nur von Hand startet (Settings ▸ Pages ▸ Source: GitHub Actions). Ohne Internet: `dist/` auf einen
 USB-Stick, dort `Start.command` (Mac) bzw. `Start.bat` (Windows) doppelklicken.
 
+**Impressum:** Die Betreiberangaben liegen nicht in Git. Einmalig `inhalte/seiten/impressum.vorlage.md` nach
+`inhalte/seiten/impressum.md` kopieren und die `[[…]]` ersetzen; ohne diese Datei bricht `npm run dist` ab (deshalb
+läuft auch der Pages-Workflow nicht durch).
+
 ## Erprobung
 
 Leitfaden mit Ablauf, Datenschutz und Fragebogen: [docs/erprobung.md](docs/erprobung.md).
@@ -65,6 +69,7 @@ Freiwillig abgegebene Lernstand-Dateien wertet `python3 tools/auswertung.py ORDN
     js/kubix-aufgabe.js        Aufgabenseite: Editor, Würfelwelt, Ausführen, Rückmeldung, Tipps, Musterlösung
     js/boardlab-aufgabe.js     Aufgabenseite Teil 2: eingebettetes BoardLab (Lernmodus), Rückmeldung, Tipps, Musterlösung
     js/schaltung.js            prüft Schaltung und LED-Verlauf aus BoardLab gegen die Aufgabe
+    js/pins.js                 Pins der Aufgaben je Board (Inhalte: ESP32, für den Pico übersetzt)
     js/quiz.js                 Verständnisfragen (Auswahl, Zeilen ordnen)
     js/kubix-bild.js           Darstellung der Würfelwelt (Canvas), spielt die Schritte ab
     js/python.js, python-worker.js   Python (Pyodide) im Web Worker

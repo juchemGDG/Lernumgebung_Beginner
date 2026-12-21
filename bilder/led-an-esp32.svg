@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 250" width="360" height="250" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-labelledby="t">
-  <title id="t">Zeile 3 richtet Pin 16 als Ausgang ein, Zeile 4 schaltet ihn ein: Pin 16 liefert 3,3 Volt, der Strom fließt über den Schutzwiderstand durch die LED nach GND, und die LED leuchtet</title>
+  <title id="t">Zeile 3 richtet Pin 25 als Ausgang ein, Zeile 4 schaltet ihn ein: Pin 25 liefert 3,3 Volt, der Strom fließt über den Schutzwiderstand durch die LED nach GND, und die LED leuchtet</title>
   <rect width="360" height="250" fill="#ffffff"/>
   <!-- Leuchten der LED -->
   <circle cx="310" cy="120" r="32" fill="#fde68a" opacity=".65"/>
@@ -10,7 +10,7 @@
   <rect x="20" y="34" width="62" height="180" rx="10" fill="#1c2a4d"/>
   <text x="51" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1c2a4d">Board</text>
   <rect x="48" y="48" width="72" height="28" rx="6" fill="#c2255c"/>
-  <text x="84" y="67" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">GPIO 16</text>
+  <text x="84" y="67" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">GPIO 25</text>
   <text x="51" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="#fecdd3">an:</text>
   <text x="51" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="#fecdd3">3,3 V</text>
   <rect x="48" y="168" width="72" height="28" rx="6" fill="#0f172a" stroke="#94a3b8"/>
@@ -36,5 +36,5 @@
     <circle cx="344" cy="152" r="11" fill="#1f2937" stroke="#fff" stroke-width="2"/>
     <text x="344" y="157" fill="#fff">4</text>
   </g>
-  <text x="190" y="232" text-anchor="middle" font-size="13" fill="#334155"><tspan font-family="ui-monospace, Consolas, monospace" font-weight="700">led.on()</tspan>: Pin 16 liefert 3,3 V – die LED leuchtet.</text>
+  <text x="190" y="232" text-anchor="middle" font-size="13" fill="#334155"><tspan font-family="ui-monospace, Consolas, monospace" font-weight="700">led.on()</tspan>: Pin 25 liefert 3,3 V – die LED leuchtet.</text>
 </svg>

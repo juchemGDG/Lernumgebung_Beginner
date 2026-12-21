@@ -12,6 +12,7 @@
     "start": "node tools/python.mjs serve.py",
     "zusatz": "node tools/python.mjs tools/baue-zusatzaufgaben.py",
     "bilder": "node tools/python.mjs tools/baue-kubix-bilder.py",
+    "bilder:pico": "node tools/bilder-pico.mjs",
     "dist": "node tools/baue-dist.mjs",
     "e2e-dist": "node tools/python.mjs test/e2e_dist.py",
     "nummern": "node tools/nummeriere-lektionen.mjs",
