@@ -2,39 +2,29 @@ Kubi bewegte sich sichtbar Schritt für Schritt. Ein [[Mikrocontroller]] dagegen
 Befehle pro Sekunde ab – Ein- und Ausschalten direkt hintereinander sieht man gar nicht. Zum Blinken
 braucht dein Programm deshalb zwei Dinge: **warten** und **wiederholen**.
 
-## Warten: sleep
+## Blinken
 
-`sleep` lässt das Programm die angegebene Zahl Sekunden warten. Diese Funktion findet man im
-[[Modul]] `time`.
+> [!programm]
+> ```python
+> from machine import Pin
+> from time import sleep
+>
+> led = Pin(16, Pin.OUT)
+> while True:
+>     led.on()
+>     sleep(0.5)
+>     led.off()
+>     sleep(0.5)
+> ```
+> ![Zeitleiste über 3 Sekunden: Die LED ist abwechselnd eine halbe Sekunde an und eine halbe Sekunde aus. Die Marken 1, 2, 3 zählen die Durchgänge der Schleife.](bilder/blinken.svg)
 
-```python
-from machine import Pin
-from time import sleep
+So liest man das: „Schalte die LED ein, warte eine halbe Sekunde, schalte sie aus, warte wieder – und
+das immer wieder.“ Die Marken im Bild zählen die Durchgänge.
 
-led = Pin(16, Pin.OUT)
-led.on()
-sleep(1)      # 1 Sekunde warten
-led.off()
-```
-
-Auch Kommazahlen gehen, mit **Punkt** geschrieben: `sleep(0.5)` wartet eine halbe Sekunde.
-
-## Programme, die nie enden
-
-Kubis Programme waren irgendwann fertig. Ein Mikrocontroller soll dagegen meist **immer weiter**
-arbeiten – eine Ampel hört ja auch nicht nach einem Durchlauf auf. Dafür kennst du schon die richtige
-Schleife:
-
-```python
-while True:
-    led.on()
-    sleep(0.5)
-    led.off()
-    sleep(0.5)
-```
-
-`while True:` wiederholt den eingerückten Block ohne Ende. In BoardLab hältst du das Programm mit
-**■ Stopp** an.
+- `sleep(0.5)` wartet eine halbe Sekunde – Kommazahlen schreibst du mit **Punkt**. `sleep` holt
+  Zeile 2 aus dem [[Modul]] `time`.
+- [[`while True:`::Kubis Programme waren irgendwann fertig. Ein Mikrocontroller soll meist immer weiter arbeiten – eine Ampel hört ja auch nicht nach einem Durchlauf auf.]]
+  wiederholt den eingerückten Block ohne Ende. In BoardLab hältst du das Programm mit **■ Stopp** an.
 
 > [!tipp] Für deinen Unterricht
 > Ein typischer Fehler ist ein fehlendes `sleep` nach dem Ausschalten: Die LED wirkt dann, als wäre sie

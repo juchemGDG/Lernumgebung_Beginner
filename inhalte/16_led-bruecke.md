@@ -1,41 +1,30 @@
 Gute Nachricht: Für die LED brauchst du kaum Neues. Das Programm sieht fast so aus wie bei Kubi.
 
-## Kubi und LED im Vergleich
+## Eine LED einschalten
 
-| | Kubi | LED |
-|---|---|---|
-| Wer soll etwas tun? | `kubi` | `led` |
-| Woher kommt es? | ist schon da | `led = Pin(16, Pin.OUT)` |
-| Befehl | `kubi.gehe()` | `led.on()` |
-| noch ein Befehl | `kubi.drehe_rechts()` | `led.off()` |
+> [!programm]
+> ```python
+> from machine import Pin
+>
+> led = Pin(16, Pin.OUT)
+> led.on()
+> ```
+> ![An GPIO 16 hängen ein Widerstand mit 220 Ω und eine LED, die zu GND führt. Nach led.on() liefert Pin 16 3,3 V, und die LED leuchtet. Die Marken 3 und 4 gehören zu den Zeilen 3 und 4.](bilder/led-an.svg)
 
-Bei Kubi war die Figur schon da. Die LED dagegen musst du dir erst „besorgen“: Du sagst dem Board,
-an welchem Pin sie hängt und dass dieser Pin ein **Ausgang** ist.
+So liest man das: „Hole `Pin` aus `machine`. Pin 16 ist ein Ausgang und heißt `led`. Schalte ihn ein.“
 
-```python
-from machine import Pin
+- Zeile 1 holt `Pin` aus dem [[Modul]] `machine`. Sie steht oben in fast jedem Mikrocontroller-Programm.
+- Zeile 3 legt eine **[[Instanz]] von Pin** an: Pin 16 wird ein
+  [[Ausgang::Das sagt `Pin.OUT`: Der Pin liefert Spannung. Für einen Taster bräuchtest du einen Eingang, `Pin.IN`.]]
+  mit dem Namen `led`. Den Namen wählst du selbst – gute Namen sagen, was angeschlossen ist.
+- Zeile 4 schaltet ein: `led.on()` oder `led.value(1)`. Aus geht es mit `led.off()` oder `led.value(0)`.
 
-led = Pin(16, Pin.OUT)
-led.on()
-```
-
-Zeile für Zeile:
-
-- `from machine import Pin` – holt den Baustein `Pin` aus dem [[Modul]] `machine`. Diese Zeile steht
-  oben in fast jedem Mikrocontroller-Programm.
-- `led = Pin(16, Pin.OUT)` – Pin 16 ist ein Ausgang. Das Ergebnis merkst du dir in der
-  **[[Instanz]] von Pin** mit dem Namen `led`.
-- `led.on()` – schaltet den Pin ein: Er liefert 3,3 V, die LED leuchtet.
-
-Den Namen der Instanz wählst du selbst: `rot`, `lampe` oder `led1` sind genauso gut. Gute Namen sagen,
-was angeschlossen ist.
-
-> [!merke] Ein- und ausschalten
-> `led.on()` und `led.value(1)` schalten ein, `led.off()` und `led.value(0)` schalten aus.
-> `value(…)` ist praktisch, wenn der Zustand in einer Variable steht.
+> [!merke] Wie bei Kubi
+> Erst steht da, **wer** etwas tun soll, nach dem Punkt **was**: `kubi.gehe()` – `led.on()`. Nur war
+> Kubi schon da; die LED musst du dir in Zeile 3 erst „besorgen“.
 
 > [!tipp] Für deinen Unterricht
-> Die Tabelle „Kubi und LED“ eignet sich als Tafelbild für den Übergang von der Simulation zur Hardware.
-> Hier lässt sich auch der Begriff **Instanz** anbahnen: `Pin` beschreibt, was ein Anschluss kann;
-> `led = Pin(16, Pin.OUT)` erzeugt ein konkretes Exemplar für Pin 16. Mehrere LEDs bekommen später
-> mehrere Instanzen.
+> Der Vergleich `kubi.gehe()` – `led.on()` eignet sich als Tafelbild für den Übergang von der Simulation
+> zur Hardware. Hier lässt sich auch der Begriff **Instanz** anbahnen: `Pin` beschreibt, was ein
+> Anschluss kann; `led = Pin(16, Pin.OUT)` erzeugt ein konkretes Exemplar für Pin 16. Mehrere LEDs
+> bekommen später mehrere Instanzen.

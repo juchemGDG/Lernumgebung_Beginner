@@ -1,33 +1,24 @@
-Eine LED (Leuchtdiode) ist ein kleines, sparsames Licht. Zwei Dinge musst du beim Anschließen
-beachten: die **Richtung** und den **Schutzwiderstand**.
+Eine LED (Leuchtdiode) ist ein kleines, sparsames Licht. Beim Anschließen zählen zwei Dinge: die
+**Richtung** und der **Schutzwiderstand**.
 
 ## Die LED hat eine Richtung
 
 ![LED mit langem Bein (Anode, +) und kurzem Bein (Kathode, −) und ihr Schaltzeichen](bilder/led.svg)
 
-Eine Diode lässt den Strom nur in **eine** Richtung passieren. Deshalb hat die LED zwei verschiedene
-Beine:
+Eine Diode lässt den Strom nur in **eine** Richtung passieren:
 
-| Bein | Name | gehört zu |
-|---|---|---|
-| langes Bein | **Anode** (A) | Plus-Seite (3V3 oder ein Pin des Boards) |
-| kurzes Bein | **Kathode** (K) | Minus-Seite (GND) |
+- Das **lange Bein** ist die **Anode**. Es gehört zur Plus-Seite (3V3 oder ein Pin des Boards).
+- Das **kurze Bein** ist die **Kathode**. Es gehört zur Minus-Seite (GND).
 
-Steckt die LED falsch herum, leuchtet sie nicht – es fließt einfach kein Strom. Kaputt geht dabei
-nichts. In BoardLab steht unter den Beinen der LED **A** und **K**; das linke Bein ist die Anode.
-
-> [!mehr]- Woran erkenne ich die Richtung, wenn die Beine gekürzt sind?
-> Am Gehäuse ist die Kathodenseite oft **abgeflacht**.
+Steckt die LED falsch herum, leuchtet sie nicht – kaputt geht dabei nichts. In BoardLab steht unter
+den Beinen [[**A** und **K**::A für Anode, K für Kathode. Das linke Bein ist die Anode.]].
 
 ## Warum ein Schutzwiderstand?
 
-Eine LED ist kein Glühlämpchen: Ab einer bestimmten Spannung (bei einer roten LED etwa 2 V) lässt sie
-den Strom fast ungebremst durch. Ohne Bremse würde zu viel Strom fließen – die LED oder der Anschluss
-am Board würden überlastet.
-
-Diese Bremse ist der **Schutzwiderstand**. Er wird **in Reihe** mit der LED geschaltet, also in
-denselben Weg: 3V3 → Widerstand → LED → GND. Ob er vor oder hinter der LED sitzt, ist egal –
-Hauptsache, er liegt im Kreis.
+Ab etwa 2 Volt lässt eine LED den Strom fast ungebremst durch – LED oder Board würden überlastet. Die
+Bremse ist der **Schutzwiderstand**. Er liegt
+[[**in Reihe**::Ob der Widerstand vor oder hinter der LED sitzt, ist egal – Hauptsache, er liegt im selben Weg.]]
+mit der LED: 3V3 → Widerstand → LED → GND.
 
 > [!merke] Faustregel für diesen Kurs
 > Jede LED bekommt ihren eigenen Widerstand mit **220 Ω** (Ohm). Damit leuchtet sie gut, und Board
