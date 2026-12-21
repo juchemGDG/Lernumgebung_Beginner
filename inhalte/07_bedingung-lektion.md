@@ -1,17 +1,5 @@
-Bisher wusstest du beim Programmieren genau, wie Kubis Welt aussieht. Oft ist das aber nicht so: Ein
-Programm soll **selbst entscheiden**, was zu tun ist – je nachdem, was es gerade vorfindet. Dafür
-gibt es **Bedingungen**.
-
-## Kubi kann nachsehen
-
-| Abfrage | Antwort |
-|---|---|
-| `kubi.vorne_frei()` | `True`, falls Kubi einen Schritt nach vorne gehen kann, sonst `False` |
-| `kubi.hoehe_vorne()` | wie viele Blöcke auf dem Feld vor Kubi liegen |
-| `kubi.hoehe_hier()` | wie viele Blöcke unter Kubi liegen |
-| `kubi.material_vorne()` | woraus das Feld vor Kubi ist, z. B. `"wasser"` |
-
-`True` und `False` (wahr und falsch) heißen **Wahrheitswerte**. Sie werden in Python großgeschrieben.
+Ein Programm soll oft **selbst entscheiden**, was zu tun ist – je nachdem, was Kubi gerade vorfindet.
+Dafür gibt es **Bedingungen**.
 
 ## if und else: falls – sonst
 
@@ -26,24 +14,30 @@ gibt es **Bedingungen**.
 > ![Kubi geht zwei Felder bis vor eine Mauer (Zeile 3), dreht sich dort nach links (Zeile 5) und geht zwei Felder weiter auf das goldene Feld (Zeile 3)](bilder/kubi-falls.png)
 
 So liest man das: „**Falls** vorne frei ist, gehe einen Schritt. **Sonst** drehe dich nach links.“
-In jedem Durchgang wird neu geprüft, und es wird immer **genau einer** der beiden Teile ausgeführt –
-die Marken im Bild zeigen, welche Zeile. Den `else`-Teil darfst du auch
-[[weglassen::Dann passiert eben nichts, falls die Bedingung nicht zutrifft.]].
+In jedem Durchgang wird neu geprüft – die Marken im Bild zeigen, welche Zeile Kubi jeweils ausführt.
 
-## Vergleichen
+- `kubi.vorne_frei()` ist eine **Abfrage**: Kubi sieht nach und antwortet mit
+  [[`True` oder `False`::wahr oder falsch – diese Wahrheitswerte schreibt man in Python groß]].
+- Ausgeführt wird **genau einer** der beiden Teile. Den `else`-Teil darfst du auch
+  [[weglassen::Dann passiert nichts, falls die Bedingung nicht zutrifft.]].
+- `if` und `else` enden mit **Doppelpunkt**, darunter wird **eingerückt** – wie bei der Schleife.
 
-| Zeichen | Bedeutung | Beispiel |
-|---|---|---|
-| `==` | ist gleich | `kubi.material_vorne() == "wasser"` |
-| `!=` | ist ungleich | `kubi.hoehe_vorne() != 1` |
-| `<` / `>` | kleiner / größer | `kubi.hoehe_vorne() > kubi.hoehe_hier()` |
-| `<=` / `>=` | kleiner oder gleich / größer oder gleich | `kubi.hoehe_vorne() >= 3` |
+> [!achtung] Vergleichen mit zwei Gleichheitszeichen
+> `kubi.material_vorne() == "wasser"` **vergleicht**: Ist vor Kubi Wasser? Ein einzelnes `=` legt
+> dagegen einen Wert ab (das kommt bei den Variablen). Verwechselt man sie, meldet Python einen Fehler.
 
-Mit `not` drehst du eine Bedingung um: `not kubi.vorne_frei()` bedeutet „vorne ist **nicht** frei“.
-
-> [!achtung] Zwei Gleichheitszeichen
-> `==` **vergleicht**. Ein einzelnes `=` **legt einen Wert ab** (das kommt im Kapitel über Variablen).
-> Verwechselt man sie, meldet Python einen Fehler.
+> [!mehr]- Was kann Kubi noch nachsehen, und wie vergleiche ich Zahlen?
+> | Abfrage | Antwort |
+> |---|---|
+> | `kubi.hoehe_vorne()` | wie viele Blöcke auf dem Feld vor Kubi liegen |
+> | `kubi.hoehe_hier()` | wie viele Blöcke unter Kubi liegen |
+> | `kubi.material_vorne()` | woraus das Feld vor Kubi ist, z. B. `"wasser"` |
+>
+> | Zeichen | Bedeutung | Beispiel |
+> |---|---|---|
+> | `==` / `!=` | gleich / ungleich | `kubi.hoehe_vorne() != 1` |
+> | `<` / `>` | kleiner / größer | `kubi.hoehe_vorne() > kubi.hoehe_hier()` |
+> | `<=` / `>=` | kleiner oder gleich / größer oder gleich | `kubi.hoehe_vorne() >= 3` |
 
 > [!tipp] Für deinen Unterricht
 > Bedingungen sind das Herz jeder Steuerung. Am Mikrocontroller heißt es später zum Beispiel:

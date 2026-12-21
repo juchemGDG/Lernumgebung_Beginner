@@ -1,34 +1,29 @@
-Fehler gehören zum Programmieren wie Rechtschreibfehler zum Schreiben – auch erfahrene
-Programmierer machen sie. Wichtig ist nur, sie **lesen** und **finden** zu können.
+Fehler gehören zum Programmieren wie Rechtschreibfehler zum Schreiben – auch Profis machen sie. Wichtig
+ist nur, sie **lesen** und **finden** zu können.
 
 ## So zeigt dir die Lernumgebung Fehler
 
-- Die **Zeilennummer** des Fehlers wird links im Editor **rot markiert**.
-- Darunter erklärt dir eine Meldung in einfachen Worten, was los ist.
-- Unter „Originalmeldung von Python“ steht die englische Meldung. Die wirst du später am echten
-  [[Mikrocontroller]] sehen – es lohnt sich, sie wiederzuerkennen.
+Die **Zeilennummer** des Fehlers wird links im Editor **rot markiert**. Darunter erklärt dir eine
+Meldung in einfachen Worten, was los ist – und darunter steht die
+[[Originalmeldung von Python::Sie ist englisch. Genau so meldet sich später auch der echte Mikrocontroller – es lohnt sich, sie wiederzuerkennen.]].
 
 ## Die häufigsten Fehler am Anfang
 
-| Fehler | Beispiel | Richtig |
+| Fehler | So nicht | So richtig |
 |---|---|---|
-| Klammer vergessen | `kubi.drehe_links` | `kubi.drehe_links()` |
+| Klammern vergessen | `kubi.drehe_links` | `kubi.drehe_links()` |
 | `kubi.` vergessen | `gehe(3)` | `kubi.gehe(3)` |
-| Groß-/Kleinschreibung | `Kubi.Gehe(3)` | `kubi.gehe(3)` |
-| Tippfehler im Befehl | `kubi.geh(3)` | `kubi.gehe(3)` |
-| Text ohne Anführungszeichen | `kubi.baue(holz)` | `kubi.baue("holz")` |
-| Leerzeichen am Zeilenanfang | `  kubi.gehe()` | `kubi.gehe()` |
+| großgeschrieben | `Kubi.Gehe(3)` | `kubi.gehe(3)` |
+| Tippfehler | `kubi.geh(3)` | `kubi.gehe(3)` |
+| Anführungszeichen vergessen | `kubi.baue(holz)` | `kubi.baue("holz")` |
+| [[„schöne“ Anführungszeichen::Textprogramme machen aus `"` gern „ “. Python versteht nur gerade `"` oder `'` – Vorsicht, wenn du Code aus einem Textdokument kopierst.]] | `kubi.baue(„holz“)` | `kubi.baue("holz")` |
+| [[Leerzeichen am Zeilenanfang::Jeder Punkt · steht hier für ein Leerzeichen. Ohne Schleife davor beginnt jede Zeile ganz links.]] | `··kubi.gehe()` | `kubi.gehe()` |
 
-> [!achtung] Typografische Anführungszeichen
-> Textprogramme machen aus `"` gern „schöne“ Anführungszeichen wie „ “. Python versteht nur die
-> geraden `"` oder `'`. Kopierst du Code aus einem Textdokument, ist das eine typische Fehlerquelle.
-
-## Eine Strategie für die Fehlersuche
-
-1. **Lies die Meldung ganz.** Sie sagt oft schon, was fehlt.
-2. **Schau in die markierte Zeile – und in die Zeile davor.** Eine fehlende Klammer fällt Python
-   manchmal erst in der nächsten Zeile auf.
-3. **Ändere nur eine Sache** und probiere es dann erneut aus.
+> [!merke] So findest du Fehler
+> 1. **Lies die Meldung ganz** – sie sagt oft schon, was fehlt.
+> 2. **Schau in die markierte Zeile und in die davor.** Eine fehlende Klammer fällt Python manchmal
+>    erst eine Zeile später auf.
+> 3. **Ändere nur eine Sache** und probiere es erneut.
 
 > [!mehr]- Welche Arten von Fehlern gibt es?
 > **Syntaxfehler – Python versteht das Programm nicht.** Das Programm verstößt gegen die „Grammatik“
