@@ -10,7 +10,8 @@ etwas (eine LED geht an).
 
 In der Fortbildung arbeitest du mit einem [[Board]]: dem **ESP32 DevKit** oder dem
 **Raspberry Pi Pico 2 W**. Welches BoardLab zeigt, wählst du auf der [Startseite](#/) oder unter
-[Lernstand](#/lernstand).
+[Lernstand](#/lernstand). Hast du einen **D1 R32**, wähle das ESP32 DevKit: Der D1 R32 sieht anders aus als
+das Board im Simulator, die GPIO-Nummern im Programm sind aber dieselben.
 
 Beide werden mit [[MicroPython]] programmiert. Alles aus Teil 1 – Schleifen, Bedingungen, Variablen,
 Funktionen – gilt hier genauso.
