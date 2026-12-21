@@ -1,0 +1,6 @@
+{
+  "Board": "Eine kleine Platine mit einem Mikrocontroller und Anschlüssen für Bauteile wie LEDs. Im Kurs: ESP32 DevKit oder Raspberry Pi Pico 2 W.",
+  "MicroPython": "Eine schlanke Fassung der Programmiersprache Python, die auf Mikrocontrollern läuft.",
+  "Mikrocontroller": "Ein winziger Computer auf einem einzigen Chip. Er steckt in vielen Alltagsgeräten – von der Waschmaschine bis zur Fernbedienung – und führt dort ein Programm aus.",
+  "Simulator": "Ein Programm, das echte Geräte auf dem Bildschirm nachbildet. Hier heißt er BoardLab: Du steckst die Schaltung mit der Maus zusammen und siehst sofort, was passiert."
+}

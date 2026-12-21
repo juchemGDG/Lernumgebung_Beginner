@@ -3,28 +3,50 @@
 //
 // Unterstützt: # Überschriften (1-4), Absätze, **fett**, *kursiv*, `Code`, ```python-Blöcke```,
 // Tabellen (| a | b | mit Trennzeile |---|---|), Listen (- und 1.), [Links](https://…), ![Bild](bilder/x.svg) und Hinweiskästen:
-//   > [!tipp] Titel        > [!achtung]        > [!info]
+//   > [!tipp] Titel        > [!achtung]        > [!info]        > [!merke]        > [!mehr]
 //   > Text …
 // Ein normales „> Zitat“ wird als Info-Kasten ohne Titel dargestellt.
+// Aufklappbar (wie in Obsidian): „> [!mehr]- Titel“ ist zugeklappt, „> [!mehr]+ Titel“ aufgeklappt.
+// Begriffe mit Erklärung (aus inhalte/begriffe.json, Option „begriffe“): [[Simulator]] oder [[Board|Boards]].
+// Ohne passende Erklärung bleibt nur das Wort stehen.
 
 import { highlight } from './editor/highlight.js';
 
 const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 export const maskiere = (s) => String(s).replace(/[&<>"']/g, (c) => ESC[c]);
 
-const KASTEN = { tipp: 'Tipp', achtung: 'Achtung', info: 'Gut zu wissen', merke: 'Merke' };
+const KASTEN = { tipp: 'Tipp', achtung: 'Achtung', info: 'Gut zu wissen', merke: 'Merke', mehr: 'Mehr dazu' };
 
 function sichereUrl(url) {
   return /^(https:\/\/|#|bilder\/|\.\/bilder\/)/.test(url) && !/["'<>\s]/.test(url) ? url : null;
 }
 
-export function inline(text) {
-  // Code-Abschnitte zuerst herauslösen, damit darin nichts weiter umgesetzt wird.
-  const codes = [];
-  let s = text.replace(/`([^`]+)`/g, (_, c) => {
-    codes.push(`<code>${maskiere(c)}</code>`);
-    return `\u0000${codes.length - 1}\u0000`;
-  });
+/** Erklärung zu einem Begriff (Groß-/Kleinschreibung egal) oder null. */
+export function erklaerung(begriffe, name) {
+  if (!begriffe) return null;
+  if (Object.hasOwn(begriffe, name)) return begriffe[name];
+  const k = Object.keys(begriffe).find((b) => b.toLowerCase() === name.toLowerCase());
+  return k ? begriffe[k] : null;
+}
+
+let begriffNr = 0;   // für eindeutige ids auf der Seite
+
+function begriffHtml(name, wort, begriffe) {
+  const text = erklaerung(begriffe, name);
+  if (!text) return maskiere(wort);
+  const id = `begriff-${++begriffNr}`;
+  return `<span class="begriff"><button type="button" class="begriff-wort" aria-expanded="false" ` +
+    `aria-describedby="${id}">${maskiere(wort)}</button><span class="begriff-text" role="tooltip" id="${id}">` +
+    `${inline(text)}</span></span>`;
+}
+
+export function inline(text, begriffe = null) {
+  // Code-Abschnitte und Begriffe zuerst herauslösen, damit darin nichts weiter umgesetzt wird.
+  const teile = [];
+  const merke = (html) => `\u0000${teile.push(html) - 1}\u0000`;
+  let s = text.replace(/`([^`]+)`/g, (_, c) => merke(`<code>${maskiere(c)}</code>`));
+  s = s.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g,
+    (_, name, wort) => merke(begriffHtml(name.trim(), (wort ?? name).trim(), begriffe)));
   s = maskiere(s);
   s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (m, alt, url) => {
     // Bilder nur von hier (keine Fremdserver, Datenschutz)
@@ -39,11 +61,13 @@ export function inline(text) {
   });
   s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
   s = s.replace(/(^|[^*])\*([^*\s][^*]*)\*/g, '$1<em>$2</em>');
-  return s.replace(/\u0000(\d+)\u0000/g, (_, i) => codes[+i]);
+  return s.replace(/\u0000(\d+)\u0000/g, (_, i) => teile[+i]);
 }
 
-/** minUeberschrift: kleinste Überschriftsebene (Lektionen: 2, weil die Seite das h1 schon trägt). */
-export function markdown(text, { minUeberschrift = 1 } = {}) {
+/** minUeberschrift: kleinste Überschriftsebene (Lektionen: 2, weil die Seite das h1 schon trägt).
+ *  begriffe: { Begriff: Erklärung } für [[Begriff]]. */
+export function markdown(text, { minUeberschrift = 1, begriffe = null } = {}) {
+  const ein = (t) => inline(t, begriffe);
   const zeilen = String(text).replace(/\r\n?/g, '\n').split('\n');
   const aus = [];
   let i = 0;
@@ -86,23 +110,31 @@ export function markdown(text, { minUeberschrift = 1 } = {}) {
       i += 2;
       const reihen = [];
       while (i < zeilen.length && zeilen[i].trim().startsWith('|')) reihen.push(zellen(zeilen[i++]));
-      aus.push(`<table><thead><tr>${kopf.map((c) => `<th>${inline(c)}</th>`).join('')}</tr></thead>` +
-        `<tbody>${reihen.map((r) => `<tr>${r.map((c) => `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`);
+      aus.push(`<table><thead><tr>${kopf.map((c) => `<th>${ein(c)}</th>`).join('')}</tr></thead>` +
+        `<tbody>${reihen.map((r) => `<tr>${r.map((c) => `<td>${ein(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`);
       continue;
     }
 
     if (z.startsWith('>')) {
       const inhalt = [];
       while (i < zeilen.length && zeilen[i].startsWith('>')) inhalt.push(zeilen[i++].replace(/^>\s?/, ''));
-      let art = 'info', titel = '';
-      const kopf = /^\[!(\w+)\]\s*(.*)$/.exec(inhalt[0] || '');
+      let art = 'info', titel = '', klappe = '';
+      const kopf = /^\[!(\w+)\]([+-]?)\s*(.*)$/.exec(inhalt[0] || '');
       if (kopf && KASTEN[kopf[1].toLowerCase()]) {
         art = kopf[1].toLowerCase();
-        titel = kopf[2] || KASTEN[art];
+        klappe = kopf[2];
+        titel = kopf[3] || KASTEN[art];
         inhalt.shift();
       }
-      const kopfHtml = titel ? `<div class="kasten-titel">${inline(titel)}</div>` : '';
-      aus.push(`<aside class="kasten kasten-${art}">${kopfHtml}${markdown(inhalt.join('\n'), { minUeberschrift })}</aside>`);
+      const rumpf = markdown(inhalt.join('\n'), { minUeberschrift, begriffe });
+      if (klappe) {
+        // Akkordeon: Überschrift immer sichtbar, Inhalt auf Klick (keine Begriffe im Titel – Knopf im Knopf)
+        aus.push(`<details class="kasten kasten-${art}"${klappe === '+' ? ' open' : ''}>` +
+          `<summary class="kasten-titel">${inline(titel)}</summary>${rumpf}</details>`);
+      } else {
+        const kopfHtml = titel ? `<div class="kasten-titel">${inline(titel)}</div>` : '';
+        aus.push(`<aside class="kasten kasten-${art}">${kopfHtml}${rumpf}</aside>`);
+      }
       continue;
     }
 
@@ -116,7 +148,7 @@ export function markdown(text, { minUeberschrift = 1 } = {}) {
         // eingerückte Folgezeilen gehören zum Punkt
         while (i < zeilen.length && /^\s{2,}\S/.test(zeilen[i]) && !/^\s*([-*]|\d+\.)\s/.test(zeilen[i]))
           p += ' ' + zeilen[i++].trim();
-        punkte.push(`<li>${inline(p)}</li>`);
+        punkte.push(`<li>${ein(p)}</li>`);
       }
       const tag = geordnet ? 'ol' : 'ul';
       aus.push(`<${tag}>${punkte.join('')}</${tag}>`);
@@ -126,7 +158,7 @@ export function markdown(text, { minUeberschrift = 1 } = {}) {
     const absatz = [z.trim()];
     i++;
     while (i < zeilen.length && !absatzEnde(zeilen[i])) absatz.push(zeilen[i++].trim());
-    aus.push(`<p>${inline(absatz.join(' '))}</p>`);
+    aus.push(`<p>${ein(absatz.join(' '))}</p>`);
   }
   return aus.join('\n');
 }

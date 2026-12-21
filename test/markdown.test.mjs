@@ -59,3 +59,29 @@ test('Bilder nur aus bilder/', () => {
   assert.equal(inline('![LED](bilder/led.svg)'), '<img src="bilder/led.svg" alt="LED" loading="lazy">');
   assert.ok(!inline('![x](https://fremd.example/x.png)').includes('<img'));
 });
+
+test('Aufklappbarer Kasten (Akkordeon): „-“ zu, „+“ offen', () => {
+  assert.equal(markdown('> [!mehr]- Was heißt das?\n> Text'),
+    '<details class="kasten kasten-mehr"><summary class="kasten-titel">Was heißt das?</summary><p>Text</p></details>');
+  assert.match(markdown('> [!info]+ Offen\n> X'), /^<details class="kasten kasten-info" open><summary/);
+  assert.match(markdown('> [!mehr]-\n> X'), /<summary class="kasten-titel">Mehr dazu<\/summary>/);
+  assert.match(markdown('> [!mehr] Fest\n> X'), /^<aside class="kasten kasten-mehr">/);
+});
+
+test('Begriffe: [[Begriff]] und [[Begriff|Wort]] mit Erklärung, maskiert', () => {
+  const begriffe = { Board: 'Eine **Platine** mit `<Pins>`' };
+  const html = inline('echte [[board|Boards]] und [[Board]]', begriffe);
+  assert.match(html, /<button type="button" class="begriff-wort" aria-expanded="false" aria-describedby="(begriff-\d+)">Boards<\/button><span class="begriff-text" role="tooltip" id="\1">Eine <strong>Platine<\/strong> mit <code>&lt;Pins&gt;<\/code><\/span>/);
+  const ids = [...html.matchAll(/id="(begriff-\d+)"/g)].map((m) => m[1]);
+  assert.equal(new Set(ids).size, 2, 'jede Stelle hat eine eigene id');
+  assert.equal(inline('[[Unbekannt|ein <Wort>]]', begriffe), 'ein &lt;Wort&gt;');
+  assert.equal(inline('[[Board]] ohne Liste'), 'Board ohne Liste');
+  assert.equal(inline('`[[Board]]`', begriffe), '<code>[[Board]]</code>');
+});
+
+test('Begriffe in Absätzen, Listen und Kästen, nicht in Überschriften', () => {
+  const begriffe = { LED: 'Leuchtdiode' };
+  const html = markdown('## Die [[LED]]\n\n- eine [[LED]]\n\n> [!mehr]- Mehr\n> Die [[LED]] leuchtet.', { begriffe });
+  assert.equal((html.match(/class="begriff"/g) || []).length, 2);
+  assert.match(html, /^<h2>Die LED<\/h2>/);
+});

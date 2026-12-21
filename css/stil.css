@@ -134,6 +134,37 @@ pre.code code { background: none; padding: 0; font-size: inherit; }
 .kasten-achtung { border-color: var(--achtung); background: var(--achtung-hell); }
 .kasten-merke { border-color: #6b4fbb; background: #efeafb; }
 .kasten-erfolg { border-color: var(--erfolg); background: var(--erfolg-hell); }
+.kasten-mehr { border: 1px solid var(--linie); border-left: 4px solid #b8bfca; background: var(--flaeche); }
+
+/* Aufklappbare Kästen (Akkordeon): „> [!mehr]- Titel“ */
+details.kasten > summary { display: flex; align-items: baseline; gap: .5rem; margin: 0; cursor: pointer; list-style: none; }
+details.kasten > summary::-webkit-details-marker { display: none; }
+details.kasten > summary::before { content: "▸"; flex: none; color: var(--akzent); transition: transform .15s; }
+details.kasten[open] > summary::before { transform: rotate(90deg); }
+details.kasten[open] > summary { margin-bottom: .5rem; }
+details.kasten > summary:hover { color: var(--akzent-dunkel); }
+details.kasten-mehr[open] { border-left-color: var(--akzent); }
+details.kasten + details.kasten { margin-top: -.5rem; }
+
+/* Begriffe mit Erklärung: „[[Begriff]]“, Erklärungen in inhalte/begriffe.json */
+.begriff { position: relative; }
+.begriff-wort {
+  font: inherit; line-height: inherit; color: inherit; background: none; border: 0; margin: 0; padding: 0;
+  border-bottom: 2px dotted var(--akzent); cursor: help;
+}
+.begriff-wort:hover, .begriff.offen .begriff-wort { color: var(--akzent-dunkel); border-bottom-style: solid; }
+.begriff-text {
+  display: none; position: absolute; z-index: 30; left: 0; top: calc(100% + .5rem);
+  width: max-content; max-width: min(22rem, calc(100vw - 2rem)); transform: translateX(var(--versatz, 0px));
+  padding: .55rem .8rem; border-radius: var(--radius); background: var(--text); color: #fff;
+  font-size: .92rem; font-weight: 400; font-style: normal; line-height: 1.45; text-align: left; white-space: normal;
+  box-shadow: 0 6px 20px rgb(0 0 0 / .18);
+}
+.begriff-text::before { content: ""; position: absolute; left: 0; right: 0; top: -.6rem; height: .6rem; } /* Brücke für die Maus */
+.begriff-text code { background: rgb(255 255 255 / .15); color: inherit; }
+@media (hover: hover) { .begriff:hover .begriff-text { display: block; } }
+.begriff-wort:focus-visible + .begriff-text, .begriff.offen .begriff-text { display: block; }
+.begriff.zu .begriff-text { display: none; }
 
 /* --- Knöpfe ----------------------------------------------------------------------------- */
 .knopf {

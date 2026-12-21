@@ -51,6 +51,12 @@ Präsenzfortbildung** (dort erst echte Boards). Sprache Deutsch, Anrede **du**.
 * Quiz-Antworten (`auswahl`) werden **nicht** gemischt – die richtige Antwort beim Schreiben an wechselnde Stellen setzen.
 * Lektionen: Markdown mit Tabellen, ```python-Blöcke werden gefärbt. Jede Lektion endet mit einem Kasten
   „Für deinen Unterricht“. Anrede immer **du** (auch in diesen Kästen).
+* **Weniger ist mehr:** Lektionen sind Webseiten, keine Arbeitsblätter – auf den ersten Blick nur das Nötigste.
+  Vertiefendes in Akkordeons mit Frage als Überschrift (`> [!mehr]- Was lerne ich genau?`, Schreibweise wie
+  Obsidian-Callouts: `-` zu, `+` offen, geht mit allen Kastenarten). Fachwörter als `[[Begriff]]` bzw.
+  `[[Begriff|Wortform]]`: Erklärung erscheint bei Maus, Antippen und Tastaturfokus (`js/begriffe.js`), Text zentral in
+  `inhalte/begriffe.json` (Test prüft, dass jede Stelle eine Erklärung hat). Keine Begriffe in Überschriften und
+  Akkordeon-Titeln (dort bleibt nur das Wort). Muster: `inhalte/01_start-willkommen.md`.
 * Editor (`js/editor/`) ist aus BoardLab kopiert – dort ändern und neu kopieren.
 * **BoardLab nicht nachbauen, sondern einbetten:** iframe auf `vendor/boardlab/index.html?lernmodus=1&board=…&teile=…&pyodide=../../pyodide/`
   (gleiche Herkunft, Pyodide der Lernumgebung). `vendor/boardlab` ist eingecheckt, erzeugt mit `npm run boardlab` aus

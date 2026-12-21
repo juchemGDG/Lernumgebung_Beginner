@@ -61,6 +61,7 @@ Freiwillig abgegebene Lernstand-Dateien wertet `python3 tools/auswertung.py ORDN
     js/kurs.js                 Aufbau des Kurses (Teile, Kapitel, Schritte) – reine Daten
     js/fortschritt.js          Lernstand: Speichern, Export/Import, Auswertung „Ziel erreicht / Übung empfohlen“
     js/markdown.js             kleiner, sicherer Markdown-Renderer für die Lektionen
+    js/begriffe.js             Begriffserklärungen im Text ([[Begriff]]): Laden, Antippen, Esc
     js/kubix-aufgabe.js        Aufgabenseite: Editor, Würfelwelt, Ausführen, Rückmeldung, Tipps, Musterlösung
     js/boardlab-aufgabe.js     Aufgabenseite Teil 2: eingebettetes BoardLab (Lernmodus), Rückmeldung, Tipps, Musterlösung
     js/schaltung.js            prüft Schaltung und LED-Verlauf aus BoardLab gegen die Aufgabe
@@ -76,6 +77,7 @@ Freiwillig abgegebene Lernstand-Dateien wertet `python3 tools/auswertung.py ORDN
     coi-serviceworker.js       Cross-Origin-Isolation auf Webspace ohne eigene Header (aus BoardLab)
     inhalte/NN_<schritt-id>.md Lektionstexte, nummeriert in Kursreihenfolge (`npm run nummern`)
     inhalte/<quiz-id>.json     Verständnisfragen
+    inhalte/begriffe.json      Erklärungen zu Fachwörtern (im Text [[Begriff]])
     inhalte/aufgaben/          Zusatzaufgaben im kubix-Format (.kubix.json, erzeugt mit `npm run zusatz`)
     inhalte/boardlab/          BoardLab-Aufgaben (Text, Bauteile, Prüfung, Tipps, Start, Musterlösung)
     test/                      Tests (node --test)

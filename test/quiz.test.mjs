@@ -75,3 +75,14 @@ test('Zusatzaufgaben: Datei zu jedem Schritt', () => {
   const da = new Set(readdirSync(new URL('../inhalte/aufgaben/', import.meta.url)));
   for (const s of alleSchritte().filter((s) => s.datei)) assert.ok(da.has(`${s.datei}.kubix.json`), s.id);
 });
+
+test('Begriffe: jedes [[…]] in den Lektionen hat eine Erklärung in inhalte/begriffe.json', () => {
+  const begriffe = JSON.parse(readFileSync(new URL('../inhalte/begriffe.json', import.meta.url), 'utf8'));
+  for (const [name, text] of Object.entries(begriffe)) assert.ok(typeof text === 'string' && text.trim(), name);
+  const bekannt = new Set(Object.keys(begriffe).map((b) => b.toLowerCase()));
+  for (const s of alleSchritte().filter((s) => s.typ === 'lektion')) {
+    const text = readFileSync(new URL(`../inhalte/${lektionsDatei(s.id)}`, import.meta.url), 'utf8');
+    for (const [, name] of text.matchAll(/\[\[([^\]|]+)(?:\|[^\]]+)?\]\]/g))
+      assert.ok(bekannt.has(name.trim().toLowerCase()), `${s.id}: „${name}“ fehlt in begriffe.json`);
+  }
+});

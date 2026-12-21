@@ -9,6 +9,7 @@ import { zeigeBoardlabAufgabe } from './boardlab-aufgabe.js';
 import { zeigeQuiz } from './quiz.js';
 import { python } from './python.js';
 import { istFreigeschaltet, schalteFrei } from './zugang.js';
+import { ladeBegriffe, richteBegriffeEin } from './begriffe.js';
 
 let stand = F.lade();
 const $ = (sel) => document.querySelector(sel);
@@ -182,7 +183,7 @@ async function ladeText(id) {
   try {
     const antwort = await fetch(`inhalte/${lektionsDatei(id)}`, { cache: 'no-cache' });
     if (!antwort.ok) throw new Error(antwort.status);
-    const html = markdown(await antwort.text(), { minUeberschrift: 2 });
+    const html = markdown(await antwort.text(), { minUeberschrift: 2, begriffe: await ladeBegriffe() });
     textCache.set(id, html);
     return html;
   } catch {
@@ -391,4 +392,5 @@ window.addEventListener('storage', (ev) => {
 });
 
 window.addEventListener('hashchange', zeige);
+richteBegriffeEin();
 zeige();
