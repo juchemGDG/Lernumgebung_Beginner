@@ -95,7 +95,7 @@ export function phasen(verlauf, minMs = MIN_PHASE_MS) {
 function verdrahtungsHinweis(l, board, ziel) {
   const name = `Die LED ${l.id}`;
   if (l.zuviel) return `${name} bekommt viel zu viel Strom. Es fehlt ein Schutzwiderstand (220 Ω) in Reihe zur LED.`;
-  if (l.art === 'kurz') return `${name} ist überbrückt: Beide Beine stecken in derselben Reihe bzw. hängen am selben Draht. Stecke die Beine in zwei verschiedene Reihen.`;
+  if (l.art === 'kurz') return `${name} ist überbrückt: Beide Beine stecken in derselben Fünferreihe des Steckbretts oder hängen am selben Draht. Stecke die Beine in zwei verschiedene Fünferreihen.`;
   if (l.art === 'verkehrt') return `${name} steckt falsch herum. Das lange Bein (Anode, +) gehört zur Seite des ${ziel === '3v3' ? '3V3-Anschlusses' : 'GPIO-Pins'}, das kurze Bein (Kathode, −) zu GND.`;
   if (l.art === 'offen') {
     if (!l.anode.pin && !l.kathode.pin) return `${name} ist noch nicht angeschlossen. Verbinde ein Bein über den Widerstand mit dem ${ziel === '3v3' ? '3V3-Anschluss' : 'GPIO-Pin'} und das andere mit GND.`;

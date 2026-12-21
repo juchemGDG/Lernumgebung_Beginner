@@ -82,3 +82,15 @@ test('Start- und Musterschaltungen nutzen nur Pins, die das Board hat, passend z
     }
   }
 });
+
+test('Steckbrett: die fünf verbundenen Löcher heißen „Fünferreihe“ (wie auf py.nitbw.de), nie „Spalte“', () => {
+  const wurzel = new URL('../', import.meta.url);
+  const dateien = [
+    ...readdirSync(new URL('inhalte/', wurzel)).filter((f) => /^(1\d|20)_.*\.md$|^(strom|board|led|mehrere)-quiz\.json$|^begriffe\.json$/.test(f)).map((f) => `inhalte/${f}`),
+    ...readdirSync(ordner).map((f) => `inhalte/boardlab/${f}`),
+    'bilder/steckbrett.svg', 'js/schaltung.js',
+  ];
+  for (const datei of dateien)
+    assert.doesNotMatch(readFileSync(new URL(datei, wurzel), 'utf8'), /Spalte|Reihe [a-j]\b|in Reihe a/, datei);
+  assert.match(readFileSync(new URL('inhalte/15_board-steckbrett.md', wurzel), 'utf8'), /Fünferreihe/);
+});

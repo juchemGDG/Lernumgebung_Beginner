@@ -14,6 +14,7 @@
   "Schutzwiderstand": "Ein Widerstand in Reihe mit der LED. Er begrenzt den Strom, damit LED und Board nicht überlastet werden – in diesem Kurs immer 220 Ω.",
   "Simulator": "Ein Programm, das echte Geräte auf dem Bildschirm nachbildet. Hier heißt er BoardLab: Du steckst die Schaltung mit der Maus zusammen und siehst sofort, was passiert.",
   "Spannungsregler": "Ein Bauteil auf dem Board, das aus den 5 V des USB-Anschlusses gleichmäßige 3,3 V für den Mikrocontroller macht.",
-  "Steckbrett": "Eine Platte mit vielen Löchern, in die man Bauteile und Drähte steckt. Die fünf Löcher einer Spalte sind innen verbunden.",
+  "Fünferreihe": "Fünf Löcher des Steckbretts mit derselben Zahl, a–e oder f–j. Sie sind innen miteinander verbunden.",
+  "Steckbrett": "Eine Platte mit vielen Löchern, in die man Bauteile und Drähte steckt. Die fünf Löcher einer Fünferreihe (gleiche Zahl, a–e oder f–j) sind innen verbunden.",
   "Thonny": "Eine kostenlose Programmierumgebung für Python, die besonders für Einsteiger gemacht ist. Mit ihr lassen sich auch Mikrocontroller programmieren."
 }
