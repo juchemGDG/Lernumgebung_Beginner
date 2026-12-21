@@ -1,5 +1,5 @@
 {
- "text": "Lass die LED an GPIO 25 **blinken**: eine halbe Sekunde an, eine halbe Sekunde aus – immer wieder.\n\nDu kennst schon alles, was du dafür brauchst: Die Schleife `while True:` wiederholt ihren eingerückten Block ohne Ende, und `sleep(0.5)` aus dem [[Modul]] `time` wartet eine halbe Sekunde.\n\nMit **■ Stopp** beendest du das Programm wieder.",
+ "text": "Lass die LED an GPIO 25 **blinken**: eine halbe Sekunde an, eine halbe Sekunde aus – immer wieder.\n\nMit **■ Stopp** beendest du das Programm.\n\n> [!mehr]- Welche Befehle brauche ich dafür?\n> `while True:` wiederholt den eingerückten Block ohne Ende. `sleep(0.5)` aus dem [[Modul]] `time` wartet eine halbe Sekunde.",
  "teile": [
   "breadboard",
   "led",

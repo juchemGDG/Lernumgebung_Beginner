@@ -124,6 +124,9 @@ Text überfordert werden – auf den ersten Blick steht nur, was für die nächs
   `--farbe-rand` (Seitenhintergrund, Pfad, aktueller Schritt, Akkordeons). In Lektionen sind die Farben damit schon da;
   ausdrücklich nur, wo beide Teile nebeneinander stehen: `> [!teil1] …`/`> [!teil2] …`, auch als Akkordeon und
   ineinander (`> > [!teil1]- …`), bisher nur auf „Worum es geht“.
+* **Aufträge, Quizze, Seiten:** gleicher Stil. BoardLab-Aufträge (`inhalte/boardlab/`) nennen nur, was zu tun ist; Befehle
+  zum Nachschlagen in ein Akkordeon. Zusatzaufgaben nur kürzen, **keine** Akkordeons oder Begriffe (die Dateien laufen auch
+  in kubix selbst). Quiz-Erklärungen: ein bis drei kurze Sätze. Seiten in `app.js` nutzen `akkordeon(frage, html)`.
 * **Keine Doppelungen:** Jede Information steht an genau einer Stelle. Datenschutz/Lernstand im Browser: in „So
   arbeitest du hier“ (plus Seite Datenschutz); die Startseite zeigt nur Titel, einen Satz, Loslegen und die Teilkarten.
 * **Bilder statt Text**, wo ein Bild es schneller zeigt – nur eigene Dateien aus `bilder/`. In Teil 1 zeigt
@@ -160,7 +163,8 @@ Text überfordert werden – auf den ersten Blick steht nur, was für die nächs
    Offen: Impressum/Betreiberangaben für die Veröffentlichung, Erprobung selbst, Merge der Feature-Branches.
 6. **Weniger Text – fertig (Branch `feature/weniger-text`):** Akkordeons, Begriffe mit Erklärung, Lesezeit,
    Teilfarben, schmalere Textspalte (`--textbreite`), alle Lektionen gekürzt, fünf lange Lektionen geteilt
-   (jetzt 20 Lektionen), Doppelungen gestrichen. Regeln: Abschnitt „Lektionen schreiben“.
+   (jetzt 20 Lektionen), Doppelungen gestrichen. Danach auch BoardLab-Aufträge, Zusatzaufgaben, Quiz-Erklärungen,
+   Abschluss, Datenschutz und Lernstand. Regeln: Abschnitt „Lektionen schreiben“.
 
 ## Arbeiten
 

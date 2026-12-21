@@ -18,7 +18,6 @@ Im Programm steht nur die **Nummer** des Pins: Aus GPIO4 (ESP32) oder GP4 (Pico)
 > **GPIO** leuchtet nur, wenn dein Programm diesen Pin einschaltet.
 
 > [!tipp] Für deinen Unterricht
-> Lass zuerst entdecken: Was ist auf dem Board zu sehen, welche Anschlüsse wiederholen sich? Der
-> Vergleich mit Kubi hilft: Kubi hatte Befehle wie `gehe()`, ein Pin hat Befehle wie `on()` und
-> `off()`. Für Schülerinnen und Schüler ist es ein besonderer Moment, wenn zum ersten Mal ein selbst
-> geschriebenes Programm etwas Reales einschaltet – plane dafür am echten Board Zeit ein.
+> Lass zuerst entdecken: Was ist auf dem Board zu sehen, welche Anschlüsse wiederholen sich? Und plane am
+> echten Board Zeit ein für den besonderen Moment, wenn ein selbst geschriebenes Programm zum ersten Mal
+> etwas Reales einschaltet.

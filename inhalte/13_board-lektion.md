@@ -27,7 +27,6 @@ Funktionen – gilt hier genauso.
 > gewähltes Board hat.
 
 > [!tipp] Für deinen Unterricht
-> Mikrocontroller sind für viele Lernende unsichtbar, obwohl sie überall stecken. Ein guter Einstieg:
-> Sammelt Geräte aus dem Alltag und überlegt, was jeweils Eingang (Taster, Sensor) und was Ausgang
-> (Lampe, Motor, Anzeige) ist. So wird das EVA-Prinzip (Eingabe – Verarbeitung – Ausgabe) greifbar,
-> bevor das erste Board auf dem Tisch liegt.
+> Ein guter Einstieg: Sammelt Geräte aus dem Alltag und überlegt, was jeweils Eingang (Taster, Sensor) und
+> was Ausgang (Lampe, Motor, Anzeige) ist. So wird das EVA-Prinzip (Eingabe – Verarbeitung – Ausgabe)
+> greifbar, bevor das erste Board auf dem Tisch liegt.

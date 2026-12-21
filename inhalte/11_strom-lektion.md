@@ -20,15 +20,14 @@ Pole **3V3** (3,3 Volt) und [[GND]] (0 Volt).
 >   die Leitung strömt. Eine LED braucht nur wenige Milliampere, damit genügend Energie zum Leuchten
 >   übertragen wird.
 
-## Der Kurzschluss
+> [!achtung] 3V3 nie direkt mit GND verbinden
+> Ohne Bauteil dazwischen fließt der Strom ungebremst: ein **Kurzschluss**.
 
-Verbindest du 3V3 **direkt** mit GND, ohne Bauteil dazwischen, fließt der Strom ungebremst: ein
-**Kurzschluss**. Am echten Board kann das den [[Spannungsregler]] oder den USB-Anschluss des Computers
-überlasten. In BoardLab darfst du es ruhig ausprobieren – der Simulator meldet den Fehler, kaputt geht
-nichts.
+> [!mehr]- Was kann bei einem Kurzschluss passieren?
+> Am echten Board kann er den [[Spannungsregler]] oder den USB-Anschluss des Computers überlasten. In
+> BoardLab darfst du es ruhig ausprobieren: Der Simulator meldet den Fehler, kaputt geht nichts.
 
 > [!tipp] Für deinen Unterricht
-> Das Wassermodell (Spannung = Druck, Strom = Wassermenge, Widerstand = enges Rohr) trägt für den
-> Einstieg gut. Lass die Lernenden (ggf. im Simulator) bewusst einen Draht weglassen oder einen Kurzschluss
-> bauen und beschreiben, was sie beobachten – Fehler, die man einmal gesehen hat, erkennt man später
-> am echten Aufbau schneller.
+> Das Wassermodell (Spannung = Druck, Strom = Wassermenge, Widerstand = enges Rohr) trägt für den Einstieg
+> gut. Lass im Simulator bewusst einen Draht weglassen oder einen Kurzschluss bauen: Fehler, die man
+> einmal gesehen hat, erkennt man am echten Aufbau schneller.

@@ -1,4 +1,4 @@
-Gute Nachricht: Für die LED brauchst du kaum Neues. Das Programm sieht fast so aus wie bei Kubi.
+Für die LED brauchst du kaum Neues: Das Programm sieht fast so aus wie bei Kubi.
 
 ## Eine LED einschalten
 
@@ -20,11 +20,10 @@ So liest man das: „Hole `Pin` aus `machine`. Pin 25 ist ein Ausgang und heißt
 - Zeile 4 schaltet ein: `led.on()` oder `led.value(1)`. Aus geht es mit `led.off()` oder `led.value(0)`.
 
 > [!merke] Wie bei Kubi
-> Erst steht da, **wer** etwas tun soll, nach dem Punkt **was**: `kubi.gehe()` – `led.on()`. Nur war
-> Kubi schon da; die LED musst du dir in Zeile 3 erst „besorgen“.
+> Vor dem Punkt steht, **wer** etwas tun soll, danach **was**: `kubi.gehe()` – `led.on()`. Nur war Kubi
+> schon da; die LED legst du in Zeile 3 erst an.
 
 > [!tipp] Für deinen Unterricht
-> Der Vergleich `kubi.gehe()` – `led.on()` eignet sich als Tafelbild für den Übergang von der Simulation
-> zur Hardware. Hier lässt sich auch der Begriff **Instanz** anbahnen: `Pin` beschreibt, was ein
-> Anschluss kann; `led = Pin(25, Pin.OUT)` erzeugt ein konkretes Exemplar für Pin 25. Mehrere LEDs
-> bekommen später mehrere Instanzen.
+> Der Vergleich `kubi.gehe()` – `led.on()` eignet sich als Tafelbild. Hier lässt sich auch der Begriff
+> **Instanz** anbahnen: `Pin` beschreibt, was ein Anschluss kann; `led = Pin(25, Pin.OUT)` erzeugt ein
+> konkretes Exemplar für Pin 25.

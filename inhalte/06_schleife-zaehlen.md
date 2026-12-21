@@ -36,7 +36,6 @@ Marken im Bild zählen die Durchgänge der äußeren Schleife.
   [[zum Beispiel als Anzahl::Außen `for j in range(1, 4):`, innen `for i in range(j):` – dann läuft die innere Schleife im ersten Durchgang einmal, im zweiten zweimal, im dritten dreimal.]].
 
 > [!tipp] Für deinen Unterricht
-> Dass Python ab 0 zählt und das Ende von `range` nicht mitzählt, überrascht viele Lernende. Lass vor
-> dem Ausführen aufschreiben, welche Zahlen `range(1, 4)` liefert, und dann mit `print` überprüfen.
-> Verschachtelte Schleifen lassen sich gut mit Alltagsbeispielen verbinden: Reihen und Plätze im Kino
-> oder Stunden und Minuten einer Uhr.
+> Lass vor dem Ausführen aufschreiben, welche Zahlen `range(1, 4)` liefert, und dann mit `print`
+> überprüfen. Für verschachtelte Schleifen helfen Alltagsbeispiele: Reihen und Plätze im Kino oder
+> Stunden und Minuten einer Uhr.

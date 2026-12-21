@@ -27,7 +27,5 @@ Drei Dinge sind wichtig:
 > Sie legt fest, was zusammengehört. Rückt man `kubi.sage(…)` oben ein, sagt Kubi viermal „Fertig!“.
 
 > [!tipp] Für deinen Unterricht
-> Die häufigste Fehlerquelle bei Schleifen ist die Einrückung: Eine Zeile ist zu viel oder zu wenig
-> eingerückt. Lass vor dem Ausführen vorhersagen: „Was macht Kubi, und wie oft?“ – und dann
-> überprüfen. Am Mikrocontroller wird dir die Schleife gleich wieder begegnen, etwa beim Blinken
-> einer LED.
+> Die häufigste Fehlerquelle bei Schleifen ist die Einrückung. Lass vor dem Ausführen vorhersagen: „Was
+> macht Kubi, und wie oft?“ – und dann überprüfen.

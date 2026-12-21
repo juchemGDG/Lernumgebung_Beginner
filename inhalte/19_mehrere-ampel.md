@@ -37,6 +37,5 @@ Zeile 7 setzt die Werte ein: nur Rot, 2 Sekunden.
 > `rot`, dann `gelb`, dann `gruen`. Das ist ein schöner nächster Schritt, für die Aufgaben aber nicht nötig.
 
 > [!tipp] Für deinen Unterricht
-> Lass die Ampelphasen zuerst als Tabelle (Phase, Rot, Gelb, Grün, Dauer) aufschreiben, bevor
-> programmiert wird. Die Tabelle lässt sich fast Zeile für Zeile in Aufrufe von `ampel(…)` übersetzen.
-> Das ist eine gute Übung im Zerlegen eines Problems.
+> Lass die Ampelphasen zuerst als Tabelle aufschreiben (Phase, Rot, Gelb, Grün, Dauer). Sie lässt sich fast
+> Zeile für Zeile in Aufrufe von `ampel(…)` übersetzen.

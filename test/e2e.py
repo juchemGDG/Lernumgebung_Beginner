@@ -109,10 +109,12 @@ def main():
             expect(seite.locator("h1")).to_contain_text("So arbeitest du hier")
             expect(seite.locator('.schritt.erledigt a[href="#/s/start-willkommen"]')).to_be_visible()
 
-            # Navigation: Willkommen vor den Teilen (ohne Teilfarbe), Lernstand und Datenschutz darunter
+            # Navigation: Willkommen vor den Teilen (ohne Teilfarbe), Lernstand, Datenschutz und Impressum darunter
             expect(seite.locator(".kapitelliste.ohne-teil .kapitel-stand").first).to_have_text("1/2")
             expect(seite.locator("body")).not_to_have_class(re.compile(r"\bteil[12]\b"))
-            expect(seite.locator('.nav-links a[href="#/lernstand"]')).to_be_visible()
+            for ziel in ("lernstand", "datenschutz", "impressum"):
+                expect(seite.locator(f'.nav-links a[href="#/{ziel}"]')).to_be_visible()
+            assert seite.evaluate("(() => { const n = document.querySelector('.nav-links'); return n.scrollWidth <= n.clientWidth; })()"), "Knöpfe unten in der Seitenleiste abgeschnitten"
             # Teil 1 offen mit Summe, Teil 2 zu; Teilfarbe an der Seite
             seite.goto(url + "#/s/reihenfolge-lektion")
             expect(seite.locator("h1")).to_contain_text("Ein Programm")
@@ -400,6 +402,13 @@ def main():
             boardlab.locator("#bStart").click()
             expect(seite.locator(".rueckmeldung")).to_contain_text("Geschafft", timeout=15000)
             boardlab.locator("#bStop").click()
+
+            # Lektion auf dem Pico: Pins auch in den Bildern übersetzt (js/pins.js)
+            seite.goto(url + "#/s/led-bruecke")
+            expect(seite.locator(".lektion pre.syntax").first).to_contain_text("Pin(16")
+            bild = seite.locator(".lektion img").first
+            expect(bild).to_have_attribute("src", re.compile(r"^data:image/svg\+xml,.*GP16"))
+            assert bild.evaluate("b => b.decode().then(() => b.naturalWidth)") > 0
 
             # Datenschutz: keine Anfragen an Fremdserver
             fremd = []

@@ -1,5 +1,5 @@
 {
- "text": "Programmiere eine **Verkehrsampel**. Sie läuft so ab – und dann wieder von vorn:\n\n| Phase | Rot | Gelb | Grün |\n|---|---|---|---|\n| 1 | an | | |\n| 2 | an | an | |\n| 3 | | | an |\n| 4 | | an | |\n\n1. Schließe eine rote, eine gelbe und eine grüne LED an **GPIO 25, 26 und 27** an. Die Farbe stellst du ein, indem du die LED anklickst und unten eine Farbe wählst.\n2. Schreibe das Programm. Die Phasen dürfen unterschiedlich lang sein (Grün und Rot länger als Gelb).",
+ "text": "Programmiere eine **Verkehrsampel**, die immer wieder so abläuft:\n\n| Phase | Rot | Gelb | Grün |\n|---|---|---|---|\n| 1 | an | | |\n| 2 | an | an | |\n| 3 | | | an |\n| 4 | | an | |\n\n1. Schließe eine rote, eine gelbe und eine grüne LED an **GPIO 25, 26 und 27** an.\n2. Schreibe das Programm. Rot und Grün dürfen länger dauern als Gelb.\n\n> [!mehr]- Wie ändere ich die Farbe einer LED?\n> Klicke die LED an und wähle unten eine Farbe.",
  "teile": [
   "breadboard",
   "led",

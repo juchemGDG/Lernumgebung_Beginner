@@ -64,7 +64,7 @@
      "GND (Minuspol)"
     ]
    ],
-   "erklaerung": "Der Strom fließt vom Pluspol über den Widerstand durch die LED von der Anode zur Kathode und zurück zum Minuspol. Widerstand und LED dürfen auch die Plätze tauschen – beide Reihenfolgen sind richtig. Wichtig ist, dass beide im Kreis liegen."
+   "erklaerung": "Der Strom fließt vom Pluspol durch Widerstand und LED zurück zum Minuspol. Widerstand und LED dürfen auch die Plätze tauschen – wichtig ist, dass beide im Kreis liegen."
   }
  ]
 }

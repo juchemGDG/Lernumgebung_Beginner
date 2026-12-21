@@ -3,7 +3,7 @@
  "version": 1,
  "titel": "Schritte zählen",
  "konzept": "Variable",
- "text": "Kubi soll bis zur **Mauer** gehen und dabei die **Schritte zählen**. Vor der Mauer bleibt Kubi\nstehen und sagt die Anzahl mit `kubi.sage(…)`.\n\nDu brauchst eine Variable, die bei 0 anfängt und bei jedem Schritt um 1 größer wird, und eine\n`while`-Schleife, die läuft, solange vor Kubi frei ist (`kubi.vorne_frei()`).",
+ "text": "Kubi soll bis zur **Mauer** gehen und dabei die **Schritte zählen**. Vor der Mauer bleibt Kubi\nstehen und sagt die Anzahl mit `kubi.sage(…)`.\n\nDu brauchst eine Variable, die bei jedem Schritt um 1 größer wird, und eine `while`-Schleife mit\n`kubi.vorne_frei()`.",
  "loesung": "schritte = 0\nwhile kubi.vorne_frei():\n    kubi.gehe()\n    schritte = schritte + 1\nkubi.sage(schritte)\n",
  "tipps": [
   "`schritte = schritte + 1` gehört eingerückt in die Schleife – direkt nach `kubi.gehe()`.",

@@ -60,7 +60,7 @@
      "    sleep(0.5)"
     ]
    ],
-   "erklaerung": "Zuerst werden die Bausteine geholt (`import`), dann der Pin eingerichtet. Die beiden `import`-Zeilen dürfen tauschen; `from time import sleep` darf sogar erst nach dem Pin kommen – üblich ist aber, alle `import`-Zeilen oben zu sammeln. In der Schleife: an, warten, aus, warten."
+   "erklaerung": "Zuerst werden die Bausteine geholt (`import`), dann der Pin eingerichtet. Die `import`-Zeilen dürfen tauschen, üblich ist: alle ganz oben. In der Schleife: an, warten, aus, warten."
   },
   {
    "art": "auswahl",

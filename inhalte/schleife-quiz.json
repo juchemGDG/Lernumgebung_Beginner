@@ -58,7 +58,7 @@
     "Er ist nur Schmuck und kann wegbleiben."
    ],
    "richtig": 0,
-   "erklaerung": "Nach `for`, `while`, `if`, `else` und `def` steht immer ein Doppelpunkt. Er sagt Python: Jetzt kommt ein eingerückter Block, der dazugehört. Fehlt er, meldet Python einen Fehler."
+   "erklaerung": "Nach `for`, `while`, `if`, `else` und `def` steht immer ein Doppelpunkt. Fehlt er, meldet Python einen Fehler."
   }
  ]
 }

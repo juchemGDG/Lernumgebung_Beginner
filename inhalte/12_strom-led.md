@@ -10,8 +10,8 @@ Eine Diode lässt den Strom nur in **eine** Richtung passieren:
 - Das **lange Bein** ist die **Anode**. Es gehört zur Plus-Seite (3V3 oder ein Pin des Boards).
 - Das **kurze Bein** ist die **Kathode**. Es gehört zur Minus-Seite (GND).
 
-Steckt die LED falsch herum, leuchtet sie nicht – kaputt geht dabei nichts. In BoardLab steht unter
-den Beinen [[**A** und **K**::A für Anode, K für Kathode. Das linke Bein ist die Anode.]].
+[[Steckt die LED falsch herum::In BoardLab stehen unter den Beinen **A** für Anode und **K** für Kathode. Das linke Bein ist die Anode.]],
+leuchtet sie nicht – kaputt geht dabei nichts.
 
 ## Warum ein Schutzwiderstand?
 
@@ -21,8 +21,7 @@ Bremse ist der **Schutzwiderstand**. Er liegt
 mit der LED: 3V3 → Widerstand → LED → GND.
 
 > [!merke] Faustregel für diesen Kurs
-> Jede LED bekommt ihren eigenen Widerstand mit **220 Ω** (Ohm). Damit leuchtet sie gut, und Board
-> und LED sind auf der sicheren Seite.
+> Jede LED bekommt ihren eigenen Widerstand mit **220 Ω** (Ohm).
 
 > [!mehr]- Wie viel Strom fließt dann? (zum Nachrechnen)
 > Am Widerstand liegt der Rest der Spannung: 3,3 V − 2 V = 1,3 V. Nach dem ohmschen Gesetz fließt dann
@@ -35,7 +34,6 @@ mit der LED: 3V3 → Widerstand → LED → GND.
 > „R1 · 220 Ω“. Klickst du einen Widerstand an, kannst du den Wert ändern.
 
 > [!tipp] Für deinen Unterricht
-> „Langes Bein = Plus“ ist die Merkregel, die im Klassenzimmer am meisten Fehler verhindert. Wenn
-> eine LED nicht leuchtet, gilt als erste Frage: Steckt sie richtig herum? Als zweite: Ist der Kreis
-> wirklich geschlossen? Im Simulator kannst du die Wirkung des Widerstands zeigen: Ohne Widerstand
-> meldet BoardLab zu viel Strom (über 100 mA), mit 10 kΩ ist die LED kaum noch zu sehen.
+> Wenn eine LED nicht leuchtet, helfen zwei Fragen: Steckt sie richtig herum („langes Bein = Plus“)? Ist der
+> Kreis wirklich geschlossen? Die Wirkung des Widerstands zeigst du im Simulator: Ohne ihn meldet
+> BoardLab zu viel Strom, mit 10 kΩ ist die LED kaum noch zu sehen.

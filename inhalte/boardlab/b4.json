@@ -1,5 +1,5 @@
 {
- "text": "Baue ein **Lauflicht** aus drei LEDs: Erst leuchtet die erste, dann die zweite, dann die dritte – und wieder von vorn. Es leuchtet immer nur eine LED.\n\n1. Schließe drei LEDs mit je einem Widerstand an **GPIO 25, 26 und 27** an. Alle kurzen Beine kommen an GND.\n2. Richte im Programm drei Ausgänge ein, z. B. `led1 = Pin(25, Pin.OUT)` usw.\n3. Schalte sie in einer Schleife nacheinander ein und wieder aus.\n\nWenn du magst, schreibe eine **Funktion** `blitz(led)`, die eine LED kurz ein- und wieder ausschaltet – dann wird die Schleife ganz kurz.",
+ "text": "Baue ein **Lauflicht** aus drei LEDs: Sie leuchten nacheinander, immer nur eine – und dann wieder von vorn.\n\n1. Schließe drei LEDs mit je einem Widerstand an **GPIO 25, 26 und 27** an. Alle kurzen Beine kommen an GND.\n2. Richte im Programm drei Ausgänge ein, z. B. `led1 = Pin(25, Pin.OUT)`.\n3. Schalte sie in einer Schleife nacheinander ein und wieder aus.\n\n> [!mehr]- Geht das auch kürzer?\n> Ja, mit einer **Funktion** `blitz(led)`, die eine LED kurz ein- und wieder ausschaltet. Dann wird die Schleife ganz kurz.",
  "teile": [
   "breadboard",
   "led",

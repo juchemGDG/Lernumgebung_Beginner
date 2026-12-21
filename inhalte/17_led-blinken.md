@@ -1,6 +1,6 @@
-Kubi bewegte sich sichtbar Schritt für Schritt. Ein [[Mikrocontroller]] dagegen arbeitet Millionen
-Befehle pro Sekunde ab – Ein- und Ausschalten direkt hintereinander sieht man gar nicht. Zum Blinken
-braucht dein Programm deshalb zwei Dinge: **warten** und **wiederholen**.
+Ein [[Mikrocontroller]] arbeitet Millionen Befehle pro Sekunde ab – Ein- und Ausschalten direkt
+hintereinander sieht man gar nicht. Zum Blinken muss dein Programm deshalb **warten** und
+**wiederholen**.
 
 ## Blinken
 

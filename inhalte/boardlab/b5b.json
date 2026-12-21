@@ -1,5 +1,5 @@
 {
- "text": "Erweitere die Ampel um eine **Fußgängerampel** mit Rot und Grün.\n\n* Auto-Ampel: Rot an GPIO 25, Gelb an GPIO 26, Grün an GPIO 27\n* Fußgänger: Rot an GPIO 32, Grün an GPIO 33\n\nDie wichtigste Regel: **Haben die Autos Grün oder Gelb, sehen die Fußgänger Rot.** Grün für die Fußgänger gibt es nur, während die Autos Rot haben. Nie dürfen beide Seiten gleichzeitig Grün haben.",
+ "text": "Erweitere die Ampel um eine **Fußgängerampel** mit Rot und Grün.\n\n* Auto-Ampel: Rot an GPIO 25, Gelb an GPIO 26, Grün an GPIO 27\n* Fußgänger: Rot an GPIO 32, Grün an GPIO 33\n\nDie wichtigste Regel: Fußgänger haben nur Grün, **während die Autos Rot haben** – sonst immer Rot.",
  "teile": [
   "breadboard",
   "led",

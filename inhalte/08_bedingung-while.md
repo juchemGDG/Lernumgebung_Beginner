@@ -26,5 +26,4 @@ weiter.‘“ Die Marken im Bild zählen die Durchgänge.
 
 > [!tipp] Für deinen Unterricht
 > Den Unterschied zwischen `for` und `while` zeigt ein Alltagsbeispiel: „Rühre 20-mal um“ gegenüber
-> „Rühre um, solange noch Klümpchen im Teig sind“. Eine Endlosschleife ist kein Unglück, sondern ein
-> guter Anlass, gemeinsam zu klären, warum die Bedingung nie falsch wird.
+> „Rühre um, solange noch Klümpchen im Teig sind“.

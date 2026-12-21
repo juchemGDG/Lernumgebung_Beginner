@@ -1,11 +1,11 @@
-Mit einer LED kannst du blinken. Mit mehreren LEDs werden Lauflichter, Ampeln und Anzeigen daraus.
-Elektrisch ändert sich wenig, und beim Programmieren helfen dir die Bausteine aus Teil 1.
+Mit mehreren LEDs baust du Lauflichter, Ampeln und Anzeigen. Beim Programmieren helfen dir die Bausteine
+aus Teil 1.
 
 ## Mehrere LEDs anschließen
 
 Jede LED bekommt ihren **eigenen [[Schutzwiderstand]]** und ihren **eigenen [[GPIO]]-Pin**, damit das
-Programm sie einzeln schalten kann. **GND** dürfen sich dagegen alle LEDs teilen – auf dem Steckbrett
-über die blaue Schiene.
+Programm sie einzeln schalten kann. **GND** dürfen sich alle
+[[teilen::Auf dem Steckbrett am besten über die blaue Schiene.]].
 
 ## Ein Lauflicht
 
@@ -71,10 +71,10 @@ Lass immer wieder Rot, Gelb und Grün nacheinander blitzen.“
 > Nur einen Unterschied gibt es: Eine geschnittene Tomate wird nie wieder ganz – eine LED schaltest du
 > an und aus, so oft du willst. Und Kubi aus Teil 1? War auch schon ein Objekt, mit den Methoden
 > `gehe()` und `drehe_rechts()`.
+>
+> **Idee für deine Klasse:** Welche Methoden hätte eine Klasse `Fahrrad`, welche ein `Hund`? So sind die
+> Begriffe klar, bevor sie im Code auftauchen.
 
 > [!tipp] Für deinen Unterricht
-> Das Lauflicht zeigt, wozu Funktionen mit Parametern gut sind: Ohne `blitz(led)` stünde derselbe
-> Dreischritt dreimal im Programm. Lass zuerst die lange Fassung schreiben und dann gemeinsam
-> überlegen, was sich wiederholt – so entsteht die Funktion aus einem echten Bedürfnis heraus.
-> Klassen und Objekte werden mit Dingen aus dem Alltag greifbar: Welche Methoden hätte eine Klasse
-> `Fahrrad`, welche ein `Hund`? So sind die Begriffe klar, bevor sie im Code auftauchen.
+> Lass zuerst die lange Fassung ohne `blitz(led)` schreiben und dann gemeinsam überlegen, was sich
+> wiederholt – so entsteht die Funktion aus einem echten Bedürfnis heraus.

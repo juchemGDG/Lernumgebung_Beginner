@@ -249,8 +249,9 @@ function seiteLernstand() {
   }).join('');
 
   return `<h1>Dein Lernstand</h1>
-    <p>„Ziel erreicht“ heißt: Alle Pflichtschritte des Kapitels sind geschafft. Hat eine Aufgabe viele Anläufe
-    oder Tipps gebraucht oder ging das Quiz im ersten Durchgang nicht gut aus, wird eine Zusatzaufgabe empfohlen.</p>
+    ${akkordeon('Was bedeuten die Einschätzungen?', `<p><strong>Ziel erreicht:</strong> Alle Pflichtschritte des Kapitels
+    sind geschafft.</p><p><strong>Übung empfohlen:</strong> Du hast viele Anläufe oder Tipps gebraucht, die Musterlösung vor dem
+    Lösen angesehen, oder das Quiz ging im ersten Durchgang nicht gut aus. Dann hilft dir eine Zusatzaufgabe.</p>`)}
     ${kapitel}
     <h2>Einstellungen</h2>
     ${boardSchalter('Welches Board möchtest du in Teil 2 verwenden?')}
@@ -277,26 +278,30 @@ async function seiteImpressum() {
   return `<h1>Impressum</h1><div class="lektion">${html}</div>`;
 }
 
+/** Aufklappbarer Kasten wie „> [!mehr]- Frage?“ in den Lektionen; inhalt ist HTML. */
+const akkordeon = (frage, inhalt) =>
+  `<details class="kasten kasten-mehr"><summary class="kasten-titel">${maskiere(frage)}</summary>${inhalt}</details>`;
+
 function seiteDatenschutz() {
   return `<h1>Datenschutz</h1>
-    <p>Diese Lernumgebung ist eine statische Webseite. Sie arbeitet ohne Konto, ohne Cookies, ohne Tracking
-    und ohne Inhalte von fremden Servern (keine eingebundenen Schriften, Skripte oder Videos von Dritten).</p>
+    <p><strong>Dein Lernstand und deine Programme bleiben auf deinem Gerät.</strong> Es gibt kein Konto, keine Cookies, kein
+    Tracking und keine Inhalte von fremden Servern (keine Schriften, Skripte oder Videos von Dritten).</p>
     <p>Verantwortlich für diese Seite ist die im <a href="#/impressum">Impressum</a> genannte Stelle.</p>
-    <ul>
-      <li><strong>Lernstand:</strong> wird ausschließlich im Speicher deines Browsers abgelegt (localStorage)
-      und nie übertragen. Du kannst ihn jederzeit unter <a href="#/lernstand">Lernstand</a> exportieren oder löschen.</li>
-      <li><strong>Passwort:</strong> wird nur in deinem Browser geprüft und nicht übertragen. Bis du den Tab schließt, merkt
-      sich der Browser (sessionStorage), dass der Kurs freigeschaltet ist.</li>
-      <li><strong>Programme:</strong> laufen vollständig in deinem Browser; dein Code verlässt das Gerät nicht.</li>
-      <li><strong>Simulator BoardLab (Teil 2):</strong> wird von diesem Server mit ausgeliefert und läuft ebenfalls nur
-      in deinem Browser. Deine Schaltungen stehen im Lernstand. BoardLab merkt sich außerdem Anzeige-Einstellungen
-      (Zoom, Ton, Breite der Bereiche) im Browser-Speicher; „Lernstand löschen“ entfernt auch diese.</li>
-      <li><strong>Technik:</strong> Damit Python im Browser laufen kann, richtet die Seite auf manchen Servern einen
-      Service Worker ein (ein kleines Skript im Browser, das nur Sicherheits-Header ergänzt). Er speichert und sendet
-      nichts über dich.</li>
-      <li><strong>Server:</strong> Der Webserver, der diese Seiten ausliefert, kann wie jeder Webserver technisch
-      bedingte Zugriffsdaten (z. B. IP-Adresse) protokollieren. Näheres regelt der Betreiber des Webspace.</li>
-    </ul>`;
+    <aside class="kasten kasten-info"><div class="kasten-titel">Was der Webserver sieht</div>
+      <p>Wie jeder Webserver kann er technisch bedingte Zugriffsdaten (z. B. deine IP-Adresse) protokollieren.
+      Näheres regelt der Betreiber des Webspace.</p></aside>
+    ${akkordeon('Was wird in meinem Browser gespeichert?', `<ul>
+      <li><strong>Lernstand:</strong> steht ausschließlich im Speicher deines Browsers (localStorage), mit deinen Programmen
+      und Schaltungen. Er wird nie übertragen; du kannst ihn unter <a href="#/lernstand">Lernstand</a> exportieren oder löschen.</li>
+      <li><strong>Passwort:</strong> wird nur in deinem Browser geprüft und nicht übertragen. Bis du den Tab schließt,
+      merkt sich der Browser (sessionStorage), dass der Kurs freigeschaltet ist.</li>
+      <li><strong>Anzeige von BoardLab:</strong> Zoom, Ton und Breite der Bereiche. „Lernstand löschen“ entfernt auch diese.</li>
+    </ul>`)}
+    ${akkordeon('Wo laufen meine Programme?', `<p>Vollständig in deinem Browser – dein Code verlässt das Gerät nicht. Das gilt auch
+      für den Simulator BoardLab in Teil 2, der von diesem Server mit ausgeliefert wird.</p>`)}
+    ${akkordeon('Wozu dient der Service Worker?', `<p>Damit Python im Browser laufen kann, richtet die Seite auf manchen Servern
+      einen Service Worker ein: ein kleines Skript im Browser, das nur Sicherheits-Header ergänzt. Er speichert und sendet
+      nichts über dich.</p>`)}`;
 }
 
 /** Passwortseite; nach dem Freischalten erscheint die ursprünglich aufgerufene Seite. */

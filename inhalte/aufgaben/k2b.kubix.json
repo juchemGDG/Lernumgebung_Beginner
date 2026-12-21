@@ -3,7 +3,7 @@
  "version": 1,
  "titel": "Der Umweg",
  "konzept": "Reihenfolge von Befehlen",
- "text": "Eine hohe **Steinmauer** steht zwischen Kubi und dem **goldenen Feld**. Kubi kann nicht darüber\nsteigen – nur ganz oben am Rand der Welt ist ein Durchgang.\n\nPlane den Weg, bevor du schreibst: Wohin muss Kubi zuerst? Wann muss sich Kubi drehen, und in welche\nRichtung? Schreibe dann die Befehle in der richtigen **Reihenfolge** auf.",
+ "text": "Eine hohe **Steinmauer** versperrt den Weg zum **goldenen Feld**. Nur ganz oben am Rand der Welt ist ein\nDurchgang.\n\nPlane erst den Weg: Wann muss sich Kubi drehen, und in welche Richtung?",
  "loesung": "kubi.drehe_links()\nkubi.gehe(2)\nkubi.drehe_rechts()\nkubi.gehe(6)\nkubi.drehe_rechts()\nkubi.gehe(2)\n",
  "tipps": [
   "Kubi schaut am Anfang nach rechts unten. Nach `drehe_links()` schaut Kubi nach rechts oben.",

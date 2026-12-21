@@ -1,6 +1,5 @@
-Bauteile mit Drähten aneinander zu befestigen, ist mühsam. Einfacher geht es mit einem **Steckbrett**
-(englisch *breadboard*): Bauteile und Drähte steckst du in die Löcher, und ein Teil der Löcher ist innen
-verbunden.
+Auf einem **Steckbrett** (englisch *breadboard*) baust du Schaltungen ohne Löten: Du steckst Bauteile und
+Drähte in die Löcher, und ein Teil der Löcher ist innen verbunden.
 
 ![Aufbau eines Steckbretts](bilder/steckbrett.svg)
 
@@ -27,7 +26,6 @@ In den Aufgaben ist das Steckbrett freiwillig – am echten Board in der Fortbil
 > Der Strom fließt dann: GPIO 25 → Spalte 3 → Widerstand → Spalte 7 → LED → Spalte 8 → GND.
 
 > [!tipp] Für deinen Unterricht
-> Lass die Verbindungen eines Steckbretts vor dem ersten Aufbau mit einem Bild oder einem Durchgangsprüfer
-> entdecken. Ein bewährter Tipp: GND immer an dieselbe Schiene, und jede LED „über den Mittelsteg“ oder
-> quer zu den Spalten stecken. Fehler beim Stecken sind die häufigste Ursache, wenn eine Schaltung
-> nicht funktioniert – meist liegt es nicht am Programm.
+> Lass die Verbindungen vor dem ersten Aufbau mit einem Bild oder einem Durchgangsprüfer entdecken.
+> Bewährt hat sich: GND immer an dieselbe Schiene. Funktioniert eine Schaltung nicht, liegt es meist am
+> Stecken – nicht am Programm.
