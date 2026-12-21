@@ -16,6 +16,7 @@
 import { markdown, inline, maskiere } from './markdown.js';
 import { ladeBegriffe } from './begriffe.js';
 import { highlight } from './editor/highlight.js';
+import { fuerBoard } from './pins.js';
 import * as F from './fortschritt.js';
 
 /** Fester Zufall: dieselbe Frage wird immer gleich gemischt (aber nie in der richtigen Reihenfolge). */
@@ -67,8 +68,9 @@ export async function zeigeQuiz(wurzel, kontext) {
       <p>Die Fragen zu diesem Kapitel werden gerade geschrieben.</p></aside>`;
     return () => {};
   }
-  const { fragen } = await antwort.json();
-  const begriffe = await ladeBegriffe();   // Erklärungen in Fragen und Rückmeldungen, nicht in den Antworten
+  const board = schritt.teil?.id === 'teil2' ? stand.einstellungen.board : '';
+  const { fragen } = fuerBoard(await antwort.json(), board);
+  const begriffe = fuerBoard(await ladeBegriffe(), board);   // Erklärungen in Fragen und Rückmeldungen, nicht in den Antworten
   let reihenfolgen;
 
   const aufbauen = () => {

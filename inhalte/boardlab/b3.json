@@ -1,5 +1,5 @@
 {
- "text": "Lass die LED an GPIO 16 **blinken**: eine halbe Sekunde an, eine halbe Sekunde aus – immer wieder.\n\nDu kennst schon alles, was du dafür brauchst: Die Schleife `while True:` wiederholt ihren eingerückten Block ohne Ende, und `sleep(0.5)` aus dem [[Modul]] `time` wartet eine halbe Sekunde.\n\nMit **■ Stopp** beendest du das Programm wieder.",
+ "text": "Lass die LED an GPIO 25 **blinken**: eine halbe Sekunde an, eine halbe Sekunde aus – immer wieder.\n\nDu kennst schon alles, was du dafür brauchst: Die Schleife `while True:` wiederholt ihren eingerückten Block ohne Ende, und `sleep(0.5)` aus dem [[Modul]] `time` wartet eine halbe Sekunde.\n\nMit **■ Stopp** beendest du das Programm wieder.",
  "teile": [
   "breadboard",
   "led",
@@ -28,7 +28,7 @@
   ],
   "wires": [
    {
-    "a": "B:GPIO16",
+    "a": "B:GPIO25",
     "b": "R1:1"
    },
    {
@@ -40,7 +40,7 @@
     "b": "B:GND2"
    }
   ],
-  "code": "from machine import Pin\nfrom time import sleep\n\nled = Pin(16, Pin.OUT)\n"
+  "code": "from machine import Pin\nfrom time import sleep\n\nled = Pin(25, Pin.OUT)\n"
  },
  "tipps": [
   "Blinken heißt: einschalten – warten – ausschalten – warten. Diese vier Befehle gehören in die Schleife.",
@@ -66,7 +66,7 @@
   ],
   "wires": [
    {
-    "a": "B:GPIO16",
+    "a": "B:GPIO25",
     "b": "R1:1"
    },
    {
@@ -78,7 +78,7 @@
     "b": "B:GND2"
    }
   ],
-  "code": "from machine import Pin\nfrom time import sleep\n\nled = Pin(16, Pin.OUT)\n\nwhile True:\n    led.on()\n    sleep(0.5)\n    led.off()\n    sleep(0.5)\n",
+  "code": "from machine import Pin\nfrom time import sleep\n\nled = Pin(25, Pin.OUT)\n\nwhile True:\n    led.on()\n    sleep(0.5)\n    led.off()\n    sleep(0.5)\n",
   "text": "Die Schaltung bleibt wie in der Aufgabe davor."
  }
 }

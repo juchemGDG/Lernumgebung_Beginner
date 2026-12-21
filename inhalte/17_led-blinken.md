@@ -9,7 +9,7 @@ braucht dein Programm deshalb zwei Dinge: **warten** und **wiederholen**.
 > from machine import Pin
 > from time import sleep
 >
-> led = Pin(16, Pin.OUT)
+> led = Pin(25, Pin.OUT)
 > while True:
 >     led.on()
 >     sleep(0.5)

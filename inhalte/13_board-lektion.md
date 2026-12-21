@@ -19,11 +19,12 @@ Funktionen – gilt hier genauso.
 > | | ESP32 DevKit | Raspberry Pi Pico 2 W |
 > |---|---|---|
 > | Chip | ESP32 | RP2350 |
-> | Pins heißen auf dem Board | GPIO16, GPIO17 … | GP16, GP17 … |
-> | im Programm | `Pin(16, Pin.OUT)` | `Pin(16, Pin.OUT)` |
+> | Pins heißen auf dem Board | GPIO4, GPIO13 … | GP4, GP13 … |
+> | im Programm | `Pin(4, Pin.OUT)` | `Pin(4, Pin.OUT)` |
 > | eingebaute LED | an GPIO 2 | `Pin("LED", Pin.OUT)` |
 >
-> Für die Aufgaben in diesem Kurs spielt der Unterschied kaum eine Rolle.
+> Welche Pin-Nummern es gibt, ist von Board zu Board verschieden. Der Kurs zeigt dir immer Pins, die dein
+> gewähltes Board hat.
 
 > [!tipp] Für deinen Unterricht
 > Mikrocontroller sind für viele Lernende unsichtbar, obwohl sie überall stecken. Ein guter Einstieg:

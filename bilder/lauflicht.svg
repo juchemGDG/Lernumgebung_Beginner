@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 236 276" width="236" height="276" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-labelledby="t">
-  <title id="t">Drei LEDs an GPIO 16, 17 und 18, jede mit eigenem Schutzwiderstand; alle teilen sich GND. Die Marken 14, 15 und 16 zeigen, in welcher Programmzeile welche LED aufblitzt.</title>
+  <title id="t">Drei LEDs an GPIO 25, 26 und 27, jede mit eigenem Schutzwiderstand; alle teilen sich GND. Die Marken 14, 15 und 16 zeigen, in welcher Programmzeile welche LED aufblitzt.</title>
   <rect width="236" height="276" fill="#ffffff"/>
   <!-- Leuchten -->
   <circle cx="162" cy="62" r="20" fill="#fecaca" opacity=".7"/>
@@ -16,9 +16,9 @@
   <rect x="4" y="28" width="36" height="232" rx="8" fill="#1c2a4d"/>
   <text x="22" y="19" text-anchor="middle" font-size="15" font-weight="700" fill="#1c2a4d">Board</text>
   <g font-size="14" font-weight="700" fill="#fff" text-anchor="middle">
-    <rect x="14" y="48" width="74" height="28" rx="6" fill="#2560a6"/><text x="51" y="67">GPIO 16</text>
-    <rect x="14" y="108" width="74" height="28" rx="6" fill="#2560a6"/><text x="51" y="127">GPIO 17</text>
-    <rect x="14" y="168" width="74" height="28" rx="6" fill="#2560a6"/><text x="51" y="187">GPIO 18</text>
+    <rect x="14" y="48" width="74" height="28" rx="6" fill="#2560a6"/><text x="51" y="67">GPIO 25</text>
+    <rect x="14" y="108" width="74" height="28" rx="6" fill="#2560a6"/><text x="51" y="127">GPIO 26</text>
+    <rect x="14" y="168" width="74" height="28" rx="6" fill="#2560a6"/><text x="51" y="187">GPIO 27</text>
     <rect x="14" y="222" width="74" height="28" rx="6" fill="#0f172a" stroke="#94a3b8"/><text x="51" y="241">GND</text>
   </g>
   <!-- Schutzwiderstände -->

@@ -1,5 +1,5 @@
 {
- "text": "Baue ein **Lauflicht** aus drei LEDs: Erst leuchtet die erste, dann die zweite, dann die dritte – und wieder von vorn. Es leuchtet immer nur eine LED.\n\n1. Schließe drei LEDs mit je einem Widerstand an **GPIO 16, 17 und 18** an (Pico: GP16, GP17, GP18). Alle kurzen Beine kommen an GND.\n2. Richte im Programm drei Ausgänge ein, z. B. `rot1 = Pin(16, Pin.OUT)` usw.\n3. Schalte sie in einer Schleife nacheinander ein und wieder aus.\n\nWenn du magst, schreibe eine **Funktion** `blitz(led)`, die eine LED kurz ein- und wieder ausschaltet – dann wird die Schleife ganz kurz.",
+ "text": "Baue ein **Lauflicht** aus drei LEDs: Erst leuchtet die erste, dann die zweite, dann die dritte – und wieder von vorn. Es leuchtet immer nur eine LED.\n\n1. Schließe drei LEDs mit je einem Widerstand an **GPIO 25, 26 und 27** an. Alle kurzen Beine kommen an GND.\n2. Richte im Programm drei Ausgänge ein, z. B. `led1 = Pin(25, Pin.OUT)` usw.\n3. Schalte sie in einer Schleife nacheinander ein und wieder aus.\n\nWenn du magst, schreibe eine **Funktion** `blitz(led)`, die eine LED kurz ein- und wieder ausschaltet – dann wird die Schleife ganz kurz.",
  "teile": [
   "breadboard",
   "led",
@@ -61,7 +61,7 @@
   ],
   "wires": [
    {
-    "a": "B:GPIO16",
+    "a": "B:GPIO25",
     "b": "R1:1"
    },
    {
@@ -73,7 +73,7 @@
     "b": "B:GND2"
    },
    {
-    "a": "B:GPIO17",
+    "a": "B:GPIO26",
     "b": "R2:1"
    },
    {
@@ -85,7 +85,7 @@
     "b": "B:GND2"
    },
    {
-    "a": "B:GPIO18",
+    "a": "B:GPIO27",
     "b": "R3:1"
    },
    {
@@ -97,7 +97,7 @@
     "b": "B:GND2"
    }
   ],
-  "code": "from machine import Pin\nfrom time import sleep\n\nled1 = Pin(16, Pin.OUT)\nled2 = Pin(17, Pin.OUT)\nled3 = Pin(18, Pin.OUT)\n\ndef blitz(led):\n    led.on()\n    sleep(0.3)\n    led.off()\n\nwhile True:\n    blitz(led1)\n    blitz(led2)\n    blitz(led3)\n",
-  "text": "GPIO 16, 17, 18 → je ein Widerstand → langes Bein der LED; alle kurzen Beine → GND."
+  "code": "from machine import Pin\nfrom time import sleep\n\nled1 = Pin(25, Pin.OUT)\nled2 = Pin(26, Pin.OUT)\nled3 = Pin(27, Pin.OUT)\n\ndef blitz(led):\n    led.on()\n    sleep(0.3)\n    led.off()\n\nwhile True:\n    blitz(led1)\n    blitz(led2)\n    blitz(led3)\n",
+  "text": "GPIO 25, 26, 27 → je ein Widerstand → langes Bein der LED; alle kurzen Beine → GND."
  }
 }

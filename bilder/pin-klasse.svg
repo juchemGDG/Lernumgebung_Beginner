@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 280" width="580" height="280" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-labelledby="t">
-  <title id="t">Die Klasse Pin beschreibt, was ein Anschluss hat (eine Nummer und eine Richtung) und kann (on, off). Daraus entstehen drei Objekte: rot an Pin 16 leuchtet nach rot.on(), gelb an Pin 17 und gruen an Pin 18 sind aus</title>
+  <title id="t">Die Klasse Pin beschreibt, was ein Anschluss hat (eine Nummer und eine Richtung) und kann (on, off). Daraus entstehen drei Objekte: rot an Pin 25 leuchtet nach rot.on(), gelb an Pin 26 und gruen an Pin 27 sind aus</title>
   <defs>
     <marker id="pfeil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#94a3b8"/></marker>
     <!-- LED wie in led.svg, klein: Kuppel, Rand, Beine -->
@@ -68,9 +68,9 @@
     <text x="470" y="80" font-size="14" fill="#b91c1c">← rot.on()</text>
   </g>
   <g font-size="14" fill="#64748b">
-    <text x="380" y="106">Pin 16 · leuchtet</text>
-    <text x="380" y="174">Pin 17 · aus</text>
-    <text x="380" y="240">Pin 18 · aus</text>
+    <text x="380" y="106">Pin 25 · leuchtet</text>
+    <text x="380" y="174">Pin 26 · aus</text>
+    <text x="380" y="240">Pin 27 · aus</text>
   </g>
 
   <text x="290" y="270" text-anchor="middle" font-size="14" fill="#334155">Dieselbe Idee wie bei den Tomaten: Jede LED ist ein eigenes Objekt.</text>

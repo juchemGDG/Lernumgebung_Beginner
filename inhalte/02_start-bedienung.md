@@ -17,7 +17,7 @@ Bei jeder Aufgabe erfährst du sofort, ob sie gelöst ist – und wenn nicht, wo
 > links neben dem Simulator und wird laufend aktualisiert.
 
 > [!mehr]- Was bedeutet „Übung empfohlen“?
-> Unter **Lernstand** (oben rechts) siehst du für jedes Kapitel eine Einschätzung:
+> Unter **Lernstand** (links unten) siehst du für jedes Kapitel eine Einschätzung:
 >
 > - **Ziel erreicht** – du hast alle Pflichtschritte geschafft.
 > - **Übung empfohlen** – du hast alles geschafft, aber an manchen Stellen mit viel Mühe (viele

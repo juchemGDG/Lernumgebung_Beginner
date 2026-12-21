@@ -14,9 +14,9 @@ Programm sie einzeln schalten kann. **GND** dürfen sich dagegen alle LEDs teile
 > from machine import Pin
 > from time import sleep
 >
-> rot = Pin(16, Pin.OUT)
-> gelb = Pin(17, Pin.OUT)
-> gruen = Pin(18, Pin.OUT)
+> rot = Pin(25, Pin.OUT)
+> gelb = Pin(26, Pin.OUT)
+> gruen = Pin(27, Pin.OUT)
 >
 > def blitz(led):
 >     led.on()
@@ -28,7 +28,7 @@ Programm sie einzeln schalten kann. **GND** dürfen sich dagegen alle LEDs teile
 >     blitz(gelb)
 >     blitz(gruen)
 > ```
-> ![Drei LEDs an GPIO 16, 17 und 18, jede mit eigenem Widerstand mit 220 Ω, alle an einem gemeinsamen GND. Die Marken 14, 15 und 16 zeigen, welche Zeile welche LED blitzen lässt.](bilder/lauflicht.svg)
+> ![Drei LEDs an GPIO 25, 26 und 27, jede mit eigenem Widerstand mit 220 Ω, alle an einem gemeinsamen GND. Die Marken 14, 15 und 16 zeigen, welche Zeile welche LED blitzen lässt.](bilder/lauflicht.svg)
 
 So liest man das: „Richte drei Pins als Ausgänge ein. Die Funktion `blitz` schaltet eine LED kurz an.
 Lass immer wieder Rot, Gelb und Grün nacheinander blitzen.“
@@ -66,7 +66,7 @@ Lass immer wieder Rot, Gelb und Grün nacheinander blitzen.“
 > Bei den LEDs ist es genauso: `Pin` ist die Klasse, `rot`, `gelb` und `gruen` sind Objekte, `on()`
 > und `off()` ihre Methoden.
 >
-> ![Links die Klasse Pin: hat Nummer und Richtung, kann on() und off(). Rechts drei Objekte: rot an Pin 16 leuchtet nach rot.on(), gelb an Pin 17 und gruen an Pin 18 sind aus](bilder/pin-klasse.svg)
+> ![Links die Klasse Pin: hat Nummer und Richtung, kann on() und off(). Rechts drei Objekte: rot an Pin 25 leuchtet nach rot.on(), gelb an Pin 26 und gruen an Pin 27 sind aus](bilder/pin-klasse.svg)
 >
 > Nur einen Unterschied gibt es: Eine geschnittene Tomate wird nie wieder ganz – eine LED schaltest du
 > an und aus, so oft du willst. Und Kubi aus Teil 1? War auch schon ein Objekt, mit den Methoden

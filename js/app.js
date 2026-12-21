@@ -1,11 +1,12 @@
-// Oberfläche: Navigation, Seiten (Start, Schritt, Lernstand, Datenschutz).
-// Adressen: #/  ·  #/s/<schritt-id>  ·  #/lernstand  ·  #/datenschutz
+// Oberfläche: Navigation, Seiten (Start, Schritt, Lernstand, Datenschutz, Impressum).
+// Adressen: #/  ·  #/s/<schritt-id>  ·  #/lernstand  ·  #/datenschutz  ·  #/impressum
 
 import { KURS, alleSchritte, findeSchritt, nachbarn, lektionsDatei } from './kurs.js';
 import * as F from './fortschritt.js';
 import { markdown, maskiere, lesezeit } from './markdown.js';
 import { zeigeKubixAufgabe, pythonVorladen } from './kubix-aufgabe.js';
 import { zeigeBoardlabAufgabe } from './boardlab-aufgabe.js';
+import { fuerBoard, bilderFuerBoard } from './pins.js';
 import { zeigeQuiz } from './quiz.js';
 import { python } from './python.js';
 import { istFreigeschaltet, schalteFrei } from './zugang.js';
@@ -97,7 +98,7 @@ function zeichneNavigation(aktuelleId) {
       <div class="balken"><div style="width:${Math.round(g.anteil * 100)}%"></div></div>
       <span>${g.fertig} von ${g.gesamt} Schritten</span>
     </div>${teile}
-    <ul class="nav-links">${[['#/lernstand', 'Lernstand'], ['#/datenschutz', 'Datenschutz']].map(([ziel, name]) =>
+    <ul class="nav-links">${[['#/lernstand', 'Lernstand'], ['#/datenschutz', 'Datenschutz'], ['#/impressum', 'Impressum']].map(([ziel, name]) =>
       `<li><a href="${ziel}"${location.hash === ziel ? ' aria-current="page"' : ''}>${name}</a></li>`).join('')}</ul>`;
 }
 
@@ -152,7 +153,8 @@ async function seiteSchritt(id) {
   if (s.teil.id === 'teil1' || s.teil.id === 'einstieg') pythonVorladen();   // Python steht bereit, wenn Aufgabe 1 kommt
   if (s.werkzeug === 'boardlab') python.beenden();   // BoardLab bringt sein eigenes Pyodide mit – nicht beide im Speicher
   if (s.typ === 'lektion') {
-    const text = await ladeText(s.id);
+    // Pins des gewählten Boards überall außer in Teil 1 (auch der Abschluss zeigt Programme aus Teil 2)
+    const text = await ladeText(s.id, s.teil.id === 'teil1' ? '' : stand.einstellungen.board);
     const zeit = text.minuten ? `<p class="lesezeit">⏱ ${text.minuten === 1 ? '1 Minute' : `${text.minuten} Minuten`} Lesezeit</p>` : '';
     rumpf = `${zeit}<div class="lektion">${text.html}</div>`;
   } else if ((s.typ === 'aufgabe' && (s.werkzeug === 'boardlab' || (s.werkzeug === 'kubix' && (s.kubix || s.datei)))) || s.typ === 'quiz') {
@@ -207,15 +209,17 @@ function kapitelRueckmeldung(kapitel, schritt) {
 }
 
 const textCache = new Map();
-/** Lektionstext als HTML und die Lesezeit des sichtbaren Teils in Minuten. */
-async function ladeText(id) {
-  if (textCache.has(id)) return textCache.get(id);
+/** Lektionstext als HTML (mit den Pins des Boards, '' = unverändert) und die Lesezeit des sichtbaren Teils in Minuten. */
+async function ladeText(id, board) {
+  const schluessel = `${id}|${board}`;
+  if (textCache.has(schluessel)) return textCache.get(schluessel);
   try {
     const antwort = await fetch(`inhalte/${lektionsDatei(id)}`, { cache: 'no-cache' });
     if (!antwort.ok) throw new Error(antwort.status);
-    const quelle = await antwort.text();
-    const text = { html: markdown(quelle, { minUeberschrift: 2, begriffe: await ladeBegriffe() }), minuten: lesezeit(quelle) };
-    textCache.set(id, text);
+    const quelle = fuerBoard(await antwort.text(), board);
+    const html = markdown(quelle, { minUeberschrift: 2, begriffe: fuerBoard(await ladeBegriffe(), board) });
+    const text = { html: await bilderFuerBoard(html, board), minuten: lesezeit(quelle) };
+    textCache.set(schluessel, text);
     return text;
   } catch {
     return { html: `<aside class="kasten kasten-info"><div class="kasten-titel">In Vorbereitung</div>
@@ -260,10 +264,24 @@ function seiteLernstand() {
     </div>`;
 }
 
+/** Impressum: Text in inhalte/seiten/impressum.md */
+async function seiteImpressum() {
+  let html;
+  try {
+    const antwort = await fetch('inhalte/seiten/impressum.md', { cache: 'no-cache' });
+    if (!antwort.ok) throw new Error(antwort.status);
+    html = markdown(await antwort.text(), { minUeberschrift: 2 });
+  } catch {
+    html = '<p>Das Impressum konnte nicht geladen werden. Lade die Seite bitte neu.</p>';
+  }
+  return `<h1>Impressum</h1><div class="lektion">${html}</div>`;
+}
+
 function seiteDatenschutz() {
   return `<h1>Datenschutz</h1>
     <p>Diese Lernumgebung ist eine statische Webseite. Sie arbeitet ohne Konto, ohne Cookies, ohne Tracking
     und ohne Inhalte von fremden Servern (keine eingebundenen Schriften, Skripte oder Videos von Dritten).</p>
+    <p>Verantwortlich für diese Seite ist die im <a href="#/impressum">Impressum</a> genannte Stelle.</p>
     <ul>
       <li><strong>Lernstand:</strong> wird ausschließlich im Speicher deines Browsers abgelegt (localStorage)
       und nie übertragen. Du kannst ihn jederzeit unter <a href="#/lernstand">Lernstand</a> exportieren oder löschen.</li>
@@ -291,7 +309,7 @@ function seiteZugang() {
         <p id="zugang-fehler" class="zugang-fehler" role="alert"></p>
         <button class="knopf haupt">Kurs starten</button>
       </form>
-      <p class="zugang-fuss"><a href="#/datenschutz">Datenschutz</a></p>`,
+      <p class="zugang-fuss"><a href="#/datenschutz">Datenschutz</a> · <a href="#/impressum">Impressum</a></p>`,
     nachher(wurzel) {
       const feld = wurzel.querySelector('#passwort');
       const fehler = wurzel.querySelector('#zugang-fehler');
@@ -327,12 +345,13 @@ async function zeige() {
   const hash = location.hash || '#/';
   const m = /^#\/s\/([\w-]+)$/.exec(hash);
   const aktuelleId = m ? m[1] : null;
-  const gesperrt = !istFreigeschaltet() && hash !== '#/datenschutz';   // Datenschutz bleibt ohne Passwort lesbar
+  const gesperrt = !istFreigeschaltet() && !['#/datenschutz', '#/impressum'].includes(hash);   // beide bleiben ohne Passwort lesbar
   let seite;
   if (gesperrt) seite = seiteZugang();
   else if (m) seite = await seiteSchritt(m[1]);
   else if (hash === '#/lernstand') seite = { html: seiteLernstand() };
   else if (hash === '#/datenschutz') seite = { html: seiteDatenschutz() };
+  else if (hash === '#/impressum') seite = { html: await seiteImpressum() };
   else seite = { html: seiteStart() };
   if (nr !== zeigeNr) return;           // inzwischen wurde schon weiter navigiert
   if (aufraeumen) {

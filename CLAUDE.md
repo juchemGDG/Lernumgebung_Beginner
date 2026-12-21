@@ -16,7 +16,8 @@ Präsenzfortbildung** (dort erst echte Boards). Sprache Deutsch, Anrede **du**.
 * **Zugang:** ein gemeinsames Passwort (kein Konto) vor dem Kurs, geprüft im Browser (`js/zugang.js`, PBKDF2-Hash,
   Freischaltung in `sessionStorage`). Kein echter Schutz, die Dateien bleiben abrufbar. Das Repo ist öffentlich:
   Passwort **nie im Klartext** in Code, Tests oder Doku schreiben. Ändern: `npm run passwort -- "…"`. Datenschutzseite
-  bleibt ohne Passwort lesbar. Browsertests schalten über `schalte_frei()` (Hash in `sessionStorage`) frei.
+  und Impressum (`inhalte/seiten/impressum.md`, **nicht in Git**, Vorlage `impressum.vorlage.md`; `npm run dist` bricht ab, wenn sie
+  fehlt oder `[[Lücken]]` hat) bleiben ohne Passwort lesbar. Browsertests schalten über `schalte_frei()` (Hash in `sessionStorage`) frei.
 * **Statische Seite, Vanilla JS (ES-Module), kein Build-Schritt** – wie BoardLab.
 * **Inhalte getrennt vom Code:** Kursaufbau als Daten in `js/kurs.js`, Lektionen als Markdown in
   `inhalte/<nr>_<schritt-id>.md` (eigener kleiner Renderer `js/markdown.js`, maskiert alles HTML). Die Nummer
@@ -63,16 +64,19 @@ Präsenzfortbildung** (dort erst echte Boards). Sprache Deutsch, Anrede **du**.
 * **Teil-2-Aufgaben** (`werkzeug: 'boardlab'`): Daten in `inhalte/boardlab/<id>.json` (text, teile, pruefung, tipps,
   start, loesung mit Schaltung+Code). Bewertung in `js/schaltung.js` (`pruefe`, Arten leuchtet/schalten/blinken/
   lauflicht/ampel/fussgaenger) – BoardLab bleibt aufgabenneutral. Geprüft wird laufend bei jedem Zustand; jeder Start
-  in BoardLab zählt als Lauf, Erfolg über `vermerkeErfolg`. Musterlösungen nutzen GPIO 16–19, 21 (gibt es auf ESP32
-  DevKit und Pico 2 W). Die Schaltung je Aufgabe steht im Lernstand (`projekt`, bereinigt durch `bereinigeProjekt`);
+  in BoardLab zählt als Lauf, Erfolg über `vermerkeErfolg`. **Pins:** Alle Inhalte von Teil 2
+  schreiben GPIO 25, 26, 27, 32, 33 (nicht jedes ESP32-Board hat 16/17); für den Pico, der 25/32/33 nicht hat, übersetzt
+  `js/pins.js` sie beim Anzeigen in GP16–19, 21 (Texte, Begriffe, Quizze, Startschaltung, Musterlösung und die
+  Beschriftung der SVG-Bilder in Lektionen, `bilderFuerBoard`). In Teil 2 daher keine
+  anderen Zahlen 25/26/27/32/33 verwenden. Die Schaltung je Aufgabe steht im Lernstand (`projekt`, bereinigt durch `bereinigeProjekt`);
   „Lernstand löschen“ entfernt auch BoardLabs Anzeige-Einstellungen (`boardlab.*`).
 * **Willkommen** steht vor, **Abschluss** nach Teil 1 und Teil 2 (erster und letzter Eintrag in `KURS.teile`, beide
   `ohneTeil: true`): ohne Teilkopf, ohne Teilfarbe, ohne Startkarte, ohne Teil im Pfad; im Lernstand je eine Tabelle
   ohne Überschrift. Der Lernstand zeigt alle Kapitel.
 * **Board-Wahl** (ESP32 DevKit / Pico 2 W) als Schiebeschalter auf der Startseite und unter Lernstand
   (`boardSchalter()` in `app.js`, zwei Radioknöpfe, der Schieber dazwischen schaltet um).
-* **Lernstand und Datenschutz** sind zwei Knöpfe, unten an die Seitenleiste angeheftet (`.nav-links`: `margin-top:
-  auto` + `sticky`) – sie wandern beim Auf- und Zuklappen nicht. Die Passwortseite verlinkt Datenschutz selbst.
+* **Lernstand, Datenschutz und Impressum** sind drei Knöpfe, unten an die Seitenleiste angeheftet (`.nav-links`: `margin-top:
+  auto` + `sticky`) – sie wandern beim Auf- und Zuklappen nicht. Die Passwortseite verlinkt Datenschutz und Impressum selbst.
 * **Aufgabenseite Teil 1:** Editor und Würfelwelt in einem Rahmen in der Teilfarbe („Dein Programm“ | „Kubis Welt“).
   Beide Spalten teilen sich drei Zeilen (CSS-Subgrid): Kopflinien, Editor/Welt und Knöpfe (alle `--platz-knopf` hoch)
   liegen auf gleicher Höhe. Der Himmel ist Hintergrund der `.welt-buehne` (`new KubixBild(canvas, { himmel: false })`),

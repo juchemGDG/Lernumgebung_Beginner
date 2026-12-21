@@ -8,6 +8,7 @@ Startet serve.py auf einem freien Port und prüft die wichtigsten Abläufe.
 import json
 import os
 import re
+import shutil
 import socket
 import subprocess
 import sys
@@ -39,6 +40,10 @@ def schalte_frei(seite):
 
 
 def main():
+    # Das Impressum liegt nicht in Git: im frischen Klon die Vorlage verwenden
+    seiten = os.path.join(WURZEL, "inhalte", "seiten")
+    if not os.path.isfile(os.path.join(seiten, "impressum.md")):
+        shutil.copyfile(os.path.join(seiten, "impressum.vorlage.md"), os.path.join(seiten, "impressum.md"))
     port = freier_port()
     server = subprocess.Popen([sys.executable, os.path.join(WURZEL, "serve.py"), str(port), "--no-browser"])
     url = f"http://localhost:{port}/"
@@ -68,6 +73,9 @@ def main():
             foto(seite, "0-passwort")
             seite.get_by_role("link", name="Datenschutz").click()
             expect(seite.locator("h1")).to_have_text("Datenschutz")
+            seite.get_by_role("link", name="Impressum").first.click()
+            expect(seite.locator("h1")).to_have_text("Impressum")
+            expect(seite.locator(".lektion")).to_contain_text("§ 5 DDG")
             schalte_frei(seite)
             seite.goto(url)
             seite.reload()
@@ -362,8 +370,11 @@ def main():
             seite.goto(url + "#/s/b2")
             boardlab_bereit()
             loesung = json.load(open(os.path.join(WURZEL, "inhalte", "boardlab", "b2.json"), encoding="utf-8"))["loesung"]
+            # auf dem Pico heißt der Pin 16 statt 25 (js/pins.js)
+            draehte = json.loads(json.dumps(loesung["wires"]).replace("GPIO25", "GPIO16"))
+            expect(seite.locator(".aufgabe-text")).to_contain_text("GP16")
             seite.evaluate("(p) => document.querySelector('iframe.boardlab').contentWindow.postMessage({boardlab: 'laden', projekt: p}, location.origin)",
-                           {"comps": loesung["comps"], "wires": loesung["wires"], "code": "from machine import Pin\nled = Pin(15, Pin.OUT)\nled.on()\n"})
+                           {"comps": loesung["comps"], "wires": draehte, "code": "from machine import Pin\nled = Pin(15, Pin.OUT)\nled.on()\n"})
             expect(seite.locator(".rueckmeldung")).to_contain_text("LED an GP16")
             boardlab.locator("#bStart").click()
             expect(seite.locator(".rueckmeldung")).to_contain_text("schaltet GP15", timeout=10000)
@@ -385,7 +396,7 @@ def main():
             seite.goto(url + "#/s/b3")
             boardlab_bereit()
             loesung = json.load(open(os.path.join(WURZEL, "inhalte", "boardlab", "b3.json"), encoding="utf-8"))["loesung"]
-            boardlab.locator("#code").fill(loesung["code"])
+            boardlab.locator("#code").fill(loesung["code"].replace("Pin(25", "Pin(16"))
             boardlab.locator("#bStart").click()
             expect(seite.locator(".rueckmeldung")).to_contain_text("Geschafft", timeout=15000)
             boardlab.locator("#bStop").click()

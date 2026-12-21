@@ -21,10 +21,10 @@ In den Aufgaben ist das Steckbrett freiwillig – am echten Board in der Fortbil
 > [!mehr]- Wie sieht eine LED mit Widerstand auf dem Steckbrett aus?
 > 1. Widerstand von Spalte 3 nach Spalte 7 (beide in Reihe a–e).
 > 2. LED: langes Bein in Spalte 7, kurzes Bein in Spalte 8.
-> 3. Draht von **GPIO 16** in Spalte 3, Draht von Spalte 8 zur **GND-Schiene**, und die GND-Schiene
+> 3. Draht von **GPIO 25** in Spalte 3, Draht von Spalte 8 zur **GND-Schiene**, und die GND-Schiene
 >    mit einem GND-Pin des Boards verbinden.
 >
-> Der Strom fließt dann: GPIO 16 → Spalte 3 → Widerstand → Spalte 7 → LED → Spalte 8 → GND.
+> Der Strom fließt dann: GPIO 25 → Spalte 3 → Widerstand → Spalte 7 → LED → Spalte 8 → GND.
 
 > [!tipp] Für deinen Unterricht
 > Lass die Verbindungen eines Steckbretts vor dem ersten Aufbau mit einem Bild oder einem Durchgangsprüfer
