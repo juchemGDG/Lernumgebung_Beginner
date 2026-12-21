@@ -17,13 +17,18 @@ if (typeof window === 'undefined') {
   });
 } else {
   (async () => {
-    if (window.crossOriginIsolated !== false || !window.isSecureContext || !('serviceWorker' in navigator)) return;
+    const MERKER = 'coi-reloaded';                               // Schleifenschutz: höchstens ein Neuladen am Stück
     try {
-      if (sessionStorage.getItem('coi-reloaded')) return;       // Schleifenschutz
-      const reg = await navigator.serviceWorker.register(document.currentScript ? document.currentScript.src : 'coi-serviceworker.js');
-      const reload = () => { try { sessionStorage.setItem('coi-reloaded', '1'); } catch (e) { /* egal */ } window.location.reload(); };
-      reg.addEventListener('updatefound', reload);
-      if (reg.active && !navigator.serviceWorker.controller) reload();
+      // Eingebettet entscheidet die äußere Seite über die Isolation – nur sie lädt neu.
+      if (window.parent !== window) return;
+      if (window.crossOriginIsolated !== false) { sessionStorage.removeItem(MERKER); return; }
+      if (!window.isSecureContext || !('serviceWorker' in navigator)) return;
+      if (sessionStorage.getItem(MERKER)) return;
+      await navigator.serviceWorker.register(document.currentScript ? document.currentScript.src : 'coi-serviceworker.js');
+      // Erst neu laden, wenn der Service Worker aktiv ist – sonst kommt die Seite wieder ohne die Header.
+      await navigator.serviceWorker.ready;
+      sessionStorage.setItem(MERKER, '1');
+      window.location.reload();
     } catch (e) { console.warn('coi-serviceworker:', e); }
   })();
 }
