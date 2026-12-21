@@ -398,9 +398,9 @@ while True:
     id: 'breadboard',
     title: '11 · Steckbrett: LED mit Vorwiderstand',
     ...cBB,
-    code: `# Auf dem Steckbrett sind die Löcher a-e einer Spalte miteinander verbunden (ebenso f-j),
+    code: `# Auf dem Steckbrett sind die fünf Löcher a-e mit derselben Zahl verbunden, eine Fünferreihe (ebenso f-j),
 # die obere und die untere Hälfte sind durch den Mittelsteg getrennt.
-# Weg des Stroms: GPIO4 -> Spalte 3 -> Widerstand -> Spalte 8 -> LED -> Spalte 9 -> Schiene (-) -> GND
+# Weg des Stroms: GPIO4 -> Fünferreihe 3 -> Widerstand -> Fünferreihe 8 -> LED -> Fünferreihe 9 -> Schiene (-) -> GND
 from machine import Pin
 from time import sleep
 
@@ -417,7 +417,7 @@ while True:
     id: 'breadboard2',
     title: '12 · Steckbrett: Taster, LED und Schiene',
     ...cBB2,
-    code: `# Taster (Spalten 14 und 19, untere Hälfte) schaltet die LED. Beide Seiten nutzen die Masseschiene (-).
+    code: `# Taster (Fünferreihen 14 und 19, untere Hälfte) schaltet die LED. Beide Seiten nutzen die Masseschiene (-).
 from machine import Pin
 from time import sleep_ms
 
