@@ -74,9 +74,6 @@ a:hover { color: var(--akzent-dunkel); }
   background: linear-gradient(135deg, var(--gold) 50%, #c99a1c 50%);
   clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
 }
-.kopf-links { margin-left: auto; display: flex; gap: 1.2rem; }
-.kopf-links a { text-decoration: none; color: var(--text-leise); font-weight: 500; }
-.kopf-links a:hover { color: var(--akzent); }
 .menueknopf { display: none; font-size: 1.4rem; background: none; border: 0; cursor: pointer; padding: .2rem .4rem; }
 
 /* --- Rahmen ----------------------------------------------------------------------------- */
@@ -111,6 +108,11 @@ main:focus, main:focus-visible { outline: none; }
 .teil.fertig .teil-stand::before { content: "✓ "; }
 .teil .kapitelliste { margin: 0 0 .4rem .45rem; padding-left: .15rem; border-left: 2px solid var(--farbe-rand); }
 .kapitelliste, .schritte { list-style: none; margin: 0; padding: 0; }
+.kapitelliste.einstieg { margin-bottom: .2rem; }   /* Willkommen: vor den Teilen, ohne Teilkopf */
+.nav-links { list-style: none; margin: 1.2rem 0 0; padding: .8rem 0 0; border-top: 1px solid var(--linie); }
+.nav-links a { display: block; padding: .35rem .5rem; border-radius: 6px; color: var(--text-leise); text-decoration: none; font-weight: 500; }
+.nav-links a:hover { background: var(--grund); color: var(--text); }
+.nav-links a[aria-current] { background: var(--akzent-hell); color: var(--akzent-dunkel); font-weight: 600; }
 .kapitel summary {
   display: flex; justify-content: space-between; align-items: center; gap: .5rem;
   padding: .35rem .5rem; border-radius: 6px; cursor: pointer; font-weight: 600; list-style: none;
@@ -156,6 +158,26 @@ pre.code {
 }
 pre.code code { background: none; padding: 0; font-size: inherit; }
 .lektion img { max-width: 100%; height: auto; }
+
+/* Programm mit Bild: „> [!programm]“ – Code mit Zeilennummern links, Kubis Welt rechts (wie in den Aufgaben) */
+.kasten.kasten-programm {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .9rem 1.1rem; align-items: center;
+  border: 1.5px solid var(--farbe-rand, var(--linie)); border-radius: 14px; background: var(--flaeche); padding: .9rem;
+}
+.kasten-programm > * { grid-column: 1 / -1; margin: 0; }
+.kasten-programm > pre.code { grid-column: 1; background: var(--code-grund); }
+.kasten-programm > p:has(> img:only-child) { grid-column: 2; }
+.kasten-programm img { display: block; width: 100%; border-radius: 8px; }
+.kasten-programm pre code { counter-reset: zeile; }
+.kasten-programm pre .zeile::before {
+  counter-increment: zeile; content: counter(zeile); display: inline-block; width: 1.2em; margin-right: .9em;
+  text-align: right; color: #9aa3b0; user-select: none;
+}
+@media (max-width: 640px) {
+  .kasten.kasten-programm { grid-template-columns: 1fr; }
+  .kasten-programm > p:has(> img:only-child) { grid-column: 1; }
+}
+.begriff-wort code { cursor: help; }
 
 .kasten {
   border-left: 4px solid var(--akzent); background: var(--akzent-hell);
@@ -226,7 +248,7 @@ details.kasten + details.kasten { margin-top: -.5rem; }
 .schrittfuss { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2.5rem; padding-top: 1.2rem; border-top: 1px solid var(--linie); }
 
 /* --- Startseite ------------------------------------------------------------------------- */
-.teilkarten { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; margin: 2rem 0; }
+.teilkarten { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; margin: 2rem 0 1rem; }
 .teilkarte {
   display: block; padding: 1.1rem 1.2rem; border-radius: 12px;
   background: var(--flaeche); border: 1px solid var(--linie); color: var(--text); text-decoration: none;
@@ -250,12 +272,38 @@ table.lernstand { width: 100%; border-collapse: collapse; background: var(--flae
 .teil-ueberschrift .teil-stand { font-size: .8rem; }
 table.lernstand:is(.teil1, .teil2) { border-top: 3px solid var(--farbe); }
 table.lernstand:is(.teil1, .teil2) thead th { background: var(--farbe-hell); }
+table.lernstand.einstieg { margin-top: 1.5rem; }
 .statusmarke { display: inline-block; font-size: .85rem; font-weight: 600; padding: .05rem .6rem; border-radius: 10px; background: var(--grund); color: var(--text-leise); }
 .status-begonnen .statusmarke { background: var(--akzent-hell); color: var(--akzent-dunkel); }
 .status-erreicht .statusmarke { background: var(--erfolg-hell); color: var(--erfolg); }
 .status-ueben .statusmarke { background: var(--tipp-hell); color: var(--tipp); }
-.boardwahl { border: 1px solid var(--linie); border-radius: var(--radius); background: var(--flaeche); padding: .6rem 1rem; }
-.boardwahl label { display: block; padding: .2rem 0; cursor: pointer; }
+
+/* Board für Teil 2: Schiebeschalter (zwei Radioknöpfe, der Schieber dazwischen schaltet um) */
+.boardschalter {
+  min-width: 0; margin: 0; padding: .6rem 1rem .9rem;
+  border: 1.5px solid var(--farbe-rand); border-radius: var(--radius); background: var(--flaeche);
+}
+.boardschalter legend { font-weight: 600; padding: 0 .3rem; }
+.schalter { display: flex; align-items: center; gap: .8rem; margin-top: .3rem; }   /* Schieber bleibt zwischen den Namen */
+.schalter-seite { position: relative; min-width: 0; padding: .2rem .1rem; color: var(--text-leise); cursor: pointer; transition: color .15s; }
+.schalter-seite:first-child { text-align: right; }
+.schalter-seite .ganz { white-space: nowrap; }
+.schalter-seite input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.schalter-seite:has(input:checked) { color: var(--farbe); font-weight: 700; }
+.schieber {
+  position: relative; flex: none; width: 3rem; height: 1.6rem; border-radius: 999px; cursor: pointer;
+  background: var(--farbe); box-shadow: inset 0 1px 3px rgb(0 0 0 / .25);
+}
+.schieber::after {
+  content: ""; position: absolute; top: .2rem; left: .2rem; width: 1.2rem; height: 1.2rem; border-radius: 50%;
+  background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / .3); transition: transform .2s;
+}
+.schalter:has(input[value="pico"]:checked) .schieber::after { transform: translateX(1.4rem); }
+.schalter:has(input:focus-visible) .schieber { outline: 2px solid var(--farbe); outline-offset: 2px; }
+.board-start { margin: 0 0 2rem; padding: 1rem 1.2rem; border-radius: 12px; background: var(--farbe-hell); border: 1.5px solid var(--farbe-rand); }
+.board-start .boardschalter { padding: 0; border: 0; background: none; }
+.board-start .boardschalter legend { padding: 0; }
+.board-start p { margin: .7rem 0 0; font-size: .92rem; color: var(--text-leise); }
 
 /* --- Meldung ---------------------------------------------------------------------------- */
 .meldung {
@@ -278,7 +326,6 @@ table.lernstand:is(.teil1, .teil2) thead th { background: var(--farbe-hell); }
   body.nav-offen .seitenleiste { transform: none; }
   .kopf { gap: .6rem; padding: 0 .6rem; }
   .marke-titel { font-size: .95rem; white-space: nowrap; min-width: 0; }
-  .kopf-links { gap: .8rem; font-size: .9rem; }
   h1 { font-size: 1.55rem; }
   table.lernstand { display: block; overflow-x: auto; }
 }
@@ -287,7 +334,7 @@ table.lernstand:is(.teil1, .teil2) thead th { background: var(--farbe-hell); }
 }
 
 @media print {
-  .kopf, .seitenleiste, .schrittfuss, .knopfreihe, .boardwahl { display: none; }
+  .kopf, .seitenleiste, .schrittfuss, .knopfreihe, .boardschalter, .board-start { display: none; }
   .rahmen { display: block; }
 }
 
@@ -321,19 +368,31 @@ body.werkbank main h1 { font-size: 1.45rem; margin: .2rem 0 .6rem; }
   .werkbank-raster { grid-template-columns: 1fr; }
   .werkbank-raster .boardlab-rahmen { position: static; height: 88vh; }
 }
+/* Programm und Welt gehören zusammen: ein Rahmen in der Teilfarbe, zwei Spalten mit Kopfzeile,
+   unten auf gleicher Höhe die Knöpfe (Ausführen, Tempo | Status, Neu aufbauen) */
 .kubix-arbeitsplatz {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 1.2rem; align-items: start;
-  margin: 1.2rem 0;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); margin: 1.2rem 0;
+  border: 1.5px solid var(--farbe-rand, var(--linie)); border-radius: 14px; overflow: hidden;
+  background: var(--flaeche); box-shadow: 0 3px 14px rgb(0 0 0 / .06);
 }
-.editor-hinweis { margin: 0 0 .4rem; font-size: .9rem; color: var(--text-leise); }
-.steuerung { margin-top: .7rem; align-items: center; }
+.kubix-arbeitsplatz > section { display: flex; flex-direction: column; min-width: 0; padding: 0 .9rem .9rem; }
+.kubix-code { border-right: 1px solid var(--farbe-rand, var(--linie)); }
+.platz-kopf {
+  display: flex; align-items: baseline; justify-content: space-between; gap: .6rem;
+  margin: 0 -.9rem .8rem; padding: .5rem .9rem;
+  background: var(--farbe-hell, var(--grund)); border-bottom: 1px solid var(--farbe-rand, var(--linie));
+}
+.platz-titel { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--farbe, var(--text-leise)); }
+.editor-hinweis { font-size: .82rem; color: var(--text-leise); }
+.editor-platz { flex: 1; display: flex; flex-direction: column; }
+.kubix-code .code-feld { flex: 1; height: auto; min-height: clamp(14rem, 42vh, 30rem); }
+.steuerung { margin-top: .8rem; align-items: center; }
 .tempo { display: inline-flex; align-items: center; gap: .4rem; font-size: .9rem; color: var(--text-leise); margin-left: auto; }
 .tempo select { font: inherit; padding: .3rem .4rem; border-radius: 6px; border: 1px solid var(--linie); background: var(--flaeche); }
 .knopf.klein { font-size: .85rem; padding: .3rem .7rem; }
 .knopf:disabled { opacity: .7; cursor: progress; }
-.kubix-welt { background: var(--flaeche); border: 1px solid var(--linie); border-radius: 12px; padding: .5rem; }
-.kubix-welt canvas { display: block; width: 100%; height: auto; max-height: 70vh; object-fit: contain; border-radius: 8px; }
-.welt-leiste { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .4rem .2rem 0; min-height: 2rem; }
+.kubix-welt canvas { display: block; width: 100%; height: auto; max-height: 70vh; object-fit: contain; border-radius: 8px; margin: auto 0; }
+.welt-leiste { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding-top: .8rem; min-height: 2.6rem; }
 .python-status { font-size: .85rem; color: var(--text-leise); }
 
 /* Editor */
@@ -383,6 +442,13 @@ body.werkbank main h1 { font-size: 1.45rem; margin: .2rem 0 .6rem; }
 @media (max-width: 1100px) {
   .kubix-arbeitsplatz { grid-template-columns: 1fr; }
   .kubix-welt { order: -1; }
+  .kubix-code { border-right: 0; border-top: 1px solid var(--farbe-rand, var(--linie)); }
+}
+
+/* Befehle im Auftrag hervorheben (kubix und BoardLab): das, was man gleich schreiben soll */
+.aufgabe-text :not(pre) > code {
+  font-weight: 600; color: var(--farbe, var(--akzent-dunkel)); background: var(--farbe-hell, var(--akzent-hell));
+  border: 1px solid var(--farbe-rand, var(--linie)); border-radius: 6px; padding: .08em .4em;
 }
 
 /* --- Quiz ------------------------------------------------------------------------------- */
@@ -425,7 +491,8 @@ body.werkbank main h1 { font-size: 1.45rem; margin: .2rem 0 .6rem; }
 
 /* --- Zugang (Passwortseite) -------------------------------------------------------------- */
 body.gesperrt .rahmen { display: block; }
-body.gesperrt .seitenleiste, body.gesperrt .menueknopf, body.gesperrt .kopf-links a[href="#/lernstand"] { display: none; }
+body.gesperrt .seitenleiste, body.gesperrt .menueknopf { display: none; }
+.zugang-fuss { margin-top: 1rem; font-size: .9rem; }
 body.gesperrt main { margin: 0 auto; }
 .zugang { max-width: 24rem; padding: 1.4rem; background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--radius); }
 .zugang label { display: block; font-weight: 600; margin-bottom: .3rem; }

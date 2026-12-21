@@ -62,6 +62,14 @@ Präsenzfortbildung** (dort erst echte Boards). Sprache Deutsch, Anrede **du**.
   in BoardLab zählt als Lauf, Erfolg über `vermerkeErfolg`. Musterlösungen nutzen GPIO 16–19, 21 (gibt es auf ESP32
   DevKit und Pico 2 W). Die Schaltung je Aufgabe steht im Lernstand (`projekt`, bereinigt durch `bereinigeProjekt`);
   „Lernstand löschen“ entfernt auch BoardLabs Anzeige-Einstellungen (`boardlab.*`).
+* **Willkommen** steht vor Teil 1 und Teil 2 (erster Eintrag in `KURS.teile` mit `einstieg: true`): ohne Teilkopf,
+  ohne Teilfarbe, ohne Startkarte; im Lernstand eine Tabelle ohne Überschrift. Der Lernstand zeigt alle Kapitel.
+* **Board-Wahl** (ESP32 DevKit / Pico 2 W) als Schiebeschalter auf der Startseite und unter Lernstand
+  (`boardSchalter()` in `app.js`, zwei Radioknöpfe, der Schieber dazwischen schaltet um).
+* **Lernstand und Datenschutz** stehen unten in der Seitenleiste (nicht mehr in der Kopfzeile); die Passwortseite
+  verlinkt Datenschutz selbst.
+* **Aufgabenseite Teil 1:** Editor und Würfelwelt in einem Rahmen in der Teilfarbe („Dein Programm“ | „Kubis Welt“),
+  Befehle im Auftragstext (`code`) als Marken in der Teilfarbe hervorgehoben.
 * **Navigation:** Teil → Kapitel → Schritt, Teil und Kapitel einklappbar. Am Teil steht die Summe der erledigten
   Pflichtschritte (`teilFortschritt` in `js/fortschritt.js`), am Kapitel die des Kapitels. Offen ist der aktuelle Teil
   und das aktuelle Kapitel; wird dieselbe Seite neu gezeichnet, bleibt die Auf/Zu-Stellung von Hand erhalten.
@@ -82,6 +90,9 @@ Text überfordert werden – auf den ersten Blick steht nur, was für die nächs
   vor die Aufgabe** setzen, die ihn braucht (Beispiele: „Zählen und verschachteln“ vor der Treppe k5, „Warten und
   wiederholen“ vor dem Blinken b3, „Ampelphasen beschreiben“ vor der Ampel b5). Neuer Schritt in `js/kurs.js`, dann
   `npm run nummern`. Jede Lektion braucht ihren eigenen Kasten „Für deinen Unterricht“.
+* **Erklärung direkt am Wort** statt kleiner Akkordeons, wenn eine Erklärung nur an dieser einen Stelle gebraucht
+  wird: `[[ganz links::ohne Leerzeichen davor]]`, auch an Code: ``[[`kubi.gehe(3)`::Lies das so: …]]`` – erscheint
+  wie ein Begriff bei Maus/Antippen/Fokus, zählt nicht zur Lesezeit. Kein `]` darin, in Tabellen kein `|`.
 * **Akkordeons** für alles, was man nicht sofort braucht: Hintergrund, Nachrechnen, Sonderfälle, Ausblick,
   Nachschlagetabellen. Überschrift als **Frage**, die sagt, was drinsteht:
   `> [!mehr]- Woran erkenne ich den Wert eines Widerstands?` (Schreibweise wie Obsidian-Callouts: `-` zu,
@@ -101,11 +112,15 @@ Text überfordert werden – auf den ersten Blick steht nur, was für die nächs
   ineinander (`> > [!teil1]- …`), bisher nur auf „Worum es geht“.
 * **Keine Doppelungen:** Jede Information steht an genau einer Stelle. Datenschutz/Lernstand im Browser: in „So
   arbeitest du hier“ (plus Seite Datenschutz); die Startseite zeigt nur Titel, einen Satz, Loslegen und die Teilkarten.
-* **Bilder statt Text**, wo ein Bild es schneller zeigt – nur eigene Dateien aus `bilder/`.
+* **Bilder statt Text**, wo ein Bild es schneller zeigt – nur eigene Dateien aus `bilder/`. In Teil 1 zeigt
+  jede Lektion mit Programm-Beispiel Kubis Welt: `> [!programm]` mit Python-Block (bekommt Zeilennummern) und Bild
+  nebeneinander, wie in den Aufgaben. Die Bilder `bilder/kubi-*.png` zeichnet `npm run bilder` mit `js/kubix-bild.js`
+  (Szenen in `tools/kubix-bilder.mjs`: Welt, Start, Befehle; Marken 1, 2, 3 … = Zeilen oder Durchgänge).
 * **Bewusst gewählte Begriffe** (Überarbeitung durch Stephan, nicht zurückändern): Bedingungen mit **falls/sonst**,
   eine Variable **legt einen Wert ab**, im Stromkreis wird **elektrische Energie übertragen**, **Schutzwiderstand**
   (nicht Vorwiderstand), `led` ist eine **Instanz von Pin**, eine Diode lässt den Strom in eine Richtung **passieren**.
-* Muster: `inhalte/01_start-willkommen.md` (Teilkästen, Akkordeons, Begriffe), `inhalte/12_strom-led.md`.
+* Muster: `inhalte/01_start-willkommen.md` (Teilkästen, Akkordeons, Begriffe), `inhalte/03_reihenfolge-lektion.md`
+  (Programm mit Bild, Erklärung am Code), `inhalte/12_strom-led.md`.
 
 ## Etappen
 

@@ -89,6 +89,11 @@ test('Begriffe: jedes [[…]] in Lektionen, BoardLab-Aufgaben und Quizzen hat ei
   for (const datei of dateien) {
     const text = readFileSync(new URL(`../inhalte/${datei}`, import.meta.url), 'utf8');
     for (const [, name] of text.matchAll(/\[\[([^\]|]+)(?:\|[^\]]+)?\]\]/g)) {
+      if (name.includes('::')) {   // Erklärung direkt am Wort: [[Wort::Erklärung]]
+        const [wort, erkl] = name.split('::');
+        assert.ok(wort.trim() && erkl.trim(), `${datei}: „${name}“ – Wort und Erklärung nötig`);
+        continue;
+      }
       gefunden++;
       assert.ok(bekannt.has(name.trim().toLowerCase()), `${datei}: „${name}“ fehlt in begriffe.json`);
     }

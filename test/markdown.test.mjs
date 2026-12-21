@@ -22,8 +22,25 @@ test('Codeblock bleibt wörtlich', () => {
 
 test('Python-Codeblock wird gefärbt und bleibt maskiert', () => {
   const html = markdown('```python\nfor i in range(3):\n    kubi.gehe()  # <x>\n```');
-  assert.match(html, /^<pre class="code syntax" data-sprache="python"><code><span class="hk">for<\/span>/);
+  assert.match(html, /^<pre class="code syntax" data-sprache="python"><code><span class="zeile"><span class="hk">for<\/span>/);
   assert.ok(html.includes('<span class="hc"># &lt;x&gt;</span>'));
+  assert.equal((html.match(/class="zeile"/g) || []).length, 2, 'eine Zeile je Programmzeile (für Zeilennummern)');
+});
+
+test('Erklärung am Wort: [[Wort::Erklärung]], auch an Code, maskiert', () => {
+  const html = inline('beginnt [[ganz links::ohne **Leerzeichen** <davor>]] und [[`kubi.gehe(3)`::geht mit `kubi`]]');
+  assert.match(html, /<button type="button" class="begriff-wort" aria-expanded="false" aria-describedby="(begriff-\d+)">ganz links<\/button><span class="begriff-text" role="tooltip" id="\1">ohne <strong>Leerzeichen<\/strong> &lt;davor&gt;<\/span>/);
+  assert.match(html, /class="begriff-wort"[^>]*><code>kubi\.gehe\(3\)<\/code><\/button><span class="begriff-text"[^>]*>geht mit <code>kubi<\/code><\/span>/);
+  // in Tabellen und Kästen, nicht in Überschriften
+  const md = markdown('## [[Kopf::nein]]\n\n| a |\n|---|\n| [[x::y]] |\n\n> [!mehr]- T\n> [[z::w]]');
+  assert.equal((md.match(/class="begriff"/g) || []).length, 2);
+});
+
+test('Kasten „programm“: ohne Titel, Code und Bild darin', () => {
+  const html = markdown('> [!programm]\n> ```python\n> kubi.gehe(2)\n> ```\n> ![Kubi](bilder/kubi.png)');
+  assert.match(html, /^<aside class="kasten kasten-programm"><pre class="code syntax"/);
+  assert.ok(html.includes('<img src="bilder/kubi.png" alt="Kubi"'));
+  assert.ok(!html.includes('kasten-titel'));
 });
 
 test('rohes HTML wird maskiert', () => {
@@ -100,4 +117,5 @@ test('Lesezeit: sichtbare Wörter, ohne zugeklappte Akkordeons, mindestens 1 Min
   assert.equal(lesezeit(`${wort(140)}\n\n> [!mehr]- Titel\n> ${wort(500)}\n\n${wort(10)}`), 2, 'Titel zählt, Inhalt nicht');
   assert.equal(lesezeit(`> [!teil1] T\n> ${wort(100)}\n>\n> > [!teil1]- Innen\n> > ${wort(500)}\n> ${wort(48)}`), 1);
   assert.equal(lesezeit(`> [!mehr]+ Offen\n> ${wort(200)}`), 2, 'aufgeklappt zählt mit');
+  assert.equal(lesezeit(`${wort(140)} [[ganz links::${wort(100)}]]`), 1, 'Erklärung am Wort zählt nicht');
 });

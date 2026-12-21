@@ -9,6 +9,9 @@
 // Aufklappbar (wie in Obsidian): „> [!mehr]- Titel“ ist zugeklappt, „> [!mehr]+ Titel“ aufgeklappt.
 // Begriffe mit Erklärung (aus inhalte/begriffe.json, Option „begriffe“): [[Simulator]] oder [[Board|Boards]].
 // Ohne passende Erklärung bleibt nur das Wort stehen.
+// Erklärung direkt am Wort, nur für diese Stelle: [[ganz links::ohne Leerzeichen davor]], auch an Code:
+// [[`kubi.gehe(3)`::Lies das so: …]] (Wort und Erklärung dürfen kein „]“ enthalten, in Tabellen kein „|“).
+// „> [!programm]“: Python-Block mit Zeilennummern und Bild nebeneinander (ohne Titel).
 
 import { highlight } from './editor/highlight.js';
 
@@ -17,8 +20,11 @@ export const maskiere = (s) => String(s).replace(/[&<>"']/g, (c) => ESC[c]);
 
 const KASTEN = {
   tipp: 'Tipp', achtung: 'Achtung', info: 'Gut zu wissen', merke: 'Merke', mehr: 'Mehr dazu',
-  teil1: 'Teil 1', teil2: 'Teil 2',
+  teil1: 'Teil 1', teil2: 'Teil 2', programm: '',
 };
+
+const AM_WORT = /\[\[([^\]]+?)::([^\]]+)\]\]/g;   // [[Wort::Erklärung]]
+const nurWort = (t) => t.replace(AM_WORT, '$1');      // Überschriften und Kastentitel: ohne Erklärung
 
 /** Lesezeit in Minuten für das, was beim Öffnen sichtbar ist (ohne zugeklappte Akkordeons). */
 export function lesezeit(text, woerterProMinute = 150) {
@@ -26,7 +32,7 @@ export function lesezeit(text, woerterProMinute = 150) {
   let zuTiefe = 0;   // > 0: Zeilen eines zugeklappten Kastens dieser Tiefe werden übersprungen
   for (const zeile of String(text).split(/\r?\n/)) {
     const tiefe = (/^(?:\s*>)*/.exec(zeile)[0].match(/>/g) || []).length;
-    let rest = zeile.replace(/^(?:\s*>)*\s?/, '');
+    let rest = zeile.replace(/^(?:\s*>)*\s?/, '').replace(AM_WORT, '$1');   // Erklärung am Wort: erst beim Zeigen
     if (zuTiefe && tiefe >= zuTiefe) continue;
     zuTiefe = 0;
     const kopf = /^\[!\w+\]([+-]?)\s*(.*)$/.exec(rest);
@@ -53,20 +59,25 @@ export function erklaerung(begriffe, name) {
 
 let begriffNr = 0;   // für eindeutige ids auf der Seite
 
-function begriffHtml(name, wort, begriffe) {
-  const text = erklaerung(begriffe, name);
-  if (!text) return maskiere(wort);
+/** Wort (HTML) mit Erklärung (HTML), die bei Maus, Antippen und Tastaturfokus erscheint (js/begriffe.js). */
+function erklaertHtml(wortHtml, textHtml) {
   const id = `begriff-${++begriffNr}`;
   return `<span class="begriff"><button type="button" class="begriff-wort" aria-expanded="false" ` +
-    `aria-describedby="${id}">${maskiere(wort)}</button><span class="begriff-text" role="tooltip" id="${id}">` +
-    `${inline(text)}</span></span>`;
+    `aria-describedby="${id}">${wortHtml}</button><span class="begriff-text" role="tooltip" id="${id}">` +
+    `${textHtml}</span></span>`;
+}
+
+function begriffHtml(name, wort, begriffe) {
+  const text = erklaerung(begriffe, name);
+  return text ? erklaertHtml(maskiere(wort), inline(text)) : maskiere(wort);
 }
 
 export function inline(text, begriffe = null) {
-  // Code-Abschnitte und Begriffe zuerst herauslösen, damit darin nichts weiter umgesetzt wird.
+  // Erklärungen am Wort, Code-Abschnitte und Begriffe zuerst herauslösen, damit darin nichts weiter umgesetzt wird.
   const teile = [];
   const merke = (html) => `\u0000${teile.push(html) - 1}\u0000`;
-  let s = text.replace(/`([^`]+)`/g, (_, c) => merke(`<code>${maskiere(c)}</code>`));
+  let s = text.replace(AM_WORT, (_, wort, erkl) => merke(erklaertHtml(inline(wort.trim()), inline(erkl.trim()))));
+  s = s.replace(/`([^`]+)`/g, (_, c) => merke(`<code>${maskiere(c)}</code>`));
   s = s.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g,
     (_, name, wort) => merke(begriffHtml(name.trim(), (wort ?? name).trim(), begriffe)));
   s = maskiere(s);
@@ -106,7 +117,7 @@ export function markdown(text, { minUeberschrift = 1, begriffe = null } = {}) {
     const ueb = /^(#{1,4})\s+(.*)$/.exec(z);
     if (ueb) {
       const n = Math.min(6, Math.max(minUeberschrift, ueb[1].length));
-      aus.push(`<h${n}>${inline(ueb[2])}</h${n}>`);
+      aus.push(`<h${n}>${inline(nurWort(ueb[2]))}</h${n}>`);
       i++;
       continue;
     }
@@ -119,7 +130,9 @@ export function markdown(text, { minUeberschrift = 1, begriffe = null } = {}) {
       i++; // schließende ```
       const text = code.join('\n');
       if (block[1] === 'python') {
-        aus.push(`<pre class="code syntax" data-sprache="python"><code>${highlight(text)}</code></pre>`);
+        // Zeile für Zeile, damit ein Kasten „programm“ Zeilennummern zeigen kann
+        const zeilenHtml = code.map((z) => `<span class="zeile">${highlight(z)}</span>`).join('\n');
+        aus.push(`<pre class="code syntax" data-sprache="python"><code>${zeilenHtml}</code></pre>`);
       } else {
         const sprache = block[1] ? ` data-sprache="${maskiere(block[1])}"` : '';
         aus.push(`<pre class="code"${sprache}><code>${maskiere(text)}</code></pre>`);
@@ -142,7 +155,7 @@ export function markdown(text, { minUeberschrift = 1, begriffe = null } = {}) {
       while (i < zeilen.length && zeilen[i].startsWith('>')) inhalt.push(zeilen[i++].replace(/^>\s?/, ''));
       let art = 'info', titel = '', klappe = '';
       const kopf = /^\[!(\w+)\]([+-]?)\s*(.*)$/.exec(inhalt[0] || '');
-      if (kopf && KASTEN[kopf[1].toLowerCase()]) {
+      if (kopf && Object.hasOwn(KASTEN, kopf[1].toLowerCase())) {
         art = kopf[1].toLowerCase();
         klappe = kopf[2];
         titel = kopf[3] || KASTEN[art];
@@ -152,9 +165,9 @@ export function markdown(text, { minUeberschrift = 1, begriffe = null } = {}) {
       if (klappe) {
         // Akkordeon: Überschrift immer sichtbar, Inhalt auf Klick (keine Begriffe im Titel – Knopf im Knopf)
         aus.push(`<details class="kasten kasten-${art}"${klappe === '+' ? ' open' : ''}>` +
-          `<summary class="kasten-titel">${inline(titel)}</summary>${rumpf}</details>`);
+          `<summary class="kasten-titel">${inline(nurWort(titel))}</summary>${rumpf}</details>`);
       } else {
-        const kopfHtml = titel ? `<div class="kasten-titel">${inline(titel)}</div>` : '';
+        const kopfHtml = titel ? `<div class="kasten-titel">${inline(nurWort(titel))}</div>` : '';
         aus.push(`<aside class="kasten kasten-${art}">${kopfHtml}${rumpf}</aside>`);
       }
       continue;

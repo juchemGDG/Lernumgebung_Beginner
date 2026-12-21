@@ -1,33 +1,30 @@
-Soll Kubi zehnmal „einen Schritt gehen und sich drehen“, müsstest du die beiden Zeilen zehnmal
-untereinander schreiben – mühsam, unübersichtlich und fehleranfällig. Programme können etwas viel
-Besseres: **wiederholen**.
+Soll Kubi viermal dasselbe tun, müsstest du die Zeilen viermal untereinander schreiben. Programme
+können das besser: **wiederholen**.
 
 ## Die for-Schleife
 
-```python
-for i in range(4):
-    kubi.gehe()
-    kubi.drehe_rechts()
-kubi.sage("Fertig!")
-```
+> [!programm]
+> ```python
+> for i in range(4):
+>     kubi.gehe(2)
+>     kubi.drehe_rechts()
+> kubi.sage("Fertig!")
+> ```
+> ![Kubi läuft ein Quadrat: viermal zwei Felder gehen und rechts drehen, die Marken 1 bis 4 zählen die Durchgänge. Danach sagt Kubi „Fertig!“](bilder/kubi-schleife.png)
 
-So liest man das: „**Wiederhole 4-mal:** gehe einen Schritt und drehe dich nach rechts. Danach sage
-‚Fertig!‘.“ Kubi läuft dabei ein kleines Quadrat.
+So liest man das: „**Wiederhole 4-mal:** gehe zwei Felder und drehe dich nach rechts. Danach sage
+‚Fertig!‘.“ Kubi läuft ein Quadrat – die Marken im Bild zählen die Durchgänge.
 
 Drei Dinge sind wichtig:
 
 - Die erste Zeile endet mit einem **Doppelpunkt** `:`.
-- Alles, was wiederholt werden soll, ist **eingerückt** – um 4 Leerzeichen oder einmal die Tab-Taste.
-  Diese eingerückten Zeilen heißen **Schleifenrumpf**.
-- Die erste Zeile, die wieder ganz links beginnt, gehört **nicht** mehr zur Schleife. Sie wird erst
-  ausgeführt, wenn alle Wiederholungen fertig sind.
+- Alles, was wiederholt werden soll, ist [[**eingerückt**::um 4 Leerzeichen oder einmal die Tab-Taste. Der Editor hilft: Nach einer Zeile mit Doppelpunkt rückt er beim Drücken der Eingabetaste automatisch ein; mit der Rücktaste nimmst du eine Stufe wieder weg.]].
+  Diese Zeilen heißen **Schleifenrumpf**.
+- Die erste Zeile, die wieder [[ganz links::ohne Leerzeichen davor]] beginnt, gehört **nicht** mehr zur
+  Schleife. Sie wird erst ausgeführt, wenn alle Durchgänge fertig sind.
 
 > [!merke] Einrückung hat in Python eine Bedeutung
 > Sie legt fest, was zusammengehört. Rückt man `kubi.sage(…)` oben ein, sagt Kubi viermal „Fertig!“.
-
-> [!mehr]- Wie hilft mir der Editor beim Einrücken?
-> Nach einer Zeile mit Doppelpunkt rückt er beim Drücken der Eingabetaste automatisch ein. Mit der
-> Rücktaste nimmst du eine Stufe Einrückung wieder weg.
 
 > [!tipp] Für deinen Unterricht
 > Die häufigste Fehlerquelle bei Schleifen ist die Einrückung: Eine Zeile ist zu viel oder zu wenig

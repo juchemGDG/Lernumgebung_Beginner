@@ -12,7 +12,8 @@ dreht sich). In diesem Kurs geht es um Ausgänge.
 ## Zwei Boards zur Wahl
 
 In der Fortbildung arbeitest du mit einem von zwei Boards: dem **ESP32 DevKit** oder dem
-**Raspberry Pi Pico 2 W**. Welches BoardLab zeigt, stellst du unter [Lernstand](#/lernstand) ein.
+**Raspberry Pi Pico 2 W**. Welches davon BoardLab zeigt, hast du auf der [Startseite](#/) gewählt; ändern
+kannst du es jederzeit unter [Lernstand](#/lernstand).
 
 Beide werden mit **MicroPython** programmiert – einer Fassung von Python für Mikrocontroller. Alles,
 was du in Teil 1 gelernt hast (Schleifen, Bedingungen, Variablen, Funktionen), gilt hier genauso.

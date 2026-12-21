@@ -81,7 +81,8 @@ export async function zeigeKubixAufgabe(wurzel, kontext) {
     ${eintrag().erledigt ? '<p class="schon-geloest">✓ Diese Aufgabe hast du schon gelöst. Du kannst sie gern noch einmal ausprobieren.</p>' : ''}
     <div class="kubix-arbeitsplatz">
       <section class="kubix-code" aria-label="Programm">
-        <p class="editor-hinweis">Kubi heißt in deinem Programm <code>kubi</code>.</p>
+        <div class="platz-kopf"><span class="platz-titel">Dein Programm</span>
+          <span class="editor-hinweis">Kubi heißt hier <code>kubi</code></span></div>
         <div class="editor-platz"></div>
         <div class="knopfreihe steuerung">
           <button class="knopf haupt" data-k="start">▶ Ausführen</button>
@@ -92,6 +93,7 @@ export async function zeigeKubixAufgabe(wurzel, kontext) {
         </div>
       </section>
       <section class="kubix-welt" aria-label="Würfelwelt">
+        <div class="platz-kopf"><span class="platz-titel">Kubis Welt</span></div>
         <canvas role="img" aria-label="Würfelwelt mit Kubi"></canvas>
         <div class="welt-leiste">
           <span class="python-status" aria-live="polite"></span>
@@ -118,7 +120,7 @@ export async function zeigeKubixAufgabe(wurzel, kontext) {
   let speicherUhr = null;
   const editor = new CodeEditor($('.editor-platz'), {
     wert: eintrag().code ?? '',
-    platzhalter: 'Schreibe hier dein Programm, zum Beispiel:\nkubi.gehe(1)',
+    platzhalter: 'Schreibe hier, zum Beispiel:\nkubi.gehe(1)',
     beiAenderung: (text) => {
       clearTimeout(speicherUhr);
       speicherUhr = setTimeout(() => {

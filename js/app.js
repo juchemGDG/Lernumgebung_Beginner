@@ -62,7 +62,7 @@ function zeichneNavigation(aktuelleId) {
     ? [...$('#navigation').querySelectorAll('details[data-id]')].map((d) => [d.dataset.id, d.open]) : []);
   navigationFuer = aktuelleId;
   const teile = KURS.teile.map((teil) => {
-    // Offen ist der Teil, in dem man gerade arbeitet; ohne aktuellen Schritt (Start, Lernstand) beide.
+    // Offen ist der Teil, in dem man gerade arbeitet; ohne aktuellen Schritt (Start, Lernstand) alle.
     const teilOffen = vorher.get(teil.id) ?? (!aktuelleId || teil.kapitel.some((k) => k.schritte.some((s) => s.id === aktuelleId)));
     const t = F.teilFortschritt(teil, stand);
     const kapitel = teil.kapitel.map((k) => {
@@ -83,6 +83,7 @@ function zeichneNavigation(aktuelleId) {
           <ol class="schritte">${schritte}</ol>
         </details></li>`;
     }).join('');
+    if (teil.einstieg) return `<ol class="kapitelliste einstieg">${kapitel}</ol>`;   // ohne Teilkopf
     const fertig = t.gesamt && t.fertig === t.gesamt ? ' fertig' : '';
     return `<section class="teil ${teil.id}${fertig}"><details data-id="${teil.id}"${teilOffen ? ' open' : ''}>
         <summary class="teil-kopf"><h2>${maskiere(teil.titel)}</h2>
@@ -95,7 +96,23 @@ function zeichneNavigation(aktuelleId) {
     <div class="gesamt" title="Pflichtschritte erledigt">
       <div class="balken"><div style="width:${Math.round(g.anteil * 100)}%"></div></div>
       <span>${g.fertig} von ${g.gesamt} Schritten</span>
-    </div>${teile}`;
+    </div>${teile}
+    <ul class="nav-links">${[['#/lernstand', 'Lernstand'], ['#/datenschutz', 'Datenschutz']].map(([ziel, name]) =>
+      `<li><a href="${ziel}"${location.hash === ziel ? ' aria-current="page"' : ''}>${name}</a></li>`).join('')}</ul>`;
+}
+
+// --- Board für Teil 2 (Startseite und Lernstand) ----------------------------------------------
+
+const BOARDS = [['esp32', 'ESP32 <span class="ganz">DevKit</span>'], ['pico', 'Raspberry Pi <span class="ganz">Pico 2 W</span>']];   // HTML
+
+/** Schiebeschalter zwischen den beiden Boards; darunter zwei Radioknöpfe (Tastatur, Bildschirmleser). */
+function boardSchalter(frage) {
+  const board = stand.einstellungen.board;
+  const seite = ([wert, name]) => `<label class="schalter-seite">` +
+    `<input type="radio" name="board" value="${wert}"${board === wert ? ' checked' : ''}>${name}</label>`;
+  return `<fieldset class="boardschalter teil2"><legend>${frage}</legend>
+    <div class="schalter">${seite(BOARDS[0])}<span class="schieber" data-aktion="board-umschalten" aria-hidden="true"></span>${seite(BOARDS[1])}</div>
+  </fieldset>`;
 }
 
 // --- Seiten -----------------------------------------------------------------------------------
@@ -103,7 +120,7 @@ function zeichneNavigation(aktuelleId) {
 function seiteStart() {
   const weiter = naechsterOffener();
   const g = F.gesamtFortschritt(KURS, stand);
-  const karten = KURS.teile.map((teil) => {
+  const karten = KURS.teile.filter((teil) => !teil.einstieg).map((teil) => {
     const { fertig, gesamt } = F.teilFortschritt(teil, stand);
     const erstes = teil.kapitel[0].schritte[0];
     return `<a class="teilkarte ${teil.id}" href="#/s/${erstes.id}">
@@ -115,18 +132,24 @@ function seiteStart() {
     <h1>${maskiere(KURS.titel)}</h1>
     <p class="einleitung">Programmieren lernen in deinem Tempo – ohne Vorkenntnisse und ohne Hardware.</p>
     <p><a class="knopf haupt" href="#/s/${weiter.id}">${g.fertig ? 'Weitermachen' : 'Loslegen'}: ${maskiere(weiter.titel)} →</a></p>
-    <div class="teilkarten">${karten}</div>`;
+    <div class="teilkarten">${karten}</div>
+    <div class="board-start teil2">
+      ${boardSchalter('Mit welchem Board arbeitest du in der Fortbildung?')}
+      <p>BoardLab zeigt dir in Teil 2 genau dieses Board. Du kannst es jederzeit unter
+      <a href="#/lernstand">Lernstand</a> ändern.</p>
+    </div>`;
 }
 
 async function seiteSchritt(id) {
   const s = findeSchritt(id);
   if (!s) return { html: `<h1>Seite nicht gefunden</h1><p><a href="#/">Zur Startseite</a></p>` };
   const { zurueck, weiter } = nachbarn(id);
-  const kopf = `<nav class="pfad" aria-label="Pfad"><span class="pfad-teil">${maskiere(s.teil.titel)}</span> › ${maskiere(s.kapitel.titel)}</nav>
+  const pfadTeil = s.teil.einstieg ? '' : `<span class="pfad-teil">${maskiere(s.teil.titel)}</span> › `;
+  const kopf = `<nav class="pfad" aria-label="Pfad">${pfadTeil}${maskiere(s.kapitel.titel)}</nav>
     <h1><span aria-hidden="true">${TYP_ICON[s.typ]}</span> ${maskiere(s.titel)}${s.pflicht ? '' : ' <span class="etikett">Zusatz</span>'}</h1>`;
 
   let rumpf, nachher = null;
-  if (s.teil.id === 'teil1') pythonVorladen();
+  if (s.teil.id === 'teil1' || s.teil.einstieg) pythonVorladen();   // Python steht bereit, wenn Aufgabe 1 kommt
   if (s.werkzeug === 'boardlab') python.beenden();   // BoardLab bringt sein eigenes Pyodide mit – nicht beide im Speicher
   if (s.typ === 'lektion') {
     const text = await ladeText(s.id);
@@ -202,34 +225,31 @@ async function ladeText(id) {
 
 function seiteLernstand() {
   const kapitel = KURS.teile.map((teil) => {
-    const zeilen = teil.kapitel.filter((k) => k.konzept).map((k) => {
+    const zeilen = teil.kapitel.map((k) => {
       const b = F.bewerteKapitel(k, stand);
       const extra = b.status === 'ueben'
         ? `<ul>${b.hinweise.map((h) => `<li>${maskiere(h)}</li>`).join('')}</ul>
            <p>Empfohlen: ${b.empfohlen.map((z) => `<a href="#/s/${z.id}">${maskiere(z.titel)}</a>`).join(', ')}</p>`
         : '';
       return `<tr class="status-${b.status}"><th scope="row"><a href="#/s/${k.schritte[0].id}">${maskiere(k.titel)}</a>
-          <small>${maskiere(k.konzept)}</small></th>
+          ${k.konzept ? `<small>${maskiere(k.konzept)}</small>` : ''}</th>
         <td>${b.pflichtErledigt}/${b.pflichtGesamt}</td>
         <td><span class="statusmarke">${STATUS_TEXT[b.status]}</span>${extra}</td></tr>`;
     }).join('');
     const t = F.teilFortschritt(teil, stand);
-    return `<h2 class="teil-ueberschrift ${teil.id}">${maskiere(teil.titel)}
-        <span class="teil-stand" title="Pflichtschritte erledigt">${t.fertig}/${t.gesamt}</span></h2>
+    const ueberschrift = teil.einstieg ? '' : `<h2 class="teil-ueberschrift ${teil.id}">${maskiere(teil.titel)}
+        <span class="teil-stand" title="Pflichtschritte erledigt">${t.fertig}/${t.gesamt}</span></h2>`;
+    return `${ueberschrift}
       <table class="lernstand ${teil.id}"><thead><tr><th>Kapitel</th><th>Schritte</th><th>Einschätzung</th></tr></thead>
       <tbody>${zeilen}</tbody></table>`;
   }).join('');
 
-  const board = stand.einstellungen.board;
   return `<h1>Dein Lernstand</h1>
     <p>„Ziel erreicht“ heißt: Alle Pflichtschritte des Kapitels sind geschafft. Hat eine Aufgabe viele Anläufe
     oder Tipps gebraucht oder ging das Quiz im ersten Durchgang nicht gut aus, wird eine Zusatzaufgabe empfohlen.</p>
     ${kapitel}
     <h2>Einstellungen</h2>
-    <fieldset class="boardwahl"><legend>Welches Board möchtest du in Teil 2 verwenden?</legend>
-      <label><input type="radio" name="board" value="esp32"${board === 'esp32' ? ' checked' : ''}> ESP32 DevKit</label>
-      <label><input type="radio" name="board" value="pico"${board === 'pico' ? ' checked' : ''}> Raspberry Pi Pico 2 W</label>
-    </fieldset>
+    ${boardSchalter('Welches Board möchtest du in Teil 2 verwenden?')}
     <h2>Sichern und übertragen</h2>
     <p>Dein Lernstand liegt nur in diesem Browser. Wenn du den Browserverlauf löschst oder das Gerät wechselst,
     sichere ihn vorher als Datei.</p>
@@ -270,7 +290,8 @@ function seiteZugang() {
         <input type="password" id="passwort" autocomplete="current-password" required aria-describedby="zugang-fehler">
         <p id="zugang-fehler" class="zugang-fehler" role="alert"></p>
         <button class="knopf haupt">Kurs starten</button>
-      </form>`,
+      </form>
+      <p class="zugang-fuss"><a href="#/datenschutz">Datenschutz</a></p>`,
     nachher(wurzel) {
       const feld = wurzel.querySelector('#passwort');
       const fehler = wurzel.querySelector('#zugang-fehler');
@@ -370,6 +391,11 @@ document.addEventListener('click', (ev) => {
     }
   } else if (aktion === 'menue') {
     document.body.classList.toggle('nav-offen');
+  } else if (aktion === 'board-umschalten') {
+    const anderes = el.closest('.schalter').querySelector('input:not(:checked)');
+    anderes.checked = true;
+    anderes.dispatchEvent(new Event('change', { bubbles: true }));
+    anderes.focus();
   }
 });
 

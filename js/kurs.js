@@ -8,14 +8,17 @@
 //   quiz     – Verständnisfragen (inhalte/<id>.json), erledigt ab der Bestehensgrenze
 //
 // pflicht: false  -> Zusatzaufgabe; wird empfohlen, wenn im Kapitel Übungsbedarf erkannt wird.
+//
+// Der erste Eintrag in „teile“ ist der Einstieg (einstieg: true): ein Kapitel vor Teil 1 und Teil 2,
+// ohne Teilkopf in der Navigation, ohne Teilfarbe und ohne Karte auf der Startseite.
 
 export const KURS = {
   titel: 'Programmieren mit MicroPython – Einstieg',
   teile: [
     {
-      id: 'teil1',
-      titel: 'Teil 1: Grundlagen des Programmierens',
-      kurz: 'Mit Kubi in der Würfelwelt',
+      id: 'einstieg',
+      titel: 'Willkommen',
+      einstieg: true,
       kapitel: [
         {
           id: 'start',
@@ -25,6 +28,13 @@ export const KURS = {
             { id: 'start-bedienung', typ: 'lektion', titel: 'So arbeitest du hier' },
           ],
         },
+      ],
+    },
+    {
+      id: 'teil1',
+      titel: 'Teil 1: Grundlagen des Programmierens',
+      kurz: 'Mit Kubi in der Würfelwelt',
+      kapitel: [
         {
           id: 'reihenfolge',
           titel: 'Befehle nacheinander',

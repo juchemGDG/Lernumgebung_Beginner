@@ -66,7 +66,7 @@ def main():
             expect(seite.locator("#navigation")).to_be_hidden()
             assert seite.locator(".code-box").count() == 0
             foto(seite, "0-passwort")
-            seite.goto(url + "#/datenschutz")
+            seite.get_by_role("link", name="Datenschutz").click()
             expect(seite.locator("h1")).to_have_text("Datenschutz")
             schalte_frei(seite)
             seite.goto(url)
@@ -74,6 +74,14 @@ def main():
             expect(seite.locator("h1")).to_contain_text("Programmieren mit MicroPython")
             assert seite.evaluate("crossOriginIsolated"), "Seite ist nicht cross-origin-isoliert"
             foto(seite, "1-start")
+
+            # Board für Teil 2 auf der Startseite: der Schieber schaltet um und landet im Lernstand
+            board = lambda: json.loads(seite.evaluate("localStorage.getItem('lernumgebung.lernstand.v1')") or "{}").get("einstellungen", {}).get("board")
+            seite.locator(".board-start .schieber").click()
+            expect(seite.locator('.board-start input[value="pico"]')).to_be_checked()
+            assert board() == "pico", board()
+            seite.get_by_label("ESP32 DevKit").check()
+            assert board() == "esp32", board()
 
             seite.get_by_role("link", name="Loslegen").click()
             expect(seite.locator("h1")).to_contain_text("Worum es geht")
@@ -93,9 +101,15 @@ def main():
             expect(seite.locator("h1")).to_contain_text("So arbeitest du hier")
             expect(seite.locator('.schritt.erledigt a[href="#/s/start-willkommen"]')).to_be_visible()
 
-            # Navigation: Teil 1 offen mit Summe, Teil 2 zu; Teilfarbe an der Seite
+            # Navigation: Willkommen vor den Teilen (ohne Teilfarbe), Lernstand und Datenschutz darunter
+            expect(seite.locator(".kapitelliste.einstieg .kapitel-stand")).to_have_text("1/2")
+            expect(seite.locator("body")).not_to_have_class(re.compile(r"\bteil[12]\b"))
+            expect(seite.locator('.nav-links a[href="#/lernstand"]')).to_be_visible()
+            # Teil 1 offen mit Summe, Teil 2 zu; Teilfarbe an der Seite
+            seite.goto(url + "#/s/reihenfolge-lektion")
+            expect(seite.locator("h1")).to_contain_text("Ein Programm")
             expect(seite.locator("body")).to_have_class(re.compile(r"\bteil1\b"))
-            expect(seite.locator(".teil.teil1 .teil-stand")).to_have_text(re.compile(r"^1/\d+$"))
+            expect(seite.locator(".teil.teil1 .teil-stand")).to_have_text(re.compile(r"^0/\d+$"))
             kapitel2 = seite.locator(".teil.teil2 .kapitel-titel").first
             expect(kapitel2).to_be_hidden()
             seite.locator(".teil.teil2 .teil-kopf").click()
