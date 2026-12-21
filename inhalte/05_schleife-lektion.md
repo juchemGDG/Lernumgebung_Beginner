@@ -18,7 +18,7 @@ So liest man das: „**Wiederhole 4-mal:** gehe zwei Felder und drehe dich nach 
 Drei Dinge sind wichtig:
 
 - Die erste Zeile endet mit einem **Doppelpunkt** `:`.
-- Alles, was wiederholt werden soll, ist [[**eingerückt**::um 4 Leerzeichen oder einmal die Tab-Taste. Der Editor hilft: Nach einer Zeile mit Doppelpunkt rückt er beim Drücken der Eingabetaste automatisch ein; mit der Rücktaste nimmst du eine Stufe wieder weg.]].
+- Alles, was wiederholt werden soll, ist [[**eingerückt**::um 4 Leerzeichen oder einmal die Tab-Taste. Der Editor hilft: Nach einer Zeile mit Doppelpunkt rückt er beim Drücken der Eingabetaste automatisch ein; mit der Rücktaste nimmst du eine Stufe wieder weg. Python erlaubt auch andere Tiefen, zum Beispiel 2 Leerzeichen – wichtig ist nur, dass alle Zeilen eines Blocks gleich tief eingerückt sind.]].
   Diese Zeilen heißen **Schleifenrumpf**.
 - Die erste Zeile, die wieder [[ganz links::ohne Leerzeichen davor]] beginnt, gehört **nicht** mehr zur
   Schleife. Sie wird erst ausgeführt, wenn alle Durchgänge fertig sind.

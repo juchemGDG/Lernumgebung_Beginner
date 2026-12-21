@@ -26,7 +26,8 @@ nach jedem Schritt.
 
 > [!achtung] = heißt nicht „ist gleich“
 > `x = 5` ist in Python ein **Befehl**: Der Variable links wird der Wert zugeordnet, der rechts steht –
-> Python legt 5 unter dem Namen `x` ab. Ob zwei Werte gleich sind, prüfst du mit `==`.
+> Python legt 5 unter dem Namen `x` ab. In der Fortbildung und in vielen Büchern heißt das: Der Wert 5
+> wird `x` **zugewiesen**. Ob zwei Werte gleich sind, prüfst du mit `==`.
 
 > [!mehr]- Welche Arten von Werten kann eine Variable enthalten?
 > ```python

@@ -419,6 +419,29 @@ def main():
             expect(bild).to_have_attribute("src", re.compile(r"^data:image/svg\+xml,.*GP16"))
             assert bild.evaluate("b => b.decode().then(() => b.naturalWidth)") > 0
 
+            # b5b: Musterlösung über die Oberfläche laden und laufen lassen – Pico (GP19/GP21), dann ESP32 (GPIO 19/23)
+            def b5b_musterloesung(pins_im_text):
+                seite.goto(url + "#/s/b5b")
+                boardlab_bereit()
+                expect(seite.locator(".aufgabe-text")).to_contain_text(pins_im_text)
+                tipp = seite.locator('[data-k="tipp"]')
+                while tipp.is_visible():
+                    tipp.click()
+                zustimmen = lambda d: d.accept()
+                seite.on("dialog", zustimmen)
+                seite.locator('[data-k="loesung"]').click()
+                seite.get_by_role("button", name="Musterlösung in BoardLab laden").click()
+                boardlab.locator("#bStart").click()
+                expect(seite.locator(".rueckmeldung")).to_contain_text("Geschafft", timeout=30000)
+                boardlab.locator("#bStop").click()
+                seite.remove_listener("dialog", zustimmen)
+            b5b_musterloesung("Rot an GP19, Grün an GP21")
+            expect(boardlab.locator("#code")).to_have_value(re.compile(r"Pin\(21, Pin\.OUT\)"))
+            seite.goto(url + "#/lernstand")
+            seite.get_by_label("ESP32 DevKit").check()
+            b5b_musterloesung("Rot an GPIO 19, Grün an GPIO 23")
+            expect(boardlab.locator("#code")).to_have_value(re.compile(r"Pin\(23, Pin\.OUT\)"))
+
             # Datenschutz: keine Anfragen an Fremdserver
             fremd = []
             seite.on("request", lambda r: not r.url.startswith(f"http://localhost:{port}") and not r.url.startswith(("data:", "blob:")) and fremd.append(r.url))

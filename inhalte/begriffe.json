@@ -9,7 +9,7 @@
   "Kathode": "Das kurze Bein der LED. Es gehört zur Minus-Seite (GND). In BoardLab steht darunter **K**.",
   "MicroPython": "Eine schlanke Fassung der Programmiersprache Python, die auf Mikrocontrollern läuft.",
   "Mikrocontroller": "Ein winziger Computer auf einem einzigen Chip. Er steckt in vielen Alltagsgeräten – von der Waschmaschine bis zur Fernbedienung – und führt dort ein Programm aus.",
-  "Modul": "Eine Sammlung fertiger Befehle, die du mit `import` in dein Programm holst. `machine` enthält zum Beispiel alles für die Anschlüsse des Boards, `time` alles rund um die Zeit.",
+  "Modul": "Eine Sammlung fertiger Befehle, die du mit `import` in dein Programm holst. `machine` enthält zum Beispiel alles für die Anschlüsse des Boards, `time` alles rund um die Zeit. Oft sagt man dazu auch Bibliothek.",
   "Parameter": "Eine Angabe, die eine Funktion beim Aufruf bekommt. Bei `def turm(hoehe):` ist `hoehe` der Parameter – `turm(5)` baut dann einen Turm der Höhe 5.",
   "Schutzwiderstand": "Ein Widerstand in Reihe mit der LED. Er begrenzt den Strom, damit LED und Board nicht überlastet werden – in diesem Kurs immer 220 Ω.",
   "Simulator": "Ein Programm, das echte Geräte auf dem Bildschirm nachbildet. Hier heißt er BoardLab: Du steckst die Schaltung mit der Maus zusammen und siehst sofort, was passiert.",

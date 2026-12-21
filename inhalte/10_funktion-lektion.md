@@ -21,8 +21,8 @@ und rufst sie mit diesem Namen auf – so oft du willst.
 So liest man das: „Die Funktion `turm` baut drei Ziegel übereinander. Baue einen Turm, gehe zwei Felder
 nach rechts, baue noch einen.“ Die Marken im Bild zeigen, welcher Aufruf welchen Turm baut.
 
-- [[`def`::von „define“, festlegen]] legt die Funktion fest: Name, Klammern, Doppelpunkt – darunter
-  **eingerückt**, was sie tun soll.
+- [[`def`::von „define“, festlegen]] legt die Funktion fest (man sagt auch: **definiert** sie):
+  Name, Klammern, Doppelpunkt – darunter **eingerückt**, was sie tun soll.
 - **Aufgerufen** wird sie mit Name und Klammern: `turm()`.
 - Die Funktion steht
   [[**oberhalb** ihres ersten Aufrufs::Python liest das Programm von oben nach unten und muss `turm` schon kennen, wenn es aufgerufen wird.]].

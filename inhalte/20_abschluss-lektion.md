@@ -17,18 +17,29 @@ Geschafft! Du hast programmieren gelernt – ohne Vorkenntnisse und ohne Hardwar
 ## Wie es in der Fortbildung weitergeht
 
 Dort arbeitest du mit einem echten Board. Deine Programme aus diesem Kurs laufen darauf fast unverändert.
-Neu dazu kommt,
+Neu dazu kommen:
 
-- wie das Programm vom Computer auf das Board gelangt,
-- wie du deine Schaltung auf einem echten Steckbrett aufbaust und
-- wie Eingänge funktionieren: Taster und Sensoren.
+- Programme planen: erst eine Story, dann ein Programmablaufplan (PAP), dann der Code,
+- Koalino und das echte Board mit Steckbrett,
+- farbige LEDs (NeoPixel), Listen und Töne,
+- Zufall und Bedingungen mit `elif`,
+- Taster und ein Display,
+- zum Schluss dein eigenes Projekt.
+
+> [!info] So bereitest du dich zu Hause vor
+> - Installiere **Koalino** (oder [[Thonny]]) auf deinem Laptop. Unter Windows brauchst du je nach Board
+>   zusätzlich einen USB-Treiber (CP210x oder CH340).
+> - Bring ein USB-**Daten**kabel mit. Ein reines Ladekabel überträgt keine Programme.
+>
+> Die Anleitung steht auf [py.nitbw.de in Kapitel 5](https://py.nitbw.de/kapitel/05-programmcode-in-python.html).
+> Manche Schulnetze sperren den Download – lade die Programme dann zu Hause.
 
 > [!mehr]- Wie nehme ich meinen Lernstand mit?
 > Sichere ihn unter [Lernstand](#/lernstand) als Datei und lies sie auf dem anderen Gerät wieder ein. Dort
-> siehst du auch, wo dir eine Zusatzaufgabe empfohlen wird.
+> siehst du auch, wo dir noch Übung empfohlen wird.
 
 > [!tipp] Für deinen Unterricht
 > Dieser Weg – erst die Bausteine an einer anschaulichen Figur, dann an echter Hardware – funktioniert auch
-> mit Schülerinnen und Schülern: Die Würfelwelt kubix läuft in [[Thonny]] oder Koalino, BoardLab im Browser.
+> mit Schülerinnen und Schülern: Die Würfelwelt kubix läuft in Thonny oder Koalino, BoardLab im Browser.
 > So können alle üben, auch ohne eigenes Board. Beachte aber, dass viele aus dem Informatik-Unterricht schon
 > Vorkenntnisse in Python mitbringen!

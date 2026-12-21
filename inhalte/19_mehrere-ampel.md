@@ -38,4 +38,5 @@ Zeile 7 setzt die Werte ein: nur Rot, 2 Sekunden.
 
 > [!tipp] Für deinen Unterricht
 > Lass die Ampelphasen zuerst als Tabelle aufschreiben (Phase, Rot, Gelb, Grün, Dauer). Sie lässt sich fast
-> Zeile für Zeile in Aufrufe von `ampel(…)` übersetzen.
+> Zeile für Zeile in Aufrufe von `ampel(…)` übersetzen. Einfacher für den Einstieg: je Phase eine eigene
+> Funktion ohne Parameter, `phase1()` bis `phase4()`. Das Programm wird länger, ist aber leichter zu lesen.

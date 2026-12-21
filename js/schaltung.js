@@ -18,8 +18,8 @@ const FUSS_ROLLEN = [
   { gpio: 25, rolle: 'autoRot', farbe: 'red', name: 'rote LED der Autos' },
   { gpio: 26, rolle: 'autoGelb', farbe: 'yellow', name: 'gelbe LED der Autos' },
   { gpio: 27, rolle: 'autoGruen', farbe: 'green', name: 'grüne LED der Autos' },
-  { gpio: 32, rolle: 'fussRot', farbe: 'red', name: 'rote LED der Fußgänger' },
-  { gpio: 33, rolle: 'fussGruen', farbe: 'green', name: 'grüne LED der Fußgänger' },
+  { gpio: 19, rolle: 'fussRot', farbe: 'red', name: 'rote LED der Fußgänger' },
+  { gpio: 23, rolle: 'fussGruen', farbe: 'green', name: 'grüne LED der Fußgänger' },
 ];
 const rollenGpio = (r, board) => (board === 'pico2w' ? PICO_PIN[r.gpio] : r.gpio);
 
@@ -212,7 +212,7 @@ export function pruefe(pruefung, z, board = 'esp32') {
     const nachPin = new Map(leds.map((l) => [l.gpio, l]));
     const pinListe = FUSS_ROLLEN.map((r) => rollenGpio(r, board));
     if (!pinListe.every((g) => nachPin.has(g))) {
-      const liste = board === 'pico2w' ? 'GP16, 17, 18, 19 und 21' : 'GPIO 25, 26, 27, 32 und 33';
+      const liste = board === 'pico2w' ? 'GP16, 17, 18, 19 und 21' : 'GPIO 25, 26, 27, 19 und 23';
       return nein(`Schließe die fünf LEDs an die Pins aus dem Auftrag an: ${liste}. Nur so weiß die Prüfung, welche LED zu den Autos und welche zu den Fußgängern gehört.`);
     }
     const id = {};

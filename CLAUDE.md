@@ -68,10 +68,11 @@ Präsenzfortbildung** (dort erst echte Boards). Sprache Deutsch, Anrede **du**.
   start, loesung mit Schaltung+Code). Bewertung in `js/schaltung.js` (`pruefe`, Arten leuchtet/schalten/blinken/
   lauflicht/ampel/fussgaenger) – BoardLab bleibt aufgabenneutral. Geprüft wird laufend bei jedem Zustand; jeder Start
   in BoardLab zählt als Lauf, Erfolg über `vermerkeErfolg`. **Pins:** Alle Inhalte von Teil 2
-  schreiben GPIO 25, 26, 27, 32, 33 (nicht jedes ESP32-Board hat 16/17); für den Pico, der 25/32/33 nicht hat, übersetzt
-  `js/pins.js` sie beim Anzeigen in GP16–19, 21 (Texte, Begriffe, Quizze, Startschaltung, Musterlösung und die
-  Beschriftung der SVG-Bilder in Lektionen, `bilderFuerBoard`). In Teil 2 daher keine
-  anderen Zahlen 25/26/27/32/33 verwenden. Die Schaltung je Aufgabe steht im Lernstand (`projekt`, bereinigt durch `bereinigeProjekt`);
+  schreiben GPIO 25, 26, 27, 19, 23 (nicht jedes ESP32-Board hat 16/17; GPIO 32/33 sind beim D1 R32, dem auf
+  py.nitbw.de empfohlenen Board, nur Lötpunkte); für den Pico, der 23/25 nicht hat, übersetzt `js/pins.js` sie beim
+  Anzeigen in GP16, 17, 18, 19, 21 (Texte, Begriffe, Quizze, Startschaltung, Musterlösung und die Beschriftung der
+  SVG-Bilder in Lektionen, `bilderFuerBoard`). In Teil 2 die Zahlen 19, 23, 25, 26 und 27 **nur als Pin-Nummern**
+  verwenden. Gemerkte Schaltungen mit GPIO 32/33 (ältere Fassung) setzt `projektFuerBoard` für den Pico auf GP19/21 um. Die Schaltung je Aufgabe steht im Lernstand (`projekt`, bereinigt durch `bereinigeProjekt`);
   „Lernstand löschen“ entfernt auch BoardLabs Anzeige-Einstellungen (`boardlab.*`).
 * **Willkommen** steht vor, **Abschluss** nach Teil 1 und Teil 2 (erster und letzter Eintrag in `KURS.teile`, beide
   `ohneTeil: true`): ohne Teilkopf, ohne Teilfarbe, ohne Startkarte, ohne Teil im Pfad; im Lernstand je eine Tabelle

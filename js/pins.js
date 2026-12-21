@@ -1,11 +1,14 @@
 // Pins der Aufgaben in Teil 2 je Board (rein, ohne DOM – geprüft in test/pins.test.mjs).
 //
-// Die Inhalte (Lektionen, Quizze, inhalte/boardlab/) sind für den ESP32 geschrieben: GPIO 25, 26, 27, 32, 33 –
-// die gibt es auf praktisch jedem ESP32-Board (16 und 17 dagegen nicht). Der Pico 2 W hat keinen Anschluss
-// GP25, GP32 und GP33; für ihn werden die Nummern beim Anzeigen übersetzt.
+// Die Inhalte (Lektionen, Quizze, inhalte/boardlab/) sind für den ESP32 geschrieben: GPIO 25, 26, 27, 19, 23 –
+// die gibt es auf dem ESP32 DevKit und auf dem D1 R32 (16 und 17 nicht auf jedem ESP32-Board; GPIO 32 und 33
+// sind beim D1 R32 nur Lötpunkte). Der Pico 2 W hat keinen Anschluss GP23 und GP25; für ihn werden die Nummern
+// beim Anzeigen übersetzt. 19 → 19 steht in der Liste, damit aus „GPIO 19“ auf dem Pico „GP19“ wird.
 
-export const PICO_PIN = { 25: 16, 26: 17, 27: 18, 32: 19, 33: 21 };
-const NUMMER = '(25|26|27|32|33)(?!\\d|[.,]\\d)';
+export const PICO_PIN = { 25: 16, 26: 17, 27: 18, 19: 19, 23: 21 };
+const NUMMER = '(25|26|27|19|23)(?!\\d|[.,]\\d)';
+/** Pins älterer Fassungen (Fußgängerampel an GPIO 32/33): in gemerkten Schaltungen für den Pico umsetzen. */
+const ALT_PICO_PIN = { 32: 19, 33: 21 };
 
 /** Inhalt (Text oder beliebig verschachtelte Daten) für das gewählte Board ('esp32' | 'pico'). Zahlen (z. B. x/y) bleiben. */
 export function fuerBoard(wert, board) {
@@ -20,15 +23,19 @@ export function fuerBoard(wert, board) {
 }
 
 /**
- * Gemerkte Schaltung nach einem Wechsel vom ESP32 zum Pico: Hängt sie an Pins, die der Pico nicht hat, werden
- * Drähte und Pin(…) im Programm umgesetzt. Umgekehrt ist nichts nötig (GPIO 16–19 und 21 hat das ESP32 DevKit).
+ * Gemerkte Schaltung nach einem Wechsel vom ESP32 zum Pico: Hängt sie an Pins, die der Pico nicht hat (23, 25,
+ * aus älteren Fassungen 32, 33), werden Drähte und Pin(…) im Programm umgesetzt. Umgekehrt ist nichts nötig
+ * (GPIO 16–19 und 21 hat das ESP32 DevKit).
  */
 export function projektFuerBoard(projekt, board) {
-  if (board !== 'pico' || !projekt?.wires?.some((w) => /^B:GPIO(25|32|33)$/.test(w.a) || /^B:GPIO(25|32|33)$/.test(w.b))) return projekt;
+  const fehlt = /^B:GPIO(23|25|32|33)$/;
+  if (board !== 'pico' || !projekt?.wires?.some((w) => fehlt.test(w.a) || fehlt.test(w.b))) return projekt;
+  const nummer = (n) => PICO_PIN[n] ?? ALT_PICO_PIN[n];
+  const draht = (k) => k.replace(/^B:GPIO(\d+)$/, (alt, n) => (nummer(n) == null ? alt : `B:GPIO${nummer(n)}`));
   return {
     ...projekt,
-    wires: fuerBoard(projekt.wires, board),
-    code: (projekt.code || '').replace(new RegExp(`(\\bPin\\(\\s*)${NUMMER}`, 'g'), (_, davor, n) => davor + PICO_PIN[n]),
+    wires: projekt.wires.map((w) => ({ ...w, a: draht(w.a), b: draht(w.b) })),
+    code: (projekt.code || '').replace(/(\bPin\(\s*)(\d+)(?!\d)/g, (alt, davor, n) => (nummer(n) == null ? alt : davor + nummer(n))),
   };
 }
 
