@@ -3,7 +3,7 @@
     npm run dist && python test/e2e_dist.py
 
 So wie auf GitHub Pages oder einfachem Webspace: Cross-Origin-Isolation muss dann über
-coi-serviceworker.js entstehen (die Seite lädt sich dafür einmal neu). Geprüft wird, dass danach
+coi-serviceworker.js entstehen (die Seite lädt sich dafür einmal neu). Der Server kennt außerdem .mjs nicht. Geprüft wird, dass danach
 kubix (Teil 1) und BoardLab (Teil 2) laufen und keine Fremdserver angefragt werden.
 """
 import json
@@ -18,6 +18,18 @@ from playwright.sync_api import sync_playwright, expect
 
 WURZEL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(WURZEL, "dist")
+
+# einfacher Webserver ohne COOP/COEP, der .mjs nicht kennt (kein Content-Type) – wie nginx unter Plesk
+SERVER = '''
+import sys
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+class H(SimpleHTTPRequestHandler):
+    def send_header(self, name, wert):
+        if name.lower() == "content-type" and self.path.split("?")[0].endswith(".mjs"):
+            return
+        super().send_header(name, wert)
+ThreadingHTTPServer(("127.0.0.1", int(sys.argv[1])), H).serve_forever()
+'''
 
 
 def freier_port():
@@ -37,8 +49,7 @@ def main():
     if not os.path.isfile(os.path.join(DIST, "index.html")):
         sys.exit("dist/ fehlt – zuerst „npm run dist“ ausführen.")
     port = freier_port()
-    # einfacher Webserver ohne COOP/COEP – wie Webspace ohne .htaccess
-    server = subprocess.Popen([sys.executable, "-m", "http.server", str(port), "--bind", "127.0.0.1"],
+    server = subprocess.Popen([sys.executable, "-c", SERVER, str(port)],
                               cwd=DIST, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     url = f"http://localhost:{port}/"
     fehler, fremd = [], []

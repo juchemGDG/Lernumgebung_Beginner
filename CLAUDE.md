@@ -81,7 +81,7 @@ Präsenzfortbildung** (dort erst echte Boards). Sprache Deutsch, Anrede **du**.
    Kubi→LED, mehrere Ausgänge, Abschluss) mit eigenen SVG-Bildern in `bilder/`, 4 Quizze. Zahlenangaben zu
    Strömen sind am BoardLab-Solver nachgerechnet (220 Ω an 3V3 ≈ 6 mA; Warnung erst ab 30 mA).
 5. **Feinschliff, Veröffentlichung, Erprobung – vorbereitet:** `npm run dist` (dist/ mit Pyodide, `.htaccess`,
-   `.nojekyll`, Start-Skripte für den USB-Stick, `version.json`; Cache: `no-cache` statt Versionsmarken),
+   `.nojekyll`, Pyodide dort als `.js` statt `.mjs` (nginx/Plesk kennt `.mjs` nicht), Start-Skripte für den USB-Stick, `version.json`; Cache: `no-cache` statt Versionsmarken),
    `coi-serviceworker.js` im Wurzelordner (Kopie aus BoardLab über `npm run boardlab`), Pages-Workflow nur
    `workflow_dispatch`, `test/e2e_dist.py` (dist auf Server ohne Header), kubix-Python wird auf BoardLab-Seiten
    beendet (`python.beenden()`), Hinweis bei Bildschirmen unter 700 px, `docs/erprobung.md` und

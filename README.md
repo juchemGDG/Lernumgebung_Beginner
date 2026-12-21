@@ -43,7 +43,8 @@ selbst bleiben aber abrufbar. Für echten Schutz den Ordner zusätzlich auf dem 
 
 erzeugt `dist/` (ca. 14 MB, mit Pyodide): auf einen Webspace kopieren. Die mitgelieferte `.htaccess`
 setzt auf Apache die nötigen Header; ohne sie (z. B. GitHub Pages) übernimmt `coi-serviceworker.js` das
-– dann aber nur über https. Für GitHub Pages gibt es den Workflow „Auf GitHub Pages veröffentlichen“,
+– dann aber nur über https. Pyodide heißt in `dist/` `.js` statt `.mjs`,
+weil manche Server (z. B. nginx unter Plesk) `.mjs` nicht als JavaScript ausliefern. Für GitHub Pages gibt es den Workflow „Auf GitHub Pages veröffentlichen“,
 der nur von Hand startet (Settings ▸ Pages ▸ Source: GitHub Actions). Ohne Internet: `dist/` auf einen
 USB-Stick, dort `Start.command` (Mac) bzw. `Start.bat` (Windows) doppelklicken.
 
