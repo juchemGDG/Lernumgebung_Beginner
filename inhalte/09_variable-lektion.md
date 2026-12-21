@@ -1,6 +1,6 @@
 Manchmal muss sich ein Programm etwas **merken** – zum Beispiel, wie viele Schritte Kubi schon gegangen
 ist. Dafür gibt es
-[[**Variablen**::Stell dir eine Variable wie ein Etikett vor, das an einem Wert klebt: Überall, wo du ihren Namen schreibst, setzt Python den Wert ein.]].
+[[**Variablen**::Stell dir eine Variable wie einen Behälter mit Namensschild vor: Python legt einen Wert darin ab. Überall, wo du den Namen schreibst, setzt Python den Wert ein.]].
 
 ## Ein Name für einen Wert
 

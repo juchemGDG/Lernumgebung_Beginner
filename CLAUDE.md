@@ -138,6 +138,8 @@ Text überfordert werden – auf den ersten Blick steht nur, was für die nächs
   nebeneinander, wie in den Aufgaben. Die Bilder `bilder/kubi-*.png` zeichnet `npm run bilder` mit `js/kubix-bild.js`
   (Szenen in `tools/kubix-bilder.mjs`: Welt mit Blöcken, Start, Befehle wie in kubix inkl. `baue`; Marken 1, 2, 3 …
   = Zeilen, Durchgänge oder Werte). Szenen so anlegen, dass Kubi und der Weg nicht hinter hohen Blöcken liegen.
+  Programmablaufpläne (wie auf py.nitbw.de, Formen nach DIN 66001) als eigene SVGs `bilder/pap-*.svg` nur im
+  Akkordeon (Lektion 07 Raute, Lektion 08 Schleife) – das Zeichnen selbst gehört in die Präsenz.
   In Teil 2 genauso, mit eigener SVG (Schaltung oder Ablauf, Marken = Zeilen): `led-an`, `blinken`, `lauflicht`,
   `fussampel-phase`. Das Bild steht in der schmalen rechten Spalte – kompakt und eher hoch als breit, sonst wird die
   Schrift winzig. Was ein Bild schon zeigt (flache Kante, Steckbrett-Spalten), steht nicht noch einmal im Text.
@@ -177,6 +179,9 @@ Text überfordert werden – auf den ersten Blick steht nur, was für die nächs
    Rückmeldungen für fehlende Klammern/Anführungszeichen und großgeschriebene Schlüsselwörter, Fußgängerampel an
    GPIO 19/23 (D1 R32), „Fünferreihe“ wie auf py.nitbw.de, Abschluss mit den Themen der Präsenz und Vorbereitung
    zu Hause, Begriffe von py.nitbw.de (zuweisen, definieren, Bibliothek) je einmal genannt, Handy-Breite geprüft.
+   Aufgaben mit kleinem Transfer statt Abschreiben: b3 Batteriewarnung (Zeiten geprüft), b4 hin und zurück, b5 nach
+   einer Fußgängerampel in Lektion 19; Zusatzaufgabe b3b „Immer schneller“ (Variable + if); PAP-Bilder in 07/08;
+   Variable als Behälter mit Namensschild.
 
 ## Arbeiten
 
