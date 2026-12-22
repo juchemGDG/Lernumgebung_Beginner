@@ -7,6 +7,7 @@
 //   { text, teile:[…], pruefung:{art,…}, tipps:[…], start?:{comps,wires,code}, loesung:{comps,wires,code,text} }
 
 import { markdown, maskiere } from './markdown.js';
+import { ladeBegriffe } from './begriffe.js';
 import { highlight } from './editor/highlight.js';
 import { pruefe } from './schaltung.js';
 import { LOESUNG_AB_LAEUFEN } from './kubix-aufgabe.js';
@@ -38,6 +39,7 @@ export async function zeigeBoardlabAufgabe(wurzel, kontext) {
   const { schritt, stand } = kontext;
   const board = stand.einstellungen.board;
   const a = fuerBoard(await ladeBoardlabAufgabe(schritt.id), board);
+  const begriffe = fuerBoard(await ladeBegriffe(), board);
   if (!a) {
     wurzel.innerHTML = '<p>Diese Aufgabe gibt es (noch) nicht.</p>';
     return () => {};
@@ -48,7 +50,7 @@ export async function zeigeBoardlabAufgabe(wurzel, kontext) {
   wurzel.innerHTML = `
     <div class="werkbank-raster">
       <div class="werkbank-text">
-        <div class="aufgabe-text">${markdown(a.text, { minUeberschrift: 3 })}</div>
+        <div class="aufgabe-text">${markdown(a.text, { minUeberschrift: 3, begriffe })}</div>
         <p class="board-info">Board: <strong>${maskiere(BOARD_NAME[board] || board)}</strong>
           <a href="#/lernstand">(ändern unter Lernstand)</a></p>
         ${eintrag().erledigt ? '<p class="schon-geloest">✓ Diese Aufgabe hast du schon gelöst. Du kannst gern weiter ausprobieren.</p>' : ''}
@@ -81,7 +83,7 @@ export async function zeigeBoardlabAufgabe(wurzel, kontext) {
   // --- Tipps und Musterlösung (wie bei kubix) -----------------------------------------------
   const zeigeTipps = () => {
     const n = Math.min(eintrag().tipps || 0, a.tipps.length);
-    $('.tipp-liste').innerHTML = a.tipps.slice(0, n).map((t) => `<li>${markdown(t)}</li>`).join('');
+    $('.tipp-liste').innerHTML = a.tipps.slice(0, n).map((t) => `<li>${markdown(t, { begriffe })}</li>`).join('');
     const knopf = $('[data-k="tipp"]');
     knopf.hidden = n >= a.tipps.length;
     knopf.textContent = n ? '💡 Noch ein Tipp' : '💡 Tipp anzeigen';
@@ -96,9 +98,7 @@ export async function zeigeBoardlabAufgabe(wurzel, kontext) {
   };
   zeigeLoesungKnopf();
   const zeigeLoesung = () => {
-    if (!eintrag().erledigt && !confirm('Probier ruhig noch etwas weiter – mit den Tipps klappt es oft.\n\n' +
-      'Wenn du dir die Musterlösung jetzt ansiehst, empfiehlt dir der Kurs am Ende des Kapitels eine ' +
-      'Zusatzaufgabe zum Üben. Musterlösung anzeigen?')) return;
+    if (!eintrag().erledigt && !confirm(F.loesungsWarnung(schritt.kapitel, schritt))) return;
     F.vermerkeLoesung(stand, schritt.id);
     kontext.sichern();
     const l = a.loesung;

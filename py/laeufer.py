@@ -11,6 +11,7 @@ import builtins
 import difflib
 import json
 import keyword
+import re
 import sys
 
 import kubix
@@ -78,7 +79,7 @@ _SYNTAX = [
                             "zwischen zwei Anführungszeichen, z. B. \"holz\"."),
     ("unterminated triple-quoted", "Ein Text in dreifachen Anführungszeichen wurde nicht abgeschlossen."),
     ("Maybe you meant '==' or ':=' instead of '='", "Für einen Vergleich schreibt man zwei "
-                                                     "Gleichheitszeichen: ==. Ein einzelnes = speichert einen Wert."),
+                                                     "Gleichheitszeichen: ==. Ein einzelnes = legt einen Wert ab."),
     ("cannot assign to function call", "Links vom = darf kein Befehl stehen. Willst du vergleichen? "
                                         "Dann schreibe =="),
     ("Perhaps you forgot a comma", "Hier fehlt vermutlich ein Komma zwischen zwei Angaben."),
@@ -92,10 +93,19 @@ _SYNTAX = [
 ]
 
 
-def _syntaxfehler(e):
+GROSS_GESCHRIEBEN = re.compile(r"\s*(For|While|If|Elif|Else|Def)\b")
+
+
+def _syntaxfehler(e, code=""):
     msg = e.msg or ""
     text = next((t for muster, t in _SYNTAX if muster in msg), "Python versteht diese Zeile nicht.")
     zeile = e.lineno
+    zeilen = code.splitlines()
+    gross = GROSS_GESCHRIEBEN.match(zeilen[zeile - 1]) if zeile and 0 < zeile <= len(zeilen) else None
+    if gross:
+        wort = gross.group(1)
+        text = (f"„{wort.lower()}“ wird kleingeschrieben: {wort.lower()} statt {wort}. "
+                "Python unterscheidet Groß- und Kleinschreibung.")
     # „expected ':'“ steht manchmal erst in der nächsten Zeile – Python meldet die Zeile mit dem Problem
     return {"art": "syntax", "text": text, "original": f"{type(e).__name__}: {msg}", "zeile": zeile}
 
@@ -109,11 +119,33 @@ def _zeile_aus(tb):
     return zeile
 
 
-def _namensfehler(e, namensraum):
+def _ohne_anfuehrungszeichen(name, code):
+    """Steht der unbekannte Name als Angabe in kubi.baue(…) oder kubi.sage(…)? Dann der Befehl mit Text."""
+    try:
+        baum = ast.parse(code)
+    except SyntaxError:
+        return None
+    for k in ast.walk(baum):
+        if (isinstance(k, ast.Call) and isinstance(k.func, ast.Attribute) and k.func.attr in ("baue", "sage")
+                and isinstance(k.func.value, ast.Name) and k.func.value.id == NAME
+                and any(isinstance(a, ast.Name) and a.id == name for a in k.args)):
+            return f'{NAME}.{k.func.attr}("{name}")'
+    return None
+
+
+def _namensfehler(e, namensraum, code=""):
     name = getattr(e, "name", None)
     if not name:
         teile = str(e).split("'")
         name = teile[1] if len(teile) > 2 else "?"
+    mit_text = _ohne_anfuehrungszeichen(name, code)
+    if mit_text:
+        text = f"„{name}“ kenne ich nicht. Soll das ein Text sein? Dann fehlen die Anführungszeichen: {mit_text}."
+        eigene = [n for n in namensraum if not n.startswith("_") and n != NAME]
+        variable = difflib.get_close_matches(name, eigene, n=1, cutoff=0.7)
+        if variable:
+            return text + f" Meintest du die Variable „{variable[0]}“?"
+        return text + " Wenn es eine Variable ist: Hast du ihr vorher mit = einen Wert gegeben?"
     if name in KUBI_BEFEHLE:
         return f"„{name}“ ist ein Befehl für Kubi. Schreibe kubi. davor: kubi.{name}(…)"
     if name in ("figur", "Figur"):
@@ -133,10 +165,10 @@ def _namensfehler(e, namensraum):
     return text
 
 
-def _laufzeitfehler(e, namensraum):
+def _laufzeitfehler(e, namensraum, code=""):
     original = f"{type(e).__name__}: {e}"
     if isinstance(e, NameError):
-        text = _namensfehler(e, namensraum)
+        text = _namensfehler(e, namensraum, code)
     elif isinstance(e, TypeError) and "positional argument" in str(e):
         text = "Dieser Befehl bekommt zu viele oder zu wenige Angaben in den Klammern."
     elif isinstance(e, TypeError) and "not callable" in str(e):
@@ -157,6 +189,32 @@ def _laufzeitfehler(e, namensraum):
     else:
         text = "Beim Ausführen ist ein Fehler aufgetreten."
     return {"art": "laufzeit", "text": text, "original": original}
+
+
+def fehlende_klammern(code):
+    """Befehl oder Abfrage von kubi bzw. eine eigene Funktion ohne Aufruf, z. B. ``kubi.drehe_links`` oder
+    ``while kubi.vorne_frei:`` – Python meldet das nicht, das Programm tut nur nicht, was gemeint ist.
+    Ergebnis: (Zeile, Text) der ersten Stelle oder None."""
+    try:
+        baum = ast.parse(code)
+    except SyntaxError:
+        return None
+    eigene = {k.name for k in ast.walk(baum) if isinstance(k, ast.FunctionDef)}
+    aufgerufen = {id(k.func) for k in ast.walk(baum) if isinstance(k, ast.Call)}
+    stellen = []
+    for k in ast.walk(baum):
+        if id(k) in aufgerufen:
+            continue
+        if (isinstance(k, ast.Attribute) and k.attr in KUBI_BEFEHLE and isinstance(k.value, ast.Name)
+                and k.value.id == NAME and isinstance(k.ctx, ast.Load)):
+            stellen.append((k.lineno, k.col_offset, f"{NAME}.{k.attr}()"))
+        elif isinstance(k, ast.Name) and k.id in eigene and isinstance(k.ctx, ast.Load):
+            stellen.append((k.lineno, k.col_offset, f"{k.id}()"))
+    if not stellen:
+        return None
+    zeile, _, aufruf = min(stellen)
+    return zeile, (f"Hier fehlen die Klammern: {aufruf}. Ohne Klammern wird der Befehl nicht ausgeführt – "
+                   "auch wenn keine Angabe hineinkommt.")
 
 
 # ---------------------------------------------------------------------------------------------
@@ -223,8 +281,12 @@ def lauf(code, nr=None, daten=None, nur_zeigen=False, extra=None):
             try:
                 programm = compile(code, DATEINAME, "exec")
             except SyntaxError as e:
-                fehler = _syntaxfehler(e)
+                fehler = _syntaxfehler(e, code)
             else:
+                klammern = fehlende_klammern(code)
+                if klammern:
+                    fehler = {"art": "klammern", "zeile": klammern[0], "text": klammern[1]}
+            if fehler is None:
                 try:
                     exec(programm, namensraum)
                 except KubixFehler as e:
@@ -241,7 +303,7 @@ def lauf(code, nr=None, daten=None, nur_zeigen=False, extra=None):
                 except SystemExit:
                     pass
                 except Exception as e:      # beliebiger Fehler im Programm der Lernenden
-                    fehler = _laufzeitfehler(e, namensraum)
+                    fehler = _laufzeitfehler(e, namensraum, code)
                     fehler["zeile"] = _zeile_aus(e.__traceback__)
     finally:
         kubix.beobachte(None)

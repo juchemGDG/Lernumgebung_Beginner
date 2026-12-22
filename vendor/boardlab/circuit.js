@@ -175,7 +175,7 @@ export function compile(net) {
       for (const k of c.t) if (lonely(k)) warnings.push({ level: 'hint', text: `${name} ${c.id}: Anschluss ${label(k)} ist mit nichts verbunden – der Stromkreis ist offen.` });
     }
     if (c.t.length === 2 && nodeOf(c.t[0]) === nodeOf(c.t[1]) && connected.length === 2) {
-      warnings.push({ level: 'hint', text: `${name} ${c.id}: beide Anschlüsse liegen im selben Leiter (z. B. dieselbe Steckbrett-Spalte oder derselbe Draht) – das Bauteil ist überbrückt, es fließt kein Strom hindurch.` });
+      warnings.push({ level: 'hint', text: `${name} ${c.id}: beide Anschlüsse liegen im selben Leiter (z. B. dieselbe Fünferreihe des Steckbretts oder derselbe Draht) – das Bauteil ist überbrückt, es fließt kein Strom hindurch.` });
     }
   }
   return { nodeCount: nodeOfRoot.size, degreeOf: (key) => degree.get(nodeOf(key)) || 0, nodeOf, fixedByNode, gpioNode, gpioKeys, res, leds, btns, pots, neos, servos, buzzers, i2c, pinmods, motors, timeDep: pinmods.some((m) => m.chip === 'puls'), degree, warnings };

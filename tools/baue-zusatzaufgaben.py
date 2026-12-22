@@ -39,11 +39,10 @@ AUFGABEN = {}
 AUFGABEN["k2b"] = aufgabe(
     "Der Umweg", "Reihenfolge von Befehlen",
     """
-Eine hohe **Steinmauer** steht zwischen Kubi und dem **goldenen Feld**. Kubi kann nicht darüber
-steigen – nur ganz oben am Rand der Welt ist ein Durchgang.
+Eine hohe **Steinmauer** versperrt den Weg zum **goldenen Feld**. Nur ganz oben am Rand der Welt ist ein
+Durchgang.
 
-Plane den Weg, bevor du schreibst: Wohin muss Kubi zuerst? Wann muss sich Kubi drehen, und in welche
-Richtung? Schreibe dann die Befehle in der richtigen **Reihenfolge** auf.
+Plane erst den Weg: Wann muss sich Kubi drehen, und in welche Richtung?
 """,
     """
 kubi.drehe_links()
@@ -64,11 +63,10 @@ kubi.gehe(2)
 AUFGABEN["k5b"] = aufgabe(
     "Der Zaun", "Schleife (for)",
     """
-Kubi soll einen **Zaun aus Holz** bauen: auf den fünf Feldern **links neben** dem Weg, also auf der
-hinteren Reihe, je einen Holzblock.
+Kubi soll **links neben** dem Weg einen **Zaun aus Holz** bauen: auf fünf Feldern je einen Holzblock.
 
 Für jedes Zaunstück macht Kubi dasselbe: nach links drehen, bauen, zurückdrehen, einen Schritt gehen.
-Schreibe diese vier Befehle nur **einmal** und lass sie mit einer `for`-Schleife wiederholen.
+Schreibe das nur **einmal** und wiederhole es mit einer `for`-Schleife.
 """,
     """
 for i in range(5):
@@ -100,7 +98,6 @@ if kubi.material_vorne() == "wasser":
     kubi.baue("holz")
 ```
 
-`material_vorne()` sagt, woraus das Feld vor Kubi besteht. Mit `==` vergleichst du zwei Werte.
 Kombiniere die Bedingung mit einer Schleife, die Kubi Schritt für Schritt nach vorne bringt.
 """,
     """
@@ -125,8 +122,8 @@ AUFGABEN["k7b"] = aufgabe(
 Kubi soll bis zur **Mauer** gehen und dabei die **Schritte zählen**. Vor der Mauer bleibt Kubi
 stehen und sagt die Anzahl mit `kubi.sage(…)`.
 
-Du brauchst eine Variable, die bei 0 anfängt und bei jedem Schritt um 1 größer wird, und eine
-`while`-Schleife, die läuft, solange vor Kubi frei ist (`kubi.vorne_frei()`).
+Du brauchst eine Variable, die bei jedem Schritt um 1 größer wird, und eine `while`-Schleife mit
+`kubi.vorne_frei()`.
 """,
     """
 schritte = 0
@@ -151,8 +148,8 @@ AUFGABEN["k8b"] = aufgabe(
 Kubi soll links neben dem Weg eine **Mauer aus Ziegeln** bauen: vier Säulen nebeneinander, jede
 **2 Blöcke hoch**.
 
-Schreibe zuerst eine Funktion `saeule()`, die eine Säule links neben Kubi baut (drehen, zweimal
-bauen, zurückdrehen). Rufe sie dann in einer Schleife viermal auf – mit einem Schritt dazwischen.
+Schreibe eine Funktion `saeule()`, die eine Säule links neben Kubi baut (drehen, zweimal bauen,
+zurückdrehen). Rufe sie in einer Schleife viermal auf – mit einem Schritt dazwischen.
 """,
     """
 def saeule():
@@ -190,7 +187,7 @@ def main():
     os.makedirs(ZIEL, exist_ok=True)
     for nr, daten in AUFGABEN.items():
         pruefe(nr, daten)
-        with open(os.path.join(ZIEL, f"{nr}.kubix.json"), "w", encoding="utf-8") as f:
+        with open(os.path.join(ZIEL, f"{nr}.kubix.json"), "w", encoding="utf-8", newline="\n") as f:
             json.dump(daten, f, ensure_ascii=False, indent=1)
         print(f"✓ {nr}: {daten['titel']}")
 

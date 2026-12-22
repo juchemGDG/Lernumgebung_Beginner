@@ -35,6 +35,7 @@ export function normalisiere(roh) {
       versucheBisErfolg: e.versucheBisErfolg == null ? null : zahl(e.versucheBisErfolg),
       tipps: zahl(e.tipps),
       ersterQuizAnteil: e.ersterQuizAnteil == null ? null : anteil(e.ersterQuizAnteil),
+      bestanden: zahl(e.bestanden),
       loesungGesehen: e.loesungGesehen === true,
       zuletzt: typeof e.zuletzt === 'string' ? e.zuletzt : null,
     };
@@ -74,7 +75,7 @@ function anteil(v) {
 
 function eintrag(stand, id) {
   return (stand.schritte[id] ||= {
-    erledigt: false, versuche: 0, versucheBisErfolg: null, tipps: 0, ersterQuizAnteil: null,
+    erledigt: false, versuche: 0, versucheBisErfolg: null, tipps: 0, ersterQuizAnteil: null, bestanden: 0,
     loesungGesehen: false, zuletzt: null,
   });
 }
@@ -126,13 +127,20 @@ export function vermerkeTipp(stand, id) {
   return stand;
 }
 
-/** Ein Quiz wurde abgegeben; nur der erste Durchgang zählt für die Einschätzung. */
+/**
+ * Ein Quiz wurde abgegeben; nur der erste Durchgang zählt für die Einschätzung.
+ * bestanden zählt die bestandenen Durchgänge (für das Auflösen von „Übung empfohlen“ ohne Zusatzaufgabe).
+ */
 export function vermerkeQuiz(stand, id, richtig, gesamt, jetzt = new Date()) {
   const e = eintrag(stand, id);
   const a = gesamt > 0 ? richtig / gesamt : 0;
   if (e.ersterQuizAnteil == null) e.ersterQuizAnteil = a;
   e.versuche += 1;
-  if (a >= QUIZ_GRENZE) e.erledigt = true;
+  if (a >= QUIZ_GRENZE) {
+    // Lernstände von vor diesem Zähler: ein erledigtes Quiz war mindestens einmal bestanden
+    e.bestanden = (e.erledigt ? Math.max(1, e.bestanden || 0) : e.bestanden || 0) + 1;
+    e.erledigt = true;
+  }
   e.zuletzt = jetzt.toISOString();
   return stand;
 }
@@ -153,7 +161,11 @@ export function merkeProjekt(stand, id, projekt) {
 /**
  * Einschätzung eines Kapitels.
  * status: 'offen' | 'begonnen' | 'erreicht' | 'ueben'
- * hinweise: Sätze für die Rückmeldung, empfohlen: Zusatzschritte, die noch offen sind.
+ * hinweise: Sätze für die Rückmeldung, empfohlen: Zusatzschritte, die noch offen sind,
+ * wiederholen: bei Kapiteln ohne Zusatzaufgabe die Schritte zum Wiederholen (Lektionen, schwierige Aufgaben, Quiz).
+ *
+ * Mit Zusatzaufgabe endet „Übung empfohlen“, sobald eine Zusatzaufgabe des Kapitels erledigt ist;
+ * ohne Zusatzaufgabe, sobald das Quiz des Kapitels ein weiteres Mal bestanden ist.
  */
 export function bewerteKapitel(kapitel, stand) {
   const schritte = kapitel.schritte.map((s) => ({ ...s, pflicht: s.pflicht !== false }));
@@ -165,7 +177,7 @@ export function bewerteKapitel(kapitel, stand) {
   const angefangen = schritte.some((s) => e(s) && (e(s).erledigt || e(s).versuche > 0));
   const pflichtErledigt = pflicht.filter(erledigt).length;
   const ergebnis = {
-    status: 'offen', hinweise: [], empfohlen: [],
+    status: 'offen', hinweise: [], empfohlen: [], wiederholen: [],
     pflichtErledigt, pflichtGesamt: pflicht.length,
   };
   if (!angefangen) return ergebnis;
@@ -174,41 +186,70 @@ export function bewerteKapitel(kapitel, stand) {
     return ergebnis;
   }
 
+  const schwer = new Set();
   for (const s of pflicht) {
     const x = e(s);
+    const hinweis = (text) => { ergebnis.hinweise.push(text); schwer.add(s.id); };
     if (s.typ === 'aufgabe') {
       if (x.loesungGesehen)
-        ergebnis.hinweise.push(`Bei „${s.titel}“ hast du die Musterlösung gebraucht.`);
+        hinweis(`Bei „${s.titel}“ hast du die Musterlösung gebraucht.`);
       else if ((x.versucheBisErfolg ?? 0) >= VIELE_VERSUCHE)
-        ergebnis.hinweise.push(`„${s.titel}“ hat ${x.versucheBisErfolg} Anläufe gebraucht.`);
+        hinweis(`„${s.titel}“ hat ${x.versucheBisErfolg} Anläufe gebraucht.`);
       else if (x.tipps >= VIELE_TIPPS)
-        ergebnis.hinweise.push(`Bei „${s.titel}“ hast du ${x.tipps} Tipps gebraucht.`);
+        hinweis(`Bei „${s.titel}“ hast du ${x.tipps} Tipps gebraucht.`);
     } else if (s.typ === 'quiz' && x.ersterQuizAnteil != null && x.ersterQuizAnteil < QUIZ_GRENZE) {
-      ergebnis.hinweise.push(`Im ersten Durchgang von „${s.titel}“ waren ${Math.round(x.ersterQuizAnteil * 100)} % richtig.`);
+      hinweis(`Im ersten Durchgang von „${s.titel}“ waren ${Math.round(x.ersterQuizAnteil * 100)} % richtig.`);
     }
   }
 
-  const offeneZusatz = zusatz.filter((s) => !erledigt(s));
-  if (ergebnis.hinweise.length && zusatz.length && offeneZusatz.length === zusatz.length) {
-    ergebnis.status = 'ueben';
-    ergebnis.empfohlen = offeneZusatz;
-  } else {
-    ergebnis.status = 'erreicht';
+  ergebnis.status = 'erreicht';
+  if (!ergebnis.hinweise.length) return ergebnis;
+  if (zusatz.length) {
+    const offeneZusatz = zusatz.filter((s) => !erledigt(s));
+    if (offeneZusatz.length === zusatz.length) {
+      ergebnis.status = 'ueben';
+      ergebnis.empfohlen = offeneZusatz;
+    }
+    return ergebnis;
   }
+  const quiz = pflicht.filter((s) => s.typ === 'quiz');
+  if (quiz.length && quiz.every((s) => (e(s).bestanden || 0) >= 2)) return ergebnis;
+  ergebnis.status = 'ueben';
+  ergebnis.wiederholen = pflicht.filter((s) => s.typ === 'lektion' || s.typ === 'quiz' || schwer.has(s.id));
   return ergebnis;
+}
+
+/** Erledigte Pflichtschritte eines Kursteils (Summe über seine Kapitel). */
+export function teilFortschritt(teil, stand) {
+  let gesamt = 0, fertig = 0;
+  for (const k of teil.kapitel)
+    for (const s of k.schritte)
+      if (s.pflicht !== false) {
+        gesamt += 1;
+        if (stand.schritte[s.id]?.erledigt) fertig += 1;
+      }
+  return { fertig, gesamt, anteil: gesamt ? fertig / gesamt : 0 };
 }
 
 /** Gesamtfortschritt über alle Pflichtschritte. */
 export function gesamtFortschritt(kurs, stand) {
   let gesamt = 0, fertig = 0;
-  for (const teil of kurs.teile)
-    for (const k of teil.kapitel)
-      for (const s of k.schritte)
-        if (s.pflicht !== false) {
-          gesamt += 1;
-          if (stand.schritte[s.id]?.erledigt) fertig += 1;
-        }
+  for (const teil of kurs.teile) {
+    const t = teilFortschritt(teil, stand);
+    gesamt += t.gesamt;
+    fertig += t.fertig;
+  }
   return { fertig, gesamt, anteil: gesamt ? fertig / gesamt : 0 };
+}
+
+/** Rückfrage vor der Musterlösung, solange die Aufgabe noch nicht gelöst ist – passend dazu, was das Kapitel dann empfiehlt. */
+export function loesungsWarnung(kapitel, schritt) {
+  const anfang = 'Probier ruhig noch etwas weiter – mit den Tipps klappt es oft.';
+  if (schritt.pflicht === false) return `${anfang}\n\nMusterlösung anzeigen?`;
+  const folge = kapitel.schritte.some((s) => s.pflicht === false)
+    ? 'eine Zusatzaufgabe zum Üben'
+    : 'die Lektion, die Aufgabe und das Quiz zu wiederholen';
+  return `${anfang}\n\nWenn du dir die Musterlösung jetzt ansiehst, empfiehlt dir der Kurs am Ende des Kapitels ${folge}. Musterlösung anzeigen?`;
 }
 
 // --- Speicher ---------------------------------------------------------------------------------

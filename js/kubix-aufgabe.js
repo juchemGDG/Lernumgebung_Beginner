@@ -6,6 +6,7 @@ import { CodeEditor } from './code-editor.js';
 import { KubixBild } from './kubix-bild.js';
 import { python } from './python.js';
 import { markdown, maskiere } from './markdown.js';
+import { ladeBegriffe } from './begriffe.js';
 import { highlight } from './editor/highlight.js';
 import * as F from './fortschritt.js';
 
@@ -65,6 +66,7 @@ let tempoWahl = '1';
 export async function zeigeKubixAufgabe(wurzel, kontext) {
   const { schritt, stand } = kontext;
   const a = await ladeAufgabe(schritt);
+  const begriffe = await ladeBegriffe();
   if (!a) {
     wurzel.innerHTML = '<p>Diese Aufgabe gibt es (noch) nicht.</p>';
     return () => {};
@@ -74,12 +76,13 @@ export async function zeigeKubixAufgabe(wurzel, kontext) {
   wurzel.innerHTML = `
     <div class="aufgabe-text">
       ${a.konzept ? `<p class="baustein">Baustein: <strong>${maskiere(a.konzept)}</strong></p>` : ''}
-      ${markdown(a.text, { minUeberschrift: 3 })}
+      ${markdown(a.text, { minUeberschrift: 3, begriffe })}
     </div>
     ${eintrag().erledigt ? '<p class="schon-geloest">✓ Diese Aufgabe hast du schon gelöst. Du kannst sie gern noch einmal ausprobieren.</p>' : ''}
     <div class="kubix-arbeitsplatz">
       <section class="kubix-code" aria-label="Programm">
-        <p class="editor-hinweis">Kubi heißt in deinem Programm <code>kubi</code>.</p>
+        <div class="platz-kopf"><span class="platz-titel">Dein Programm</span>
+          <span class="editor-hinweis">Kubi heißt hier <code>kubi</code></span></div>
         <div class="editor-platz"></div>
         <div class="knopfreihe steuerung">
           <button class="knopf haupt" data-k="start">▶ Ausführen</button>
@@ -90,10 +93,11 @@ export async function zeigeKubixAufgabe(wurzel, kontext) {
         </div>
       </section>
       <section class="kubix-welt" aria-label="Würfelwelt">
-        <canvas role="img" aria-label="Würfelwelt mit Kubi"></canvas>
+        <div class="platz-kopf"><span class="platz-titel">Kubis Welt</span></div>
+        <div class="welt-buehne"><canvas role="img" aria-label="Würfelwelt mit Kubi"></canvas></div>
         <div class="welt-leiste">
           <span class="python-status" aria-live="polite"></span>
-          <button class="knopf klein" data-k="zuruecksetzen" title="Welt in den Anfangszustand">↺ Neu aufbauen</button>
+          <button class="knopf" data-k="zuruecksetzen" title="Welt in den Anfangszustand">↺ Neu aufbauen</button>
         </div>
       </section>
     </div>
@@ -109,14 +113,14 @@ export async function zeigeKubixAufgabe(wurzel, kontext) {
     </div>`;
 
   const $ = (s) => wurzel.querySelector(s);
-  const bild = new KubixBild($('canvas'));
+  const bild = new KubixBild($('canvas'), { himmel: false });   // Himmel: .welt-buehne in stil.css
   const startZeigen = () => bild.zeige(a.welt, a.figuren);
   startZeigen();
 
   let speicherUhr = null;
   const editor = new CodeEditor($('.editor-platz'), {
     wert: eintrag().code ?? '',
-    platzhalter: 'Schreibe hier dein Programm, zum Beispiel:\nkubi.gehe(1)',
+    platzhalter: 'Schreibe hier, zum Beispiel:\nkubi.gehe(1)',
     beiAenderung: (text) => {
       clearTimeout(speicherUhr);
       speicherUhr = setTimeout(() => {
@@ -138,7 +142,7 @@ export async function zeigeKubixAufgabe(wurzel, kontext) {
   // --- Tipps -------------------------------------------------------------------------------
   const zeigeTipps = () => {
     const n = Math.min(eintrag().tipps || 0, a.tipps.length);
-    $('.tipp-liste').innerHTML = a.tipps.slice(0, n).map((t) => `<li>${markdown(t)}</li>`).join('');
+    $('.tipp-liste').innerHTML = a.tipps.slice(0, n).map((t) => `<li>${markdown(t, { begriffe })}</li>`).join('');
     const knopf = $('[data-k="tipp"]');
     knopf.hidden = n >= a.tipps.length;
     knopf.textContent = n ? '💡 Noch ein Tipp' : '💡 Tipp anzeigen';
@@ -154,9 +158,7 @@ export async function zeigeKubixAufgabe(wurzel, kontext) {
     knopf.textContent = e.erledigt ? 'Mit der Musterlösung vergleichen' : 'Musterlösung anzeigen';
   };
   const zeigeLoesung = () => {
-    if (!eintrag().erledigt && !confirm('Probier ruhig noch etwas weiter – mit den Tipps klappt es oft.\n\n' +
-      'Wenn du dir die Musterlösung jetzt ansiehst, empfiehlt dir der Kurs am Ende des Kapitels eine ' +
-      'Zusatzaufgabe zum Üben. Musterlösung anzeigen?')) return;
+    if (!eintrag().erledigt && !confirm(F.loesungsWarnung(schritt.kapitel, schritt))) return;
     F.vermerkeLoesung(stand, schritt.id);
     kontext.sichern();
     $('.loesung-platz').innerHTML = `

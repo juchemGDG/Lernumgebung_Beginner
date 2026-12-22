@@ -3,7 +3,7 @@
  "version": 1,
  "titel": "Die Mauer",
  "konzept": "Funktion",
- "text": "Kubi soll links neben dem Weg eine **Mauer aus Ziegeln** bauen: vier Säulen nebeneinander, jede\n**2 Blöcke hoch**.\n\nSchreibe zuerst eine Funktion `saeule()`, die eine Säule links neben Kubi baut (drehen, zweimal\nbauen, zurückdrehen). Rufe sie dann in einer Schleife viermal auf – mit einem Schritt dazwischen.",
+ "text": "Kubi soll links neben dem Weg eine **Mauer aus Ziegeln** bauen: vier Säulen nebeneinander, jede\n**2 Blöcke hoch**.\n\nSchreibe eine Funktion `saeule()`, die eine Säule links neben Kubi baut (drehen, zweimal bauen,\nzurückdrehen). Rufe sie in einer Schleife viermal auf – mit einem Schritt dazwischen.",
  "loesung": "def saeule():\n    kubi.drehe_links()\n    kubi.baue(\"ziegel\")\n    kubi.baue(\"ziegel\")\n    kubi.drehe_rechts()\n\nfor i in range(4):\n    saeule()\n    kubi.gehe()\n",
  "tipps": [
   "Eine Funktion beginnt mit `def saeule():` – alles, was dazugehört, ist eingerückt.",

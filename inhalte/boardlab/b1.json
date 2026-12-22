@@ -1,5 +1,5 @@
 {
- "text": "Baue einen Stromkreis, in dem eine LED leuchtet – noch ganz ohne Programm.\n\n1. Zieh eine **LED** und einen **Widerstand** (220 Ω) aus der Leiste links auf die Zeichenfläche.\n2. Verbinde den Anschluss **3V3** des Boards mit einem Ende des Widerstands: Zieh dazu mit der Maus von Anschluss zu Anschluss.\n3. Verbinde das andere Ende des Widerstands mit dem **langen Bein** der LED (Anode, +).\n4. Verbinde das **kurze Bein** der LED (Kathode, −) mit einem **GND**-Anschluss.\n\nDie LED leuchtet, sobald der Stromkreis geschlossen ist. Ein Programm brauchst du hier nicht.",
+ "text": "Baue einen Stromkreis, in dem eine LED leuchtet – noch ganz ohne Programm.\n\n1. Zieh eine **LED** und einen **[[Schutzwiderstand|Widerstand]]** (220 Ω) aus der Leiste links auf die Zeichenfläche.\n2. Verbinde **[[3V3]]** mit einem Ende des Widerstands: Zieh von Anschluss zu Anschluss.\n3. Verbinde das andere Ende mit dem **langen Bein** der LED ([[Anode]], +).\n4. Verbinde das **kurze Bein** ([[Kathode]], −) mit **[[GND]]**.",
  "teile": [
   "breadboard",
   "led",
@@ -11,7 +11,7 @@
  "tipps": [
   "Die Anschlüsse eines Bauteils siehst du als kleine Punkte. Zieh von einem Punkt zum nächsten – so entsteht ein Draht. Einen Draht löschst du, indem du ihn anklickst und **Entf** drückst.",
   "Bei der LED ist das **linke** Bein die Anode (+, das lange Bein) und das **rechte** die Kathode (−). Der Strom fließt von 3V3 durch Widerstand und LED zu GND.",
-  "3V3 und GND findest du am Rand des Boards – fahr mit der Maus über einen Anschluss, dann siehst du seinen Namen."
+  "3V3 und GND findest du am Rand des Boards. Mit der Maus siehst du den Namen eines Anschlusses, wenn du darüberfährst."
  ],
  "loesung": {
   "comps": [

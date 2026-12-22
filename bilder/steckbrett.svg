@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-labelledby="t">
-  <title id="t">Steckbrett: die fünf Löcher einer Spalte (a bis e bzw. f bis j) sind verbunden, die Schienen am Rand über die ganze Länge, der Mittelsteg trennt oben und unten</title>
+  <title id="t">Steckbrett: die fünf Löcher einer Fünferreihe (a bis e bzw. f bis j, gleiche Zahl) sind verbunden, die Schienen am Rand über die ganze Länge, der Mittelsteg trennt oben und unten</title>
   <rect width="640" height="400" fill="#ffffff"/>
   <rect x="20" y="24" width="440" height="326" rx="10" fill="#f4f1ea" stroke="#cfc8b8" stroke-width="2"/>
   <line x1="40" y1="36" x2="440" y2="36" stroke="#d62828" stroke-width="2"/>
@@ -19,13 +19,13 @@
   <rect x="48" y="37" width="384" height="14" rx="7" fill="none" stroke="#d62828" stroke-width="3"/>
   <g font-size="14" fill="#334155">
     <path d="M434 44 H478" stroke="#d62828" stroke-width="2"/>
-    <text x="482" y="40">Schiene: die ganze</text><text x="482" y="57">Reihe ist verbunden</text>
+    <text x="482" y="40">Schiene: über die ganze</text><text x="482" y="57">Länge verbunden</text>
     <path d="M118 136 H478" fill="none" stroke="#16a34a" stroke-width="2"/>
-    <text x="482" y="132">a bis e einer Spalte</text><text x="482" y="149">sind verbunden</text>
+    <text x="482" y="132">Fünferreihe: a bis e</text><text x="482" y="149">sind verbunden</text>
     <path d="M440 195 H478" stroke="#8d806a" stroke-width="2"/>
     <text x="482" y="192">Mittelsteg: trennt</text><text x="482" y="209">oben und unten</text>
     <path d="M118 244 H478" fill="none" stroke="#16a34a" stroke-width="2" stroke-dasharray="5 4"/>
     <text x="482" y="240">f bis j: eine eigene,</text><text x="482" y="257">getrennte Gruppe</text>
   </g>
-  <text x="320" y="385" text-anchor="middle" font-size="14" fill="#334155">Zwei Beine in derselben Spalte (z. B. a3 und c3) sind direkt miteinander verbunden.</text>
+  <text x="320" y="385" text-anchor="middle" font-size="14" fill="#334155">Zwei Beine in derselben Fünferreihe (z. B. a3 und c3) sind direkt miteinander verbunden.</text>
 </svg>

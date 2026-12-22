@@ -3,13 +3,14 @@
 
 import { KURS, alleSchritte, findeSchritt, nachbarn, lektionsDatei } from './kurs.js';
 import * as F from './fortschritt.js';
-import { markdown, maskiere } from './markdown.js';
+import { markdown, maskiere, lesezeit } from './markdown.js';
 import { zeigeKubixAufgabe, pythonVorladen } from './kubix-aufgabe.js';
 import { zeigeBoardlabAufgabe } from './boardlab-aufgabe.js';
-import { fuerBoard } from './pins.js';
+import { fuerBoard, bilderFuerBoard } from './pins.js';
 import { zeigeQuiz } from './quiz.js';
 import { python } from './python.js';
 import { istFreigeschaltet, schalteFrei } from './zugang.js';
+import { ladeBegriffe, richteBegriffeEin } from './begriffe.js';
 
 let stand = F.lade();
 const $ = (sel) => document.querySelector(sel);
@@ -54,11 +55,20 @@ function naechsterOffener() {
 
 // --- Navigation (Seitenleiste) ----------------------------------------------------------------
 
+let navigationFuer;   // Schritt, für den die Navigation zuletzt gezeichnet wurde
+
 function zeichneNavigation(aktuelleId) {
+  // Wird dieselbe Seite neu gezeichnet (neuer Lauf, Tipp …), bleibt Auf- und Zugeklapptes, wie es war.
+  const vorher = new Map(navigationFuer === aktuelleId
+    ? [...$('#navigation').querySelectorAll('details[data-id]')].map((d) => [d.dataset.id, d.open]) : []);
+  navigationFuer = aktuelleId;
   const teile = KURS.teile.map((teil) => {
+    // Offen ist der Teil, in dem man gerade arbeitet; ohne aktuellen Schritt (Start, Lernstand) alle.
+    const teilOffen = vorher.get(teil.id) ?? (!aktuelleId || teil.kapitel.some((k) => k.schritte.some((s) => s.id === aktuelleId)));
+    const t = F.teilFortschritt(teil, stand);
     const kapitel = teil.kapitel.map((k) => {
       const b = F.bewerteKapitel(k, stand);
-      const offen = k.schritte.some((s) => s.id === aktuelleId);
+      const offen = vorher.get(`${teil.id}/${k.id}`) ?? k.schritte.some((s) => s.id === aktuelleId);
       const schritte = k.schritte.map((s) => {
         const st = schrittStatus(s);
         const zusatz = s.pflicht === false ? ' zusatz' : '';
@@ -68,20 +78,42 @@ function zeichneNavigation(aktuelleId) {
           <span class="vh">(${st === 'erledigt' ? 'erledigt' : 'offen'})</span></a></li>`;
       }).join('');
       return `<li class="kapitel status-${b.status}">
-        <details${offen ? ' open' : ''}>
+        <details data-id="${teil.id}/${k.id}"${offen ? ' open' : ''}>
           <summary><span class="kapitel-titel">${maskiere(k.titel)}</span>
             <span class="kapitel-stand" title="${STATUS_TEXT[b.status]}">${b.pflichtErledigt}/${b.pflichtGesamt}</span></summary>
           <ol class="schritte">${schritte}</ol>
         </details></li>`;
     }).join('');
-    return `<section class="teil"><h2>${maskiere(teil.titel)}</h2><ol class="kapitelliste">${kapitel}</ol></section>`;
+    if (teil.ohneTeil) return `<ol class="kapitelliste ohne-teil">${kapitel}</ol>`;   // Willkommen, Abschluss: ohne Teilkopf
+    const fertig = t.gesamt && t.fertig === t.gesamt ? ' fertig' : '';
+    return `<section class="teil ${teil.id}${fertig}"><details data-id="${teil.id}"${teilOffen ? ' open' : ''}>
+        <summary class="teil-kopf"><h2>${maskiere(teil.titel)}</h2>
+          <span class="teil-stand" title="Pflichtschritte erledigt">${t.fertig}/${t.gesamt}</span></summary>
+        <ol class="kapitelliste">${kapitel}</ol>
+      </details></section>`;
   }).join('');
   const g = F.gesamtFortschritt(KURS, stand);
   $('#navigation').innerHTML = `
     <div class="gesamt" title="Pflichtschritte erledigt">
       <div class="balken"><div style="width:${Math.round(g.anteil * 100)}%"></div></div>
       <span>${g.fertig} von ${g.gesamt} Schritten</span>
-    </div>${teile}`;
+    </div>${teile}
+    <ul class="nav-links">${[['#/lernstand', 'Lernstand'], ['#/datenschutz', 'Datenschutz'], ['#/impressum', 'Impressum']].map(([ziel, name]) =>
+      `<li><a href="${ziel}"${location.hash === ziel ? ' aria-current="page"' : ''}>${name}</a></li>`).join('')}</ul>`;
+}
+
+// --- Board für Teil 2 (Startseite und Lernstand) ----------------------------------------------
+
+const BOARDS = [['esp32', 'ESP32 <span class="ganz">DevKit</span>'], ['pico', 'Raspberry Pi <span class="ganz">Pico 2 W</span>']];   // HTML
+
+/** Schiebeschalter zwischen den beiden Boards; darunter zwei Radioknöpfe (Tastatur, Bildschirmleser). */
+function boardSchalter(frage) {
+  const board = stand.einstellungen.board;
+  const seite = ([wert, name]) => `<label class="schalter-seite">` +
+    `<input type="radio" name="board" value="${wert}"${board === wert ? ' checked' : ''}>${name}</label>`;
+  return `<fieldset class="boardschalter teil2"><legend>${frage}</legend>
+    <div class="schalter">${seite(BOARDS[0])}<span class="schieber" data-aktion="board-umschalten" aria-hidden="true"></span>${seite(BOARDS[1])}</div>
+  </fieldset>`;
 }
 
 // --- Seiten -----------------------------------------------------------------------------------
@@ -89,44 +121,42 @@ function zeichneNavigation(aktuelleId) {
 function seiteStart() {
   const weiter = naechsterOffener();
   const g = F.gesamtFortschritt(KURS, stand);
-  const karten = KURS.teile.map((teil) => {
-    let fertig = 0, gesamt = 0;
-    for (const k of teil.kapitel) {
-      const b = F.bewerteKapitel(k, stand);
-      fertig += b.pflichtErledigt;
-      gesamt += b.pflichtGesamt;
-    }
+  const karten = KURS.teile.filter((teil) => !teil.ohneTeil).map((teil) => {
+    const { fertig, gesamt } = F.teilFortschritt(teil, stand);
     const erstes = teil.kapitel[0].schritte[0];
-    return `<a class="teilkarte" href="#/s/${erstes.id}">
+    return `<a class="teilkarte ${teil.id}" href="#/s/${erstes.id}">
       <h3>${maskiere(teil.titel)}</h3><p>${maskiere(teil.kurz)}</p>
       <div class="balken"><div style="width:${gesamt ? Math.round((fertig / gesamt) * 100) : 0}%"></div></div>
       <small>${fertig} von ${gesamt} Schritten erledigt</small></a>`;
   }).join('');
   return `
     <h1>${maskiere(KURS.titel)}</h1>
-    <p class="einleitung">Hier lernst du in deinem eigenen Tempo, wie man programmiert – erst mit der Figur
-    Kubi in einer Würfelwelt, dann mit echten Schaltungen aus LEDs an einem Mikrocontroller (im Simulator).
-    Du brauchst keine Vorkenntnisse und keine Hardware.</p>
+    <p class="einleitung">Programmieren lernen in deinem Tempo – ohne Vorkenntnisse und ohne Hardware.</p>
     <p><a class="knopf haupt" href="#/s/${weiter.id}">${g.fertig ? 'Weitermachen' : 'Loslegen'}: ${maskiere(weiter.titel)} →</a></p>
     <div class="teilkarten">${karten}</div>
-    <aside class="kasten kasten-info"><div class="kasten-titel">Deine Daten bleiben bei dir</div>
-    <p>Dein Lernstand wird nur in diesem Browser gespeichert. Es gibt kein Konto und es wird nichts an einen
-    Server geschickt. Unter <a href="#/lernstand">Lernstand</a> kannst du ihn als Datei sichern und auf einem
-    anderen Gerät wieder einlesen.</p></aside>`;
+    <div class="board-start teil2">
+      ${boardSchalter('Mit welchem Board arbeitest du in der Fortbildung?')}
+      <p>BoardLab zeigt dir in Teil 2 genau dieses Board. Du kannst es jederzeit unter
+      <a href="#/lernstand">Lernstand</a> ändern.</p>
+    </div>`;
 }
 
 async function seiteSchritt(id) {
   const s = findeSchritt(id);
   if (!s) return { html: `<h1>Seite nicht gefunden</h1><p><a href="#/">Zur Startseite</a></p>` };
   const { zurueck, weiter } = nachbarn(id);
-  const kopf = `<nav class="pfad" aria-label="Pfad">${maskiere(s.teil.titel)} › ${maskiere(s.kapitel.titel)}</nav>
+  const pfadTeil = s.teil.ohneTeil ? '' : `<span class="pfad-teil">${maskiere(s.teil.titel)}</span> › `;
+  const kopf = `<nav class="pfad" aria-label="Pfad">${pfadTeil}${maskiere(s.kapitel.titel)}</nav>
     <h1><span aria-hidden="true">${TYP_ICON[s.typ]}</span> ${maskiere(s.titel)}${s.pflicht ? '' : ' <span class="etikett">Zusatz</span>'}</h1>`;
 
   let rumpf, nachher = null;
-  if (s.teil.id === 'teil1') pythonVorladen();
+  if (s.teil.id === 'teil1' || s.teil.id === 'einstieg') pythonVorladen();   // Python steht bereit, wenn Aufgabe 1 kommt
   if (s.werkzeug === 'boardlab') python.beenden();   // BoardLab bringt sein eigenes Pyodide mit – nicht beide im Speicher
   if (s.typ === 'lektion') {
-    rumpf = `<div class="lektion">${await ladeText(s.id, s.teil.id === 'teil2' ? stand.einstellungen.board : '')}</div>`;
+    // Pins des gewählten Boards überall außer in Teil 1 (auch der Abschluss zeigt Programme aus Teil 2)
+    const text = await ladeText(s.id, s.teil.id === 'teil1' ? '' : stand.einstellungen.board);
+    const zeit = text.minuten ? `<p class="lesezeit">⏱ ${text.minuten === 1 ? '1 Minute' : `${text.minuten} Minuten`} Lesezeit</p>` : '';
+    rumpf = `${zeit}<div class="lektion">${text.html}</div>`;
   } else if ((s.typ === 'aufgabe' && (s.werkzeug === 'boardlab' || (s.werkzeug === 'kubix' && (s.kubix || s.datei)))) || s.typ === 'quiz') {
     rumpf = '<div id="aufgabe" class="aufgabe"></div>';
     const zeigen = s.typ === 'quiz' ? zeigeQuiz : s.werkzeug === 'boardlab' ? zeigeBoardlabAufgabe : zeigeKubixAufgabe;
@@ -157,6 +187,7 @@ async function seiteSchritt(id) {
     nachher,
     breit: s.typ === 'aufgabe',
     werkbank: s.typ === 'aufgabe' && s.werkzeug === 'boardlab',   // BoardLab bekommt die ganze Fensterbreite
+    teil: s.teil.id,                                              // Teilfarbe der ganzen Seite
   };
 }
 
@@ -172,59 +203,68 @@ function kapitelRueckmeldung(kapitel, schritt) {
     return `<aside class="kasten kasten-tipp"><div class="kasten-titel">Noch etwas Übung?</div>
       <p>Du hast alles geschafft – an manchen Stellen aber mit Mühe:</p>
       <ul>${b.hinweise.map((h) => `<li>${maskiere(h)}</li>`).join('')}</ul>
-      <p>Eine Zusatzaufgabe hilft, das Gelernte zu festigen:
-      ${b.empfohlen.map((z) => `<a href="#/s/${z.id}">${maskiere(z.titel)}</a>`).join(', ')}</p></aside>`;
+      ${uebenEmpfehlung(b)}</aside>`;
   return '';
 }
 
+/** Was bei „Übung empfohlen“ hilft: die Zusatzaufgabe oder, wenn das Kapitel keine hat, Wiederholen und Quiz. */
+function uebenEmpfehlung(b) {
+  const links = (liste) => liste.map((z) => `<a href="#/s/${z.id}">${maskiere(z.titel)}</a>`).join(', ');
+  if (b.empfohlen.length) return `<p>Eine Zusatzaufgabe hilft, das Gelernte zu festigen: ${links(b.empfohlen)}</p>`;
+  return `<p>Schau dir noch einmal an: ${links(b.wiederholen)}. Bestehst du das Quiz danach noch einmal, ist das Kapitelziel erreicht.</p>`;
+}
+
 const textCache = new Map();
-/** Lektionstext als HTML; in Teil 2 mit den Pins des gewählten Boards. */
+/** Lektionstext als HTML (mit den Pins des Boards, '' = unverändert) und die Lesezeit des sichtbaren Teils in Minuten. */
 async function ladeText(id, board) {
   const schluessel = `${id}|${board}`;
   if (textCache.has(schluessel)) return textCache.get(schluessel);
   try {
     const antwort = await fetch(`inhalte/${lektionsDatei(id)}`, { cache: 'no-cache' });
     if (!antwort.ok) throw new Error(antwort.status);
-    const html = markdown(fuerBoard(await antwort.text(), board), { minUeberschrift: 2 });
-    textCache.set(schluessel, html);
-    return html;
+    const quelle = fuerBoard(await antwort.text(), board);
+    const html = markdown(quelle, { minUeberschrift: 2, begriffe: fuerBoard(await ladeBegriffe(), board) });
+    const text = { html: await bilderFuerBoard(html, board), minuten: lesezeit(quelle) };
+    textCache.set(schluessel, text);
+    return text;
   } catch {
-    return `<aside class="kasten kasten-info"><div class="kasten-titel">In Vorbereitung</div>
-      <p>Dieser Text wird gerade geschrieben.</p></aside>`;
+    return { html: `<aside class="kasten kasten-info"><div class="kasten-titel">In Vorbereitung</div>
+      <p>Dieser Text wird gerade geschrieben.</p></aside>`, minuten: 0 };
   }
 }
 
 function seiteLernstand() {
   const kapitel = KURS.teile.map((teil) => {
-    const zeilen = teil.kapitel.filter((k) => k.konzept).map((k) => {
+    const zeilen = teil.kapitel.map((k) => {
       const b = F.bewerteKapitel(k, stand);
       const extra = b.status === 'ueben'
-        ? `<ul>${b.hinweise.map((h) => `<li>${maskiere(h)}</li>`).join('')}</ul>
-           <p>Empfohlen: ${b.empfohlen.map((z) => `<a href="#/s/${z.id}">${maskiere(z.titel)}</a>`).join(', ')}</p>`
+        ? `<ul>${b.hinweise.map((h) => `<li>${maskiere(h)}</li>`).join('')}</ul>${uebenEmpfehlung(b)}`
         : '';
       return `<tr class="status-${b.status}"><th scope="row"><a href="#/s/${k.schritte[0].id}">${maskiere(k.titel)}</a>
-          <small>${maskiere(k.konzept)}</small></th>
+          ${k.konzept ? `<small>${maskiere(k.konzept)}</small>` : ''}</th>
         <td>${b.pflichtErledigt}/${b.pflichtGesamt}</td>
         <td><span class="statusmarke">${STATUS_TEXT[b.status]}</span>${extra}</td></tr>`;
     }).join('');
-    return `<h2>${maskiere(teil.titel)}</h2>
-      <table class="lernstand"><thead><tr><th>Kapitel</th><th>Schritte</th><th>Einschätzung</th></tr></thead>
+    const t = F.teilFortschritt(teil, stand);
+    const ueberschrift = teil.ohneTeil ? '' : `<h2 class="teil-ueberschrift ${teil.id}">${maskiere(teil.titel)}
+        <span class="teil-stand" title="Pflichtschritte erledigt">${t.fertig}/${t.gesamt}</span></h2>`;
+    return `${ueberschrift}
+      <table class="lernstand ${teil.ohneTeil ? 'ohne-teil' : teil.id}"><thead><tr><th>Kapitel</th><th>Schritte</th><th>Einschätzung</th></tr></thead>
       <tbody>${zeilen}</tbody></table>`;
   }).join('');
 
-  const board = stand.einstellungen.board;
   return `<h1>Dein Lernstand</h1>
-    <p>„Ziel erreicht“ heißt: Alle Pflichtschritte des Kapitels sind geschafft. Hat eine Aufgabe viele Anläufe
-    oder Tipps gebraucht oder ging das Quiz im ersten Durchgang nicht gut aus, wird eine Zusatzaufgabe empfohlen.</p>
+    ${akkordeon('Was bedeuten die Einschätzungen?', `<p><strong>Ziel erreicht:</strong> Alle Pflichtschritte des Kapitels
+    sind geschafft.</p><p><strong>Übung empfohlen:</strong> Du hast viele Anläufe oder Tipps gebraucht, die Musterlösung vor dem
+    Lösen angesehen, oder das Quiz ging im ersten Durchgang nicht gut aus. Dann hilft dir eine Zusatzaufgabe. Hat das Kapitel
+    keine, wiederholst du Lektion und Aufgabe und bestehst das Quiz noch einmal.</p>`)}
     ${kapitel}
     <h2>Einstellungen</h2>
-    <fieldset class="boardwahl"><legend>Welches Board möchtest du in Teil 2 verwenden?</legend>
-      <label><input type="radio" name="board" value="esp32"${board === 'esp32' ? ' checked' : ''}> ESP32 DevKit</label>
-      <label><input type="radio" name="board" value="pico"${board === 'pico' ? ' checked' : ''}> Raspberry Pi Pico 2 W</label>
-    </fieldset>
+    ${boardSchalter('Welches Board möchtest du in Teil 2 verwenden?')}
     <h2>Sichern und übertragen</h2>
-    <p>Dein Lernstand liegt nur in diesem Browser. Wenn du den Browserverlauf löschst oder das Gerät wechselst,
-    sichere ihn vorher als Datei.</p>
+    <p>Dein Lernstand liegt nur in diesem Browser, bei den Websitedaten dieser Seite. Wenn du die Websitedaten
+    löschst oder das Gerät wechselst, sichere ihn vorher als Datei. Safari löscht die Daten einer Seite, die du
+    7 Tage lang nicht besucht hast – sichere deinen Lernstand dort vor längeren Pausen.</p>
     <div class="knopfreihe">
       <button class="knopf" data-aktion="export">⬇ Lernstand exportieren</button>
       <label class="knopf">⬆ Lernstand importieren <input type="file" accept=".json,application/json" data-aktion="import" hidden></label>
@@ -245,26 +285,30 @@ async function seiteImpressum() {
   return `<h1>Impressum</h1><div class="lektion">${html}</div>`;
 }
 
+/** Aufklappbarer Kasten wie „> [!mehr]- Frage?“ in den Lektionen; inhalt ist HTML. */
+const akkordeon = (frage, inhalt) =>
+  `<details class="kasten kasten-mehr"><summary class="kasten-titel">${maskiere(frage)}</summary>${inhalt}</details>`;
+
 function seiteDatenschutz() {
   return `<h1>Datenschutz</h1>
-    <p>Diese Lernumgebung ist eine statische Webseite. Sie arbeitet ohne Konto, ohne Cookies, ohne Tracking
-    und ohne Inhalte von fremden Servern (keine eingebundenen Schriften, Skripte oder Videos von Dritten).</p>
+    <p><strong>Dein Lernstand und deine Programme bleiben auf deinem Gerät.</strong> Es gibt kein Konto, keine Cookies, kein
+    Tracking und keine Inhalte von fremden Servern (keine Schriften, Skripte oder Videos von Dritten).</p>
     <p>Verantwortlich für diese Seite ist die im <a href="#/impressum">Impressum</a> genannte Stelle.</p>
-    <ul>
-      <li><strong>Lernstand:</strong> wird ausschließlich im Speicher deines Browsers abgelegt (localStorage)
-      und nie übertragen. Du kannst ihn jederzeit unter <a href="#/lernstand">Lernstand</a> exportieren oder löschen.</li>
-      <li><strong>Passwort:</strong> wird nur in deinem Browser geprüft und nicht übertragen. Bis du den Tab schließt, merkt
-      sich der Browser (sessionStorage), dass der Kurs freigeschaltet ist.</li>
-      <li><strong>Programme:</strong> laufen vollständig in deinem Browser; dein Code verlässt das Gerät nicht.</li>
-      <li><strong>Simulator BoardLab (Teil 2):</strong> wird von diesem Server mit ausgeliefert und läuft ebenfalls nur
-      in deinem Browser. Deine Schaltungen stehen im Lernstand. BoardLab merkt sich außerdem Anzeige-Einstellungen
-      (Zoom, Ton, Breite der Bereiche) im Browser-Speicher; „Lernstand löschen“ entfernt auch diese.</li>
-      <li><strong>Technik:</strong> Damit Python im Browser laufen kann, richtet die Seite auf manchen Servern einen
-      Service Worker ein (ein kleines Skript im Browser, das nur Sicherheits-Header ergänzt). Er speichert und sendet
-      nichts über dich.</li>
-      <li><strong>Server:</strong> Der Webserver, der diese Seiten ausliefert, kann wie jeder Webserver technisch
-      bedingte Zugriffsdaten (z. B. IP-Adresse) protokollieren. Näheres regelt der Betreiber des Webspace.</li>
-    </ul>`;
+    <aside class="kasten kasten-info"><div class="kasten-titel">Was der Webserver sieht</div>
+      <p>Wie jeder Webserver kann er technisch bedingte Zugriffsdaten (z. B. deine IP-Adresse) protokollieren.
+      Näheres regelt der Betreiber des Webspace.</p></aside>
+    ${akkordeon('Was wird in meinem Browser gespeichert?', `<ul>
+      <li><strong>Lernstand:</strong> steht ausschließlich im Speicher deines Browsers (localStorage), mit deinen Programmen
+      und Schaltungen. Er wird nie übertragen; du kannst ihn unter <a href="#/lernstand">Lernstand</a> exportieren oder löschen.</li>
+      <li><strong>Passwort:</strong> wird nur in deinem Browser geprüft und nicht übertragen. Bis du den Tab schließt,
+      merkt sich der Browser (sessionStorage), dass der Kurs freigeschaltet ist.</li>
+      <li><strong>Anzeige von BoardLab:</strong> Zoom, Ton und Breite der Bereiche. „Lernstand löschen“ entfernt auch diese.</li>
+    </ul>`)}
+    ${akkordeon('Wo laufen meine Programme?', `<p>Vollständig in deinem Browser – dein Code verlässt das Gerät nicht. Das gilt auch
+      für den Simulator BoardLab in Teil 2, der von diesem Server mit ausgeliefert wird.</p>`)}
+    ${akkordeon('Wozu dient der Service Worker?', `<p>Damit Python im Browser laufen kann, richtet die Seite auf manchen Servern
+      einen Service Worker ein: ein kleines Skript im Browser, das nur Sicherheits-Header ergänzt. Er speichert und sendet
+      nichts über dich.</p>`)}`;
 }
 
 /** Passwortseite; nach dem Freischalten erscheint die ursprünglich aufgerufene Seite. */
@@ -276,7 +320,8 @@ function seiteZugang() {
         <input type="password" id="passwort" autocomplete="current-password" required aria-describedby="zugang-fehler">
         <p id="zugang-fehler" class="zugang-fehler" role="alert"></p>
         <button class="knopf haupt">Kurs starten</button>
-      </form>`,
+      </form>
+      <p class="zugang-fuss"><a href="#/datenschutz">Datenschutz</a> · <a href="#/impressum">Impressum</a></p>`,
     nachher(wurzel) {
       const feld = wurzel.querySelector('#passwort');
       const fehler = wurzel.querySelector('#zugang-fehler');
@@ -328,6 +373,7 @@ async function zeige() {
   $('#inhalt').innerHTML = seite.html;
   $('#inhalt').classList.toggle('breit', !!seite.breit);
   document.body.classList.toggle('werkbank', !!seite.werkbank);
+  for (const teil of KURS.teile) document.body.classList.toggle(teil.id, seite.teil === teil.id);
   document.body.classList.toggle('gesperrt', !istFreigeschaltet());
   zeichneNavigation(aktuelleId);
   document.body.classList.remove('nav-offen');
@@ -376,6 +422,11 @@ document.addEventListener('click', (ev) => {
     }
   } else if (aktion === 'menue') {
     document.body.classList.toggle('nav-offen');
+  } else if (aktion === 'board-umschalten') {
+    const anderes = el.closest('.schalter').querySelector('input:not(:checked)');
+    anderes.checked = true;
+    anderes.dispatchEvent(new Event('change', { bubbles: true }));
+    anderes.focus();
   }
 });
 
@@ -409,4 +460,10 @@ window.addEventListener('storage', (ev) => {
 });
 
 window.addEventListener('hashchange', zeige);
+// „Zum Inhalt springen“: Fokus auf <main>, ohne die Adresse zu ändern (#inhalt würde sonst als Seite gelesen)
+document.querySelector('a.vh-fokus')?.addEventListener('click', (ev) => {
+  ev.preventDefault();
+  $('#inhalt').focus();
+});
+richteBegriffeEin();
 zeige();

@@ -173,6 +173,57 @@ class Fehler(unittest.TestCase):
         r = lauf("kubi.gehe('3')", 1)
         self.assertIn("ganze Zahl", r["fehler"]["text"])
 
+    # B1: Klammern vergessen – läuft sonst ohne Meldung durch
+    def test_klammern_fehlen_bei_befehl(self):
+        r = lauf("kubi.gehe(4)\nkubi.drehe_links\nkubi.gehe(2)", 2)
+        self.assertEqual(r["fehler"]["art"], "klammern")
+        self.assertIn("Hier fehlen die Klammern: kubi.drehe_links()", r["fehler"]["text"])
+        self.assertEqual(r["fehler"]["zeile"], 2)
+
+    def test_klammern_fehlen_bei_abfrage(self):
+        r = lauf("while kubi.vorne_frei:\n    kubi.gehe()", 1)
+        self.assertEqual(r["fehler"]["art"], "klammern")
+        self.assertIn("kubi.vorne_frei()", r["fehler"]["text"])
+        self.assertEqual(r["fehler"]["zeile"], 1)
+
+    def test_klammern_fehlen_bei_eigener_funktion(self):
+        r = lauf("def zwei():\n    kubi.gehe(2)\n\nzwei\nzwei()", 1)
+        self.assertEqual(r["fehler"]["art"], "klammern")
+        self.assertIn("Hier fehlen die Klammern: zwei()", r["fehler"]["text"])
+        self.assertEqual(r["fehler"]["zeile"], 4)
+
+    def test_mit_klammern_keine_meldung(self):
+        r = lauf("def zwei():\n    kubi.gehe(2)\n\nzwei()\nkubi.gehe(2)\nif kubi.vorne_frei():\n    pass", 1)
+        self.assertIsNone(r["fehler"])
+
+    # B2: Anführungszeichen vergessen
+    def test_anfuehrungszeichen_fehlen_bei_baue(self):
+        r = lauf("kubi.gehe(2)\nkubi.baue(holz)", 4)
+        self.assertIn("Anführungszeichen", r["fehler"]["text"])
+        self.assertIn('kubi.baue("holz")', r["fehler"]["text"])
+        self.assertEqual(r["fehler"]["zeile"], 2)
+
+    def test_anfuehrungszeichen_fehlen_bei_sage(self):
+        r = lauf("kubi.sage(Hallo)", 1)
+        self.assertIn('kubi.sage("Hallo")', r["fehler"]["text"])
+        self.assertNotIn("Meintest du", r["fehler"]["text"])
+
+    # B3: Schlüsselwort großgeschrieben
+    def test_schluesselwort_gross(self):
+        for code, wort in (("For i in range(3):\n    kubi.gehe()", "for"), ("While kubi.vorne_frei():\n    kubi.gehe()", "while"),
+                           ("If kubi.vorne_frei():\n    kubi.gehe()", "if"), ("Def zwei():\n    kubi.gehe(2)", "def"),
+                           ("if kubi.vorne_frei():\n    kubi.gehe()\nElse:\n    kubi.drehe_links()", "else")):
+            with self.subTest(wort):
+                r = lauf(code, 1)
+                self.assertEqual(r["fehler"]["art"], "syntax")
+                self.assertIn(f"„{wort}“ wird kleingeschrieben", r["fehler"]["text"])
+
+    # B4: bewusst gewählter Begriff
+    def test_einzelnes_gleich_legt_wert_ab(self):
+        r = lauf("anzahl = 0\nif anzahl = 2:\n    kubi.gehe()", 7)
+        self.assertIn("legt einen Wert ab", r["fehler"]["text"])
+        self.assertNotIn("speichert", r["fehler"]["text"])
+
     def test_text_plus_zahl(self):
         r = lauf("print('Anzahl: ' + 3)", 1)
         self.assertIn("str(zahl)", r["fehler"]["text"])

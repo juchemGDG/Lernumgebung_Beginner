@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 224" width="240" height="224" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Die LED ist eine halbe Sekunde an und eine halbe Sekunde aus, immer wieder. Jede Zeile ist ein Durchgang der Schleife; die Marken 1, 2 und 3 zählen die Durchgänge.</title>
+  <rect width="240" height="224" fill="#ffffff"/>
+  <!-- je Zeile ein Durchgang: an – 0,5 s – aus – 0,5 s -->
+  <g font-size="13" font-weight="700" text-anchor="middle">
+    <circle cx="16" cy="38" r="11" fill="#1f2937"/><text x="16" y="43" fill="#fff">1</text>
+    <circle cx="16" cy="108" r="11" fill="#1f2937"/><text x="16" y="113" fill="#fff">2</text>
+    <circle cx="16" cy="178" r="11" fill="#1f2937"/><text x="16" y="183" fill="#fff">3</text>
+  </g>
+  <g fill="#fde68a" opacity=".7"><circle cx="64" cy="38" r="22"/><circle cx="64" cy="108" r="22"/><circle cx="64" cy="178" r="22"/></g>
+  <g fill="#ef4444" stroke="#b91c1c" stroke-width="3"><circle cx="64" cy="38" r="15"/><circle cx="64" cy="108" r="15"/><circle cx="64" cy="178" r="15"/></g>
+  <g fill="#e2e8f0" stroke="#94a3b8" stroke-width="3"><circle cx="160" cy="38" r="15"/><circle cx="160" cy="108" r="15"/><circle cx="160" cy="178" r="15"/></g>
+  <g font-size="13" text-anchor="middle">
+    <g fill="#b91c1c" font-weight="700"><text x="64" y="73">an</text><text x="64" y="143">an</text><text x="64" y="213">an</text></g>
+    <g fill="#64748b"><text x="160" y="73">aus</text><text x="160" y="143">aus</text><text x="160" y="213">aus</text></g>
+  </g>
+  <!-- Wartezeiten -->
+  <g stroke="#475569" stroke-width="2" fill="none">
+    <path d="M90 38 H134 M128 34 L135 38 L128 42"/><path d="M186 38 H230 M224 34 L231 38 L224 42"/>
+    <path d="M90 108 H134 M128 104 L135 108 L128 112"/><path d="M186 108 H230 M224 104 L231 108 L224 112"/>
+    <path d="M90 178 H134 M128 174 L135 178 L128 182"/><path d="M186 178 H230 M224 174 L231 178 L224 182"/>
+  </g>
+  <g font-size="12" fill="#475569" text-anchor="middle">
+    <text x="111" y="29">0,5 s</text><text x="207" y="29">0,5 s</text>
+    <text x="111" y="99">0,5 s</text><text x="207" y="99">0,5 s</text>
+    <text x="111" y="169">0,5 s</text><text x="207" y="169">0,5 s</text>
+  </g>
+  <text x="207" y="214" text-anchor="middle" font-size="18" fill="#64748b">…</text>
+</svg>

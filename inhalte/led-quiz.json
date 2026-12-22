@@ -27,7 +27,7 @@
   },
   {
    "art": "ordnen",
-   "frage": "Bring das Blink-Programm in die richtige Reihenfolge.",
+   "frage": "Bring das Blink-Programm in die richtige Reihenfolge. Die LED soll **gleich zu Beginn angehen** und dann immer im Wechsel aus- und wieder angehen.",
    "zeilen": [
     "from machine import Pin",
     "from time import sleep",
@@ -38,7 +38,29 @@
     "    led.off()",
     "    sleep(0.5)"
    ],
-   "erklaerung": "Zuerst werden die Bausteine geholt (`import`), dann der Pin eingerichtet. In der Schleife: an, warten, aus, warten. Die beiden `sleep`-Zeilen sind austauschbar."
+   "alternativen": [
+    [
+     "from time import sleep",
+     "from machine import Pin",
+     "led = Pin(25, Pin.OUT)",
+     "while True:",
+     "    led.on()",
+     "    sleep(0.5)",
+     "    led.off()",
+     "    sleep(0.5)"
+    ],
+    [
+     "from machine import Pin",
+     "led = Pin(25, Pin.OUT)",
+     "from time import sleep",
+     "while True:",
+     "    led.on()",
+     "    sleep(0.5)",
+     "    led.off()",
+     "    sleep(0.5)"
+    ]
+   ],
+   "erklaerung": "Zuerst werden die Bausteine geholt (`import`), dann der Pin eingerichtet. Die `import`-Zeilen dürfen tauschen, üblich ist: alle ganz oben. In der Schleife: an, warten, aus, warten."
   },
   {
    "art": "auswahl",

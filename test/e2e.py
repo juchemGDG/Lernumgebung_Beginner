@@ -71,7 +71,7 @@ def main():
             expect(seite.locator("#navigation")).to_be_hidden()
             assert seite.locator(".code-box").count() == 0
             foto(seite, "0-passwort")
-            seite.goto(url + "#/datenschutz")
+            seite.get_by_role("link", name="Datenschutz").click()
             expect(seite.locator("h1")).to_have_text("Datenschutz")
             seite.get_by_role("link", name="Impressum").first.click()
             expect(seite.locator("h1")).to_have_text("Impressum")
@@ -83,14 +83,56 @@ def main():
             assert seite.evaluate("crossOriginIsolated"), "Seite ist nicht cross-origin-isoliert"
             foto(seite, "1-start")
 
+            # Board für Teil 2 auf der Startseite: der Schieber schaltet um und landet im Lernstand
+            board = lambda: json.loads(seite.evaluate("localStorage.getItem('lernumgebung.lernstand.v1')") or "{}").get("einstellungen", {}).get("board")
+            seite.locator(".board-start .schieber").click()
+            expect(seite.locator('.board-start input[value="pico"]')).to_be_checked()
+            assert board() == "pico", board()
+            seite.get_by_label("ESP32 DevKit").check()
+            assert board() == "esp32", board()
+
             seite.get_by_role("link", name="Loslegen").click()
             expect(seite.locator("h1")).to_contain_text("Worum es geht")
             expect(seite.locator(".lektion h2").first).to_be_visible()
+            expect(seite.locator(".lesezeit")).to_contain_text("Lesezeit")
+            expect(seite.locator(".lektion .kasten-teil1").first).to_be_visible()
+            expect(seite.locator(".lektion .kasten-teil2").first).to_be_visible()
+            erklaerung = seite.locator(".begriff-text").first
+            expect(erklaerung).to_be_hidden()
+            seite.locator(".begriff-wort").first.hover()
+            expect(erklaerung).to_be_visible()
+            seite.keyboard.press("Escape")
+            expect(erklaerung).to_be_hidden()
             foto(seite, "2-lektion")
 
             seite.get_by_role("button", name="Gelesen – weiter").click()
             expect(seite.locator("h1")).to_contain_text("So arbeitest du hier")
             expect(seite.locator('.schritt.erledigt a[href="#/s/start-willkommen"]')).to_be_visible()
+
+            # Navigation: Willkommen vor den Teilen (ohne Teilfarbe), Lernstand, Datenschutz und Impressum darunter
+            expect(seite.locator(".kapitelliste.ohne-teil .kapitel-stand").first).to_have_text("1/2")
+            expect(seite.locator("body")).not_to_have_class(re.compile(r"\bteil[12]\b"))
+            for ziel in ("lernstand", "datenschutz", "impressum"):
+                expect(seite.locator(f'.nav-links a[href="#/{ziel}"]')).to_be_visible()
+            assert seite.evaluate("(() => { const n = document.querySelector('.nav-links'); return n.scrollWidth <= n.clientWidth; })()"), "Knöpfe unten in der Seitenleiste abgeschnitten"
+            # „Zum Inhalt springen“: Fokus auf <main>, Adresse und Seite bleiben
+            vorher = seite.url
+            sprung = seite.locator("a.vh-fokus")
+            sprung.focus()
+            expect(sprung).to_be_visible()
+            sprung.press("Enter")
+            expect(seite.locator("main#inhalt")).to_be_focused()
+            assert seite.url == vorher, f"Sprunglink ändert die Adresse: {seite.url}"
+            expect(seite.locator("h1")).to_contain_text("So arbeitest du hier")
+            # Teil 1 offen mit Summe, Teil 2 zu; Teilfarbe an der Seite
+            seite.goto(url + "#/s/reihenfolge-lektion")
+            expect(seite.locator("h1")).to_contain_text("Ein Programm")
+            expect(seite.locator("body")).to_have_class(re.compile(r"\bteil1\b"))
+            expect(seite.locator(".teil.teil1 .teil-stand")).to_have_text(re.compile(r"^0/\d+$"))
+            kapitel2 = seite.locator(".teil.teil2 .kapitel-titel").first
+            expect(kapitel2).to_be_hidden()
+            seite.locator(".teil.teil2 .teil-kopf").click()
+            expect(kapitel2).to_be_visible()
 
             # Lernstand liegt im localStorage
             roh = json.loads(seite.evaluate("localStorage.getItem('lernumgebung.lernstand.v1')"))
@@ -98,17 +140,29 @@ def main():
 
             # Teil 2: alle Lektionen mit Text (und Bildern), alle Quizze mit Fragen – kein Platzhalter mehr
             for lektion, titel in (("strom-lektion", "Der Stromkreis"), ("strom-led", "Schutzwiderstand"),
-                                   ("board-lektion", "Mikrocontroller"), ("board-steckbrett", "Steckbrett"),
-                                   ("led-bruecke", "Von Kubi zur LED"), ("mehrere-lektion", "Mehrere Ausgänge"),
-                                   ("abschluss-lektion", "Geschafft")):
+                                   ("board-lektion", "Mikrocontroller"), ("board-pins", "Anschlüsse"),
+                                   ("board-steckbrett", "Steckbrett"), ("led-bruecke", "Von Kubi zur LED"),
+                                   ("led-blinken", "Warten und wiederholen"), ("mehrere-lektion", "Mehrere Ausgänge"),
+                                   ("mehrere-ampel", "Ampelphasen")):
                 seite.goto(url + f"#/s/{lektion}")
                 expect(seite.locator("h1")).to_contain_text(titel)
                 expect(seite.locator(".lektion .kasten-titel").last).to_have_text("Für deinen Unterricht")
+                # Bilder in zugeklappten Kästen (Exkurs) laden erst beim Aufklappen (loading="lazy")
+                seite.eval_on_selector_all(".lektion details.kasten", "d => d.forEach(x => (x.open = true))")
                 for bild in seite.locator(".lektion img").all():
                     bild.scroll_into_view_if_needed()
                     expect(bild).to_have_js_property("complete", True)
                     assert bild.evaluate("b => b.naturalWidth") > 0, bild.get_attribute("src")
+            expect(seite.locator("body")).to_have_class(re.compile(r"\bteil2\b"))
+            expect(seite.locator(".teil.teil1 .kapitel-titel").first).to_be_hidden()
             foto(seite, "4b-lektion-teil2")
+            # Abschluss steht wie Willkommen außerhalb der Teile: ohne Teilfarbe, ohne Teil im Pfad
+            seite.goto(url + "#/s/abschluss-lektion")
+            expect(seite.locator("h1")).to_contain_text("Geschafft")
+            expect(seite.locator(".lektion .kasten-titel").last).to_have_text("Für deinen Unterricht")
+            expect(seite.locator("body")).not_to_have_class(re.compile(r"\bteil[12]\b"))
+            expect(seite.locator(".kapitelliste.ohne-teil").last).to_contain_text("Abschluss")
+            expect(seite.locator(".pfad-teil")).to_have_count(0)
             for quiz in ("strom-quiz", "board-quiz", "led-quiz", "mehrere-quiz"):
                 seite.goto(url + f"#/s/{quiz}")
                 expect(seite.locator(".frage")).to_have_count(5)
@@ -212,6 +266,8 @@ def main():
 
             for lektion in ("reihenfolge-lektion", "reihenfolge-fehler"):
                 seite.goto(url + f"#/s/{lektion}")
+                if lektion == "reihenfolge-fehler":   # die Beispiele stehen dort im Akkordeon
+                    seite.locator("summary", has_text="Welche Arten von Fehlern gibt es?").click()
                 expect(seite.locator(".lektion pre.syntax").first).to_be_visible()
                 seite.get_by_role("button", name="Gelesen – weiter").click()
 
@@ -276,6 +332,27 @@ def main():
             seite.goto(url + "#/s/k7")
             ausfuehren("while kubi.hoehe_vorne() > kubi.hoehe_hier():\n    kubi.gehe()\nkubi.sage(7)\n", "Variable")
 
+            # Ordnen per Ziehen mit der Maus; die zweite richtige Reihenfolge (LED vor Widerstand) zählt auch
+            seite.goto(url + "#/s/strom-quiz")
+            frage = seite.locator(".frage").nth(4)
+            liste = frage.locator(".ordnen li")
+            expect(liste).to_have_count(4)
+            frage.scroll_into_view_if_needed()
+            soll = ["3V3 (Pluspol)", "LED: Anode, dann Kathode", "Widerstand 220 Ω", "GND (Minuspol)"]
+            for ziel, text in enumerate(soll):
+                q = liste.filter(has_text=text).bounding_box()
+                z = liste.nth(ziel).bounding_box()
+                seite.mouse.move(q["x"] + q["width"] / 2, q["y"] + q["height"] / 2)
+                seite.mouse.down()
+                seite.mouse.move(z["x"] + z["width"] / 2, z["y"] + z["height"] / 2, steps=10)
+                seite.mouse.up()
+                seite.wait_for_timeout(250)             # Zeilen gleiten an ihren Platz
+            expect(liste.locator("code")).to_have_text(soll)
+            for i, k in ((0, 1), (1, 2), (2, 0), (3, 3)):
+                seite.locator(".frage").nth(i).locator(f'input[value="{k}"]').check()
+            seite.get_by_role("button", name="Auswerten").click()
+            expect(seite.locator(".quiz-ergebnis")).to_contain_text("5 von 5 richtig")
+
             # --- Teil 2: BoardLab eingebettet (Board aus dem Lernstand: Pico 2 W) -------------------
             boardlab = seite.frame_locator("iframe.boardlab")
 
@@ -332,8 +409,62 @@ def main():
             loesung = json.load(open(os.path.join(WURZEL, "inhalte", "boardlab", "b3.json"), encoding="utf-8"))["loesung"]
             boardlab.locator("#code").fill(loesung["code"].replace("Pin(25", "Pin(16"))
             boardlab.locator("#bStart").click()
-            expect(seite.locator(".rueckmeldung")).to_contain_text("Geschafft", timeout=15000)
+            expect(seite.locator(".rueckmeldung")).to_contain_text("Geschafft", timeout=20000)
             boardlab.locator("#bStop").click()
+
+            # b3b (Zusatz): Pausen werden kürzer und beginnen von vorn – Startschaltung steht schon
+            seite.goto(url + "#/s/b3b")
+            boardlab_bereit()
+            loesung = json.load(open(os.path.join(WURZEL, "inhalte", "boardlab", "b3b.json"), encoding="utf-8"))["loesung"]
+            boardlab.locator("#code").fill(loesung["code"].replace("Pin(25", "Pin(16"))
+            boardlab.locator("#bStart").click()
+            expect(seite.locator(".rueckmeldung")).to_contain_text("Geschafft", timeout=20000)
+            boardlab.locator("#bStop").click()
+
+            # Lektion auf dem Pico: Pins auch in den Bildern übersetzt (js/pins.js)
+            seite.goto(url + "#/s/led-bruecke")
+            expect(seite.locator(".lektion pre.syntax").first).to_contain_text("Pin(16")
+            bild = seite.locator(".lektion img").first
+            expect(bild).to_have_attribute("src", re.compile(r"^data:image/svg\+xml,.*GP16"))
+            assert bild.evaluate("b => b.decode().then(() => b.naturalWidth)") > 0
+
+            # Musterlösung über die Oberfläche laden und laufen lassen; b5b auf dem Pico (GP19/GP21), dann ESP32 (GPIO 19/23)
+            def musterloesung(schritt, pins_im_text):
+                seite.goto(url + "#/s/" + schritt)
+                boardlab_bereit()
+                expect(seite.locator(".aufgabe-text")).to_contain_text(pins_im_text)
+                tipp = seite.locator('[data-k="tipp"]')
+                while tipp.is_visible():
+                    tipp.click()
+                zustimmen = lambda d: d.accept()
+                seite.on("dialog", zustimmen)
+                seite.locator('[data-k="loesung"]').click()
+                seite.get_by_role("button", name="Musterlösung in BoardLab laden").click()
+                boardlab.locator("#bStart").click()
+                expect(seite.locator(".rueckmeldung")).to_contain_text("Geschafft", timeout=30000)
+                boardlab.locator("#bStop").click()
+                seite.remove_listener("dialog", zustimmen)
+            musterloesung("b5b", "Rot an GP19, Grün an GP21")
+            expect(boardlab.locator("#code")).to_have_value(re.compile(r"Pin\(21, Pin\.OUT\)"))
+            seite.goto(url + "#/lernstand")
+            seite.get_by_label("ESP32 DevKit").check()
+            musterloesung("b5b", "Rot an GPIO 19, Grün an GPIO 23")
+            expect(boardlab.locator("#code")).to_have_value(re.compile(r"Pin\(23, Pin\.OUT\)"))
+            musterloesung("b4", "GPIO 25, 26 und 27")     # Lauflicht hin und zurück
+            musterloesung("b5", "GPIO 25, 26 und 27")
+
+            # Handy (390 px): keine Lektion und kein Quiz breiter als der Bildschirm – Tabellen und Code scrollen in sich
+            seite.set_viewport_size({"width": 390, "height": 800})
+            ordner = os.path.join(WURZEL, "inhalte")
+            ids = [re.sub(r"^\d+_|\.md$", "", f) for f in sorted(os.listdir(ordner)) if re.match(r"^\d+_.*\.md$", f)]
+            ids += [f[:-5] for f in sorted(os.listdir(ordner)) if f.endswith("-quiz.json")]
+            zu_breit = []
+            for schritt in ids:
+                seite.goto(url + "#/s/" + schritt)
+                expect(seite.locator(".lektion, .quiz-einleitung, .frage").first).to_be_visible()
+                if seite.evaluate("document.documentElement.scrollWidth > document.documentElement.clientWidth"):
+                    zu_breit.append(schritt)
+            assert not zu_breit, f"Auf 390 px breiter als der Bildschirm: {zu_breit}"
 
             # Datenschutz: keine Anfragen an Fremdserver
             fremd = []

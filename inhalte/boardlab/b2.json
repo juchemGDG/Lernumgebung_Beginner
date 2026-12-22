@@ -1,5 +1,5 @@
 {
- "text": "Jetzt soll das **Programm** die LED einschalten.\n\n1. Baue die LED mit Widerstand wieder auf – diesmal aber nicht an 3V3, sondern an **GPIO 25**. Das kurze Bein kommt wieder an GND.\n2. Schreibe rechts ein Programm, das Pin 25 als Ausgang einrichtet und einschaltet.\n3. Klicke auf **▶ Start**.\n\n```python\nfrom machine import Pin\n\nled = Pin(25, Pin.OUT)\nled.on()\n```",
+ "text": "Jetzt soll das **Programm** die LED einschalten.\n\n1. Baue die LED mit Widerstand wieder auf – diesmal führt der Weg vom langen Bein über den Widerstand nicht zu 3V3, sondern zu **[[GPIO|GPIO 25]]**.\n2. Schreibe rechts ein Programm, das Pin 25 als Ausgang einrichtet und einschaltet.\n3. Klicke auf **▶ Start**.\n\n> [!mehr]- Wie sah das Programm noch mal aus?\n> ```python\n> from machine import Pin\n>\n> led = Pin(25, Pin.OUT)\n> led.on()\n> ```",
  "teile": [
   "breadboard",
   "led",

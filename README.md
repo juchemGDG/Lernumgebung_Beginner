@@ -17,7 +17,7 @@ nur im Browser gespeichert (localStorage) und lässt sich als Datei exportieren/
 ## Einrichten und starten
 
     npm run setup      # einmalig: holt Pyodide (Python im Browser) nach ./pyodide
-    python3 serve.py
+    npm start          # oder direkt: python3 serve.py (Windows: python serve.py)
 
 öffnet http://localhost:8766. Ein Server ist nötig, weil die Inhalte nachgeladen werden und Python im
 Browser (Pyodide) besondere Header braucht.
@@ -65,6 +65,7 @@ Freiwillig abgegebene Lernstand-Dateien wertet `python3 tools/auswertung.py ORDN
     js/kurs.js                 Aufbau des Kurses (Teile, Kapitel, Schritte) – reine Daten
     js/fortschritt.js          Lernstand: Speichern, Export/Import, Auswertung „Ziel erreicht / Übung empfohlen“
     js/markdown.js             kleiner, sicherer Markdown-Renderer für die Lektionen
+    js/begriffe.js             Erklärungen im Text ([[Begriff]], [[Wort::Erklärung]]): Laden, Antippen, Esc
     js/kubix-aufgabe.js        Aufgabenseite: Editor, Würfelwelt, Ausführen, Rückmeldung, Tipps, Musterlösung
     js/boardlab-aufgabe.js     Aufgabenseite Teil 2: eingebettetes BoardLab (Lernmodus), Rückmeldung, Tipps, Musterlösung
     js/schaltung.js            prüft Schaltung und LED-Verlauf aus BoardLab gegen die Aufgabe
@@ -77,10 +78,13 @@ Freiwillig abgegebene Lernstand-Dateien wertet `python3 tools/auswertung.py ORDN
     vendor/kubix/              kubix (ohne pygame) + aufgaben.json – erzeugt mit `npm run kubix`
     vendor/boardlab/           BoardLab (ohne Pyodide, nutzt ./pyodide) – erzeugt mit `npm run boardlab`
     tools/                     hole-pyodide.mjs, hole-kubix.py, hole-boardlab.py, baue-zusatzaufgaben.py,
-                               baue-dist.mjs (npm run dist), auswertung.py (Erprobung)
+                               baue-dist.mjs (npm run dist), auswertung.py (Erprobung),
+                               kubix-bilder.mjs + baue-kubix-bilder.py (Bilder der Würfelwelt, `npm run bilder`)
     coi-serviceworker.js       Cross-Origin-Isolation auf Webspace ohne eigene Header (aus BoardLab)
     inhalte/NN_<schritt-id>.md Lektionstexte, nummeriert in Kursreihenfolge (`npm run nummern`)
     inhalte/<quiz-id>.json     Verständnisfragen
+    inhalte/begriffe.json      Erklärungen zu Fachwörtern (im Text [[Begriff]])
+    bilder/                    eigene Bilder (SVG; kubi-*.png erzeugt mit `npm run bilder`)
     inhalte/aufgaben/          Zusatzaufgaben im kubix-Format (.kubix.json, erzeugt mit `npm run zusatz`)
     inhalte/boardlab/          BoardLab-Aufgaben (Text, Bauteile, Prüfung, Tipps, Start, Musterlösung)
     test/                      Tests (node --test)

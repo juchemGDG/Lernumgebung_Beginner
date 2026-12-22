@@ -124,8 +124,10 @@ const VORNE = [[0, -1], [1, 0], [0, 1], [-1, 0]];
 const kopie = (welt) => ({ ...welt, spalten: welt.spalten.map((s) => s.map((st) => [...st])) });
 
 export class KubixBild {
-  constructor(canvas) {
+  /** himmel: false lässt den Himmel durchsichtig (die Seite malt ihn dahinter, über die ganze Fläche). */
+  constructor(canvas, { himmel = true } = {}) {
     this.canvas = canvas;
+    this.himmel = himmel;
     this.g = canvas.getContext('2d');
     this.welt = null;
     this.figuren = [];
@@ -236,11 +238,13 @@ export class KubixBild {
     const g = this.g, welt = this.welt;
     if (!welt) return;
     const { w, h, ox, oy } = this.mass;
-    const verlauf = g.createLinearGradient(0, 0, 0, h);
-    verlauf.addColorStop(0, 'rgb(150,200,240)');
-    verlauf.addColorStop(1, 'rgb(220,240,250)');
-    g.fillStyle = verlauf;
-    g.fillRect(0, 0, w, h);
+    if (this.himmel) {
+      const verlauf = g.createLinearGradient(0, 0, 0, h);
+      verlauf.addColorStop(0, 'rgb(150,200,240)');
+      verlauf.addColorStop(1, 'rgb(220,240,250)');
+      g.fillStyle = verlauf;
+      g.fillRect(0, 0, w, h);
+    } else g.clearRect(0, 0, w, h);
 
     const sortiert = [...figuren].sort((a, b) => a.x + a.y - (b.x + b.y));
     let i = 0;

@@ -22,11 +22,11 @@
     "Programm B führt zu einem Fehler, weil man sich vor dem Gehen nicht drehen darf."
    ],
    "richtig": 1,
-   "erklaerung": "Bei A geht Kubi erst geradeaus und dreht sich danach, bei B dreht sich Kubi zuerst und geht dann in die neue Richtung. Die Reihenfolge entscheidet über das Ergebnis. (Zeilen, die mit `#` beginnen, sind **Kommentare** – Notizen für Menschen, die Python überspringt.)"
+   "erklaerung": "Bei A geht Kubi erst geradeaus und dreht sich danach, bei B ist es umgekehrt."
   },
   {
    "art": "ordnen",
-   "frage": "Kubi soll zwei Felder gehen, sich nach links drehen, ein Feld gehen und dann „Da!“ sagen. Bringe die Zeilen mit ↑ und ↓ in die richtige Reihenfolge.",
+   "frage": "Kubi soll zwei Felder gehen, sich nach links drehen, ein Feld gehen und dann „Da!“ sagen. Bringe die Zeilen in die richtige Reihenfolge.",
    "zeilen": [
     "kubi.gehe(2)",
     "kubi.drehe_links()",
@@ -45,7 +45,7 @@
     "`drehe_links` schreibt man mit großem D."
    ],
    "richtig": 0,
-   "erklaerung": "Zu jeder öffnenden Klammer gehört eine schließende: `kubi.gehe(3)`. Python bemerkt die fehlende Klammer manchmal erst in der nächsten Zeile – schau bei Fehlermeldungen deshalb immer auch in die Zeile davor."
+   "erklaerung": "Zu jeder öffnenden Klammer gehört eine schließende: `kubi.gehe(3)`. Python bemerkt das manchmal erst eine Zeile später – schau deshalb auch in die Zeile davor."
   },
   {
    "art": "auswahl",
@@ -56,7 +56,7 @@
     "Kubi dreht sich so, dass er auf dem Bildschirm nach rechts schaut."
    ],
    "richtig": 0,
-   "erklaerung": "Drehen ändert nur die Blickrichtung, nicht das Feld. „Rechts“ ist immer aus Kubis Sicht gemeint – so, als würdest du selbst in Kubis Blickrichtung schauen."
+   "erklaerung": "Drehen ändert nur die Blickrichtung, nicht das Feld. „Rechts“ ist immer aus Kubis Sicht gemeint."
   }
  ]
 }

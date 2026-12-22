@@ -51,12 +51,15 @@ def main():
     aufgaben = []
     for a in A.AUFGABEN:
         bilder.clear()
-        a.aufbau()
+        w = a.aufbau().welt
         start = bilder[-1]
         aufgaben.append({
             "nr": a.nr, "titel": a.titel, "konzept": a.konzept, "text": kubi(a.text),
             "tipps": [kubi(t) for t in a.tipps], "verlangt": list(a.verlangt), "loesung": kubi(a.loesung),
-            "welt": bilder[0]["welt"], "figuren": start["figuren"],
+            # die fertig aufgebaute Welt – das erste Schlüsselbild zeigt nur den ersten Schritt des Aufbaus
+            "welt": {"breite": w.breite, "tiefe": w.tiefe, "max_hoehe": w.max_hoehe,
+                     "spalten": [[list(s) for s in spalte] for spalte in w._spalten]},
+            "figuren": start["figuren"],
         })
     kubix.beobachte(None)
 
@@ -66,7 +69,7 @@ def main():
     except (OSError, subprocess.CalledProcessError):
         stand = "unbekannt"
     info = {"version": kubix.__version__, "git": stand, "dateien": dateien, "aufgaben": aufgaben}
-    with open(os.path.join(ZIEL, "aufgaben.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(ZIEL, "aufgaben.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(info, f, ensure_ascii=False, indent=1)
     print(f"kubix {kubix.__version__} ({stand}) übernommen: {len(dateien)} Dateien, {len(aufgaben)} Aufgaben")
 

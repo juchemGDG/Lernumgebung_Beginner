@@ -25,7 +25,10 @@ Präsenzfortbildung** (dort erst echte Boards). Sprache Deutsch, Anrede **du**.
   einer Lektion `npm run nummern`. Im Lernstand steht weiter nur die id.
 * **Rückmeldung** (`bewerteKapitel` in `js/fortschritt.js`): „Ziel erreicht“, wenn alle Pflichtschritte
   erledigt sind; „Übung empfohlen“ (mit Zusatzaufgabe), wenn eine Aufgabe ≥ 5 Läufe bis zum Erfolg oder ≥ 2 Tipps
-  brauchte oder der erste Quizdurchgang < 75 % war – bis eine Zusatzaufgabe des Kapitels erledigt ist.
+  brauchte oder der erste Quizdurchgang < 75 % war – bis eine Zusatzaufgabe des Kapitels erledigt ist. Kapitel ohne
+  Zusatzaufgabe (strom, board) verlinken stattdessen Lektionen, schwierige Aufgaben und Quiz (`wiederholen`); dort
+  endet die Empfehlung, wenn das Quiz ein weiteres Mal bestanden ist (`bestanden` ≥ 2). Die Rückfrage vor der
+  Musterlösung (`loesungsWarnung`) richtet sich danach.
 * **kubix im Browser:** Pyodide im Web Worker (`js/python-worker.js`, Steuerung `js/python.js`), kubix ohne
   pygame über `kubix.beobachte()` (seit kubix 0.5): Python liefert Schlüsselbilder, `js/kubix-bild.js` zeichnet
   sie (Übertragung von kubix' `render.py`, gleiche Maße/Farben). Bewertung über `bewerte()` aus kubix'
@@ -47,11 +50,14 @@ Präsenzfortbildung** (dort erst echte Boards). Sprache Deutsch, Anrede **du**.
   erzeugt und geprüft mit `npm run zusatz` (`tools/baue-zusatzaufgaben.py` ist die Quelle – dort ändern).
   Zusätzlich verlangte Bausteine, die kubix nicht kennt (`verlangt: ['variable']` in `kurs.js`), prüft
   `py/laeufer.py` erst nach kubix' `bewerte()`.
-* **Quiz** (`js/quiz.js`, Inhalte `inhalte/<quiz-id>.json`): Fragearten `auswahl` und `ordnen` (Parsons, mit ↑/↓,
-  gleiche Zeilen austauschbar). Bestanden ab 75 %, für die Einschätzung zählt nur der erste Durchgang.
+* **Quiz** (`js/quiz.js`, Inhalte `inhalte/<quiz-id>.json`): Fragearten `auswahl` und `ordnen` (Parsons: Zeilen
+  ziehen – Maus an der ganzen Zeile, Finger/Stift am Griff – oder ↑/↓ für die Tastatur; gleiche Zeilen austauschbar).
+  Bestanden ab 75 %, für die Einschätzung zählt nur der erste Durchgang.
+* **Ordnen-Fragen auf weitere Lösungen prüfen:** Gibt es mehr als eine richtige Reihenfolge, alle in `alternativen`
+  eintragen (Liste von Zeilenfolgen; Test prüft, dass es dieselben Zeilen sind) – oder die Frage so eindeutig stellen,
+  dass nur eine bleibt (wie beim Blinken: „gleich zu Beginn angehen“).
 * Quiz-Antworten (`auswahl`) werden **nicht** gemischt – die richtige Antwort beim Schreiben an wechselnde Stellen setzen.
-* Lektionen: Markdown mit Tabellen, ```python-Blöcke werden gefärbt. Jede Lektion endet mit einem Kasten
-  „Für deinen Unterricht“. Anrede immer **du** (auch in diesen Kästen).
+* Lektionen: Markdown, Regeln im Abschnitt **Lektionen schreiben** unten. Anrede immer **du**.
 * Editor (`js/editor/`) ist aus BoardLab kopiert – dort ändern und neu kopieren.
 * **BoardLab nicht nachbauen, sondern einbetten:** iframe auf `vendor/boardlab/index.html?lernmodus=1&board=…&teile=…&pyodide=../../pyodide/`
   (gleiche Herkunft, Pyodide der Lernumgebung). `vendor/boardlab` ist eingecheckt, erzeugt mit `npm run boardlab` aus
@@ -59,43 +65,137 @@ Präsenzfortbildung** (dort erst echte Boards). Sprache Deutsch, Anrede **du**.
   nach BoardLab (`lernmodus.js`). Austausch per postMessage: BoardLab meldet `bereit`, `geaendert` (Projekt) und
   `zustand` (Netze, LEDs, Pins, Warnungen, Lauf, LED-Verlauf); die Lernumgebung schickt `laden`/`stopp`.
 * **Teil-2-Aufgaben** (`werkzeug: 'boardlab'`): Daten in `inhalte/boardlab/<id>.json` (text, teile, pruefung, tipps,
-  start, loesung mit Schaltung+Code). Bewertung in `js/schaltung.js` (`pruefe`, Arten leuchtet/schalten/blinken/
-  lauflicht/ampel/fussgaenger) – BoardLab bleibt aufgabenneutral. Geprüft wird laufend bei jedem Zustand; jeder Start
+  start, loesung mit Schaltung+Code). Bewertung in `js/schaltung.js` (`pruefe`, Arten leuchtet/schalten/blinken (optional mit
+  Zeiten `an`/`aus` in s)/schneller/lauflicht/ampel/fussgaenger) – BoardLab bleibt aufgabenneutral. Geprüft wird laufend bei jedem Zustand; jeder Start
   in BoardLab zählt als Lauf, Erfolg über `vermerkeErfolg`. **Pins:** Alle Inhalte von Teil 2
-  schreiben GPIO 25, 26, 27, 32, 33 (nicht jedes ESP32-Board hat 16/17); für den Pico, der 25/32/33 nicht hat, übersetzt
-  `js/pins.js` sie beim Anzeigen in GP16–19, 21 (Texte, Quizze, Startschaltung, Musterlösung). In Teil 2 daher keine
-  anderen Zahlen 25/26/27/32/33 verwenden. Die Schaltung je Aufgabe steht im Lernstand (`projekt`, bereinigt durch `bereinigeProjekt`);
+  schreiben GPIO 25, 26, 27, 19, 23 (nicht jedes ESP32-Board hat 16/17; GPIO 32/33 sind beim D1 R32, dem auf
+  py.nitbw.de empfohlenen Board, nur Lötpunkte); für den Pico, der 23/25 nicht hat, übersetzt `js/pins.js` sie beim
+  Anzeigen in GP16, 17, 18, 19, 21 (Texte, Begriffe, Quizze, Startschaltung, Musterlösung und die Beschriftung der
+  SVG-Bilder in Lektionen, `bilderFuerBoard` beim Anzeigen – je Bild nur eine Datei mit ESP32-Pins, **keine eigenen
+  `*-pico.svg`/`*-esp32.svg`**, so werden neue Bilder ohne weiteren Schritt mit übersetzt). In Teil 2 die Zahlen 19, 23, 25, 26 und 27 **nur als Pin-Nummern**
+  verwenden. Gemerkte Schaltungen mit GPIO 32/33 (ältere Fassung) setzt `projektFuerBoard` für den Pico auf GP19/21 um. Die Schaltung je Aufgabe steht im Lernstand (`projekt`, bereinigt durch `bereinigeProjekt`);
   „Lernstand löschen“ entfernt auch BoardLabs Anzeige-Einstellungen (`boardlab.*`).
+* **Willkommen** steht vor, **Abschluss** nach Teil 1 und Teil 2 (erster und letzter Eintrag in `KURS.teile`, beide
+  `ohneTeil: true`): ohne Teilkopf, ohne Teilfarbe, ohne Startkarte, ohne Teil im Pfad; im Lernstand je eine Tabelle
+  ohne Überschrift. Der Lernstand zeigt alle Kapitel.
+* **Board-Wahl** (ESP32 DevKit / Pico 2 W) als Schiebeschalter auf der Startseite und unter Lernstand
+  (`boardSchalter()` in `app.js`, zwei Radioknöpfe, der Schieber dazwischen schaltet um).
+* **Lernstand, Datenschutz und Impressum** sind drei Knöpfe, unten an die Seitenleiste angeheftet (`.nav-links`: `margin-top:
+  auto` + `sticky`) – sie wandern beim Auf- und Zuklappen nicht. Die Passwortseite verlinkt Datenschutz und Impressum selbst.
+* **Aufgabenseite Teil 1:** Editor und Würfelwelt in einem Rahmen in der Teilfarbe („Dein Programm“ | „Kubis Welt“).
+  Beide Spalten teilen sich drei Zeilen (CSS-Subgrid): Kopflinien, Editor/Welt und Knöpfe (alle `--platz-knopf` hoch)
+  liegen auf gleicher Höhe. Der Himmel ist Hintergrund der `.welt-buehne` (`new KubixBild(canvas, { himmel: false })`),
+  so füllt die Welt dieselbe Höhe wie der Editor. Befehle im Auftragstext (`code`) als Marken in der Teilfarbe.
+* **Navigation:** Teil → Kapitel → Schritt, Teil und Kapitel einklappbar. Am Teil steht die Summe der erledigten
+  Pflichtschritte (`teilFortschritt` in `js/fortschritt.js`), am Kapitel die des Kapitels. Offen ist der aktuelle Teil
+  und das aktuelle Kapitel; wird dieselbe Seite neu gezeichnet, bleibt die Auf/Zu-Stellung von Hand erhalten.
 * **Werkbank-Layout** für BoardLab-Aufgaben (`body.werkbank`): Kursnavigation eingeklappt (☰), Auftrag/Rückmeldung/
   Tipps links schmal, BoardLab rechts über die volle Fensterhöhe (sticky). Lesbarkeit kommt aus BoardLabs Lernmodus
   (Einpassen auf Board und Bauteile).
 * Cross-Origin-Isolation (für Pyodide/SharedArrayBuffer): lokal `serve.py`, auf Webspace später
   `coi-serviceworker.js` wie in BoardLab.
 
+## Lektionen schreiben
+
+Leitsatz: **Weniger ist mehr.** Eine Lektion ist eine Webseite, kein Arbeitsblatt. Wer sie öffnet, darf nicht von
+Text überfordert werden – auf den ersten Blick steht nur, was für die nächste Aufgabe nötig ist.
+
+* **Länge:** sichtbarer Text höchstens etwa 2–3 Minuten (rund 300 Wörter; die Lesezeit unter dem Titel rechnet
+  `lesezeit()` in `js/markdown.js` aus, ohne zugeklappte Akkordeons). Absätze höchstens 3–4 Zeilen.
+* **Lange Lektionen teilen:** ein Gedanke pro Lektion. Wird es mehr, in zwei Schritte teilen und den zweiten **direkt
+  vor die Aufgabe** setzen, die ihn braucht (Beispiele: „Zählen und verschachteln“ vor der Treppe k5, „Warten und
+  wiederholen“ vor dem Blinken b3, „Ampelphasen beschreiben“ vor der Ampel b5). Neuer Schritt in `js/kurs.js`, dann
+  `npm run nummern`. Jede Lektion braucht ihren eigenen Kasten „Für deinen Unterricht“.
+* **Erklärung direkt am Wort** statt kleiner Akkordeons, wenn eine Erklärung nur an dieser einen Stelle gebraucht
+  wird: `[[ganz links::ohne Leerzeichen davor]]`, auch an Code: ``[[`kubi.gehe(3)`::Lies das so: …]]`` – erscheint
+  wie ein Begriff bei Maus/Antippen/Fokus, zählt nicht zur Lesezeit. Kein `]` darin, in Tabellen kein `|`.
+* **Akkordeons** für alles, was man nicht sofort braucht: Hintergrund, Nachrechnen, Sonderfälle, Ausblick,
+  Nachschlagetabellen. Überschrift als **Frage**, die sagt, was drinsteht:
+  `> [!mehr]- Woran erkenne ich den Wert eines Widerstands?` (Schreibweise wie Obsidian-Callouts: `-` zu,
+  `+` offen, geht mit allen Kastenarten). Was ein Quiz oder eine Aufgabe direkt abfragt, bleibt sichtbar.
+  **Exkurs** für Abstecher über den Kurs hinaus: `> [!exkurs]- Was haben Tomaten mit Objekten zu tun?` (gestrichelt,
+  Marke „Exkurs“ vor der Frage), am liebsten als kleine Geschichte mit eigenen Bildern – Muster: Klassen und
+  Objekte in `inhalte/18_mehrere-lektion.md`.
+* **Begriffe mit Erklärung** für Fachwörter, die auf der Seite benutzt, aber nicht dort erklärt werden:
+  `[[Mikrocontroller]]` oder `[[Board|Boards]]` – die Erklärung erscheint bei Maus, Antippen und Tastaturfokus
+  (`js/begriffe.js`). Text zentral in `inhalte/begriffe.json`: ein bis zwei Sätze, du-Form. Nur beim ersten Vorkommen
+  auf einer Seite, nie in Überschriften und Akkordeon-Titeln. Wirkt in Lektionen, BoardLab-Aufgaben, Tipps und
+  Quizfragen; in Quizfragen nur, wenn die Erklärung die Antwort nicht verrät. Ein Test prüft, dass jede Stelle eine
+  Erklärung hat. kubix-Aufgabentexte kommen aus kubix und bekommen keine Markierungen.
+* **„Für deinen Unterricht“** steht in jeder Lektion (außer den Start-Seiten), bleibt **immer offen** und ist der
+  letzte Kasten – der Bezug zum eigenen Unterricht ist der Kern des Kurses für Lehrkräfte (Test prüft beides).
+* **Farben der Kursteile:** Teil 1 grünlich, Teil 2 bläulich – im ganzen Kurs. `zeige()` setzt `body.teil1/teil2`,
+  Navigation, Startkarten und Lernstand tragen die Klasse ebenfalls; darin gelten `--farbe`, `--farbe-hell`,
+  `--farbe-rand` (Seitenhintergrund, Pfad, aktueller Schritt, Akkordeons). In Lektionen sind die Farben damit schon da;
+  ausdrücklich nur, wo beide Teile nebeneinander stehen: `> [!teil1] …`/`> [!teil2] …`, auch als Akkordeon und
+  ineinander (`> > [!teil1]- …`), bisher nur auf „Worum es geht“.
+* **Aufträge, Quizze, Seiten:** gleicher Stil. BoardLab-Aufträge (`inhalte/boardlab/`) nennen nur, was zu tun ist; Befehle
+  zum Nachschlagen in ein Akkordeon. Zusatzaufgaben nur kürzen, **keine** Akkordeons oder Begriffe (die Dateien laufen auch
+  in kubix selbst). Quiz-Erklärungen: ein bis drei kurze Sätze. Seiten in `app.js` nutzen `akkordeon(frage, html)`.
+* **Keine Doppelungen:** Jede Information steht an genau einer Stelle. Datenschutz/Lernstand im Browser: in „So
+  arbeitest du hier“ (plus Seite Datenschutz); die Startseite zeigt nur Titel, einen Satz, Loslegen und die Teilkarten.
+* **Bilder statt Text**, wo ein Bild es schneller zeigt – nur eigene Dateien aus `bilder/`. In Teil 1 zeigt
+  jede Lektion mit Programm-Beispiel Kubis Welt: `> [!programm]` mit Python-Block (bekommt Zeilennummern) und Bild
+  nebeneinander, wie in den Aufgaben. Die Bilder `bilder/kubi-*.png` zeichnet `npm run bilder` mit `js/kubix-bild.js`
+  (Szenen in `tools/kubix-bilder.mjs`: Welt mit Blöcken, Start, Befehle wie in kubix inkl. `baue`; Marken 1, 2, 3 …
+  = Zeilen, Durchgänge oder Werte). Szenen so anlegen, dass Kubi und der Weg nicht hinter hohen Blöcken liegen.
+  Programmablaufpläne als eigene SVGs `bilder/pap-*.svg` im Stil des PAP-Editors (pap.mint-checker.de, wie auf
+  py.nitbw.de): Start/Stop grau `#b3b3b3`, Anweisung `#c4606e`, Verzweigung (Raute, Ja rechts, Nein unten)
+  `#b9e0c4` mit Kreis zum Zusammenführen, Schleife auf/zu `#eed79a` mit abgeschrägten Ecken, schwarzer Rand 2 px,
+  fette Helvetica, Texte auf Deutsch („Wiederhole 5-mal“, „Solange …“). Nur im Akkordeon (Lektion 07, 08) – das
+  Zeichnen selbst gehört in die Präsenz.
+  In Teil 2 genauso, mit eigener SVG (Schaltung oder Ablauf, Marken = Zeilen): `led-an`, `blinken`, `lauflicht`,
+  `fussampel-phase`. Das Bild steht in der schmalen rechten Spalte – kompakt und eher hoch als breit, sonst wird die
+  Schrift winzig. Was ein Bild schon zeigt (flache Kante, Steckbrett-Spalten), steht nicht noch einmal im Text.
+* **Bewusst gewählte Begriffe** (Überarbeitung durch Stephan, nicht zurückändern): Bedingungen mit **falls/sonst**,
+  eine Variable **legt einen Wert ab**, im Stromkreis wird **elektrische Energie übertragen**, **Schutzwiderstand**
+  (nicht Vorwiderstand), `led` ist eine **Instanz von Pin**, eine Diode lässt den Strom in eine Richtung **passieren**.
+* Muster: `inhalte/01_start-willkommen.md` (Teilkästen, Akkordeons, Begriffe), `inhalte/03_reihenfolge-lektion.md`
+  (Programm mit Bild, Erklärung am Code), `inhalte/12_strom-led.md`.
+
 ## Etappen
 
 0. **Grundgerüst – fertig:** Navigation, Lektionen, Lernstand mit Export/Import, Auswertung, Tests.
 1. **Pyodide + kubix im Browser – fertig:** Aufgaben 1–8 lauffähig mit Animation, Prüfung, Tipps, Fehlern
    auf Deutsch mit Zeilenmarkierung, Ausgabe, Tempo; Lernstand zählt Läufe/Tipps.
-2. **Teil 1 inhaltlich – fertig:** 6 Lektionen, 5 Zusatzaufgaben, 5 Quizze, Musterlösung, Variable bei Aufgabe 7.
+2. **Teil 1 inhaltlich – fertig:** 8 Lektionen (seit Etappe 6), 5 Zusatzaufgaben, 5 Quizze, Musterlösung,
+   Variable bei Aufgabe 7.
 3. **BoardLab-Lernmodus und Einbettung – fertig:** Lernmodus in BoardLab, Einbettung, Prüfung, Aufgaben b1–b5b
    mit Tipps und Musterlösung, Schaltung im Lernstand, Tests (Unit + e2e auf dem Pico).
-4. **Teil 2 inhaltlich – fertig:** 7 Lektionen (Stromkreis, LED/Vorwiderstand, Mikrocontroller/Pins, Steckbrett,
-   Kubi→LED, mehrere Ausgänge, Abschluss) mit eigenen SVG-Bildern in `bilder/`, 4 Quizze. Zahlenangaben zu
-   Strömen sind am BoardLab-Solver nachgerechnet (220 Ω an 3V3 ≈ 6 mA; Warnung erst ab 30 mA).
+4. **Teil 2 inhaltlich – fertig:** 9 Lektionen (seit Etappe 6: Stromkreis, LED und Schutzwiderstand,
+   Mikrocontroller, Pins, Steckbrett, Kubi→LED, Warten und wiederholen, mehrere Ausgänge, Ampelphasen) mit eigenen
+   SVG-Bildern in `bilder/`, 4 Quizze; dazu die Abschlusslektion. Zahlenangaben zu Strömen sind am BoardLab-Solver
+   nachgerechnet (220 Ω an 3V3 ≈ 6 mA; Warnung erst ab 30 mA).
 5. **Feinschliff, Veröffentlichung, Erprobung – vorbereitet:** `npm run dist` (dist/ mit Pyodide, `.htaccess`,
    `.nojekyll`, Pyodide dort als `.js` statt `.mjs` (nginx/Plesk kennt `.mjs` nicht), Start-Skripte für den USB-Stick, `version.json`; Cache: `no-cache` statt Versionsmarken),
    `coi-serviceworker.js` im Wurzelordner (Kopie aus BoardLab über `npm run boardlab`), Pages-Workflow nur
    `workflow_dispatch`, `test/e2e_dist.py` (dist auf Server ohne Header), kubix-Python wird auf BoardLab-Seiten
    beendet (`python.beenden()`), Hinweis bei Bildschirmen unter 700 px, `docs/erprobung.md` und
    `tools/auswertung.py` (liest kurs.js per Regex – Test vergleicht mit `alleSchritte()`).
-   Offen: Impressum/Betreiberangaben für die Veröffentlichung, Erprobung selbst, Merge der Feature-Branches.
+   Impressum als eigene Seite (`inhalte/seiten/impressum.md`, nicht in Git). Offen: Betreiberangaben dort
+   eintragen, `dist/` neu bauen, Erprobung selbst, Merge der Feature-Branches (auch in kubix und BoardLab).
+6. **Weniger Text – fertig (Branch `feature/weniger-text`):** Akkordeons, Begriffe mit Erklärung, Lesezeit,
+   Teilfarben, schmalere Textspalte (`--textbreite`), alle Lektionen gekürzt, fünf lange Lektionen geteilt
+   (jetzt 20 Lektionen), Doppelungen gestrichen. Danach auch BoardLab-Aufträge, Zusatzaufgaben, Quiz-Erklärungen,
+   Abschluss, Datenschutz und Lernstand. Regeln: Abschnitt „Lektionen schreiben“.
+7. **Korrekturen und Anschluss an py.nitbw.de – fertig (Branch `feature/weniger-text`):** Fehler behoben (ESP32 beim
+   Pico, Startwelt k6/k7, „Übung empfohlen“ ohne Zusatzaufgabe, Prüfung Lauflicht/Fußgängerampel, Sprunglink),
+   Rückmeldungen für fehlende Klammern/Anführungszeichen und großgeschriebene Schlüsselwörter, Fußgängerampel an
+   GPIO 19/23 (D1 R32), „Fünferreihe“ wie auf py.nitbw.de, Abschluss mit den Themen der Präsenz und Vorbereitung
+   zu Hause, Begriffe von py.nitbw.de (zuweisen, definieren, Bibliothek) je einmal genannt, Handy-Breite geprüft.
+   Aufgaben mit kleinem Transfer statt Abschreiben: b3 Batteriewarnung (Zeiten geprüft), b4 hin und zurück, b5 nach
+   einer Fußgängerampel in Lektion 19; Zusatzaufgabe b3b „Immer schneller“ (Variable + if); PAP-Bilder in 07/08;
+   Variable als Behälter mit Namensschild.
 
 ## Arbeiten
 
 * Einrichten: `npm run setup` (holt Pyodide). kubix aktualisieren: `npm run kubix` (braucht `../kubix`),
   BoardLab: `npm run boardlab` (braucht `../boardlab` auf dem Lernmodus-Branch).
-* Starten: `python3 serve.py` → http://localhost:8766 (Inhalte werden per `fetch` geladen, `file://` geht nicht).
+* Starten: `npm start` (oder `python3 serve.py`) → http://localhost:8766 (Inhalte werden per `fetch` geladen, `file://` geht nicht).
+* **Windows:** npm-Skripte starten Python über `tools/python.mjs` (python3, sonst python oder py -3 – dort ist
+  `python3` oft nur ein Verweis auf den Microsoft Store). `.gitattributes` erzwingt LF beim Auschecken (Tests lesen
+  Lektionen zeilenweise); die Werkzeuge schreiben JSON mit `newline="\n"`, damit `npm run kubix/boardlab/zusatz`
+  unter Windows keine Scheinänderungen erzeugt. In `../kubix` und `../boardlab` dafür `core.autocrlf input` setzen.
 * Tests: `npm test` (Node ≥ 20 + Python-Tests für `py/laeufer.py` mit `vendor/kubix`, nur Standardbibliothek). Browser: `python test/e2e.py [--bilder ORDNER]`
   (Playwright/Chromium; prüft u. a. Cross-Origin-Isolation und dass keine Fremdserver angefragt werden; mit eingebettetem
   BoardLab kommt kein „networkidle“ mehr – dort auf `#statusText` „Bereit“ im iframe warten).

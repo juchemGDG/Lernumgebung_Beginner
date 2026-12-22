@@ -1,0 +1,20 @@
+{
+  "3V3": "Der Anschluss des Boards, der immer 3,3 Volt liefert – der Pluspol, unabhängig vom Programm.",
+  "Anode": "Das lange Bein der LED. Es gehört zur Plus-Seite (3V3 oder ein GPIO-Pin). In BoardLab steht darunter **A**.",
+  "Board": "Eine kleine Platine mit einem Mikrocontroller und Anschlüssen für Bauteile wie LEDs. Im Kurs: ESP32 DevKit oder Raspberry Pi Pico 2 W.",
+  "BoardLab": "Der Simulator in diesem Kurs: Du baust Schaltungen aus Board, LEDs und Widerständen am Bildschirm und lässt dein Programm darauf laufen.",
+  "GND": "Der Minuspol des Boards mit 0 Volt, auch „Masse“ (englisch *ground*). Alle GND-Anschlüsse sind innen verbunden.",
+  "GPIO": "Ein Anschluss, den dein Programm schalten kann (am Pico heißt er GP). Als Ausgang liefert er eingeschaltet 3,3 V, ausgeschaltet 0 V.",
+  "Instanz": "Ein konkretes Exemplar eines Bausteins, auch **Objekt** genannt: `Pin` beschreibt, was ein Anschluss kann – `led = Pin(25, Pin.OUT)` erzeugt eine Instanz für Pin 25 mit dem Namen `led`.",
+  "Kathode": "Das kurze Bein der LED. Es gehört zur Minus-Seite (GND). In BoardLab steht darunter **K**.",
+  "MicroPython": "Eine schlanke Fassung der Programmiersprache Python, die auf Mikrocontrollern läuft.",
+  "Mikrocontroller": "Ein winziger Computer auf einem einzigen Chip. Er steckt in vielen Alltagsgeräten – von der Waschmaschine bis zur Fernbedienung – und führt dort ein Programm aus.",
+  "Modul": "Eine Sammlung fertiger Befehle, die du mit `import` in dein Programm holst. `machine` enthält zum Beispiel alles für die Anschlüsse des Boards, `time` alles rund um die Zeit. Oft sagt man dazu auch Bibliothek.",
+  "Parameter": "Eine Angabe, die eine Funktion beim Aufruf bekommt. Bei `def turm(hoehe):` ist `hoehe` der Parameter – `turm(5)` baut dann einen Turm der Höhe 5.",
+  "Schutzwiderstand": "Ein Widerstand in Reihe mit der LED. Er begrenzt den Strom, damit LED und Board nicht überlastet werden – in diesem Kurs immer 220 Ω.",
+  "Simulator": "Ein Programm, das echte Geräte auf dem Bildschirm nachbildet. Hier heißt er BoardLab: Du steckst die Schaltung auf dem Bildschirm zusammen und siehst sofort, was passiert.",
+  "Spannungsregler": "Ein Bauteil auf dem Board, das aus den 5 V des USB-Anschlusses gleichmäßige 3,3 V für den Mikrocontroller macht.",
+  "Fünferreihe": "Fünf Löcher des Steckbretts mit derselben Zahl, a–e oder f–j. Sie sind innen miteinander verbunden.",
+  "Steckbrett": "Eine Platte mit vielen Löchern, in die man Bauteile und Drähte steckt. Die fünf Löcher einer Fünferreihe (gleiche Zahl, a–e oder f–j) sind innen verbunden.",
+  "Thonny": "Eine kostenlose Programmierumgebung für Python, die besonders für Einsteiger gemacht ist. Mit ihr lassen sich auch Mikrocontroller programmieren."
+}

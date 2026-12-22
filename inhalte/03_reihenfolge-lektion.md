@@ -1,59 +1,40 @@
-Ein Computer – und später auch dein Mikrocontroller – tut genau das, was im Programm steht.
-Nicht mehr und nicht weniger. Ein **Programm** ist eine Liste von Befehlen, die **der Reihe nach von
-oben nach unten** ausgeführt werden. Man nennt das auch eine **Sequenz**.
-
-Das ist wie bei einem Kochrezept: Erst die Zwiebeln schneiden, dann anbraten. Vertauscht man die
-Schritte, kommt etwas anderes heraus.
+Ein **Programm** ist eine Folge von Befehlen. Der Computer – und später dein [[Mikrocontroller]] – führt
+sie **der Reihe nach von oben nach unten** aus: genau das, was dasteht, nicht mehr und nicht weniger.
 
 ## Kubi, deine Figur
 
-In Teil 1 steuerst du die Figur **Kubi** durch eine Würfelwelt. In deinem Programm schreibst du Kubi
-klein: `kubi`. Ein möglicher Befehl für Kubi sieht so aus:
-
-```python
-kubi.gehe(3)
-```
-
-Lies das von links nach rechts:
-
-- `kubi` – **wer** etwas tun soll: Kubi.
-- `.` – der Punkt verbindet: „Kubi, mach Folgendes …“
-- `gehe` – **was** Kubi tun soll.
-- `(3)` – in den Klammern steht eine **Angabe**: wie weit. Auch ohne Angabe gehören die Klammern
-  dazu: `kubi.gehe()` geht genau ein Feld.
-
-## Die ersten Befehle
+In Teil 1 steuerst du die Figur **Kubi** durch eine Würfelwelt. Diese Befehle versteht Kubi:
 
 | Befehl | Wirkung |
 |---|---|
-| `kubi.gehe(3)` | 3 Felder nach vorne gehen |
+| [[`kubi.gehe(3)`::Lies das so: Vor dem Punkt steht, **wer** etwas tun soll (`kubi`), danach, **was** (`gehe`) – und in den Klammern eine **Angabe**: wie weit. Die Klammern gehören immer dazu, auch ohne Angabe: `kubi.gehe()` geht genau ein Feld.]] | 3 Felder nach vorne gehen |
 | `kubi.drehe_links()` | sich um 90° nach links drehen |
 | `kubi.drehe_rechts()` | sich um 90° nach rechts drehen |
 | `kubi.sage("Hallo")` | eine Sprechblase zeigen |
 
-„Links“ und „rechts“ sind immer **aus Kubis Sicht** gemeint – so, als würdest du selbst in Kubis
-Haut stecken und in seine Blickrichtung schauen. Achte also darauf, wohin Kubis Nase zeigt.
+„Links“ und „rechts“ gelten **aus Kubis Sicht** – achte darauf, wohin Kubis Nase zeigt.
 
 ## Ein ganzes Programm
 
-```python
-kubi.gehe(2)
-kubi.drehe_rechts()
-kubi.gehe(1)
-kubi.sage("Angekommen!")
-```
+> [!programm]
+> ```python
+> kubi.gehe(2)
+> kubi.drehe_rechts()
+> kubi.gehe(1)
+> kubi.sage("Angekommen!")
+> ```
+> ![Kubi geht zwei Felder nach vorne (1), dreht sich nach rechts (2), geht ein Feld auf das goldene Feld (3) und sagt „Angekommen!“ (4)](bilder/kubi-folge.png)
 
-Kubi geht zwei Felder, dreht sich nach rechts, geht ein Feld und sagt dann „Angekommen!“. Jede
-Zeile ist ein Befehl, und jede Zeile fängt ganz links an – ohne Leerzeichen davor.
-
-> [!info] Felder und Koordinaten
-> Manche Rückmeldungen nennen Felder mit zwei Zahlen, zum Beispiel „Feld (4|0)“. Die erste Zahl zählt
-> nach rechts, die zweite nach unten – beide beginnen bei 0 in der hinteren Ecke. Du
-> brauchst das nicht auswendig zu können; es hilft nur, Kubis Position zu vergleichen.
+Jede Zeile ist ein Befehl, und jede Zeile beginnt [[ganz links::ohne Leerzeichen davor]].
 
 > [!merke]
-> Ein Programm ist eine Folge von Befehlen. Sie werden **nacheinander von oben nach unten**
-> ausgeführt. Die **Reihenfolge** entscheidet über das Ergebnis.
+> Ein Programm ist eine Folge von Befehlen, eine **Sequenz**. Die **Reihenfolge** entscheidet über das
+> Ergebnis.
+
+> [!mehr]- Was bedeutet „Feld (4|0)“ in den Rückmeldungen?
+> Manche Rückmeldungen nennen Felder mit zwei Zahlen. Die erste Zahl zählt nach rechts, die zweite nach
+> unten – beide beginnen bei 0 in der hinteren Ecke. Auswendig können musst du das nicht; es hilft nur,
+> Kubis Position zu vergleichen.
 
 > [!tipp] Für deinen Unterricht
 > Eine eindeutige Handlungsanweisung aus einzelnen Schritten nennt man **Algorithmus**. Gut

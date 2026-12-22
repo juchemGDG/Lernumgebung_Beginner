@@ -16,7 +16,18 @@
   --achtung: #b3261e;
   --achtung-hell: #fbe9e7;
   --gold: #f4cc40;
+  /* Farben der Kursteile: Teil 1 grünlich, Teil 2 bläulich */
+  --teil1: #1f7a52;
+  --teil1-hell: #eef8f2;
+  --teil1-rand: #a5d6bb;
+  --teil2: #2560a6;
+  --teil2-hell: #edf4fc;
+  --teil2-rand: #a9c5e8;
+  --teil1-grund: #f1f8f3;   /* Seitenhintergrund in Teil 1 */
+  --teil2-grund: #f1f5fb;   /* Seitenhintergrund in Teil 2 */
   --radius: 8px;
+  /* Textspalte: gut lesbar sind 60–75 Zeichen pro Zeile */
+  --textbreite: 36rem;
   --code-grund: #f2f4f7;
   --nav-breite: 300px;
   --schrift: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -24,6 +35,12 @@
 }
 
 * { box-sizing: border-box; }
+
+/* Teilfarben: alles innerhalb von .teil1/.teil2 (Seite, Navigationsabschnitt, Karte, Kasten) nutzt --farbe… */
+.teil1, .kasten-teil1 { --farbe: var(--teil1); --farbe-hell: var(--teil1-hell); --farbe-rand: var(--teil1-rand); }
+.teil2, .kasten-teil2 { --farbe: var(--teil2); --farbe-hell: var(--teil2-hell); --farbe-rand: var(--teil2-rand); }
+body.teil1 { background: var(--teil1-grund); }
+body.teil2 { background: var(--teil2-grund); }
 [hidden] { display: none !important; }
 html { scroll-padding-top: 4rem; }
 body {
@@ -57,28 +74,60 @@ a:hover { color: var(--akzent-dunkel); }
   background: linear-gradient(135deg, var(--gold) 50%, #c99a1c 50%);
   clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
 }
-.kopf-links { margin-left: auto; display: flex; gap: 1.2rem; }
-.kopf-links a { text-decoration: none; color: var(--text-leise); font-weight: 500; }
-.kopf-links a:hover { color: var(--akzent); }
 .menueknopf { display: none; font-size: 1.4rem; background: none; border: 0; cursor: pointer; padding: .2rem .4rem; }
 
 /* --- Rahmen ----------------------------------------------------------------------------- */
 .rahmen { display: grid; grid-template-columns: var(--nav-breite) 1fr; min-height: calc(100vh - 3.5rem); }
+/* Seitenleiste: Spalte, die selbst scrollt; Lernstand und Datenschutz bleiben unten angeheftet
+   (margin-top: auto bei kurzem Baum, sticky bei langem) – sie wandern beim Auf- und Zuklappen nicht. */
 .seitenleiste {
   position: sticky; top: 3.5rem; align-self: start;
-  height: calc(100vh - 3.5rem); overflow-y: auto;
-  padding: 1rem .75rem 2rem; background: var(--flaeche); border-right: 1px solid var(--linie);
+  display: flex; flex-direction: column;
+  height: calc(100vh - 3.5rem); height: calc(100dvh - 3.5rem); overflow-y: auto;
+  padding: 1rem .75rem 0; background: var(--flaeche); border-right: 1px solid var(--linie);
   font-size: .93rem;
 }
-main { padding: 2rem clamp(1rem, 4vw, 3.5rem) 4rem; max-width: 52rem; width: 100%; min-width: 0; }
+.seitenleiste > * { flex: none; }
+.seitenleiste > :nth-last-child(2) { margin-bottom: 1rem; }   /* Abstand zwischen Baum und Knopfleiste */
+main { padding: 2rem clamp(1rem, 4vw, 3.5rem) 4rem; max-width: calc(var(--textbreite) + 7rem); width: 100%; min-width: 0; }
 main:focus, main:focus-visible { outline: none; }
 
 /* --- Navigation ------------------------------------------------------------------------- */
 .gesamt { padding: 0 .5rem 1rem; color: var(--text-leise); font-size: .85rem; }
 .balken { height: 8px; border-radius: 4px; background: var(--linie); overflow: hidden; margin: .3rem 0; }
 .balken > div { height: 100%; background: var(--erfolg); transition: width .3s; }
-.teil h2 { font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: var(--text-leise); margin: 1rem .5rem .3rem; }
+.teilkarte .balken > div { background: var(--farbe, var(--erfolg)); }
+.teil { margin-top: .7rem; }
+.teil-kopf {
+  display: flex; align-items: center; gap: .5rem; margin: 0 0 .3rem; padding: .45rem .55rem;
+  border-radius: 8px; border-left: 4px solid var(--farbe); background: var(--farbe-hell); cursor: pointer; list-style: none;
+}
+.teil-kopf::-webkit-details-marker { display: none; }
+.teil-kopf::before { content: "▸"; color: var(--farbe); transition: transform .15s; }
+.teil > details[open] > .teil-kopf::before { transform: rotate(90deg); }
+.teil-kopf h2 { flex: 1; margin: 0; font-size: .78rem; line-height: 1.35; text-transform: uppercase; letter-spacing: .04em; color: var(--farbe); }
+.teil-stand {
+  flex: none; font-size: .78rem; font-weight: 600; color: var(--farbe); background: var(--flaeche);
+  border: 1px solid var(--farbe-rand); border-radius: 10px; padding: 0 .5rem;
+}
+.teil.fertig .teil-stand::before { content: "✓ "; }
+.teil .kapitelliste { margin: 0 0 .4rem .45rem; padding-left: .15rem; border-left: 2px solid var(--farbe-rand); }
 .kapitelliste, .schritte { list-style: none; margin: 0; padding: 0; }
+.kapitelliste.ohne-teil { margin-bottom: .2rem; }   /* Willkommen und Abschluss: außerhalb der Teile, ohne Teilkopf */
+.nav-links {
+  position: sticky; bottom: 0; z-index: 1;
+  display: flex; gap: .35rem; list-style: none;
+  margin: auto -.75rem 0; padding: .7rem .75rem .9rem;   /* margin-top: auto schiebt die Leiste nach unten */
+  background: var(--flaeche); border-top: 1px solid var(--linie); box-shadow: 0 -6px 12px -10px rgb(0 0 0 / .25);
+}
+.nav-links li { flex: 1 1 auto; }   /* drei Knöpfe, so breit wie ihr Wort */
+.nav-links a {
+  display: flex; align-items: center; justify-content: center; gap: .35rem; padding: .45rem .3rem;
+  border: 1px solid var(--linie); border-radius: var(--radius); background: var(--flaeche);
+  color: var(--text); text-decoration: none; font-weight: 600; font-size: .8rem;
+}
+.nav-links a:hover { border-color: var(--akzent); color: var(--akzent); }
+.nav-links a[aria-current] { background: var(--akzent-hell); border-color: var(--akzent); color: var(--akzent-dunkel); }
 .kapitel summary {
   display: flex; justify-content: space-between; align-items: center; gap: .5rem;
   padding: .35rem .5rem; border-radius: 6px; cursor: pointer; font-weight: 600; list-style: none;
@@ -96,10 +145,10 @@ main:focus, main:focus-visible { outline: none; }
   padding: .25rem .5rem .25rem 1.6rem; border-radius: 6px; color: var(--text); text-decoration: none;
 }
 .schritt a:hover { background: var(--grund); }
-.schritt a[aria-current] { background: var(--akzent-hell); color: var(--akzent-dunkel); font-weight: 600; }
+.schritt a[aria-current] { background: var(--farbe-hell, var(--akzent-hell)); color: var(--farbe, var(--akzent-dunkel)); font-weight: 600; }
 .schritt.zusatz a { color: var(--text-leise); font-style: italic; }
 .marke { width: 14px; height: 14px; flex: none; border-radius: 50%; border: 2px solid #b8bfca; }
-.schritt.begonnen .marke { border-color: var(--akzent); background: linear-gradient(90deg, var(--akzent) 50%, transparent 50%); }
+.schritt.begonnen .marke { border-color: var(--farbe, var(--akzent)); background: linear-gradient(90deg, var(--farbe, var(--akzent)) 50%, transparent 50%); }
 .schritt.erledigt .marke { border-color: var(--erfolg); background: var(--erfolg); position: relative; }
 .schritt.erledigt .marke::after {
   content: ""; position: absolute; left: 3px; top: 0; width: 4px; height: 7px;
@@ -111,6 +160,8 @@ h1 { font-size: 1.9rem; line-height: 1.25; margin: .2rem 0 1rem; }
 h2 { font-size: 1.35rem; margin: 2rem 0 .6rem; }
 h3 { font-size: 1.1rem; margin: 1.5rem 0 .4rem; }
 .pfad { font-size: .85rem; color: var(--text-leise); }
+.pfad-teil { color: var(--farbe, inherit); font-weight: 600; }
+.lesezeit { margin: -.6rem 0 1rem; font-size: .85rem; color: var(--text-leise); }
 .einleitung { font-size: 1.1rem; color: var(--text-leise); }
 .etikett { font-size: .8rem; vertical-align: middle; background: var(--tipp-hell); color: var(--tipp); border-radius: 10px; padding: .1rem .6rem; font-weight: 600; }
 
@@ -123,6 +174,26 @@ pre.code {
 pre.code code { background: none; padding: 0; font-size: inherit; }
 .lektion img { max-width: 100%; height: auto; }
 
+/* Programm mit Bild: „> [!programm]“ – Code mit Zeilennummern links, Kubis Welt rechts (wie in den Aufgaben) */
+.kasten.kasten-programm {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .9rem 1.1rem; align-items: center;
+  border: 1.5px solid var(--farbe-rand, var(--linie)); border-radius: 14px; background: var(--flaeche); padding: .9rem;
+}
+.kasten-programm > * { grid-column: 1 / -1; margin: 0; }
+.kasten-programm > pre.code { grid-column: 1; background: var(--code-grund); }
+.kasten-programm > p:has(> img:only-child) { grid-column: 2; }
+.kasten-programm img { display: block; width: 100%; border-radius: 8px; }
+.kasten-programm pre code { counter-reset: zeile; }
+.kasten-programm pre .zeile::before {
+  counter-increment: zeile; content: counter(zeile); display: inline-block; width: 1.2em; margin-right: .9em;
+  text-align: right; color: #9aa3b0; user-select: none;
+}
+@media (max-width: 640px) {
+  .kasten.kasten-programm { grid-template-columns: 1fr; }
+  .kasten-programm > p:has(> img:only-child) { grid-column: 1; }
+}
+.begriff-wort code { cursor: help; }
+
 .kasten {
   border-left: 4px solid var(--akzent); background: var(--akzent-hell);
   border-radius: 0 var(--radius) var(--radius) 0; padding: .7rem 1rem; margin: 1.2rem 0;
@@ -134,6 +205,59 @@ pre.code code { background: none; padding: 0; font-size: inherit; }
 .kasten-achtung { border-color: var(--achtung); background: var(--achtung-hell); }
 .kasten-merke { border-color: #6b4fbb; background: #efeafb; }
 .kasten-erfolg { border-color: var(--erfolg); background: var(--erfolg-hell); }
+.kasten-mehr { border: 1px solid var(--farbe-rand, var(--linie)); border-left: 4px solid var(--farbe-rand, #b8bfca); background: var(--flaeche); }
+.kasten-mehr > summary { color: var(--farbe, inherit); }
+/* Exkurs: „> [!exkurs]- Frage?“ – Abstecher über den Kurs hinaus, gestrichelt, mit Marke vor dem Titel */
+.kasten-exkurs { border: 1.5px dashed var(--farbe-rand, #b8bfca); border-radius: 12px; background: var(--flaeche); padding: .8rem 1.1rem; }
+.kasten-exkurs > summary, .kasten-exkurs > .kasten-titel { color: var(--farbe, inherit); }
+details.kasten-exkurs[open] { border-style: solid; }
+details.kasten-exkurs[open] > summary { padding-bottom: .6rem; border-bottom: 1px solid var(--farbe-rand, var(--linie)); margin-bottom: 1rem; }
+.kasten-marke {
+  flex: none; align-self: center; padding: .05rem .55rem; border-radius: 999px;
+  background: var(--farbe, var(--akzent)); color: #fff;
+  font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+}
+/* Bilder in Kästen: eigene Zeile mit Luft */
+.kasten:not(.kasten-programm) > p:has(> img:only-child) { margin: 1rem 0; }
+.kasten img { display: block; margin: 0 auto; }
+
+/* Aufklappbare Kästen (Akkordeon): „> [!mehr]- Titel“ */
+details.kasten > summary { display: flex; align-items: baseline; gap: .5rem; margin: 0; cursor: pointer; list-style: none; }
+details.kasten > summary::-webkit-details-marker { display: none; }
+details.kasten > summary::before { content: "▸"; flex: none; color: var(--farbe, var(--akzent)); transition: transform .15s; }
+details.kasten[open] > summary::before { transform: rotate(90deg); }
+details.kasten[open] > summary { margin-bottom: .5rem; }
+details.kasten > summary:hover { color: var(--farbe, var(--akzent-dunkel)); text-decoration: underline; text-underline-offset: 3px; }
+details.kasten-mehr[open] { border-left-color: var(--farbe, var(--akzent)); }
+details.kasten + details.kasten { margin-top: -.5rem; }
+
+/* Kursteile: „> [!teil1] …“ grünlich, „> [!teil2] …“ bläulich umrahmt – auch als Akkordeon („[!teil1]- …“) */
+.kasten-teil1, .kasten-teil2 {
+  border: 1.5px solid var(--farbe-rand); border-radius: 12px; background: var(--farbe-hell); padding: .8rem 1.1rem;
+}
+:is(.kasten-teil1, .kasten-teil2) > .kasten-titel, :is(.kasten-teil1, .kasten-teil2) > summary { color: var(--farbe); }
+/* Akkordeon innerhalb eines Kastens: schlichter, als Teil des Kastens */
+.kasten details.kasten { margin: .7rem 0 0; padding: .45rem .8rem; border-radius: var(--radius); background: rgb(255 255 255 / .7); }
+
+/* Begriffe mit Erklärung: „[[Begriff]]“, Erklärungen in inhalte/begriffe.json */
+.begriff { position: relative; }
+.begriff-wort {
+  font: inherit; line-height: inherit; color: inherit; background: none; border: 0; margin: 0; padding: 0;
+  border-bottom: 2px dotted var(--akzent); cursor: help;
+}
+.begriff-wort:hover, .begriff.offen .begriff-wort { color: var(--akzent-dunkel); border-bottom-style: solid; }
+.begriff-text {
+  display: none; position: absolute; z-index: 30; left: 0; top: calc(100% + .5rem);
+  width: max-content; max-width: min(22rem, calc(100vw - 2rem)); transform: translateX(var(--versatz, 0px));
+  padding: .55rem .8rem; border-radius: var(--radius); background: var(--text); color: #fff;
+  font-size: .92rem; font-weight: 400; font-style: normal; line-height: 1.45; text-align: left; white-space: normal;
+  box-shadow: 0 6px 20px rgb(0 0 0 / .18);
+}
+.begriff-text::before { content: ""; position: absolute; left: 0; right: 0; top: -.6rem; height: .6rem; } /* Brücke für die Maus */
+.begriff-text code { background: rgb(255 255 255 / .15); color: inherit; }
+@media (hover: hover) { .begriff:hover .begriff-text { display: block; } }
+.begriff-wort:focus-visible + .begriff-text, .begriff.offen .begriff-text { display: block; }
+.begriff.zu .begriff-text { display: none; }
 
 /* --- Knöpfe ----------------------------------------------------------------------------- */
 .knopf {
@@ -152,12 +276,15 @@ pre.code code { background: none; padding: 0; font-size: inherit; }
 .schrittfuss { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2.5rem; padding-top: 1.2rem; border-top: 1px solid var(--linie); }
 
 /* --- Startseite ------------------------------------------------------------------------- */
-.teilkarten { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; margin: 2rem 0; }
+.teilkarten { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; margin: 2rem 0 1rem; }
 .teilkarte {
   display: block; padding: 1.1rem 1.2rem; border-radius: 12px;
   background: var(--flaeche); border: 1px solid var(--linie); color: var(--text); text-decoration: none;
 }
 .teilkarte:hover { border-color: var(--akzent); color: var(--text); box-shadow: 0 2px 10px rgb(0 0 0 / .06); }
+.teilkarte:is(.teil1, .teil2) { background: var(--farbe-hell); border: 1.5px solid var(--farbe-rand); }
+.teilkarte:is(.teil1, .teil2):hover { border-color: var(--farbe); }
+.teilkarte:is(.teil1, .teil2) h3 { color: var(--farbe); }
 .teilkarte h3 { margin: 0 0 .2rem; font-size: 1.05rem; }
 .teilkarte p { margin: 0 0 .6rem; color: var(--text-leise); }
 .teilkarte small { color: var(--text-leise); }
@@ -169,12 +296,42 @@ table.lernstand { width: 100%; border-collapse: collapse; background: var(--flae
 .lernstand th small { display: block; font-weight: 400; color: var(--text-leise); }
 .lernstand td ul { margin: .4rem 0; padding-left: 1.2rem; font-size: .92rem; }
 .lernstand td p { margin: .2rem 0; font-size: .92rem; }
+.teil-ueberschrift { display: flex; align-items: center; gap: .7rem; color: var(--farbe); }
+.teil-ueberschrift .teil-stand { font-size: .8rem; }
+table.lernstand:is(.teil1, .teil2) { border-top: 3px solid var(--farbe); }
+table.lernstand:is(.teil1, .teil2) thead th { background: var(--farbe-hell); }
+table.lernstand.ohne-teil { margin-top: 1.5rem; }
 .statusmarke { display: inline-block; font-size: .85rem; font-weight: 600; padding: .05rem .6rem; border-radius: 10px; background: var(--grund); color: var(--text-leise); }
 .status-begonnen .statusmarke { background: var(--akzent-hell); color: var(--akzent-dunkel); }
 .status-erreicht .statusmarke { background: var(--erfolg-hell); color: var(--erfolg); }
 .status-ueben .statusmarke { background: var(--tipp-hell); color: var(--tipp); }
-.boardwahl { border: 1px solid var(--linie); border-radius: var(--radius); background: var(--flaeche); padding: .6rem 1rem; }
-.boardwahl label { display: block; padding: .2rem 0; cursor: pointer; }
+
+/* Board für Teil 2: Schiebeschalter (zwei Radioknöpfe, der Schieber dazwischen schaltet um) */
+.boardschalter {
+  min-width: 0; margin: 0; padding: .6rem 1rem .9rem;
+  border: 1.5px solid var(--farbe-rand); border-radius: var(--radius); background: var(--flaeche);
+}
+.boardschalter legend { font-weight: 600; padding: 0 .3rem; }
+.schalter { display: flex; align-items: center; gap: .8rem; margin-top: .3rem; }   /* Schieber bleibt zwischen den Namen */
+.schalter-seite { position: relative; min-width: 0; padding: .2rem .1rem; color: var(--text-leise); cursor: pointer; transition: color .15s; }
+.schalter-seite:first-child { text-align: right; }
+.schalter-seite .ganz { white-space: nowrap; }
+.schalter-seite input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.schalter-seite:has(input:checked) { color: var(--farbe); font-weight: 700; }
+.schieber {
+  position: relative; flex: none; width: 3rem; height: 1.6rem; border-radius: 999px; cursor: pointer;
+  background: var(--farbe); box-shadow: inset 0 1px 3px rgb(0 0 0 / .25);
+}
+.schieber::after {
+  content: ""; position: absolute; top: .2rem; left: .2rem; width: 1.2rem; height: 1.2rem; border-radius: 50%;
+  background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / .3); transition: transform .2s;
+}
+.schalter:has(input[value="pico"]:checked) .schieber::after { transform: translateX(1.4rem); }
+.schalter:has(input:focus-visible) .schieber { outline: 2px solid var(--farbe); outline-offset: 2px; }
+.board-start { margin: 0 0 2rem; padding: 1rem 1.2rem; border-radius: 12px; background: var(--farbe-hell); border: 1.5px solid var(--farbe-rand); }
+.board-start .boardschalter { padding: 0; border: 0; background: none; }
+.board-start .boardschalter legend { padding: 0; }
+.board-start p { margin: .7rem 0 0; font-size: .92rem; color: var(--text-leise); }
 
 /* --- Meldung ---------------------------------------------------------------------------- */
 .meldung {
@@ -197,26 +354,21 @@ table.lernstand { width: 100%; border-collapse: collapse; background: var(--flae
   body.nav-offen .seitenleiste { transform: none; }
   .kopf { gap: .6rem; padding: 0 .6rem; }
   .marke-titel { font-size: .95rem; white-space: nowrap; min-width: 0; }
-  .kopf-links { gap: .8rem; font-size: .9rem; }
   h1 { font-size: 1.55rem; }
   table.lernstand { display: block; overflow-x: auto; }
 }
-@media (max-width: 600px) {
-  .marke-titel .lang { display: none; }
-}
 @media (max-width: 460px) {
-  /* drei Links in der Kopfzeile: vom Titel bleibt das Logo, der Text nur für Vorleseprogramme */
-  body:not(.gesperrt) .marke-titel > span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .marke-titel .lang { display: none; }
 }
 
 @media print {
-  .kopf, .seitenleiste, .schrittfuss, .knopfreihe, .boardwahl { display: none; }
+  .kopf, .seitenleiste, .schrittfuss, .knopfreihe, .boardschalter, .board-start { display: none; }
   .rahmen { display: block; }
 }
 
 /* --- Aufgaben (kubix) ------------------------------------------------------------------- */
 main.breit { max-width: 88rem; }
-main.breit .aufgabe-text, main.breit .tipps, main.breit .rueckmeldung, main.breit .schon-geloest { max-width: 52rem; }
+main.breit .aufgabe-text, main.breit .tipps, main.breit .rueckmeldung, main.breit .schon-geloest { max-width: calc(var(--textbreite) + 4rem); }
 .baustein { color: var(--text-leise); font-size: .92rem; margin: 0 0 .3rem; }
 .schon-geloest { color: var(--erfolg); font-weight: 600; }
 /* BoardLab eingebettet (Teil 2) */
@@ -244,19 +396,46 @@ body.werkbank main h1 { font-size: 1.45rem; margin: .2rem 0 .6rem; }
   .werkbank-raster { grid-template-columns: 1fr; }
   .werkbank-raster .boardlab-rahmen { position: static; height: 88vh; }
 }
+/* Programm und Welt gehören zusammen: ein Rahmen in der Teilfarbe, zwei Spalten mit drei gemeinsamen
+   Zeilen (Subgrid): Kopf | Editor und Welt | Knöpfe (Ausführen, Tempo | Status, Neu aufbauen).
+   So liegen die Kopflinien und die Knöpfe auf gleicher Höhe, Editor und Welt sind gleich hoch. */
 .kubix-arbeitsplatz {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 1.2rem; align-items: start;
+  --platz-knopf: 2.3rem;   /* eine Höhe für alle Knöpfe und das Tempo-Feld */
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); grid-template-rows: auto 1fr auto;
   margin: 1.2rem 0;
+  border: 1.5px solid var(--farbe-rand, var(--linie)); border-radius: 14px; overflow: hidden;
+  background: var(--flaeche); box-shadow: 0 3px 14px rgb(0 0 0 / .06);
 }
-.editor-hinweis { margin: 0 0 .4rem; font-size: .9rem; color: var(--text-leise); }
-.steuerung { margin-top: .7rem; align-items: center; }
+.kubix-arbeitsplatz > section {
+  display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0;
+  min-width: 0; padding: 0 .9rem .9rem;
+}
+.kubix-code { border-right: 1px solid var(--farbe-rand, var(--linie)); }
+.platz-kopf {
+  display: flex; align-items: center; justify-content: space-between; gap: .6rem;
+  margin: 0 -.9rem .8rem; padding: .45rem .9rem; min-height: 2.4rem;
+  background: var(--farbe-hell, var(--grund));
+  background: color-mix(in srgb, var(--farbe-rand, var(--linie)) 50%, var(--farbe-hell, var(--grund)));
+  border-bottom: 1px solid var(--farbe-rand, var(--linie));
+}
+.platz-titel { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--farbe, var(--text-leise)); }
+.editor-hinweis { font-size: .82rem; color: var(--text); }
+.editor-hinweis code { background: var(--flaeche); }
+.editor-platz { display: flex; flex-direction: column; min-height: 0; }
+.kubix-code .code-feld { flex: 1; height: auto; min-height: clamp(14rem, 42vh, 30rem); }
+.steuerung, .welt-leiste { margin-top: .8rem; align-items: center; }
+.kubix-arbeitsplatz .knopf { height: var(--platz-knopf); padding: 0 1rem; font-size: .9rem; }
 .tempo { display: inline-flex; align-items: center; gap: .4rem; font-size: .9rem; color: var(--text-leise); margin-left: auto; }
-.tempo select { font: inherit; padding: .3rem .4rem; border-radius: 6px; border: 1px solid var(--linie); background: var(--flaeche); }
+.tempo select { font: inherit; height: var(--platz-knopf); padding: 0 .4rem; border-radius: 6px; border: 1px solid var(--linie); background: var(--flaeche); }
 .knopf.klein { font-size: .85rem; padding: .3rem .7rem; }
 .knopf:disabled { opacity: .7; cursor: progress; }
-.kubix-welt { background: var(--flaeche); border: 1px solid var(--linie); border-radius: 12px; padding: .5rem; }
-.kubix-welt canvas { display: block; width: 100%; height: auto; max-height: 70vh; object-fit: contain; border-radius: 8px; }
-.welt-leiste { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .4rem .2rem 0; min-height: 2rem; }
+/* Der Himmel ist der Hintergrund der Bühne (KubixBild mit himmel: false), so füllt er die ganze Höhe */
+.welt-buehne {
+  display: flex; align-items: center; min-height: 0; border-radius: 8px; overflow: hidden;
+  background: linear-gradient(rgb(150 200 240), rgb(220 240 250));
+}
+.welt-buehne canvas { display: block; width: 100%; height: auto; max-height: 70vh; object-fit: contain; }
+.welt-leiste { display: flex; justify-content: space-between; gap: .5rem; }
 .python-status { font-size: .85rem; color: var(--text-leise); }
 
 /* Editor */
@@ -304,8 +483,15 @@ body.werkbank main h1 { font-size: 1.45rem; margin: .2rem 0 .6rem; }
 .tipp-liste li::before { content: "💡 "; }
 
 @media (max-width: 1100px) {
-  .kubix-arbeitsplatz { grid-template-columns: 1fr; }
+  .kubix-arbeitsplatz { grid-template-columns: 1fr; grid-template-rows: none; }
   .kubix-welt { order: -1; }
+  .kubix-code { border-right: 0; border-top: 1px solid var(--farbe-rand, var(--linie)); }
+}
+
+/* Befehle im Auftrag hervorheben (kubix und BoardLab): das, was man gleich schreiben soll */
+.aufgabe-text :not(pre) > code {
+  font-weight: 600; color: var(--farbe, var(--akzent-dunkel)); background: var(--farbe-hell, var(--akzent-hell));
+  border: 1px solid var(--farbe-rand, var(--linie)); border-radius: 6px; padding: .08em .4em;
 }
 
 /* --- Quiz ------------------------------------------------------------------------------- */
@@ -313,6 +499,7 @@ body.werkbank main h1 { font-size: 1.45rem; margin: .2rem 0 .6rem; }
 .frage {
   border: 1px solid var(--linie); border-radius: 12px; background: var(--flaeche);
   padding: .6rem 1.2rem 1rem; margin: 0 0 1.2rem;
+  min-width: 0;                     /* fieldset wird sonst so breit wie sein Inhalt (Code, Tabellen) */
 }
 .frage legend { font-weight: 700; font-size: .85rem; color: var(--text-leise); padding: 0 .4rem; }
 .frage-text > :first-child { margin-top: .2rem; }
@@ -328,12 +515,30 @@ body.werkbank main h1 { font-size: 1.45rem; margin: .2rem 0 .6rem; }
 .frage.falsch .antwort:has(input:checked) { background: var(--achtung-hell); border-color: var(--achtung); }
 .antwort.loesung { background: var(--erfolg-hell) !important; border-color: var(--erfolg) !important; }
 .antwort input { accent-color: var(--akzent); }
-.ordnen { list-style: none; padding: 0; margin: .4rem 0; display: grid; gap: .3rem; }
+/* Ordnen: Zeilen ziehen (js/quiz.js) oder mit ↑/↓ verschieben */
+.ordnen-hinweis { margin: .6rem 0 0; font-size: .85rem; color: var(--text-leise); }
+.ordnen { position: relative; list-style: none; padding: 0; margin: .4rem 0; display: grid; gap: .3rem; }
 .ordnen li {
-  display: flex; justify-content: space-between; align-items: center; gap: .5rem;
-  border: 1px solid var(--linie); border-radius: var(--radius); background: var(--code-grund); padding: .25rem .4rem .25rem .7rem;
+  position: relative; display: flex; align-items: center; gap: .4rem;
+  border: 1px solid var(--linie); border-radius: var(--radius); background: var(--code-grund); padding: .25rem .4rem .25rem .2rem;
+  cursor: grab; user-select: none; -webkit-user-select: none;
+  transition: transform .15s ease, box-shadow .15s ease;
 }
-.ordnen code { background: none; padding: 0; white-space: pre; font-size: .95rem; overflow-x: auto; }
+.ordnen li:hover { border-color: var(--farbe-rand, var(--akzent)); }
+.ordnen code { flex: 1; min-width: 0; background: none; padding: 0; white-space: pre; font-size: .95rem; overflow-x: auto; }
+.ordnen-griff {
+  flex: none; width: 1.6rem; padding: .3rem 0; text-align: center; font-size: 1.1rem; line-height: 1;
+  color: #9aa3b0; touch-action: none;   /* mit dem Finger am Griff ziehen statt scrollen */
+}
+.ordnen li:hover .ordnen-griff { color: var(--farbe, var(--akzent)); }
+.ordnen li.zieht {
+  z-index: 2; cursor: grabbing; background: var(--flaeche); border-color: var(--farbe, var(--akzent));
+  box-shadow: 0 6px 16px rgb(0 0 0 / .15); transition: box-shadow .15s ease;
+}
+.ordnen.beim-ziehen, .ordnen.beim-ziehen li { cursor: grabbing; }
+.frage:is(.richtig, .falsch) .ordnen li { cursor: default; }
+.frage:is(.richtig, .falsch) .ordnen-griff { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .ordnen li { transition: none; } }
 .ordnen-knoepfe { display: flex; gap: .25rem; flex: none; }
 .ordnen-knoepfe .knopf { padding: .1rem .55rem; }
 .frage-rueck { margin-top: .8rem; padding-top: .6rem; border-top: 1px dashed var(--linie); }
@@ -341,14 +546,18 @@ body.werkbank main h1 { font-size: 1.45rem; margin: .2rem 0 .6rem; }
 .frage.richtig .urteil { color: var(--erfolg); }
 .frage.falsch .urteil { color: var(--achtung); }
 
-/* Tabellen in Lektionen */
-.lektion table, .aufgabe-text table { border-collapse: collapse; margin: 1rem 0; background: var(--flaeche); font-size: .95rem; }
+/* Tabellen in Lektionen, Aufträgen und Quizfragen – zu breite scrollen in sich, nicht die ganze Seite */
+.lektion table, .aufgabe-text table, .frage table {
+  border-collapse: collapse; margin: 1rem 0; background: var(--flaeche); font-size: .95rem;
+  display: block; max-width: 100%; overflow-x: auto;
+}
 .lektion th, .lektion td, .aufgabe-text th, .aufgabe-text td { border: 1px solid var(--linie); padding: .4rem .7rem; text-align: left; vertical-align: top; }
 .lektion th, .aufgabe-text th { background: var(--grund); }
 
 /* --- Zugang (Passwortseite) -------------------------------------------------------------- */
 body.gesperrt .rahmen { display: block; }
-body.gesperrt .seitenleiste, body.gesperrt .menueknopf, body.gesperrt .kopf-links a[href="#/lernstand"] { display: none; }
+body.gesperrt .seitenleiste, body.gesperrt .menueknopf { display: none; }
+.zugang-fuss { margin-top: 1rem; font-size: .9rem; }
 body.gesperrt main { margin: 0 auto; }
 .zugang { max-width: 24rem; padding: 1.4rem; background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--radius); }
 .zugang label { display: block; font-weight: 600; margin-bottom: .3rem; }

@@ -41,24 +41,24 @@
    "frage": "Auf dem Steckbrett steckt das lange Bein einer LED in Loch a5, das kurze in Loch c5. Was ist das Problem?",
    "antworten": [
     "Gar keins, so ist es richtig.",
-    "Beide Beine sind über die Spalte verbunden – die LED ist überbrückt.",
+    "Beide Beine sind über die Fünferreihe verbunden – die LED ist überbrückt.",
     "Die LED steckt falsch herum.",
     "Der Mittelsteg unterbricht den Strom."
    ],
    "richtig": 1,
-   "erklaerung": "a5 bis e5 sind innen verbunden. Beide Beine liegen also im selben Leiter, der Strom fließt an der LED vorbei. Die Beine gehören in **verschiedene** Spalten."
+   "erklaerung": "a5 bis e5 sind innen verbunden. Beide Beine liegen also im selben Leiter, der Strom fließt an der LED vorbei. Die Beine gehören in **verschiedene** Fünferreihen."
   },
   {
    "art": "auswahl",
    "frage": "Welche Löcher sind auf dem Steckbrett mit Loch b3 verbunden?",
    "antworten": [
-    "b1, b2, b4 … (die ganze Reihe b)",
+    "b1, b2, b4 … (alle Löcher mit dem Buchstaben b)",
     "f3, g3, h3, i3 und j3",
     "a3, c3, d3 und e3",
     "alle Löcher des Steckbretts"
    ],
    "richtig": 2,
-   "erklaerung": "Verbunden sind die fünf Löcher einer **Spalte** in einer Hälfte: a3 bis e3. Der Mittelsteg trennt sie von f3 bis j3. Nur die Schienen am Rand sind über die ganze Länge verbunden."
+   "erklaerung": "Verbunden sind die fünf Löcher einer **Fünferreihe**: a3 bis e3. Der Mittelsteg trennt sie von f3 bis j3. Nur die Schienen am Rand sind über die ganze Länge verbunden."
   }
  ]
 }

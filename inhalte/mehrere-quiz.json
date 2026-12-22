@@ -56,10 +56,10 @@
     "Python unterscheidet nicht zwischen ü und ue.",
     "Namen müssen genau fünf Buchstaben haben.",
     "grün ist ein reserviertes Wort.",
-    "MicroPython auf dem Board kommt mit Umlauten in Namen nicht zurecht."
+    "Das ist eine feste Regel: Namen ohne Umlaute klappen mit jeder Tastatur, jedem Editor und jedem Zeichensatz."
    ],
    "richtig": 3,
-   "erklaerung": "Auf dem echten Board verursachen Umlaute in Namen Fehler. Mit `gruen` bist du auf der sicheren Seite – im Simulator und am Board."
+   "erklaerung": "MicroPython würde `grün` sogar verstehen. Trotzdem schreibt man Namen ohne Umlaute, damit das Programm überall funktioniert, wo es geöffnet oder abgetippt wird."
   }
  ]
 }

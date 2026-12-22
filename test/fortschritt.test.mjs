@@ -82,6 +82,57 @@ test('Musterlösung vor dem Erfolg -> Übung, danach angesehen zählt nicht', ()
   assert.equal(F.bewerteKapitel(kapitel, t).status, 'erreicht');
 });
 
+// Kapitel ohne Zusatzaufgabe (wie strom, board, led in Teil 2)
+const ohneZusatz = { ...kapitel, schritte: kapitel.schritte.filter((s) => s.pflicht !== false) };
+
+test('ohne Zusatzaufgabe: schwaches Quiz -> Übung mit Links zum Wiederholen', () => {
+  const b = F.bewerteKapitel(ohneZusatz, alleErledigt(F.leererStand(), { quiz: 0.25 }));
+  assert.equal(b.status, 'ueben');
+  assert.deepEqual(b.empfohlen, []);
+  assert.deepEqual(b.wiederholen.map((s) => s.id), ['l', 'q']);
+  assert.match(b.hinweise[0], /25 %/);
+});
+
+test('ohne Zusatzaufgabe: Musterlösung, viele Läufe -> Übung, Aufgabe zum Wiederholen', () => {
+  const s = F.leererStand();
+  F.vermerkeLoesung(s, 'a');
+  const b = F.bewerteKapitel(ohneZusatz, alleErledigt(s, { versuche: 12 }));
+  assert.equal(b.status, 'ueben');
+  assert.deepEqual(b.wiederholen.map((x) => x.id), ['l', 'a', 'q']);
+});
+
+test('ohne Zusatzaufgabe: Quiz noch einmal bestanden -> erreicht', () => {
+  const s = alleErledigt(F.leererStand(), { quiz: 0.25 });
+  assert.equal(s.schritte.q.bestanden, 1);
+  F.vermerkeQuiz(s, 'q', 2, 4);                    // nicht bestanden: zählt nicht
+  assert.equal(F.bewerteKapitel(ohneZusatz, s).status, 'ueben');
+  F.vermerkeQuiz(s, 'q', 3, 4);
+  assert.equal(s.schritte.q.bestanden, 2);
+  const b = F.bewerteKapitel(ohneZusatz, s);
+  assert.equal(b.status, 'erreicht');
+  assert.deepEqual(b.wiederholen, []);
+  assert.equal(F.normalisiere(JSON.parse(F.alsDatei(s))).schritte.q.bestanden, 2);
+});
+
+test('mit Zusatzaufgabe: Quiz wiederholen löst die Empfehlung nicht auf', () => {
+  const s = alleErledigt(F.leererStand(), { quiz: 0.25 });
+  F.vermerkeQuiz(s, 'q', 4, 4);
+  assert.equal(F.bewerteKapitel(kapitel, s).status, 'ueben');
+});
+
+test('Hinweis vor der Musterlösung passt zum Kapitel', () => {
+  assert.match(F.loesungsWarnung(kapitel, kapitel.schritte[1]), /Zusatzaufgabe/);
+  const ohne = F.loesungsWarnung(ohneZusatz, ohneZusatz.schritte[1]);
+  assert.doesNotMatch(ohne, /Zusatzaufgabe/);
+  assert.match(ohne, /wiederholen/);
+  assert.doesNotMatch(F.loesungsWarnung(kapitel, kapitel.schritte[3]), /Zusatzaufgabe|wiederholen/);   // die Zusatzaufgabe selbst
+});
+
+test('Kurs: Teil-2-Kapitel ohne Zusatzaufgabe enden mit einem Quiz (zum Auflösen der Empfehlung)', () => {
+  for (const k of KURS.teile.flatMap((t) => t.kapitel).filter((k) => k.konzept && k.schritte.every((s) => s.pflicht !== false)))
+    assert.equal(k.schritte.at(-1).typ, 'quiz', k.id);
+});
+
 test('Erfolg nach Erfolg ändert versucheBisErfolg nicht', () => {
   const s = F.leererStand();
   F.vermerkeVersuch(s, 'a', false);
@@ -177,4 +228,25 @@ test('loesche entfernt Lernstand und BoardLab-Einstellungen, sonst nichts', () =
   Object.assign(speicher, daten);
   F.loesche(speicher);
   assert.deepEqual(Object.keys(speicher), ['anderes']);
+});
+
+test('teilFortschritt: Summe der Pflichtschritte je Teil, zusammen gleich dem Gesamtfortschritt', () => {
+  const stand = F.leererStand();
+  F.markiereGelesen(stand, 'start-willkommen');
+  F.markiereGelesen(stand, 'strom-lektion');
+  F.markiereGelesen(stand, 'reihenfolge-lektion');
+  F.markiereGelesen(stand, 'abschluss-lektion');
+  const [t0, t1, t2, t3] = KURS.teile.map((t) => F.teilFortschritt(t, stand));
+  assert.deepEqual(KURS.teile.map((t) => t.id), ['einstieg', 'teil1', 'teil2', 'ausklang']);
+  assert.deepEqual(KURS.teile.map((t) => !!t.ohneTeil), [true, false, false, true],
+    'Willkommen steht vor, Abschluss nach Teil 1 und Teil 2');
+  assert.deepEqual([t0.fertig, t0.gesamt], [1, 2]);
+  assert.equal(t1.fertig, 1);
+  assert.equal(t2.fertig, 1);
+  assert.deepEqual([t3.fertig, t3.gesamt], [1, 1]);
+  const pflicht = (teil) => alleSchritte().filter((s) => s.teil === teil && s.pflicht).length;
+  assert.equal(t1.gesamt, pflicht(KURS.teile[1]));
+  assert.equal(t2.gesamt, pflicht(KURS.teile[2]));
+  const g = F.gesamtFortschritt(KURS, stand);
+  assert.deepEqual([g.fertig, g.gesamt], [4, t0.gesamt + t1.gesamt + t2.gesamt + t3.gesamt]);
 });

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>Bilder der Würfelwelt für die Lektionen</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; background: #f6f7f9; }
+    figure { display: inline-block; margin: 0 2rem 2rem 0; }
+    canvas { display: block; width: 420px; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <h1>Bilder der Würfelwelt</h1>
+  <p>Erzeugt mit <code>npm run bilder</code> nach <code>bilder/</code> (Quelle: <code>tools/kubix-bilder.mjs</code>).</p>
+  <div id="bilder"></div>
+  <script type="module">
+    import { SZENEN, zeichneSzene } from './kubix-bilder.mjs';
+    const ziel = document.getElementById('bilder');
+    for (const [name, szene] of Object.entries(SZENEN)) {
+      const figure = document.createElement('figure');
+      const canvas = document.createElement('canvas');
+      canvas.dataset.name = name;
+      figure.append(canvas, Object.assign(document.createElement('figcaption'), { textContent: `bilder/${name}.png` }));
+      ziel.append(figure);
+      zeichneSzene(canvas, szene);
+    }
+    window.fertig = true;
+  </script>
+</body>
+</html>
