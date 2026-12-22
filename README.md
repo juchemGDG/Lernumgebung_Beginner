@@ -39,6 +39,25 @@ selbst bleiben aber abrufbar. Für echten Schutz den Ordner zusätzlich auf dem 
 
 ## Veröffentlichen
 
+**Automatisch:** Jeder Push auf `main` veröffentlicht den Kurs auf https://vorkurs.nitbw.de (Webspace bei manitu,
+Workflow `.github/workflows/vorkurs.yml`, auch von Hand unter Actions startbar). Er führt die Tests aus, baut `dist/`
+und lädt geänderte Dateien verschlüsselt per FTP hoch. Schlägt ein Test fehl, bleibt die alte Fassung online.
+Einmalig nötig:
+
+1. Bei manitu einen eigenen FTP-Benutzer anlegen, **beschränkt auf das Verzeichnis von vorkurs.nitbw.de** (auf
+   demselben Webspace liegen weitere Seiten). Landet er woanders, bricht der Workflow vor dem Hochladen ab.
+2. Drei Secrets im Repo setzen (Git Bash, angemeldet mit `gh auth login`):
+
+       gh secret set FTP_BENUTZER
+       gh secret set FTP_PASSWORT
+       gh secret set IMPRESSUM < inhalte/seiten/impressum.md
+
+   Nach jeder Änderung am Impressum das dritte wiederholen und den Workflow neu starten.
+
+Zieht manitu den Webspace auf einen anderen Server um, `SERVER` im Workflow anpassen.
+
+**Von Hand:**
+
     npm run dist
 
 erzeugt `dist/` (ca. 14 MB, mit Pyodide): auf einen Webspace kopieren. Die mitgelieferte `.htaccess`
