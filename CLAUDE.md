@@ -176,11 +176,11 @@ Text überfordert werden – auf den ersten Blick steht nur, was für die nächs
    beendet (`python.beenden()`), Hinweis bei Bildschirmen unter 700 px, `docs/erprobung.md` und
    `tools/auswertung.py` (liest kurs.js per Regex – Test vergleicht mit `alleSchritte()`).
    Impressum als eigene Seite (`inhalte/seiten/impressum.md`, nicht in Git). Veröffentlichung auf
-   https://vorkurs.nitbw.de (manitu) bei jedem Push auf `main`: `.github/workflows/vorkurs.yml`, FTPS, Impressum und
-   FTP-Zugang als Secrets (README ▸ Veröffentlichen). Auf demselben Webspace liegt py.nitbw.de: die Prüfung des
-   Zielverzeichnisses im Workflow nicht entfernen. Das Impressum verweist wie bei py.nitbw.de auf
-   https://nitbw.de/impressum.html (Anbieter: NwT-BW e.V.). Offen: Erprobung selbst, Merge der Feature-Branches in
-   kubix und BoardLab.
+   https://vorkurs.nitbw.de (manitu) bei jedem Push auf `main`: `.github/workflows/vorkurs.yml`, `tools/lade-hoch.py`
+   (SFTP auf Port 23; Port 21 ist von GitHub aus nicht erreichbar), Impressum und FTP-Zugang als Secrets (README ▸
+   Veröffentlichen). Auf demselben Webspace liegt py.nitbw.de: die Prüfung des Zielverzeichnisses (`pruefe_ziel`)
+   nicht entfernen. Das Impressum verweist wie bei py.nitbw.de auf https://nitbw.de/impressum.html (Anbieter: NwT-BW
+   e.V.). Offen: Erprobung selbst, Merge der Feature-Branches in kubix und BoardLab.
 6. **Weniger Text – fertig (Branch `feature/weniger-text`):** Akkordeons, Begriffe mit Erklärung, Lesezeit,
    Teilfarben, schmalere Textspalte (`--textbreite`), alle Lektionen gekürzt, fünf lange Lektionen geteilt
    (jetzt 20 Lektionen), Doppelungen gestrichen. Danach auch BoardLab-Aufträge, Zusatzaufgaben, Quiz-Erklärungen,

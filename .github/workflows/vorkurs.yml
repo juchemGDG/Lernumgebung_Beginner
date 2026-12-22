@@ -1,6 +1,6 @@
 # Veröffentlichung auf https://vorkurs.nitbw.de (Webspace bei manitu) – startet bei jedem Push auf main
 # und von Hand (Actions ▸ „Auf vorkurs.nitbw.de veröffentlichen“ ▸ Run workflow).
-# Hochgeladen wird nur, wenn die Tests bestanden sind, und nur, was sich geändert hat.
+# Hochgeladen wird nur, wenn die Tests bestanden sind, und nur, was sich geändert hat (tools/lade-hoch.py, SFTP).
 #
 # Nötige Secrets (setzen mit "gh secret set NAME", siehe README ▸ Veröffentlichen):
 #   FTP_BENUTZER, FTP_PASSWORT  eigener FTP-Benutzer bei manitu, beschränkt auf das Verzeichnis von vorkurs.nitbw.de
@@ -20,8 +20,6 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  # Servername von manitu, nicht vorkurs.nitbw.de: Das Zertifikat des FTP-Servers gilt nur für *.manitu.net
-  SERVER: ngcobalt368.manitu.net
   ADRESSE: https://vorkurs.nitbw.de
 
 jobs:
@@ -44,33 +42,13 @@ jobs:
           if [ -z "$IMPRESSUM" ]; then echo "::error::Das Secret IMPRESSUM fehlt."; exit 1; fi
           printf '%s\n' "$IMPRESSUM" > inhalte/seiten/impressum.md
 
-      # Auf demselben Server liegen weitere Seiten (py.nitbw.de). Deshalb zuerst nachsehen, ob der FTP-Zugang
-      # wirklich im Verzeichnis von vorkurs.nitbw.de landet: Dort liegt der Kurs, manitus Platzhalter oder nichts.
-      - name: Zielverzeichnis prüfen
+      # Auf demselben Webspace liegen weitere Seiten (py.nitbw.de). Deshalb zuerst nachsehen, ob der FTP-Zugang
+      # wirklich im Verzeichnis von vorkurs.nitbw.de landet – sonst bricht der Lauf hier ab.
+      - name: Zugang und Zielverzeichnis prüfen
         env:
-          BENUTZER: ${{ secrets.FTP_BENUTZER }}
-          PASSWORT: ${{ secrets.FTP_PASSWORT }}
-        run: |
-          if [ -z "$BENUTZER" ] || [ -z "$PASSWORT" ]; then echo "::error::Das Secret FTP_BENUTZER oder FTP_PASSWORT fehlt."; exit 1; fi
-          ftp() {   # bei Netzfehlern bis zu drei Versuche; 67 (Anmeldung falsch) und 78 (Datei fehlt) sind endgültig
-            for versuch in 1 2 3; do
-              c=0; curl -sS --ssl-reqd --connect-timeout 30 --max-time 60 --user "$BENUTZER:$PASSWORT" "$@" || c=$?
-              case $c in 0|67|78) return $c ;; esac
-              sleep 3
-            done
-            return $c
-          }
-          code=0
-          ftp "ftp://$SERVER/index.html" -o startseite.html || code=$?
-          if [ $code -eq 0 ]; then
-            grep -qE '<title>(Lernumgebung MicroPython|Herzlich willkommen auf vorkurs\.nitbw\.de)</title>' startseite.html && exit 0
-          elif [ $code -eq 78 ]; then   # keine index.html: nur in Ordnung, wenn das Verzeichnis leer ist
-            liste=$(ftp --list-only "ftp://$SERVER/")
-            [ -z "$(printf '%s\n' "$liste" | grep -v '^\.')" ] && exit 0
-          else
-            echo "::error::Keine Verbindung zum FTP-Server (curl-Fehler $code; 67 = Benutzer oder Passwort falsch)."; exit 1
-          fi
-          echo "::error::Der FTP-Benutzer landet nicht im Verzeichnis von vorkurs.nitbw.de. Es wurde nichts hochgeladen."; exit 1
+          FTP_BENUTZER: ${{ secrets.FTP_BENUTZER }}
+          FTP_PASSWORT: ${{ secrets.FTP_PASSWORT }}
+        run: pip install -q paramiko==5.1.0 && python tools/lade-hoch.py --pruefen
 
       - name: Pyodide holen
         run: npm ci && node tools/hole-pyodide.mjs
@@ -79,17 +57,11 @@ jobs:
       - name: dist/ bauen
         run: npm run dist
 
-      # Löscht auf dem Server nur Dateien, die sie selbst früher hochgeladen hat (Liste in .ftp-deploy-sync-state.json).
-      # Fest auf den Commit von v4.4.0, weil die Action das FTP-Passwort bekommt.
       - name: Hochladen
-        uses: SamKirkland/FTP-Deploy-Action@3a9c65ae0fc12ac924ccef8afc26941cc43aad0b # v4.4.0
-        with:
-          server: ${{ env.SERVER }}
-          username: ${{ secrets.FTP_BENUTZER }}
-          password: ${{ secrets.FTP_PASSWORT }}
-          protocol: ftps
-          security: strict
-          local-dir: ./dist/
+        env:
+          FTP_BENUTZER: ${{ secrets.FTP_BENUTZER }}
+          FTP_PASSWORT: ${{ secrets.FTP_PASSWORT }}
+        run: python tools/lade-hoch.py
 
       - name: Prüfen, ob die neue Fassung online ist
         run: |

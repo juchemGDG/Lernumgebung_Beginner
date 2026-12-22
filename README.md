@@ -41,7 +41,7 @@ selbst bleiben aber abrufbar. Für echten Schutz den Ordner zusätzlich auf dem 
 
 **Automatisch:** Jeder Push auf `main` veröffentlicht den Kurs auf https://vorkurs.nitbw.de (Webspace bei manitu,
 Workflow `.github/workflows/vorkurs.yml`, auch von Hand unter Actions startbar). Er führt die Tests aus, baut `dist/`
-und lädt geänderte Dateien verschlüsselt per FTP hoch. Schlägt ein Test fehl, bleibt die alte Fassung online.
+und lädt geänderte Dateien per SFTP hoch (`tools/lade-hoch.py`). Schlägt ein Test fehl, bleibt die alte Fassung online.
 Einmalig nötig:
 
 1. Bei manitu einen eigenen FTP-Benutzer anlegen, **beschränkt auf das Verzeichnis von vorkurs.nitbw.de** (auf
@@ -54,7 +54,9 @@ Einmalig nötig:
 
    Nach jeder Änderung am Impressum das dritte wiederholen und den Workflow neu starten.
 
-Zieht manitu den Webspace auf einen anderen Server um, `SERVER` im Workflow anpassen.
+Zieht manitu den Webspace auf einen anderen Server um, `SERVER` in `tools/lade-hoch.py` und den Server-Schlüssel in
+`tools/manitu_known_hosts` anpassen. SFTP läuft bei manitu für FTP-Benutzer auf Port 23; FTPS (Port 21) ist von GitHub
+aus nicht erreichbar.
 
 **Von Hand:**
 
@@ -97,7 +99,7 @@ Freiwillig abgegebene Lernstand-Dateien wertet `python3 tools/auswertung.py ORDN
     vendor/kubix/              kubix (ohne pygame) + aufgaben.json – erzeugt mit `npm run kubix`
     vendor/boardlab/           BoardLab (ohne Pyodide, nutzt ./pyodide) – erzeugt mit `npm run boardlab`
     tools/                     hole-pyodide.mjs, hole-kubix.py, hole-boardlab.py, baue-zusatzaufgaben.py,
-                               baue-dist.mjs (npm run dist), auswertung.py (Erprobung),
+                               baue-dist.mjs (npm run dist), lade-hoch.py (Upload), auswertung.py (Erprobung),
                                kubix-bilder.mjs + baue-kubix-bilder.py (Bilder der Würfelwelt, `npm run bilder`)
     coi-serviceworker.js       Cross-Origin-Isolation auf Webspace ohne eigene Header (aus BoardLab)
     inhalte/NN_<schritt-id>.md Lektionstexte, nummeriert in Kursreihenfolge (`npm run nummern`)
