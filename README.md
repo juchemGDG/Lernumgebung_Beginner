@@ -110,4 +110,9 @@ Freiwillig abgegebene Lernstand-Dateien wertet `python3 tools/auswertung.py ORDN
 
 ## Lizenz
 
-MIT. Verwendete Projekte: kubix (MIT), BoardLab (MIT), Pyodide (MPL-2.0).
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de) (Namensnennung, nicht kommerziell,
+Weitergabe unter gleichen Bedingungen), siehe [LICENSE](LICENSE). Autoren: Stephan Juchem, Volker Rust; Quelle:
+vorkurs.nitbw.de.
+
+Enthaltene Projekte behalten ihre eigene Lizenz: kubix (MIT), BoardLab (MIT, daraus auch `js/editor/` und
+`coi-serviceworker.js`), Pyodide (MPL-2.0).

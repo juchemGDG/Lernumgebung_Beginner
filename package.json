@@ -17,7 +17,7 @@
     "nummern": "node tools/nummeriere-lektionen.mjs",
     "passwort": "node tools/setze-passwort.mjs"
   },
-  "license": "MIT",
+  "license": "CC-BY-NC-SA-4.0",
   "devDependencies": {
     "pyodide": "314.0.7"
   }
