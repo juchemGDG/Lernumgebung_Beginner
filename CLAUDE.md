@@ -59,6 +59,13 @@ Präsenzfortbildung** (dort erst echte Boards). Sprache Deutsch, Anrede **du**.
   erzeugt und geprüft mit `npm run zusatz` (`tools/baue-zusatzaufgaben.py` ist die Quelle – dort ändern).
   Zusätzlich verlangte Bausteine, die kubix nicht kennt (`verlangt: ['variable']` oder `['verschachtelt']` in `kurs.js`), prüft
   `py/laeufer.py` erst nach kubix' `bewerte()`.
+* **Wechselnde Welt** (`zufall: 'baeche'` bei `k6b` in `kurs.js`): Bei jedem Ausführen liegen die Bäche woanders, damit nur ein
+  Programm zählt, das selbst nachsieht. `py/laeufer.py` (`ZUFALL`, `_lauf_mit_zufall`) prüft **alle** Lagen (95, zusammen unter
+  0,1 s in CPython) und zeigt die erste, in der das Programm scheitert, sonst irgendeine, möglichst nicht die eben sichtbare – so entscheidet
+  kein Glückstreffer. Auch unnötige Brücken auf Gras zählen als Fehler. Die Datei enthält nur die Welt beim Öffnen.
+  Schiebeschalter **„Noch schwerer“** (`schwerer: 'baeche_gold'`): Auch das goldene Feld wandert (5 bis 9 Schritte), damit zählt
+  nur noch `while … != "gold"`, kein `for` mit fester Zahl. Die Wahl steht als `schwerer` im Lernstand; für den Fortschritt zählen
+  beide Fassungen gleich.
 * **Kompendium „Kubis Befehle“** (`#/befehle`, mit Passwort wie der Kurs; Knopf in der Seitenleiste und „📘 Befehle“ über dem
   Editor, dort in neuem Tab mit `rel="opener"`, sonst käme die Passwortfrage erneut): Quelle aller Texte und Beispiele ist
   `tools/baue-befehle.py`. `npm run befehle` führt jedes Beispiel mit kubix aus (Bilder vorher/nachher und Antworten kommen von
@@ -211,7 +218,7 @@ Text überfordert werden – auf den ersten Blick steht nur, was für die nächs
    Variable als Behälter mit Namensschild.
 8. **Rückmeldungen aus der Erprobung – läuft:** Treppe in drei Schritte zerlegt, neue Lektion „Übereinander bauen“ (jetzt
    21 Lektionen), „Zählen und verschachteln“ mit Tabelle der Durchgänge statt Erklärung im Tooltip. Editor und Welt niedriger.
-   Kompendium „Kubis Befehle“ als Seite und PDF.
+   Kompendium „Kubis Befehle“ als Seite und PDF. Zusatzaufgabe „Bäche überqueren“ mit wechselnder Welt.
 
 ## Arbeiten
 

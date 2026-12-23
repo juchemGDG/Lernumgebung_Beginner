@@ -4,6 +4,7 @@
 """
 import json
 import os
+import re
 import sys
 import unittest
 
@@ -118,6 +119,90 @@ class Treppe(unittest.TestCase):
         kurz = ('for hoehe in range(1, 4):\n    for weite in range(hoehe):\n        kubi.baue("stein")\n'
                 '    kubi.gehe(1)\nkubi.gehe(1)\n')
         self.assertTrue(self.treppe(kurz, "k5", extra=["verschachtelt"])["geloest"])
+
+
+class Baeche(unittest.TestCase):
+    """k6b: Die Bäche liegen bei jedem Ausführen woanders, gelöst ist nur, was in jeder Lage klappt."""
+
+    @classmethod
+    def setUpClass(cls):
+        with open(os.path.join(WURZEL, "inhalte", "aufgaben", "k6b.kubix.json"), encoding="utf-8") as f:
+            cls.daten = json.load(f)
+
+    def lauf(self, code, daten=None):
+        return json.loads(laeufer.lauf(code, daten=daten or self.daten, zufall="baeche"))
+
+    @staticmethod
+    def spalten(ergebnis):
+        return next(e for e in ergebnis["ereignisse"] if "welt" in e)["welt"]["spalten"]
+
+    def test_lagen(self):
+        lagen = laeufer.baeche(self.daten)
+        self.assertGreater(len(lagen), 50)
+        self.assertIn(self.daten["welt"]["spalten"], [w["welt"]["spalten"] for w in lagen])
+        for w in lagen:
+            weg = "".join("~" if s[1] == ["wasser"] else "." for s in w["welt"]["spalten"])
+            self.assertEqual((weg[0], w["welt"]["spalten"][9][1]), (".", ["gold"]))
+            self.assertIn(weg.count("~"), (3, 4))
+            self.assertGreaterEqual(len(weg.replace(".", " ").split()), 2)
+            self.assertNotIn("~~~", weg)
+
+    def test_musterloesung_klappt_immer(self):
+        for _ in range(3):
+            r = self.lauf(self.daten["loesung"])
+            self.assertTrue(r["bewertung"]["geloest"], r)
+
+    def test_gestueckelt_klappt_nie(self):
+        """Genau auf die sichtbare Welt zugeschnitten: löst sie, aber nicht die Aufgabe."""
+        code = ('kubi.gehe()\nkubi.baue("holz")\nkubi.gehe(3)\nfor i in range(2):\n    kubi.baue("holz")\n    kubi.gehe()\n'
+                'while kubi.vorne_frei():\n    kubi.gehe()\n')
+        self.assertTrue(json.loads(laeufer.lauf(code, daten=self.daten))["bewertung"]["geloest"])
+        for _ in range(20):
+            r = self.lauf(code)
+            self.assertFalse((r["bewertung"] or {}).get("geloest"))
+            self.assertNotEqual(self.spalten(r), self.daten["welt"]["spalten"])   # es war eine andere Welt zu sehen
+
+    def test_ueberall_bauen_zaehlt_nicht(self):
+        r = self.lauf('while kubi.material_vorne() != "gold":\n    kubi.baue("holz")\n    kubi.gehe()\nkubi.gehe()\n')
+        self.assertIn("nur, falls vorne Wasser ist", r["bewertung"]["hinweis"])
+
+    def test_selten_falsch_wird_immer_erkannt(self):
+        """Nur falsch, wenn der Bach direkt vor Kubi beginnt."""
+        for _ in range(5):
+            r = self.lauf("kubi.gehe()\n" + self.daten["loesung"])
+            self.assertIn("Da ist Wasser", r["fehler"]["text"])
+            self.assertEqual(self.spalten(r)[1][1], ["wasser"])
+
+    def test_seed_im_programm_aendert_nichts(self):
+        welten = {json.dumps(self.spalten(self.lauf("import random\nrandom.seed(1)\n" + self.daten["loesung"]))) for _ in range(12)}
+        self.assertGreater(len(welten), 1)
+
+    def test_noch_schwerer(self):
+        """Auch das goldene Feld liegt woanders: Abzählen genügt nur in der leichteren Fassung."""
+        gold = lambda r: next(x for x, s in enumerate(self.spalten(r)) if s[1] == ["gold"])
+        schwer = lambda code, daten=self.daten: json.loads(laeufer.lauf(code, daten=daten, zufall="baeche_gold"))
+        self.assertEqual({laeufer._gold_x(w) for w in laeufer.baeche_gold(self.daten)}, {5, 6, 7, 8, 9})
+        abzaehlen = 'for i in range(9):\n    if kubi.material_vorne() == "wasser":\n        kubi.baue("holz")\n    kubi.gehe()\n'
+        self.assertTrue(self.lauf(abzaehlen)["bewertung"]["geloest"])
+        orte, daten = set(), self.daten
+        for _ in range(12):
+            r = schwer(abzaehlen)
+            self.assertIn("Das Ziel ist das goldene Feld", r["bewertung"]["hinweis"])
+            vorher = gold({"ereignisse": [{"welt": daten["welt"]}]})
+            r = schwer(self.daten["loesung"], daten)
+            self.assertTrue(r["bewertung"]["geloest"], r["bewertung"])
+            self.assertNotEqual(gold(r), vorher)            # das goldene Feld ist sichtbar gewandert
+            orte.add(gold(r))
+            daten = {**self.daten, "welt": next(e for e in r["ereignisse"] if "welt" in e)["welt"]}
+        self.assertGreater(len(orte), 1)
+        # Schalter wieder aus, obwohl gerade eine Welt mit kürzerem Weg zu sehen ist
+        self.assertEqual(gold(self.lauf(self.daten["loesung"], daten)), 9)
+
+    def test_namen_in_kurs_js(self):
+        with open(os.path.join(WURZEL, "js", "kurs.js"), encoding="utf-8") as f:
+            namen = re.findall(r"(?:zufall|schwerer): '(\w+)',", f.read().split("export const KURS")[1])
+        self.assertEqual(namen, ["baeche", "baeche_gold"])
+        self.assertLessEqual(set(namen), set(laeufer.ZUFALL))
 
 
 class Ausgabe(unittest.TestCase):

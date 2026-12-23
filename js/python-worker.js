@@ -1,7 +1,7 @@
 // Web Worker (Modul): lädt Pyodide aus ./pyodide (eigener Server, kein CDN) und führt Programme
 // mit kubix aus. Nachrichten:
 //   → {typ: 'init', interrupt?: SharedArrayBuffer}      ← {typ: 'bereit', ms} | {typ: 'kaputt', text}
-//   → {typ: 'lauf', id, code, nr?, daten?, extra?, nurZeigen?}  ← {typ: 'ergebnis', id, ergebnis} | {typ: 'kaputt', id, text}
+//   → {typ: 'lauf', id, code, nr?, daten?, extra?, zufall?, nurZeigen?}  ← {typ: 'ergebnis', id, ergebnis} | {typ: 'kaputt', id, text}
 import { loadPyodide } from '../pyodide/pyodide.mjs';
 
 let py = null;
@@ -47,6 +47,7 @@ self.onmessage = async (ev) => {
       const kw = { nur_zeigen: !!m.nurZeigen };
       if (m.nr != null) kw.nr = m.nr;
       if (m.daten) kw.daten = JSON.stringify(m.daten);
+      if (m.zufall) kw.zufall = m.zufall;
       if (m.extra?.length) kw.extra = JSON.stringify(m.extra);
       const text = laeufer.lauf.callKwargs(m.code, kw);
       self.postMessage({ typ: 'ergebnis', id: m.id, ergebnis: JSON.parse(text) });

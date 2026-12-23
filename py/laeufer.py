@@ -2,6 +2,7 @@
 
     lauf(code, nr=1)               -> JSON-Text mit Ereignissen, Fehler und Bewertung
     lauf(code, daten={...})        -> dasselbe für eine Aufgabe aus einer .kubix.json-Struktur
+    lauf(…, zufall="baeche")       -> die Welt sieht bei jedem Lauf anders aus, gelöst nur, wenn es in allen klappt
 
 Ereignisse in Reihenfolge: {"art": "bild", ...Schlüsselbild aus kubix.beobachte}
 und {"art": "text", "text": ...} für Ausgaben von print. Die Oberfläche spielt sie ab.
@@ -9,8 +10,10 @@ und {"art": "text", "text": ...} für Ausgaben von print. Die Oberfläche spielt
 import ast
 import builtins
 import difflib
+import itertools
 import json
 import keyword
+import random
 import re
 import sys
 
@@ -251,6 +254,70 @@ def fehlende_zusatzbausteine(code, verlangt):
 
 
 # ---------------------------------------------------------------------------------------------
+# Aufgaben, deren Welt bei jedem Ausführen anders aussieht (in kurs.js: zufall und schwerer)
+
+def _gold_x(daten):
+    return next(z["x"] for z in daten["ziele"] if z["art"] == "steht_auf")
+
+
+def mit_baechen(daten, nass, gold=None):
+    """Die Aufgabe mit Bächen auf den Feldern ``nass`` (x-Werte), dem goldenen Feld bei ``gold`` (sonst wie in der
+    Datei) und passenden Zielen: Auf Gras und Gold steht keine Brücke."""
+    y, start, welt = daten["figur"]["y"], daten["figur"]["x"], daten["welt"]
+    gold = _gold_x(daten) if gold is None else gold
+    spalten = [spalte if x <= start else [["wasser" if x in nass else "gras"] for _ in spalte]
+               for x, spalte in enumerate(welt["spalten"])]
+    spalten[gold][y] = ["gold"]
+    ziele = [{**z, "x": gold} for z in daten["ziele"] if z["art"] == "steht_auf"]
+    ziele += [{"art": "bloecke", "x": x, "y": y, "anzahl": 0,
+               "meldung": "Kubi steht auf dem goldenen Feld, hat aber auch dort gebaut, wo kein Bach fließt. "
+                          "Eine Brücke braucht Kubi nur, falls vorne Wasser ist."}
+              for x in range(start + 1, gold + 1) if x not in nass]
+    return {**daten, "welt": {**welt, "spalten": spalten}, "ziele": ziele}
+
+
+def baeche(daten, gold=None):
+    """Alle Lagen der Bäche: 3 oder 4 nasse Felder, mindestens zwei Bäche, jeder höchstens 2 Felder breit."""
+    weg = range(daten["figur"]["x"] + 1, _gold_x(daten) if gold is None else gold)
+    lagen = []
+    for anzahl in (3, 4):
+        for nass in itertools.combinations(weg, anzahl):
+            anfaenge = sum(x - 1 not in nass for x in nass)
+            if anfaenge >= 2 and not any(x + 1 in nass and x + 2 in nass for x in nass):
+                lagen.append(mit_baechen(daten, nass, gold))
+    return lagen
+
+
+def baeche_gold(daten):
+    """Noch schwerer: Auch das goldene Feld liegt jedes Mal woanders (5 Schritte entfernt bis zum Platz in der Datei)."""
+    return [lage for gold in range(daten["figur"]["x"] + 5, _gold_x(daten) + 1) for lage in baeche(daten, gold)]
+
+
+ZUFALL = {"baeche": baeche, "baeche_gold": baeche_gold}
+
+
+def _lauf_mit_zufall(code, daten, extra, zufall):
+    """Gelöst ist die Aufgabe nur, wenn das Programm in **jeder** möglichen Welt klappt – ein Glückstreffer reicht
+    nicht. Gezeigt wird die erste Welt, in der es scheitert, sonst die zuerst gewürfelte; möglichst nicht die von eben."""
+    wuerfel = random.Random()                # eigener Zufall: ein seed() im Programm der Lernenden ändert nichts
+    welten = ZUFALL[zufall](daten)
+    wuerfel.shuffle(welten)
+    # Jede Entfernung zum Gold gleich oft als erste (für weite Wege gibt es mehr Lagen), die sichtbare Welt zuletzt
+    y, sichtbar = daten["figur"]["y"], daten["welt"]["spalten"]
+    orte = sorted({_gold_x(w) for w in welten})
+    wuerfel.shuffle(orte)
+    orte.sort(key=lambda x: sichtbar[x][y] == ["gold"])
+    welten.sort(key=lambda w: (orte.index(_gold_x(w)), w["welt"]["spalten"] == sichtbar))
+    erstes = None
+    for welt in welten:
+        ergebnis = _lauf(code, _aufgabe(None, welt), extra)
+        if not (ergebnis["bewertung"] or {}).get("geloest"):
+            return ergebnis
+        erstes = erstes or ergebnis
+    return erstes
+
+
+# ---------------------------------------------------------------------------------------------
 
 def _aufgabe(nr, daten):
     if daten is not None:
@@ -260,15 +327,24 @@ def _aufgabe(nr, daten):
     return A._NACH_NR[nr]
 
 
-def lauf(code, nr=None, daten=None, nur_zeigen=False, extra=None):
+def lauf(code, nr=None, daten=None, nur_zeigen=False, extra=None, zufall=None):
     """Führt ``code`` aus. ``nur_zeigen``: ohne Bewertung (Startwelt aufbauen).
-    ``extra``: zusätzlich verlangte Bausteine (Liste oder JSON-Text), z. B. ["variable"]."""
+    ``extra``: zusätzlich verlangte Bausteine (Liste oder JSON-Text), z. B. ["variable"].
+    ``zufall``: Name aus ZUFALL – die Welt wird bei jedem Lauf neu ausgewürfelt."""
     if isinstance(daten, str):
         daten = json.loads(daten)
     if isinstance(extra, str):
         extra = json.loads(extra)
     extra = list(extra or [])
-    a = _aufgabe(nr, daten)
+    if zufall and not nur_zeigen:
+        ergebnis = _lauf_mit_zufall(code, daten, extra, zufall)
+    else:
+        ergebnis = _lauf(code, _aufgabe(nr, daten), extra, nur_zeigen)
+    return json.dumps(ergebnis, ensure_ascii=False)
+
+
+def _lauf(code, a, extra, nur_zeigen=False):
+    """Ein Lauf in einer Welt: {"ereignisse", "fehler", "bewertung"}."""
     ereignisse = []
 
     def beobachter(welt, bild):
@@ -328,6 +404,5 @@ def lauf(code, nr=None, daten=None, nur_zeigen=False, extra=None):
             hinweis = "Dein Programm soll " + " und ".join(zusatz) + " benutzen."
         bewertung = {"geloest": hinweis is None, "hinweis": hinweis,
                      "fehlende_bausteine": A.fehlende_bausteine(code, a.verlangt) + zusatz}
-    return json.dumps({"ereignisse": ereignisse, "fehler": fehler, "bewertung": bewertung},
-                      ensure_ascii=False)
+    return {"ereignisse": ereignisse, "fehler": fehler, "bewertung": bewertung}
 

@@ -5,6 +5,8 @@
 //   aufgabe  – Programmieraufgabe (kubix oder boardlab), erledigt, wenn die Prüfung bestanden ist
 //              kubix: Nummer aus der kubix-Sammlung, datei: inhalte/aufgaben/<datei>.kubix.json (eigene Aufgaben),
 //              verlangt: zusätzlich geforderte Bausteine (z. B. ['variable'], geprüft in py/laeufer.py)
+//              zufall: Welt bei jedem Ausführen anders (z. B. 'baeche', ZUFALL in py/laeufer.py),
+//              schwerer: dasselbe für den Schalter „Noch schwerer“ (Texte: ZUFALL in js/kubix-aufgabe.js)
 //              vieleVersuche: ab so vielen Läufen gilt die Aufgabe als schwer gefallen (sonst VIELE_VERSUCHE) –
 //              für Aufgaben, die ausdrücklich nach jedem Teilschritt ausgeführt werden sollen
 //   quiz     – Verständnisfragen (inhalte/<id>.json), erledigt ab der Bestehensgrenze
@@ -77,7 +79,7 @@ export const KURS = {
             { id: 'bedingung-while', typ: 'lektion', titel: 'while: wiederholen, solange …' },
             { id: 'k6', typ: 'aufgabe', werkzeug: 'kubix', kubix: 6, titel: 'Hindernisse' },
             { id: 'bedingung-quiz', typ: 'quiz', titel: 'Kurz überprüft' },
-            { id: 'k6b', typ: 'aufgabe', werkzeug: 'kubix', datei: 'k6b', pflicht: false, titel: 'Zusatz: Bäche überqueren' },
+            { id: 'k6b', typ: 'aufgabe', werkzeug: 'kubix', datei: 'k6b', zufall: 'baeche', schwerer: 'baeche_gold', pflicht: false, titel: 'Zusatz: Bäche überqueren' },
           ],
         },
         {

@@ -2,12 +2,13 @@
  "format": "kubix-aufgabe",
  "version": 1,
  "titel": "Bäche überqueren",
- "konzept": "Bedingung (if)",
- "text": "Auf dem Weg zum **goldenen Feld** fließen Bäche. Kubi soll **selbst entscheiden**, ob vor ihm\nWasser ist – und nur dann eine Brücke bauen:\n\n```python\nif kubi.material_vorne() == \"wasser\":\n    kubi.baue(\"holz\")\n```\n\nKombiniere die Bedingung mit einer Schleife, die Kubi Schritt für Schritt nach vorne bringt.",
- "loesung": "for i in range(9):\n    if kubi.material_vorne() == \"wasser\":\n        kubi.baue(\"holz\")\n    kubi.gehe()\n",
+ "konzept": "Bedingung (if / while)",
+ "text": "Auf dem Weg zum **goldenen Feld** fließen Bäche – **bei jedem Ausführen woanders**. Dein Programm kann also nicht\nvorher wissen, wo Kubi eine Brücke braucht. Kubi muss vor jedem Schritt **selbst nachsehen**:\n\n```python\nif kubi.material_vorne() == \"wasser\":\n    kubi.baue(\"holz\")\n```\n\nKombiniere diese Bedingung mit einer Schleife: Kubi geht weiter, solange vorne noch **nicht** das goldene Feld liegt.\n„Ist nicht gleich“ schreibst du `!=`.",
+ "loesung": "while kubi.material_vorne() != \"gold\":\n    if kubi.material_vorne() == \"wasser\":\n        kubi.baue(\"holz\")\n    kubi.gehe()\nkubi.gehe()\n",
  "tipps": [
-  "In jedem Schleifendurchlauf: erst nachsehen (und vielleicht bauen), dann gehen. Das `kubi.gehe()` gehört also nicht unter das `if`.",
-  "Zum goldenen Feld sind es 9 Schritte."
+  "Die Schleife beginnt so: `while kubi.material_vorne() != \"gold\":`",
+  "In jedem Durchgang: erst nachsehen und vielleicht bauen, dann gehen. Das `kubi.gehe()` gehört in die Schleife, aber nicht unter das `if`.",
+  "Die Schleife endet, sobald das goldene Feld **vor** Kubi liegt. Für den letzten Schritt steht ganz links noch ein `kubi.gehe()`."
  ],
  "verlangt": [
   "schleife",
@@ -140,6 +141,48 @@
    "art": "steht_auf",
    "x": 9,
    "y": 1
+  },
+  {
+   "art": "bloecke",
+   "x": 1,
+   "y": 1,
+   "anzahl": 0,
+   "meldung": "Kubi steht auf dem goldenen Feld, hat aber auch dort gebaut, wo kein Bach fließt. Eine Brücke braucht Kubi nur, falls vorne Wasser ist."
+  },
+  {
+   "art": "bloecke",
+   "x": 3,
+   "y": 1,
+   "anzahl": 0,
+   "meldung": "Kubi steht auf dem goldenen Feld, hat aber auch dort gebaut, wo kein Bach fließt. Eine Brücke braucht Kubi nur, falls vorne Wasser ist."
+  },
+  {
+   "art": "bloecke",
+   "x": 4,
+   "y": 1,
+   "anzahl": 0,
+   "meldung": "Kubi steht auf dem goldenen Feld, hat aber auch dort gebaut, wo kein Bach fließt. Eine Brücke braucht Kubi nur, falls vorne Wasser ist."
+  },
+  {
+   "art": "bloecke",
+   "x": 7,
+   "y": 1,
+   "anzahl": 0,
+   "meldung": "Kubi steht auf dem goldenen Feld, hat aber auch dort gebaut, wo kein Bach fließt. Eine Brücke braucht Kubi nur, falls vorne Wasser ist."
+  },
+  {
+   "art": "bloecke",
+   "x": 8,
+   "y": 1,
+   "anzahl": 0,
+   "meldung": "Kubi steht auf dem goldenen Feld, hat aber auch dort gebaut, wo kein Bach fließt. Eine Brücke braucht Kubi nur, falls vorne Wasser ist."
+  },
+  {
+   "art": "bloecke",
+   "x": 9,
+   "y": 1,
+   "anzahl": 0,
+   "meldung": "Kubi steht auf dem goldenen Feld, hat aber auch dort gebaut, wo kein Bach fließt. Eine Brücke braucht Kubi nur, falls vorne Wasser ist."
   }
  ]
 }

@@ -570,6 +570,16 @@ body.gesperrt main { margin: 0 auto; }
 .zugang input { width: 100%; font: inherit; padding: .5rem .7rem; border: 1px solid var(--text-leise); border-radius: var(--radius); }
 .zugang-fehler { margin: .5rem 0; min-height: 1.6em; color: var(--achtung); font-size: .95rem; }
 
+/* --- Schalter „Noch schwerer“ (js/kubix-aufgabe.js) ------------------------------------------------------- */
+.schwerer { display: flex; align-items: center; gap: .7rem; width: fit-content; margin: 0 0 1rem; font-size: .95rem; cursor: pointer; }
+.schwerer input { position: absolute; opacity: 0; pointer-events: none; }
+.schwerer .schieber { width: 2.5rem; height: 1.4rem; background: #8b95a5; transition: background .2s; }
+.schwerer .schieber::after { width: 1rem; height: 1rem; }
+.schwerer input:checked + .schieber { background: var(--farbe); }
+.schwerer input:checked + .schieber::after { transform: translateX(1.1rem); }
+.schwerer input:focus-visible + .schieber { outline: 2px solid var(--farbe); outline-offset: 2px; }
+.schwerer:has(input:disabled) { opacity: .6; cursor: default; }
+
 /* --- Kubis Befehle (js/befehle.js) – das PDF nutzt dieselben Klassen, Maße in tools/befehle-druck.html ---- */
 .gruppe-bewegen { --g: #1f7a52; --g-hell: #e9f6ef; --g-rand: #a5d6bb; }
 .gruppe-bauen { --g: #a35a1c; --g-hell: #fbf0e6; --g-rand: #e6c3a3; }

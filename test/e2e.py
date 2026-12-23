@@ -276,6 +276,42 @@ def main():
                 seite.get_by_role("button", name="▶ Ausführen").click()
                 expect(seite.locator(".rueckmeldung")).to_contain_text(erwartet, timeout=20000)
 
+            # Zusatz „Bäche überqueren“: Bei jedem Ausführen fließen die Bäche woanders
+            seite.goto(url + "#/s/k6b")
+            welt = seite.locator(".welt-buehne canvas")
+            neu_aufbauen = seite.get_by_role("button", name="Neu aufbauen")
+            seite.locator(".tempo select").select_option("5")
+            bilder = [welt.evaluate("c => c.toDataURL()")]
+            for _ in range(2):      # passt genau zur ersten Welt – und trotzdem nicht
+                ausfuehren('kubi.gehe()\nkubi.baue("holz")\nkubi.gehe(3)\nfor i in range(2):\n    kubi.baue("holz")\n    kubi.gehe()\n'
+                           'while kubi.vorne_frei():\n    kubi.gehe()\n', "bei jedem Ausführen woanders")
+                neu_aufbauen.click()
+                bilder.append(welt.evaluate("c => c.toDataURL()"))
+            assert len(set(bilder)) == 3, "die Bäche liegen nach dem Ausführen noch gleich"
+            ausfuehren('while kubi.material_vorne() != "gold":\n    if kubi.material_vorne() == "wasser":\n        kubi.baue("holz")\n'
+                       '    kubi.gehe()\nkubi.gehe()\n', "Geschafft")
+            foto(seite, "6c-baeche")
+            # „Noch schwerer“: Auch das goldene Feld wandert, Abzählen reicht nicht mehr
+            expect(seite.locator(".rueckmeldung")).to_contain_text("Noch schwerer")
+            abzaehlen = 'for i in range(9):\n    if kubi.material_vorne() == "wasser":\n        kubi.baue("holz")\n    kubi.gehe()\n'
+            ausfuehren(abzaehlen, "Geschafft")
+            schwerer = seite.get_by_role("switch", name="Noch schwerer")
+            expect(schwerer).not_to_be_checked()
+            seite.locator(".schwerer .schieber").click()
+            expect(schwerer).to_be_checked()
+            expect(seite.locator(".rueckmeldung")).to_be_empty()
+            ausfuehren(abzaehlen, "das goldene Feld liegen bei jedem Ausführen woanders")
+            ausfuehren('while kubi.material_vorne() != "gold":\n    if kubi.material_vorne() == "wasser":\n        kubi.baue("holz")\n'
+                       '    kubi.gehe()\nkubi.gehe()\n', "egal wie lang der Weg ist")
+            foto(seite, "6d-noch-schwerer")
+            seite.reload()          # die Wahl bleibt im Lernstand
+            expect(schwerer).to_be_checked()
+            schwerer.press("Space")
+            expect(schwerer).not_to_be_checked()
+            assert "schwerer" not in lies_stand()["schritte"]["k6b"]
+            seite.locator(".tempo select").select_option("1")
+            seite.goto(url + "#/s/k1")
+
             # Tasten im Editor: mehrere Zeilen ein- und ausrücken, rückgängig machen
             feld = seite.locator(".code-box textarea")
             feld.fill("kubi.gehe()\nkubi.gehe()")

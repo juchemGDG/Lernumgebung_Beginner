@@ -16,6 +16,7 @@ WURZEL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ZIEL = os.path.join(WURZEL, "inhalte", "aufgaben")
 sys.path[:0] = [os.path.join(WURZEL, "py"), os.path.join(WURZEL, "vendor", "kubix")]
 sys.modules["pygame"] = None
+import laeufer  # noqa: E402
 
 
 def welt(breite, tiefe, max_hoehe=6, **felder):
@@ -198,33 +199,39 @@ for i in range(5):
 )
 
 # --- Bedingung ---------------------------------------------------------------------------------
-AUFGABEN["k6b"] = aufgabe(
-    "Bäche überqueren", "Bedingung (if)",
+# Im Kurs liegen die Bäche bei jedem Ausführen woanders (kurs.js: zufall: 'baeche', ZUFALL in py/laeufer.py). Die Datei
+# enthält die Welt beim Öffnen der Aufgabe; in kubix selbst bleibt es bei dieser.
+AUFGABEN["k6b"] = laeufer.mit_baechen(aufgabe(
+    "Bäche überqueren", "Bedingung (if / while)",
     """
-Auf dem Weg zum **goldenen Feld** fließen Bäche. Kubi soll **selbst entscheiden**, ob vor ihm
-Wasser ist – und nur dann eine Brücke bauen:
+Auf dem Weg zum **goldenen Feld** fließen Bäche – **bei jedem Ausführen woanders**. Dein Programm kann also nicht
+vorher wissen, wo Kubi eine Brücke braucht. Kubi muss vor jedem Schritt **selbst nachsehen**:
 
 ```python
 if kubi.material_vorne() == "wasser":
     kubi.baue("holz")
 ```
 
-Kombiniere die Bedingung mit einer Schleife, die Kubi Schritt für Schritt nach vorne bringt.
+Kombiniere diese Bedingung mit einer Schleife: Kubi geht weiter, solange vorne noch **nicht** das goldene Feld liegt.
+„Ist nicht gleich“ schreibst du `!=`.
 """,
     """
-for i in range(9):
+while kubi.material_vorne() != "gold":
     if kubi.material_vorne() == "wasser":
         kubi.baue("holz")
     kubi.gehe()
+kubi.gehe()
 """,
-    welt(10, 3, felder={**{(x, y): ["wasser"] for x in (2, 5, 6) for y in range(3)}, (9, 1): ["gold"]}),
+    welt(10, 3, felder={(9, 1): ["gold"]}),
     {"x": 0, "y": 1, "richtung": "osten"},
     [{"art": "steht_auf", "x": 9, "y": 1}],
-    tipps=("In jedem Schleifendurchlauf: erst nachsehen (und vielleicht bauen), dann gehen. "
-           "Das `kubi.gehe()` gehört also nicht unter das `if`.",
-           "Zum goldenen Feld sind es 9 Schritte."),
+    tipps=("Die Schleife beginnt so: `while kubi.material_vorne() != \"gold\":`",
+           "In jedem Durchgang: erst nachsehen und vielleicht bauen, dann gehen. Das `kubi.gehe()` gehört in die "
+           "Schleife, aber nicht unter das `if`.",
+           "Die Schleife endet, sobald das goldene Feld **vor** Kubi liegt. Für den letzten Schritt steht ganz links "
+           "noch ein `kubi.gehe()`."),
     verlangt=("schleife", "bedingung"),
-)
+), nass=(2, 5, 6))
 
 # --- Variable ----------------------------------------------------------------------------------
 AUFGABEN["k7b"] = aufgabe(
@@ -286,7 +293,6 @@ for i in range(4):
 
 
 def pruefe(nr, daten):
-    import laeufer
     leer = json.loads(laeufer.lauf("", daten=daten))
     assert not leer["bewertung"]["geloest"], f"{nr}: leeres Programm löst die Aufgabe"
     r = json.loads(laeufer.lauf(daten["loesung"], daten=daten))

@@ -45,6 +45,15 @@ export async function ladeAufgabe(schritt) {
   return null;
 }
 
+/** Aufgaben mit wechselnder Welt (schritt.zufall, schritt.schwerer): Hinweis, wenn es nicht geklappt hat, Text am Schalter. */
+const ZUFALL = {
+  baeche: { hinweis: 'Die Bäche fließen bei jedem Ausführen woanders. Dein Programm muss selbst nachsehen, was vor Kubi liegt.' },
+  baeche_gold: {
+    schalter: 'Auch der Weg zum goldenen Feld ist jedes Mal verschieden lang.',
+    hinweis: 'Die Bäche und das goldene Feld liegen bei jedem Ausführen woanders. Dein Programm muss selbst nachsehen, was vor Kubi liegt.',
+  },
+};
+
 /** Ab so vielen Läufen ohne Erfolg wird die Musterlösung angeboten (oder wenn alle Tipps gezeigt sind). */
 export const LOESUNG_AB_LAEUFEN = 3;
 
@@ -79,6 +88,8 @@ export async function zeigeKubixAufgabe(wurzel, kontext) {
       ${markdown(a.text, { minUeberschrift: 3, begriffe })}
     </div>
     ${eintrag().erledigt ? '<p class="schon-geloest">✓ Diese Aufgabe hast du schon gelöst. Du kannst sie gern noch einmal ausprobieren.</p>' : ''}
+    ${schritt.schwerer ? `<label class="schwerer"><input type="checkbox" role="switch" data-k="schwerer"${eintrag().schwerer ? ' checked' : ''}>
+      <span class="schieber" aria-hidden="true"></span><span><strong>Noch schwerer:</strong> ${ZUFALL[schritt.schwerer].schalter}</span></label>` : ''}
     <div class="kubix-arbeitsplatz">
       <section class="kubix-code" aria-label="Programm">
         <div class="platz-kopf"><span class="platz-titel">Dein Programm</span>
@@ -115,6 +126,8 @@ export async function zeigeKubixAufgabe(wurzel, kontext) {
 
   const $ = (s) => wurzel.querySelector(s);
   const bild = new KubixBild($('canvas'), { himmel: false });   // Himmel: .welt-buehne in stil.css
+  const anfang = { welt: a.welt, auftrag: a.auftrag };
+  const zufall = () => (schritt.schwerer && eintrag().schwerer ? schritt.schwerer : schritt.zufall);
   const startZeigen = () => bild.zeige(a.welt, a.figuren);
   startZeigen();
 
@@ -178,12 +191,14 @@ export async function zeigeKubixAufgabe(wurzel, kontext) {
   let laeuft = false;
   const konsole = $('.konsole');
   const rueck = $('.rueckmeldung');
+  const schalter = $('[data-k="schwerer"]');
 
   async function starte() {
     if (laeuft) return;
     laeuft = true;
     const start = $('[data-k="start"]');
     start.disabled = true;
+    if (schalter) schalter.disabled = true;
     rueck.innerHTML = '';
     konsole.textContent = '';
     $('.konsole-rahmen').hidden = true;
@@ -191,7 +206,8 @@ export async function zeigeKubixAufgabe(wurzel, kontext) {
     start.textContent = python.status === 'bereit' ? '▶ Läuft …' : '⏳ Python wird geladen …';
     try {
       const code = editor.wert;
-      const ergebnis = await python.lauf({ code, ...a.auftrag, extra: schritt.verlangt });
+      const ergebnis = await python.lauf({ code, ...a.auftrag, extra: schritt.verlangt, zufall: zufall() });
+      if (zufall()) uebernimmWelt(ergebnis);
       start.textContent = '▶ Läuft …';
       $('[data-k="ueberspringen"]').hidden = false;
       startZeigen();
@@ -210,14 +226,24 @@ export async function zeigeKubixAufgabe(wurzel, kontext) {
     } finally {
       laeuft = false;
       start.disabled = false;
+      if (schalter) schalter.disabled = false;
       start.textContent = '▶ Ausführen';
       $('[data-k="ueberspringen"]').hidden = true;
     }
   }
 
+  /** Die ausgewürfelte Welt gilt ab jetzt als Startwelt: „Neu aufbauen“ zeigt sie, der nächste Lauf nimmt eine andere. */
+  function uebernimmWelt({ ereignisse }) {
+    const welt = ereignisse.find((e) => e.welt)?.welt;
+    if (!welt) return;                    // z. B. Neustart nach einer Endlosschleife
+    a.welt = welt;
+    a.auftrag = { daten: { ...a.auftrag.daten, welt } };
+  }
+
   function werteAus({ fehler, bewertung }) {
     const geloest = !!bewertung?.geloest;
     const warSchonGeloest = !!eintrag().erledigt;
+    const woanders = zufall() ? `<p>${ZUFALL[zufall()].hinweis}</p>` : '';
     F.vermerkeVersuch(stand, schritt.id, geloest);
     F.merkeCode(stand, schritt.id, editor.wert);
     kontext.sichern();
@@ -229,14 +255,16 @@ export async function zeigeKubixAufgabe(wurzel, kontext) {
         ? `<details class="original"><summary>Originalmeldung von Python</summary><code>${maskiere(fehler.original)}</code></details>` : '';
       const titel = fehler.art === 'kubix' ? `Kubi kommt nicht weiter${wo ? ` (${wo})` : ''}`
         : fehler.art === 'endlos' ? 'Das Programm hört nicht auf' : `Fehler ${wo}`.trim();
-      rueck.innerHTML = kasten('achtung', titel, `<p>${maskiere(fehler.text)}</p>${original}`);
+      rueck.innerHTML = kasten('achtung', titel, `<p>${maskiere(fehler.text)}</p>${fehler.art === 'kubix' ? woanders : ''}${original}`);
     } else if (geloest) {
       const weiter = kontext.weiterUrl ? `<p><a class="knopf haupt" href="${kontext.weiterUrl}">Weiter →</a></p>` : '';
       rueck.innerHTML = kasten('erfolg', 'Geschafft!',
-        `<p>${warSchonGeloest ? 'Auch dieses Mal hat es geklappt.' : 'Kubi hat die Aufgabe gelöst.'}</p>${weiter}`);
+        `<p>${eintrag().schwerer ? 'Kubi findet das goldene Feld, egal wie lang der Weg ist.'
+          : warSchonGeloest ? 'Auch dieses Mal hat es geklappt.' : 'Kubi hat die Aufgabe gelöst.'}</p>${
+          schritt.schwerer && !eintrag().schwerer ? '<p>Klappt dein Programm auch mit <strong>Noch schwerer</strong>? Schalte es über dem Editor ein.</p>' : ''}${weiter}`);
     } else {
       const hinweis = bewertung?.hinweis || 'Die Aufgabe ist noch nicht gelöst.';
-      rueck.innerHTML = kasten('tipp', 'Noch nicht ganz', `<p>${maskiere(hinweis)}</p>`);
+      rueck.innerHTML = kasten('tipp', 'Noch nicht ganz', `<p>${maskiere(hinweis)}</p>${woanders}`);
     }
     zeigeLoesungKnopf();
     kontext.geaendert();
@@ -269,6 +297,14 @@ export async function zeigeKubixAufgabe(wurzel, kontext) {
   });
   wurzel.addEventListener('change', (ev) => {
     if (ev.target.dataset.k === 'tempo') tempoWahl = ev.target.value;
+    else if (ev.target === schalter) {
+      F.merkeSchwerer(stand, schritt.id, schalter.checked);
+      kontext.sichern();
+      Object.assign(a, anfang);           // wieder die Welt vom Anfang, die alte Rückmeldung gilt nicht mehr
+      startZeigen();
+      rueck.innerHTML = '';
+      editor.markiereZeile(null);
+    }
   });
 
   return () => {

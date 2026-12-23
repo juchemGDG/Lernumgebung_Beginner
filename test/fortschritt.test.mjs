@@ -158,6 +158,16 @@ test('Export/Import-Rundreise', () => {
   assert.equal(zurueck.einstellungen.board, 'pico');
 });
 
+test('Schalter „Noch schwerer“ übersteht Export/Import, ungültige Werte nicht', () => {
+  const s = F.leererStand();
+  F.merkeSchwerer(s, 'k6b', true);
+  assert.equal(F.normalisiere(JSON.parse(F.alsDatei(s))).schritte.k6b.schwerer, true);
+  F.merkeSchwerer(s, 'k6b', false);
+  assert.equal('schwerer' in s.schritte.k6b, false);
+  s.schritte.k6b.schwerer = 'ja';
+  assert.equal('schwerer' in F.normalisiere(JSON.parse(F.alsDatei(s))).schritte.k6b, false);
+});
+
 test('Import lehnt fremde und neuere Dateien ab', () => {
   assert.throws(() => F.normalisiere({ foo: 1 }), /keine Lernstand-Datei/);
   assert.throws(() => F.normalisiere({ format: F.FORMAT, version: F.VERSION + 1 }), /neueren Fassung/);

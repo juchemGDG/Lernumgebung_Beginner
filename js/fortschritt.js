@@ -41,6 +41,7 @@ export function normalisiere(roh) {
       zuletzt: typeof e.zuletzt === 'string' ? e.zuletzt : null,
     };
     if (typeof e.code === 'string') n.code = e.code.slice(0, 20000);
+    if (e.schwerer === true) n.schwerer = true;
     const projekt = bereinigeProjekt(e.projekt);
     if (projekt) n.projekt = projekt;
   }
@@ -148,6 +149,14 @@ export function vermerkeQuiz(stand, id, richtig, gesamt, jetzt = new Date()) {
 
 export function merkeCode(stand, id, code) {
   eintrag(stand, id).code = code;
+  return stand;
+}
+
+/** Schalter „Noch schwerer“ einer Aufgabe. */
+export function merkeSchwerer(stand, id, an) {
+  const e = eintrag(stand, id);
+  if (an) e.schwerer = true;
+  else delete e.schwerer;
   return stand;
 }
 
