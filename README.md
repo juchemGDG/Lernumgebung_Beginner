@@ -92,6 +92,7 @@ Freiwillig abgegebene Lernstand-Dateien wertet `python3 tools/auswertung.py ORDN
     js/schaltung.js            prüft Schaltung und LED-Verlauf aus BoardLab gegen die Aufgabe
     js/pins.js                 Pins der Aufgaben je Board (Inhalte: ESP32, für den Pico übersetzt)
     js/quiz.js                 Verständnisfragen (Auswahl, Zeilen ordnen)
+    js/befehle.js              Kompendium „Kubis Befehle“ (Seite #/befehle, dieselben Karten im PDF)
     js/kubix-bild.js           Darstellung der Würfelwelt (Canvas), spielt die Schritte ab
     js/python.js, python-worker.js   Python (Pyodide) im Web Worker
     js/code-editor.js, js/editor/    Programmeditor (Einrückung und Färbung aus BoardLab)
@@ -100,11 +101,13 @@ Freiwillig abgegebene Lernstand-Dateien wertet `python3 tools/auswertung.py ORDN
     vendor/boardlab/           BoardLab (ohne Pyodide, nutzt ./pyodide) – erzeugt mit `npm run boardlab`
     tools/                     hole-pyodide.mjs, hole-kubix.py, hole-boardlab.py, baue-zusatzaufgaben.py,
                                baue-dist.mjs (npm run dist), lade-hoch.py (Upload), auswertung.py (Erprobung),
-                               kubix-bilder.mjs + baue-kubix-bilder.py (Bilder der Würfelwelt, `npm run bilder`)
+                               kubix-bilder.mjs + baue-kubix-bilder.py (Bilder der Würfelwelt, `npm run bilder`),
+                               baue-befehle.py + befehle-druck.html (Kompendium und PDF, `npm run befehle`)
     coi-serviceworker.js       Cross-Origin-Isolation auf Webspace ohne eigene Header (aus BoardLab)
     inhalte/NN_<schritt-id>.md Lektionstexte, nummeriert in Kursreihenfolge (`npm run nummern`)
     inhalte/<quiz-id>.json     Verständnisfragen
     inhalte/begriffe.json      Erklärungen zu Fachwörtern (im Text [[Begriff]])
+    inhalte/befehle.json       Kompendium „Kubis Befehle“, dazu kubis-befehle.pdf – beides erzeugt mit `npm run befehle`
     bilder/                    eigene Bilder (SVG; kubi-*.png erzeugt mit `npm run bilder`)
     inhalte/aufgaben/          eigene Aufgaben im kubix-Format: Treppe (k5-turm, k5-stufen, k5) und Zusatzaufgaben
                                (.kubix.json, erzeugt mit `npm run zusatz`)

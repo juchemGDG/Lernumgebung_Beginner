@@ -82,7 +82,8 @@ export async function zeigeKubixAufgabe(wurzel, kontext) {
     <div class="kubix-arbeitsplatz">
       <section class="kubix-code" aria-label="Programm">
         <div class="platz-kopf"><span class="platz-titel">Dein Programm</span>
-          <span class="editor-hinweis">Kubi heißt hier <code>kubi</code></span></div>
+          <span class="editor-hinweis">Kubi heißt hier <code>kubi</code>
+            <a href="#/befehle" target="_blank" rel="opener" title="Kubis Befehle in einem neuen Tab öffnen">📘 Befehle</a></span></div>
         <div class="editor-platz"></div>
         <div class="knopfreihe steuerung">
           <button class="knopf haupt" data-k="start">▶ Ausführen</button>

@@ -109,10 +109,10 @@ def main():
             expect(seite.locator("h1")).to_contain_text("So arbeitest du hier")
             expect(seite.locator('.schritt.erledigt a[href="#/s/start-willkommen"]')).to_be_visible()
 
-            # Navigation: Willkommen vor den Teilen (ohne Teilfarbe), Lernstand, Datenschutz und Impressum darunter
+            # Navigation: Willkommen vor den Teilen (ohne Teilfarbe), Kubis Befehle, Lernstand, Datenschutz und Impressum darunter
             expect(seite.locator(".kapitelliste.ohne-teil .kapitel-stand").first).to_have_text("1/2")
             expect(seite.locator("body")).not_to_have_class(re.compile(r"\bteil[12]\b"))
-            for ziel in ("lernstand", "datenschutz", "impressum"):
+            for ziel in ("befehle", "lernstand", "datenschutz", "impressum"):
                 expect(seite.locator(f'.nav-links a[href="#/{ziel}"]')).to_be_visible()
             assert seite.evaluate("(() => { const n = document.querySelector('.nav-links'); return n.scrollWidth <= n.clientWidth; })()"), "Knöpfe unten in der Seitenleiste abgeschnitten"
             # „Zum Inhalt springen“: Fokus auf <main>, Adresse und Seite bleiben
@@ -275,6 +275,42 @@ def main():
                 seite.locator(".code-box textarea").fill(code)
                 seite.get_by_role("button", name="▶ Ausführen").click()
                 expect(seite.locator(".rueckmeldung")).to_contain_text(erwartet, timeout=20000)
+
+            # Tasten im Editor: mehrere Zeilen ein- und ausrücken, rückgängig machen
+            feld = seite.locator(".code-box textarea")
+            feld.fill("kubi.gehe()\nkubi.gehe()")
+            feld.press("Control+a")
+            feld.press("Tab")
+            expect(feld).to_have_value("    kubi.gehe()\n    kubi.gehe()")
+            feld.press("Shift+Tab")
+            expect(feld).to_have_value("kubi.gehe()\nkubi.gehe()")
+            feld.press("Control+z")
+            expect(feld).to_have_value("    kubi.gehe()\n    kubi.gehe()")
+
+            # Kubis Befehle: aus der Aufgabe in einem neuen Tab (ohne neue Passwortabfrage), alle Bilder gezeichnet, PDF
+            with seite.context.expect_page() as neu:
+                seite.locator(".editor-hinweis a").click()
+            hilfe = neu.value
+            hilfe.on("pageerror", lambda e: fehler.append(str(e)))
+            expect(hilfe.locator("h1")).to_have_text("Kubis Befehle")
+            expect(hilfe.locator(".befehl")).to_have_count(12)
+            leer = hilfe.evaluate("""() => [...document.querySelectorAll('.kompendium canvas')].filter((c) =>
+                !c.getContext('2d').getImageData(0, 0, c.width, c.height).data.some((v) => v)).length""")
+            assert leer == 0, f"{leer} Bilder im Kompendium sind leer"
+            with hilfe.expect_download() as laden:
+                hilfe.get_by_role("link", name="Als PDF herunterladen").click()
+            assert laden.value.suggested_filename == "Kubis-Befehle.pdf", laden.value.suggested_filename
+            with open(laden.value.path(), "rb") as pdf:
+                assert pdf.read(5) == b"%PDF-"
+            foto(hilfe, "6b-befehle")
+            # Der Tab springt nicht nach oben, wenn nebenan ein Programm läuft
+            hilfe.evaluate("window.scrollTo(0, 900)")
+            ausfuehren("kubi.gehe(4)\n", "Geschafft")
+            hilfe.wait_for_timeout(200)
+            assert hilfe.evaluate("scrollY") > 800, "Kompendium springt nach oben"
+            hilfe.set_viewport_size({"width": 400, "height": 800})
+            assert hilfe.evaluate("document.documentElement.scrollWidth") <= 400, "Kompendium auf dem Handy zu breit"
+            hilfe.close()
 
             for lektion in ("reihenfolge-lektion", "reihenfolge-fehler"):
                 seite.goto(url + f"#/s/{lektion}")

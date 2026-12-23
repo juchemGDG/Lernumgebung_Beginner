@@ -14,6 +14,8 @@ In Teil 1 steuerst du die Figur **Kubi** durch eine Würfelwelt. Diese Befehle v
 
 „Links“ und „rechts“ gelten **aus Kubis Sicht** – achte darauf, wohin Kubis Nase zeigt.
 
+Zum Nachschlagen: [Kubis Befehle](#/befehle) zeigt alle Befehle mit Bildern, auch als PDF zum Ausdrucken.
+
 ## Ein ganzes Programm
 
 > [!programm]

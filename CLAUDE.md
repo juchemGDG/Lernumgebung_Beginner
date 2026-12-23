@@ -59,6 +59,14 @@ Präsenzfortbildung** (dort erst echte Boards). Sprache Deutsch, Anrede **du**.
   erzeugt und geprüft mit `npm run zusatz` (`tools/baue-zusatzaufgaben.py` ist die Quelle – dort ändern).
   Zusätzlich verlangte Bausteine, die kubix nicht kennt (`verlangt: ['variable']` oder `['verschachtelt']` in `kurs.js`), prüft
   `py/laeufer.py` erst nach kubix' `bewerte()`.
+* **Kompendium „Kubis Befehle“** (`#/befehle`, mit Passwort wie der Kurs; Knopf in der Seitenleiste und „📘 Befehle“ über dem
+  Editor, dort in neuem Tab mit `rel="opener"`, sonst käme die Passwortfrage erneut): Quelle aller Texte und Beispiele ist
+  `tools/baue-befehle.py`. `npm run befehle` führt jedes Beispiel mit kubix aus (Bilder vorher/nachher und Antworten kommen von
+  kubix) und erzeugt `inhalte/befehle.json` und `inhalte/kubis-befehle.pdf` (Playwright/Chromium druckt
+  `tools/befehle-druck.html`; bricht ab, wenn ein Blatt überläuft). Seite und PDF teilen sich `js/befehle.js` und
+  `js/kubix-bild.js`. Beide Dateien sind eingecheckt, **nie von Hand ändern**; nach `npm run kubix` oder Textänderungen neu
+  erzeugen – ein Test meldet fehlende Befehle und ein veraltetes PDF. Kubi kennt keinen Befehl für das Material des Feldes
+  **unter** Kubi (nur `material_vorne()`), Umweg im Kasten „Wie findet Kubi das goldene Feld?“.
 * **Quiz** (`js/quiz.js`, Inhalte `inhalte/<quiz-id>.json`): Fragearten `auswahl` und `ordnen` (Parsons: Zeilen
   ziehen – Maus an der ganzen Zeile, Finger/Stift am Griff – oder ↑/↓ für die Tastatur; gleiche Zeilen austauschbar).
   Bestanden ab 75 %, für die Einschätzung zählt nur der erste Durchgang.
@@ -89,7 +97,7 @@ Präsenzfortbildung** (dort erst echte Boards). Sprache Deutsch, Anrede **du**.
   ohne Überschrift. Der Lernstand zeigt alle Kapitel.
 * **Board-Wahl** (ESP32 DevKit / Pico 2 W) als Schiebeschalter auf der Startseite und unter Lernstand
   (`boardSchalter()` in `app.js`, zwei Radioknöpfe, der Schieber dazwischen schaltet um).
-* **Lernstand, Datenschutz und Impressum** sind drei Knöpfe, unten an die Seitenleiste angeheftet (`.nav-links`: `margin-top:
+* **Kubis Befehle, Lernstand, Datenschutz und Impressum** sind Knöpfe (der erste in eigener Zeile), unten an die Seitenleiste angeheftet (`.nav-links`: `margin-top:
   auto` + `sticky`) – sie wandern beim Auf- und Zuklappen nicht. Die Passwortseite verlinkt Datenschutz und Impressum selbst.
 * **Aufgabenseite Teil 1:** Editor und Würfelwelt in einem Rahmen in der Teilfarbe („Dein Programm“ | „Kubis Welt“).
   Beide Spalten teilen sich drei Zeilen (CSS-Subgrid): Kopflinien, Editor/Welt und Knöpfe (alle `--platz-knopf` hoch)
@@ -202,12 +210,14 @@ Text überfordert werden – auf den ersten Blick steht nur, was für die nächs
    einer Fußgängerampel in Lektion 20; Zusatzaufgabe b3b „Immer schneller“ (Variable + if); PAP-Bilder in 08/09;
    Variable als Behälter mit Namensschild.
 8. **Rückmeldungen aus der Erprobung – läuft:** Treppe in drei Schritte zerlegt, neue Lektion „Übereinander bauen“ (jetzt
-   21 Lektionen), „Zählen und verschachteln“ mit Tabelle der Durchgänge statt Erklärung im Tooltip.
+   21 Lektionen), „Zählen und verschachteln“ mit Tabelle der Durchgänge statt Erklärung im Tooltip. Editor und Welt niedriger.
+   Kompendium „Kubis Befehle“ als Seite und PDF.
 
 ## Arbeiten
 
 * Einrichten: `npm run setup` (holt Pyodide). kubix aktualisieren: `npm run kubix` (braucht `../kubix`),
   BoardLab: `npm run boardlab` (braucht `../boardlab` auf dem Lernmodus-Branch).
+* Kompendium (Seite und PDF) neu erzeugen: `npm run befehle` (braucht Playwright/Chromium; `-- --ohne-pdf` nur die JSON-Datei).
 * Starten: `npm start` (oder `python3 serve.py`) → http://localhost:8766 (Inhalte werden per `fetch` geladen, `file://` geht nicht).
 * **Windows:** npm-Skripte starten Python über `tools/python.mjs` (python3, sonst python oder py -3 – dort ist
   `python3` oft nur ein Verweis auf den Microsoft Store). `.gitattributes` erzwingt LF beim Auschecken (Tests lesen

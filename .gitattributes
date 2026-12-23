@@ -1,3 +1,4 @@
 # Textdateien immer mit LF auschecken – auch unter Windows mit core.autocrlf=true
 # (Tests und Werkzeuge lesen Lektionen und kurs.js zeilenweise).
 * text=auto eol=lf
+*.pdf binary

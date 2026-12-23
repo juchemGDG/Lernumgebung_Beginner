@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>Kubis Befehle – das Kompendium</title>
+  <!-- Druckfassung des Kompendiums: Vorlage für inhalte/kubis-befehle.pdf (npm run befehle).
+       Inhalt aus inhalte/befehle.json, Karten aus js/befehle.js; hier steht nur das Layout der A4-Seiten.
+       Ansehen: npm start, dann http://localhost:8766/tools/befehle-druck.html -->
+  <link rel="stylesheet" href="../css/stil.css">
+  <style>
+    @page { size: A4; margin: 0; }
+    html, body { margin: 0; background: #8a93a3; font-size: 10.4pt; line-height: 1.42; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .blatt { position: relative; width: 210mm; height: 297mm; overflow: hidden; background: #fff; display: flex; flex-direction: column; break-after: page; }
+    .blatt:last-child { break-after: auto; }
+    @media screen { .blatt { margin: 8mm auto; box-shadow: 0 4px 24px rgb(0 0 0 / .3); } }
+    .inhalt { flex: 1; min-height: 0; padding: 9mm 14mm 0; display: flex; flex-direction: column; gap: 5.5mm; }
+    .fuss { flex: none; margin: 0 14mm; padding: 2.4mm 0 7mm; border-top: .3mm solid #d5dae2; display: flex; justify-content: space-between; font-size: 7.8pt; color: #5b6473; }
+    h2 { margin: 0 0 3mm; font-size: 16pt; line-height: 1.2; }
+
+    /* Titelseite */
+    .titel { flex: none; position: relative; height: 80mm; background: linear-gradient(rgb(142 196 238), rgb(222 241 250)); }
+    .titel-text { position: absolute; left: 14mm; top: 16mm; width: 88mm; }
+    .titel h1 { margin: 0; font-size: 39pt; line-height: 1.04; letter-spacing: -.02em; color: #14392a; }
+    .titel p { margin: 4mm 0 0; font-size: 12.5pt; line-height: 1.4; color: #1f3d4d; }
+    .titel canvas { position: absolute; right: 6mm; bottom: 0; height: 80mm; }
+    .lesen { display: grid; grid-template-columns: auto 1fr; gap: 9mm; align-items: center; }
+    .lesen .zeile-gross { display: flex; font: 600 19pt/1 var(--mono); }
+    .lesen .teil-des-befehls { display: grid; justify-items: center; row-gap: 1.6mm; }
+    .lesen .teil-des-befehls::after { content: attr(data-was); font: 600 8.6pt/1.2 var(--schrift); padding: 1mm 2.4mm; border-radius: 99px; color: #fff; background: var(--f); }
+    .lesen .teil-des-befehls b { padding: 0 .4mm 1.4mm; border-bottom: .8mm solid var(--f); color: var(--f); }
+    .lesen .punkt { padding: 0 .2mm; }
+    .lesen p { margin: 0; }
+    .ueberblick { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+    .kachel { border: .4mm solid var(--g-rand); border-radius: 3mm; overflow: hidden; background: #fff; }
+    .kachel-kopf { margin: 0; padding: 1.5mm 4mm; font-size: 11.5pt; font-weight: 700; color: #fff; background: var(--g); }
+    .kachel dl { margin: 0; padding: 2.2mm 4mm 2.6mm; display: grid; gap: 1.5mm; }
+    .kachel dt { font-size: 10.4pt; }
+    .kachel dt code { padding: 0; background: none; font-weight: 600; font-size: 1em; }
+    .kachel dd { margin: 0; font-size: 9pt; line-height: 1.3; color: #4a5364; }
+
+    /* Karten */
+    .befehlsgruppe { margin: 0; }
+    .befehlsgruppe > h2 { margin: 0 0 3.2mm; padding: 0 0 1.2mm; font-size: 16pt; border-width: .6mm; }
+    .befehle { gap: 4mm; }
+    .befehl { padding: 3.2mm 3.8mm; border-width: .4mm; border-radius: 3mm; }
+    .befehl-aufruf { font-size: 12pt; line-height: 1.3; }
+    .befehl-kurz { margin: .4mm 0 1.2mm; font-size: 10.2pt; line-height: 1.3; }
+    .befehl-text { margin-bottom: 2.2mm; font-size: 9.8pt; line-height: 1.4; }
+    pre.code { padding: 1.6mm 2.4mm; font-size: 8.8pt; line-height: 1.42; border-radius: 1.6mm; }
+    .befehl-beispiel pre.code { margin-bottom: 2mm; }
+    .befehl-bilder { gap: 1mm; }
+    .befehl-bilder canvas { border-radius: 1.8mm; }
+    .befehl-bilder figcaption { font-size: 8.2pt; margin-top: .8mm; }
+    .befehl-bilder .pfeil { font-size: 10pt; margin-bottom: 4mm; }
+    .befehle.drei { grid-template-columns: repeat(3, 1fr); }
+    .befehle.zwei { grid-template-columns: repeat(2, 1fr); }
+    .gold-kasten { padding: 5mm 5mm; border-width: .4mm; border-radius: 3mm; margin: 0; gap: 6mm; }
+    #seite-3 .inhalt { gap: 9mm; }
+    #seite-3 .befehle { gap: 5.5mm 4mm; }
+    #seite-3 .befehl { padding: 4mm; }
+    .gold-kasten h3 { font-size: 13pt; }
+    .gold-kasten p { margin: 1mm 0; font-size: 9.8pt; }
+    .gold-kasten pre.code { margin: 1.6mm 0; }
+    .materialien { grid-template-columns: repeat(9, 1fr); gap: 1.6mm; margin: 0; }
+    .materialien li { padding: 1.6mm .6mm; gap: .5mm; border-radius: 2mm; justify-content: start; }
+    .materialien .block { width: 9mm; height: 9mm; }
+    .materialien code { background: none; padding: 0; font-size: 7.7pt; font-weight: 600; }
+    .materialien small { font-size: 6.9pt; line-height: 1.2; }
+    .gruppe-mitteilen .befehl { display: grid; grid-template-columns: 1fr 1fr; column-gap: 3mm; align-content: start; }
+    .gruppe-mitteilen .befehl > * { grid-column: 1 / -1; }
+    #befehl-sage > .befehl-text { grid-column: 1; }
+    #befehl-sage > .befehl-bilder { grid-column: 2; margin: 0; align-self: start; }
+    #befehl-print { grid-template-columns: auto 1fr; }
+    #befehl-print > .befehl-beispiel { grid-column: 1; margin: 0; }
+    #befehl-print > .befehl-beispiel pre.code { margin: 0; padding: 3.4mm 2.4mm; }
+    #befehl-print > .befehl-ausgabe { grid-column: 2; }
+    .bausteine { grid-template-columns: 1fr 1fr; gap: 4mm; }
+    .baustein-karte { padding: 3.6mm 3.8mm; border-width: .4mm; border-radius: 3mm; grid-template-columns: 1.5fr 1fr; gap: 3mm; }
+    .baustein-karte:last-child { grid-column: 1 / -1; grid-template-columns: 2.1fr 1fr; gap: 5mm; }
+    .baustein-karte:last-child > div:first-child { display: grid; grid-template-columns: 1fr 1.25fr; column-gap: 5mm; align-content: center; }
+    .baustein-karte:last-child pre.code { grid-column: 2; grid-row: 1 / 3; }
+    .baustein-karte:last-child p { align-self: start; }
+    .baustein-karte h3 { font-size: 11.6pt; line-height: 1.25; }
+    .baustein-karte p { margin: .6mm 0 2mm; font-size: 9.8pt; line-height: 1.38; }
+    .baustein-karte pre.code { font-size: 8.6pt; line-height: 1.5; }
+    .baustein-karte img { border-radius: 1.8mm; }
+    .unten { display: grid; grid-template-columns: 1.14fr 1fr; gap: 6mm; }
+    .unten h3 { margin: 0 0 2.4mm; font-size: 13pt; color: var(--g); }
+    .nachschlagen { width: 100%; font-size: 9.2pt; line-height: 1.38; }
+    .nachschlagen th, .nachschlagen td { padding: 1.8mm 2mm; }
+    .nachschlagen code { font-size: .94em; white-space: nowrap; }
+    .tasten th { white-space: nowrap; }
+    .unten p { margin: 1.6mm 0 0; font-size: 8.4pt; color: #5b6473; }
+  </style>
+</head>
+<body>
+  <script type="module">
+    import { ladeBefehle, befehlKarte, zeichneBefehle, materialListe, goldKasten, bausteinKarten, vergleichTabelle, tastenTabelle } from '../js/befehle.js';
+    import { highlight } from '../js/editor/highlight.js';
+    import { KubixBild } from '../js/kubix-bild.js';
+
+    const d = await ladeBefehle('../');
+    const g = Object.fromEntries(d.gruppen.map((x) => [x.id, x]));
+    let nr = 0;
+    const blatt = (inhalt, titel = '') => `<section class="blatt" id="seite-${++nr}">${titel}<div class="inhalt">${inhalt}</div>
+      <footer class="fuss"><span>Kubis Befehle · vorkurs.nitbw.de</span><span>CC BY-NC-SA 4.0 · Stephan Juchem, Volker Rust</span><span>Seite ${nr} von 4</span></footer></section>`;
+    const gruppe = (x, spalten) =>
+      `<section class="befehlsgruppe gruppe-${x.id}"><h2>${x.titel}</h2><div class="befehle ${spalten}">${x.befehle.map((b) => befehlKarte(b)).join('')}</div></section>`;
+    const kachel = (x) => `<section class="kachel gruppe-${x.id}"><p class="kachel-kopf">${x.titel}</p><dl>${x.befehle.map((b) =>
+      `<div><dt><code class="syntax">${highlight(b.aufruf)}</code></dt><dd>${b.kurz}</dd></div>`).join('')}</dl></section>`;
+    const stueck = (text, was, farbe) => `<span class="teil-des-befehls" data-was="${was}" style="--f:${farbe}"><b>${text}</b></span>`;
+
+    document.body.innerHTML = [
+      blatt(`<section class="lesen">
+          <div class="zeile-gross">${stueck('kubi', 'wer?', '#1f7a52')}<span class="punkt">.</span>${stueck('gehe', 'was?', '#2560a6')}${stueck('(2)', 'wie weit?', '#a35a1c')}</div>
+          <p>So liest du jeden Befehl: Vor dem Punkt steht, <strong>wer</strong> etwas tut, danach <strong>was</strong>. In den Klammern steht
+          eine Angabe dazu. Die Klammern gehören <strong>immer</strong> dazu, auch wenn sie leer sind.</p>
+        </section>
+        <section class="befehlsgruppe gruppe-material"><h2>Alles auf einen Blick</h2><div class="ueberblick">${d.gruppen.map(kachel).join('')}</div></section>
+        <section class="befehlsgruppe gruppe-material"><h2>Materialien</h2>${materialListe(d)}</section>`,
+        `<header class="titel"><canvas id="titelbild" role="img" aria-label="Kubi steht vor einer Treppe aus Stein, die zum goldenen Feld führt"></canvas>
+          <div class="titel-text"><h1>Kubis Befehle</h1><p>Das Kompendium zur Würfelwelt: jeder Befehl mit Bild, dazu die wichtigsten Python-Bausteine.</p></div></header>`),
+      blatt(gruppe(g.bewegen, 'drei') + gruppe(g.bauen, 'drei') + gruppe(g.mitteilen, 'zwei')),
+      blatt(gruppe(g.nachsehen, 'zwei') + goldKasten(d)),
+      blatt(`<section class="befehlsgruppe gruppe-bausteine"><h2>Python-Bausteine</h2><div class="bausteine">${bausteinKarten(d, '../')}</div></section>
+        <div class="unten gruppe-tasten"><section><h3>Vergleichen</h3>${vergleichTabelle(d)}</section>
+        <section><h3>Tasten im Editor</h3>${tastenTabelle(d)}<p>Am Mac: ⌘ statt Strg.</p></section></div>`),
+    ].join('');
+    zeichneBefehle(document, d);
+
+    // Titelbild: Bach mit Brücke, Treppe und Plattform mit goldenem Feld
+    const spalten = Array.from({ length: 6 }, () => Array.from({ length: 5 }, () => ['gras']));
+    for (let y = 0; y < 5; y++) spalten[1][y] = ['wasser'];
+    spalten[1][3] = ['holz'];
+    spalten[3][1] = ['gras', 'stein'];
+    spalten[4][1] = ['gras', 'stein', 'stein'];
+    spalten[5][1] = ['gras', 'stein', 'stein', 'gold'];
+    spalten[5][0] = ['gras', 'ziegel', 'ziegel', 'ziegel', 'ziegel'];
+    spalten[3][0] = ['gras', 'schnee'];
+    spalten[5][4] = ['sand'];
+    spalten[4][4] = ['sand'];
+    new KubixBild(document.getElementById('titelbild'), { himmel: false }).zeige({ breite: 6, tiefe: 5, max_hoehe: 6, spalten },
+      [{ name: 'Kubi', x: 2, y: 1, z: 1, richtung: 1, sagt: 'Los geht’s!' }]);
+
+    await document.fonts.ready;
+    await Promise.all([...document.images].map((b) => b.decode()));
+    window.fertig = true;
+  </script>
+</body>
+</html>

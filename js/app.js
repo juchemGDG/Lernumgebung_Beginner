@@ -1,5 +1,5 @@
-// Oberfläche: Navigation, Seiten (Start, Schritt, Lernstand, Datenschutz, Impressum).
-// Adressen: #/  ·  #/s/<schritt-id>  ·  #/lernstand  ·  #/datenschutz  ·  #/impressum
+// Oberfläche: Navigation, Seiten (Start, Schritt, Kubis Befehle, Lernstand, Datenschutz, Impressum).
+// Adressen: #/  ·  #/s/<schritt-id>  ·  #/befehle  ·  #/lernstand  ·  #/datenschutz  ·  #/impressum
 
 import { KURS, alleSchritte, findeSchritt, nachbarn, lektionsDatei } from './kurs.js';
 import * as F from './fortschritt.js';
@@ -11,6 +11,7 @@ import { zeigeQuiz } from './quiz.js';
 import { python } from './python.js';
 import { istFreigeschaltet, schalteFrei } from './zugang.js';
 import { ladeBegriffe, richteBegriffeEin } from './begriffe.js';
+import { seiteBefehle } from './befehle.js';
 
 let stand = F.lade();
 const $ = (sel) => document.querySelector(sel);
@@ -98,7 +99,7 @@ function zeichneNavigation(aktuelleId) {
       <div class="balken"><div style="width:${Math.round(g.anteil * 100)}%"></div></div>
       <span>${g.fertig} von ${g.gesamt} Schritten</span>
     </div>${teile}
-    <ul class="nav-links">${[['#/lernstand', 'Lernstand'], ['#/datenschutz', 'Datenschutz'], ['#/impressum', 'Impressum']].map(([ziel, name]) =>
+    <ul class="nav-links">${[['#/befehle', '📘 Kubis Befehle'], ['#/lernstand', 'Lernstand'], ['#/datenschutz', 'Datenschutz'], ['#/impressum', 'Impressum']].map(([ziel, name]) =>
       `<li><a href="${ziel}"${location.hash === ziel ? ' aria-current="page"' : ''}>${name}</a></li>`).join('')}</ul>`;
 }
 
@@ -361,6 +362,7 @@ async function zeige() {
   let seite;
   if (gesperrt) seite = seiteZugang();
   else if (m) seite = await seiteSchritt(m[1]);
+  else if (hash === '#/befehle') seite = await seiteBefehle();
   else if (hash === '#/lernstand') seite = { html: seiteLernstand() };
   else if (hash === '#/datenschutz') seite = { html: seiteDatenschutz() };
   else if (hash === '#/impressum') seite = { html: await seiteImpressum() };
@@ -455,7 +457,9 @@ document.addEventListener('change', async (ev) => {
 window.addEventListener('storage', (ev) => {
   if (ev.key === F.SPEICHER_SCHLUESSEL) {
     stand = F.lade();
-    zeige();
+    // Kubis Befehle sind oft neben einer Aufgabe offen: nur die Navigation auffrischen, nicht nach oben springen
+    if (location.hash === '#/befehle') zeichneNavigation(null);
+    else zeige();
   }
 });
 

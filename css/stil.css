@@ -120,7 +120,10 @@ main:focus, main:focus-visible { outline: none; }
   margin: auto -.75rem 0; padding: .7rem .75rem .9rem;   /* margin-top: auto schiebt die Leiste nach unten */
   background: var(--flaeche); border-top: 1px solid var(--linie); box-shadow: 0 -6px 12px -10px rgb(0 0 0 / .25);
 }
-.nav-links li { flex: 1 1 auto; }   /* drei Knöpfe, so breit wie ihr Wort */
+.nav-links { flex-wrap: wrap; }
+.nav-links li { flex: 1 1 auto; }   /* unten drei Knöpfe, so breit wie ihr Wort */
+.nav-links li:first-child { flex-basis: 100%; }   /* Kubis Befehle: eigene Zeile */
+.nav-links li:first-child a { color: var(--teil1); border-color: var(--teil1-rand); background: var(--teil1-hell); font-size: .88rem; }
 .nav-links a {
   display: flex; align-items: center; justify-content: center; gap: .35rem; padding: .45rem .3rem;
   border: 1px solid var(--linie); border-radius: var(--radius); background: var(--flaeche);
@@ -422,6 +425,7 @@ body.werkbank main h1 { font-size: 1.45rem; margin: .2rem 0 .6rem; }
 .platz-titel { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--farbe, var(--text-leise)); }
 .editor-hinweis { font-size: .82rem; color: var(--text); }
 .editor-hinweis code { background: var(--flaeche); }
+.editor-hinweis a { margin-left: .5rem; font-weight: 600; white-space: nowrap; color: var(--farbe, var(--akzent)); }
 .editor-platz { display: flex; flex-direction: column; min-height: 0; }
 .kubix-code .code-feld { height: var(--platz-hoehe); }   /* fest: lange Programme scrollen im Editor */
 .steuerung, .welt-leiste { margin-top: .8rem; align-items: center; }
@@ -565,3 +569,70 @@ body.gesperrt main { margin: 0 auto; }
 .zugang label { display: block; font-weight: 600; margin-bottom: .3rem; }
 .zugang input { width: 100%; font: inherit; padding: .5rem .7rem; border: 1px solid var(--text-leise); border-radius: var(--radius); }
 .zugang-fehler { margin: .5rem 0; min-height: 1.6em; color: var(--achtung); font-size: .95rem; }
+
+/* --- Kubis Befehle (js/befehle.js) – das PDF nutzt dieselben Klassen, Maße in tools/befehle-druck.html ---- */
+.gruppe-bewegen { --g: #1f7a52; --g-hell: #e9f6ef; --g-rand: #a5d6bb; }
+.gruppe-bauen { --g: #a35a1c; --g-hell: #fbf0e6; --g-rand: #e6c3a3; }
+.gruppe-nachsehen { --g: #2560a6; --g-hell: #eaf2fc; --g-rand: #a9c5e8; }
+.gruppe-mitteilen { --g: #7a3f9d; --g-hell: #f5edfa; --g-rand: #d3b5e4; }
+.gruppe-material, .gruppe-bausteine, .gruppe-tasten { --g: #3d4657; --g-hell: #eef0f4; --g-rand: #c5ccd8; }
+.kompendium { max-width: 68rem; }
+.kompendium > .einleitung { max-width: var(--textbreite); }
+.pdf-hinweis { margin-left: .6rem; color: var(--text-leise); font-size: .9rem; }
+.sprungmarken { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1.2rem 0 0; }
+.sprungmarken button {
+  font: inherit; font-size: .88rem; font-weight: 600; padding: .3rem .8rem; border-radius: 999px; cursor: pointer;
+  color: var(--g); background: var(--g-hell); border: 1.5px solid var(--g-rand);
+}
+.sprungmarken button:hover { border-color: var(--g); }
+.befehlsgruppe { margin-top: 2.4rem; }
+.befehlsgruppe > h2 { color: var(--g); border-bottom: 2px solid var(--g-rand); padding-bottom: .3rem; margin: 0 0 1rem; }
+.befehle { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.5rem), 1fr)); gap: 1rem; }
+.gruppe-nachsehen .befehle, .gruppe-mitteilen .befehle { grid-template-columns: repeat(auto-fill, minmax(min(100%, 22.5rem), 1fr)); }
+.befehl, .baustein-karte, .gold-kasten { background: var(--flaeche); border: 1.5px solid var(--g-rand); border-radius: 12px; padding: 1rem 1.1rem; min-width: 0; }
+.befehl { display: flex; flex-direction: column; }
+.befehl-aufruf { margin: 0; font-size: 1.12rem; }
+.befehl-aufruf code { padding: 0; background: none; }
+.befehl-kurz { margin: .15rem 0 .4rem; font-weight: 650; color: var(--g); }
+.befehl-text { margin: 0 0 .7rem; font-size: .95rem; line-height: 1.5; }
+.befehl-beispiel { margin-top: auto; }
+.befehl-beispiel pre.code { margin: 0 0 .5rem; }
+.befehl-bilder { display: flex; align-items: center; gap: .4rem; }
+.befehl-beispiel + .befehl-bilder { margin-top: 0; }
+.befehl-text + .befehl-bilder { margin-top: auto; }
+.befehl-bilder figure { flex: 1 1 0; min-width: 0; margin: 0; }
+.befehl-bilder canvas { display: block; width: 100%; height: auto; border-radius: 8px; background: linear-gradient(rgb(150 200 240), rgb(220 240 250)); }
+.befehl-bilder figcaption { margin-top: .25rem; text-align: center; font-size: .85rem; line-height: 1.35; color: var(--text-leise); }
+.befehl-bilder .pfeil { flex: none; margin-bottom: 1.4rem; font-size: 1.2rem; font-weight: 700; color: var(--g); }
+.antwort { display: inline-block; padding: 0 .5rem; border-radius: 6px; background: var(--g); color: #fff; font: 600 .82rem/1.5 var(--mono); }
+.befehl-ausgabe { border-radius: 8px; overflow: hidden; background: #1f2430; color: #e8ebf0; }
+.befehl-ausgabe span { display: block; padding: .3rem .7rem 0; font-size: .75rem; color: #aab3c2; }
+.befehl-ausgabe pre { margin: 0; padding: .1rem .7rem .5rem; font: .95rem/1.5 var(--mono); }
+.gold-kasten { --g: #7d5f00; --g-rand: #e0bd4a; background: #fffaea; margin-top: 1rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; align-items: center; }
+.gold-kasten > div { min-width: 0; }
+.gold-kasten h3 { margin: 0 0 .3rem; font-size: 1.05rem; }
+.gold-kasten p { margin: .4rem 0; font-size: .95rem; }
+.gold-kasten pre.code { background: var(--flaeche); margin: .4rem 0; }
+.gold-kasten p code { overflow-wrap: anywhere; }
+.materialien { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: .7rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.materialien li { display: flex; flex-direction: column; align-items: center; gap: .2rem; padding: .7rem .5rem; text-align: center;
+  background: var(--flaeche); border: 1px solid var(--linie); border-radius: 10px; }
+.materialien .block { width: 3rem; height: 3rem; }
+.materialien small { color: var(--text-leise); line-height: 1.3; }
+.bausteine { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 30rem), 1fr)); gap: 1rem; }
+.baustein-karte { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1rem; align-items: center; }
+.baustein-karte h3 { margin: 0; font-size: 1.05rem; }
+.baustein-karte p { margin: .2rem 0 .5rem; font-size: .95rem; }
+.baustein-karte pre.code { margin: 0; }
+.baustein-karte img { display: block; width: 100%; border-radius: 8px; }
+.nachschlagen { border-collapse: collapse; background: var(--flaeche); }
+.nachschlagen th, .nachschlagen td { border: 1px solid var(--linie); padding: .45rem .8rem; text-align: left; font-weight: 400; }
+.nachschlagen thead th { background: var(--grund); font-weight: 600; }
+.nachschlagen .syntax { background: none; padding: 0; }
+kbd { display: inline-block; padding: .05rem .45rem; border: 1px solid #b9c0cc; border-bottom-width: 2.5px; border-radius: 5px; background: #fff;
+  font: 600 .85em/1.5 var(--schrift); white-space: nowrap; }
+@media (max-width: 700px) {
+  .baustein-karte, .gold-kasten { grid-template-columns: minmax(0, 1fr); }
+  .nachschlagen th, .nachschlagen td { padding: .4rem .5rem; }
+  .nachschlagen td code { overflow-wrap: anywhere; }
+}
