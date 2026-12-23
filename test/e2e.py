@@ -39,6 +39,21 @@ def schalte_frei(seite):
     seite.add_init_script(f"sessionStorage.setItem('lernumgebung.zugang', '{wert}')")
 
 
+def lesbar(seite, selektor):
+    """Kontrast Schrift/Hintergrund (WCAG) aller Elemente mindestens 4,5 – fängt z. B. Weiß auf Weiß ab."""
+    schlecht = seite.evaluate("""(selektor) => {
+      const zahlen = (f) => f.match(/[\\d.]+/g).map(Number);
+      const hell = ([r, g, b]) => [r, g, b].map((v) => v / 255).map((v) => (v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4))
+        .reduce((s, v, i) => s + v * [.2126, .7152, .0722][i], 0);
+      const grund = (e) => { for (; e; e = e.parentElement) { const f = zahlen(getComputedStyle(e).backgroundColor); if (f.length < 4 || f[3] > 0) return f; } return [255, 255, 255]; };
+      const alle = [...document.querySelectorAll(selektor)];
+      if (!alle.length) return ['nichts gefunden: ' + selektor];
+      return alle.map((e) => { const [a, b] = [hell(zahlen(getComputedStyle(e).color)), hell(grund(e))].sort((x, y) => y - x);
+        return [(a + .05) / (b + .05), e.textContent.trim().slice(0, 40)]; }).filter(([k]) => k < 4.5);
+    }""", selektor)
+    assert not schlecht, f"kaum lesbar: {schlecht}"
+
+
 def main():
     # Das Impressum liegt nicht in Git: im frischen Klon die Vorlage verwenden
     seiten = os.path.join(WURZEL, "inhalte", "seiten")
@@ -338,6 +353,7 @@ def main():
             assert laden.value.suggested_filename == "Kubis-Befehle.pdf", laden.value.suggested_filename
             with open(laden.value.path(), "rb") as pdf:
                 assert pdf.read(5) == b"%PDF-"
+            lesbar(hilfe, ".befehl-antwort, .befehl-text, .befehl-kurz")
             foto(hilfe, "6b-befehle")
             # Der Tab springt nicht nach oben, wenn nebenan ein Programm läuft
             hilfe.evaluate("window.scrollTo(0, 900)")
@@ -374,12 +390,14 @@ def main():
             seite.goto(url + "#/s/reihenfolge-quiz")
             fragen = seite.locator(".frage")
             expect(fragen).to_have_count(5)
+            lesbar(seite, ".antwort span, .antwort code, .frage-text p, .ordnen code")
             for i in (0, 1, 3, 4):
                 fragen.nth(i).locator("input").first.check()
             seite.get_by_role("button", name="Auswerten").click()
             expect(seite.locator(".quiz-ergebnis")).to_contain_text("von 5 richtig")
             expect(seite.locator(".quiz-ergebnis")).not_to_contain_text("gut gemacht")
             assert lies_stand()["schritte"]["reihenfolge-quiz"]["erledigt"] is False
+            lesbar(seite, ".antwort span, .antwort code, .frage-rueck p")
             foto(seite, "7-quiz-falsch")
 
             # zweiter Durchgang richtig; Ordnen mit den Pfeilknöpfen

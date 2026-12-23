@@ -23,7 +23,7 @@ const aufruf = (text) => `<code class="syntax">${highlight(text)}</code>`;
 /** Die Bilder eines Befehls oder Beispiels nebeneinander; gezeichnet werden sie von zeichneBefehle(). */
 const bilderReihe = (id, bilder, pfeil) => `<div class="befehl-bilder">${bilder.map((x, i) => `<figure>
     <canvas role="img" data-satz="${id}" data-bild="${i}" aria-label="${maskiere(x.alt)}"></canvas>
-    <figcaption>${maskiere(x.titel)}${x.antwort ? ` <span class="antwort">${maskiere(x.antwort)}</span>` : ''}</figcaption>
+    <figcaption>${maskiere(x.titel)}${x.antwort ? ` <span class="befehl-antwort">${maskiere(x.antwort)}</span>` : ''}</figcaption>
   </figure>`).join(pfeil ? '<span class="pfeil" aria-hidden="true">→</span>' : '')}</div>`;
 
 /** Ein Befehl als Karte: Aufruf, was er tut, zwei Bilder (vorher/nachher oder zwei Fälle mit Antwort). */

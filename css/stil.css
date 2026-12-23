@@ -614,7 +614,7 @@ body.gesperrt main { margin: 0 auto; }
 .befehl-bilder canvas { display: block; width: 100%; height: auto; border-radius: 8px; background: linear-gradient(rgb(150 200 240), rgb(220 240 250)); }
 .befehl-bilder figcaption { margin-top: .25rem; text-align: center; font-size: .85rem; line-height: 1.35; color: var(--text-leise); }
 .befehl-bilder .pfeil { flex: none; margin-bottom: 1.4rem; font-size: 1.2rem; font-weight: 700; color: var(--g); }
-.antwort { display: inline-block; padding: 0 .5rem; border-radius: 6px; background: var(--g); color: #fff; font: 600 .82rem/1.5 var(--mono); }
+.befehl-antwort { display: inline-block; padding: 0 .5rem; border-radius: 6px; background: var(--g); color: #fff; font: 600 .82rem/1.5 var(--mono); }
 .befehl-ausgabe { border-radius: 8px; overflow: hidden; background: #1f2430; color: #e8ebf0; }
 .befehl-ausgabe span { display: block; padding: .3rem .7rem 0; font-size: .75rem; color: #aab3c2; }
 .befehl-ausgabe pre { margin: 0; padding: .1rem .7rem .5rem; font: .95rem/1.5 var(--mono); }
