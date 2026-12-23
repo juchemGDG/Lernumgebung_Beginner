@@ -94,7 +94,9 @@ Präsenzfortbildung** (dort erst echte Boards). Sprache Deutsch, Anrede **du**.
 * **Aufgabenseite Teil 1:** Editor und Würfelwelt in einem Rahmen in der Teilfarbe („Dein Programm“ | „Kubis Welt“).
   Beide Spalten teilen sich drei Zeilen (CSS-Subgrid): Kopflinien, Editor/Welt und Knöpfe (alle `--platz-knopf` hoch)
   liegen auf gleicher Höhe. Der Himmel ist Hintergrund der `.welt-buehne` (`new KubixBild(canvas, { himmel: false })`),
-  so füllt die Welt dieselbe Höhe wie der Editor. Befehle im Auftragstext (`code`) als Marken in der Teilfarbe.
+  so füllt die Welt dieselbe Höhe wie der Editor. Diese Höhe steht an einer Stelle (`--platz-hoehe` in `stil.css`) und bleibt
+  bewusst niedrig, damit beim Programmieren noch etwas vom Auftrag zu sehen ist; die Welt skaliert hinein, lange Programme
+  scrollen im Editor. Befehle im Auftragstext (`code`) als Marken in der Teilfarbe.
 * **Navigation:** Teil → Kapitel → Schritt, Teil und Kapitel einklappbar. Am Teil steht die Summe der erledigten
   Pflichtschritte (`teilFortschritt` in `js/fortschritt.js`), am Kapitel die des Kapitels. Offen ist der aktuelle Teil
   und das aktuelle Kapitel; wird dieselbe Seite neu gezeichnet, bleibt die Auf/Zu-Stellung von Hand erhalten.

@@ -401,6 +401,7 @@ body.werkbank main h1 { font-size: 1.45rem; margin: .2rem 0 .6rem; }
    So liegen die Kopflinien und die Knöpfe auf gleicher Höhe, Editor und Welt sind gleich hoch. */
 .kubix-arbeitsplatz {
   --platz-knopf: 2.3rem;   /* eine Höhe für alle Knöpfe und das Tempo-Feld */
+  --platz-hoehe: clamp(14rem, 34vh, 24rem);   /* Editor und Welt: niedrig genug, dass der Auftrag mit im Fenster steht */
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); grid-template-rows: auto 1fr auto;
   margin: 1.2rem 0;
   border: 1.5px solid var(--farbe-rand, var(--linie)); border-radius: 14px; overflow: hidden;
@@ -422,7 +423,7 @@ body.werkbank main h1 { font-size: 1.45rem; margin: .2rem 0 .6rem; }
 .editor-hinweis { font-size: .82rem; color: var(--text); }
 .editor-hinweis code { background: var(--flaeche); }
 .editor-platz { display: flex; flex-direction: column; min-height: 0; }
-.kubix-code .code-feld { flex: 1; height: auto; min-height: clamp(14rem, 42vh, 30rem); }
+.kubix-code .code-feld { height: var(--platz-hoehe); }   /* fest: lange Programme scrollen im Editor */
 .steuerung, .welt-leiste { margin-top: .8rem; align-items: center; }
 .kubix-arbeitsplatz .knopf { height: var(--platz-knopf); padding: 0 1rem; font-size: .9rem; }
 .tempo { display: inline-flex; align-items: center; gap: .4rem; font-size: .9rem; color: var(--text-leise); margin-left: auto; }
@@ -431,10 +432,11 @@ body.werkbank main h1 { font-size: 1.45rem; margin: .2rem 0 .6rem; }
 .knopf:disabled { opacity: .7; cursor: progress; }
 /* Der Himmel ist der Hintergrund der Bühne (KubixBild mit himmel: false), so füllt er die ganze Höhe */
 .welt-buehne {
-  display: flex; align-items: center; min-height: 0; border-radius: 8px; overflow: hidden;
+  height: var(--platz-hoehe); border-radius: 8px; overflow: hidden;
   background: linear-gradient(rgb(150 200 240), rgb(220 240 250));
 }
-.welt-buehne canvas { display: block; width: 100%; height: auto; max-height: 70vh; object-fit: contain; }
+/* Die Welt passt sich in die Bühne ein (statt die Höhe vorzugeben) */
+.welt-buehne canvas { display: block; width: 100%; height: 100%; object-fit: contain; }
 .welt-leiste { display: flex; justify-content: space-between; gap: .5rem; }
 .python-status { font-size: .85rem; color: var(--text-leise); }
 

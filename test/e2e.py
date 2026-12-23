@@ -209,6 +209,18 @@ def main():
             editor = seite.locator(".code-box textarea")
             start = seite.get_by_role("button", name="▶ Ausführen")
 
+            # Editor und Welt gleich hoch und so niedrig, dass auf einem Laptop noch etwas vom Auftrag zu sehen ist
+            # – auch bei einem langen Programm: Das scrollt im Editor, die Zeilennummern laufen mit
+            seite.set_viewport_size({"width": 1366, "height": 650})
+            editor.fill("kubi.gehe()\n" * 20)
+            editor.press("Control+End")
+            platz, feld, buehne = (seite.locator(s).bounding_box()["height"] for s in (".kubix-arbeitsplatz", ".code-feld", ".welt-buehne"))
+            assert platz < 0.6 * 650 and abs(feld - buehne) < 1, (platz, feld, buehne)
+            seite.wait_for_function("(() => { const t = document.querySelector('.code-box textarea').scrollTop; "
+                                    "return t > 100 && Math.abs(t - document.querySelector('.code-nr').scrollTop) < 2; })()")
+            foto(seite, "5b-langes-programm")
+            seite.set_viewport_size({"width": 1400, "height": 900})
+
             # Fehler mit Zeilenangabe
             editor.fill("kubi.gehe(2)\nkubi.gehen(2)\n")
             start.click()

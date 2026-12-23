@@ -124,7 +124,8 @@ const VORNE = [[0, -1], [1, 0], [0, 1], [-1, 0]];
 const kopie = (welt) => ({ ...welt, spalten: welt.spalten.map((s) => s.map((st) => [...st])) });
 
 export class KubixBild {
-  /** himmel: false lässt den Himmel durchsichtig (die Seite malt ihn dahinter, über die ganze Fläche). */
+  /** himmel: false lässt den Himmel durchsichtig (die Seite malt ihn dahinter, über die ganze Fläche) und
+   *  schneidet ihn oben auf das Nötige zu, damit die Welt in einer niedrigen Bühne möglichst groß ist. */
   constructor(canvas, { himmel = true } = {}) {
     this.canvas = canvas;
     this.himmel = himmel;
@@ -139,6 +140,7 @@ export class KubixBild {
     this.welt = kopie(welt);
     this.figuren = figuren.map((f) => ({ ...f }));
     this.hoeheNoetig = noetigeHoehe(this.welt, []);
+    this.platzOben = noetigerPlatz(this.welt, []);
     this.groesse();
     this.zeichne(this.figuren);
   }
@@ -147,12 +149,13 @@ export class KubixBild {
     // Über der Welt nur so viel Himmel wie nötig (kubix reserviert max_hoehe Blöcke)
     const hoehe = Math.min(this.welt.max_hoehe, this.hoeheNoetig ?? this.welt.max_hoehe);
     const { w, h, ox, oy } = fenstergroesse(this.welt.breite, this.welt.tiefe, hoehe);
-    this.mass = { w, h, ox, oy };
+    const zuViel = this.himmel ? 0 : Math.max(0, oy - this.platzOben);
+    this.mass = { w, h: h - zuViel, ox, oy: oy - zuViel };
     const dpr = Math.min(2, globalThis.devicePixelRatio || 1);
-    if (this.canvas.width !== Math.round(w * dpr) || this.canvas.height !== Math.round(h * dpr)) {
+    if (this.canvas.width !== Math.round(w * dpr) || this.canvas.height !== Math.round(this.mass.h * dpr)) {
       this.canvas.width = Math.round(w * dpr);
-      this.canvas.height = Math.round(h * dpr);
-      this.canvas.style.aspectRatio = `${w} / ${h}`;
+      this.canvas.height = Math.round(this.mass.h * dpr);
+      this.canvas.style.aspectRatio = `${w} / ${this.mass.h}`;
     }
     this.g.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
@@ -179,8 +182,10 @@ export class KubixBild {
     this.ueberspringen();
     const neu = ereignisse.find((e) => e.welt)?.welt;
     const hoehe = noetigeHoehe(neu || this.welt, ereignisse);
-    if (hoehe !== this.hoeheNoetig && this.welt) {
+    const platz = noetigerPlatz(neu || this.welt, ereignisse);
+    if ((hoehe !== this.hoeheNoetig || platz !== this.platzOben) && this.welt) {
       this.hoeheNoetig = hoehe;
+      this.platzOben = platz;
       this.groesse();
     }
     return new Promise((fertig) => {
@@ -345,6 +350,20 @@ export class KubixBild {
     g.textBaseline = 'middle';
     g.fillText(text, x + w / 2, y + h / 2 + 1, breite);
   }
+}
+
+/** Pixel über der hinteren Ecke, damit in der Welt und in allen folgenden Bildern auf jedem Feld noch Kubi mit
+ *  Sprechblase Platz hat. Felder weiter vorne liegen tiefer im Bild und brauchen weniger. */
+function noetigerPlatz(welt, ereignisse) {
+  const KUBI_MIT_BLASE = 1.4 * BH + 42;   // wie in sprechblase(): 1,25 Blöcke, Hüpfen, Abstand, Blase und Rand
+  let platz = 0;
+  const feld = (x, y, stapel) => {
+    platz = Math.max(platz, stapel.length * BH + KUBI_MIT_BLASE - ((x + y + 1) * TH) / 2);
+  };
+  welt.spalten.forEach((spalte, x) => spalte.forEach((stapel, y) => feld(x, y, stapel)));
+  for (const e of ereignisse)
+    for (const [k, stapel] of Object.entries(e.spalten || {})) feld(...k.split(',').map(Number), stapel);
+  return Math.ceil(platz);
 }
 
 /** Höchster Turm (in Blöcken) in der Welt und in allen folgenden Bildern, plus Platz für Kubi und Sprechblase. */
