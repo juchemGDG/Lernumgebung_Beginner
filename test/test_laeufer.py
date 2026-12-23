@@ -88,6 +88,38 @@ class Zusatzaufgaben(unittest.TestCase):
                 self.assertFalse(json.loads(laeufer.lauf("", daten=daten))["bewertung"]["geloest"])
 
 
+class Treppe(unittest.TestCase):
+    """Die Treppe in drei Schritten: Die Hinweise führen Turm für Turm weiter."""
+    STUFE = 'kubi.baue("stein")\n'
+
+    def treppe(self, code, name="k5-stufen", **kw):
+        with open(os.path.join(WURZEL, "inhalte", "aufgaben", f"{name}.kubix.json"), encoding="utf-8") as f:
+            return json.loads(laeufer.lauf(code, daten=json.load(f), **kw))["bewertung"]
+
+    def test_hinweise_je_stufe(self):
+        eins = self.STUFE + "kubi.gehe()\n"
+        zwei = eins + self.STUFE * 2 + "kubi.gehe()\n"
+        drei = zwei + self.STUFE * 3 + "kubi.gehe()\n"
+        for code, hinweis in (("", "erste Stufe"), (self.STUFE * 3, "fehlt nach dem ersten Stein"), (eins, "genau 2 Steinen"),
+                              (zwei, "genau 3 Steinen"), (drei, "Treppe ist fertig")):
+            with self.subTest(hinweis):
+                b = self.treppe(code)
+                self.assertFalse(b["geloest"])
+                self.assertIn(hinweis, b["hinweis"])
+        self.assertTrue(self.treppe(drei + "kubi.gehe()\n")["geloest"])
+
+    def test_dritter_schritt_verlangt_schleife_in_schleife(self):
+        einzeln = ('kubi.baue("stein")\nkubi.gehe()\nfor i in range(2):\n    kubi.baue("stein")\nkubi.gehe()\n'
+                   'for i in range(3):\n    kubi.baue("stein")\nkubi.gehe(2)\n')
+        self.assertTrue(self.treppe(einzeln)["geloest"])
+        b = self.treppe(einzeln, "k5", extra=["verschachtelt"])
+        self.assertFalse(b["geloest"])
+        self.assertIn("Schleife in einer Schleife", b["hinweis"])
+        kurz = ('for hoehe in range(1, 4):\n    for weite in range(hoehe):\n        kubi.baue("stein")\n'
+                '    kubi.gehe(1)\nkubi.gehe(1)\n')
+        self.assertTrue(self.treppe(kurz, "k5", extra=["verschachtelt"])["geloest"])
+
+
 class Ausgabe(unittest.TestCase):
     def test_print_zwischen_bildern(self):
         r = lauf("print('a')\nkubi.gehe()\nprint('b')\nprint('c')", 1)

@@ -229,7 +229,17 @@ def _hat_variable(baum):
     return False
 
 
-ZUSATZ_BAUSTEINE = {"variable": (_hat_variable, "eine Variable (zum Beispiel anzahl = 0)")}
+def _hat_schleife_in_schleife(baum):
+    schleifen = (ast.For, ast.While)
+    return any(isinstance(innen, schleifen)
+               for aussen in ast.walk(baum) if isinstance(aussen, schleifen)
+               for innen in ast.walk(aussen) if innen is not aussen)
+
+
+ZUSATZ_BAUSTEINE = {
+    "variable": (_hat_variable, "eine Variable (zum Beispiel anzahl = 0)"),
+    "verschachtelt": (_hat_schleife_in_schleife, "eine Schleife in einer Schleife"),
+}
 
 
 def fehlende_zusatzbausteine(code, verlangt):

@@ -4,7 +4,8 @@ Selbstlernkurs im Browser für Lehrkräfte ohne Programmiererfahrung, **vorgesch
 Präsenzfortbildung** (dort erst echte Boards). Sprache Deutsch, Anrede **du**.
 
 * Teil 1: Grundlagen des Programmierens mit **kubix** (github.com/juchemGDG/kubix), Aufgaben 1–8 alle Pflicht
-  (Reihenfolge, Schleife, Bedingung, Variable, Funktion), dazu Zusatzaufgaben und Verständnisfragen.
+  (Reihenfolge, Schleife, Bedingung, Variable, Funktion; Aufgabe 5, die Treppe, in drei eigenen Schritten), dazu
+  Zusatzaufgaben und Verständnisfragen.
 * Teil 2: LEDs an ESP32 DevKit oder Raspberry Pi Pico 2 W (wählbar) mit **BoardLab**
   (github.com/juchemGDG/boardlab) im Lernmodus.
 
@@ -28,7 +29,8 @@ Präsenzfortbildung** (dort erst echte Boards). Sprache Deutsch, Anrede **du**.
   einer Lektion `npm run nummern`. Im Lernstand steht weiter nur die id.
 * **Rückmeldung** (`bewerteKapitel` in `js/fortschritt.js`): „Ziel erreicht“, wenn alle Pflichtschritte
   erledigt sind; „Übung empfohlen“ (mit Zusatzaufgabe), wenn eine Aufgabe ≥ 5 Läufe bis zum Erfolg oder ≥ 2 Tipps
-  brauchte oder der erste Quizdurchgang < 75 % war – bis eine Zusatzaufgabe des Kapitels erledigt ist. Kapitel ohne
+  brauchte (eigene Grenze je Schritt: `vieleVersuche` in `kurs.js`, z. B. 10 bei `k5-stufen`, weil dort nach jedem Turm
+  ausgeführt werden soll) oder der erste Quizdurchgang < 75 % war – bis eine Zusatzaufgabe des Kapitels erledigt ist. Kapitel ohne
   Zusatzaufgabe (strom, board) verlinken stattdessen Lektionen, schwierige Aufgaben und Quiz (`wiederholen`); dort
   endet die Empfehlung, wenn das Quiz ein weiteres Mal bestanden ist (`bestanden` ≥ 2). Die Rückfrage vor der
   Musterlösung (`loesungsWarnung`) richtet sich danach.
@@ -49,9 +51,13 @@ Präsenzfortbildung** (dort erst echte Boards). Sprache Deutsch, Anrede **du**.
 * Jedes „Ausführen“ zählt als Lauf (`vermerkeVersuch`), Tipps zählen einzeln; Code wird im Lernstand gemerkt.
 * **Musterlösung** wird angeboten ab 3 Läufen ohne Erfolg, wenn alle Tipps gezeigt sind oder nach dem Lösen
   (zum Vergleichen). Angesehen *vor* dem Lösen (`loesungGesehen`) → „Übung empfohlen“ im Kapitel.
+* **Treppe in drei Schritten** (aus der Erprobung: kubix' Aufgabe 5 war für Anfänger zu viel auf einmal): Lektion „Übereinander
+  bauen“ → `k5-turm` (ein Turm, eine Schleife) → `k5-stufen` (ausgeschrieben, ohne verlangte Schleife) → Lektion „Zählen und
+  verschachteln“ → `k5` (Gerüst im Auftrag, Schleife in Schleife verlangt). Eigene Aufgabendateien statt `kubix: 5`, gleiche Welt
+  und Ziele; die Meldungen der Ziele führen Turm für Turm weiter. Quelle wie bei den Zusatzaufgaben.
 * **Zusatzaufgaben** sind kubix-Aufgabendateien (`inhalte/aufgaben/<id>.kubix.json`, Format von kubix/datei.py),
   erzeugt und geprüft mit `npm run zusatz` (`tools/baue-zusatzaufgaben.py` ist die Quelle – dort ändern).
-  Zusätzlich verlangte Bausteine, die kubix nicht kennt (`verlangt: ['variable']` in `kurs.js`), prüft
+  Zusätzlich verlangte Bausteine, die kubix nicht kennt (`verlangt: ['variable']` oder `['verschachtelt']` in `kurs.js`), prüft
   `py/laeufer.py` erst nach kubix' `bewerte()`.
 * **Quiz** (`js/quiz.js`, Inhalte `inhalte/<quiz-id>.json`): Fragearten `auswahl` und `ordnen` (Parsons: Zeilen
   ziehen – Maus an der ganzen Zeile, Finger/Stift am Griff – oder ↑/↓ für die Tastatur; gleiche Zeilen austauschbar).
@@ -106,7 +112,7 @@ Text überfordert werden – auf den ersten Blick steht nur, was für die nächs
 * **Länge:** sichtbarer Text höchstens etwa 2–3 Minuten (rund 300 Wörter; die Lesezeit unter dem Titel rechnet
   `lesezeit()` in `js/markdown.js` aus, ohne zugeklappte Akkordeons). Absätze höchstens 3–4 Zeilen.
 * **Lange Lektionen teilen:** ein Gedanke pro Lektion. Wird es mehr, in zwei Schritte teilen und den zweiten **direkt
-  vor die Aufgabe** setzen, die ihn braucht (Beispiele: „Zählen und verschachteln“ vor der Treppe k5, „Warten und
+  vor die Aufgabe** setzen, die ihn braucht (Beispiele: „Zählen und verschachteln“ vor dem letzten Schritt der Treppe k5, „Warten und
   wiederholen“ vor dem Blinken b3, „Ampelphasen beschreiben“ vor der Ampel b5). Neuer Schritt in `js/kurs.js`, dann
   `npm run nummern`. Jede Lektion braucht ihren eigenen Kasten „Für deinen Unterricht“.
 * **Erklärung direkt am Wort** statt kleiner Akkordeons, wenn eine Erklärung nur an dieser einen Stelle gebraucht
@@ -118,7 +124,7 @@ Text überfordert werden – auf den ersten Blick steht nur, was für die nächs
   `+` offen, geht mit allen Kastenarten). Was ein Quiz oder eine Aufgabe direkt abfragt, bleibt sichtbar.
   **Exkurs** für Abstecher über den Kurs hinaus: `> [!exkurs]- Was haben Tomaten mit Objekten zu tun?` (gestrichelt,
   Marke „Exkurs“ vor der Frage), am liebsten als kleine Geschichte mit eigenen Bildern – Muster: Klassen und
-  Objekte in `inhalte/18_mehrere-lektion.md`.
+  Objekte in `inhalte/19_mehrere-lektion.md`.
 * **Begriffe mit Erklärung** für Fachwörter, die auf der Seite benutzt, aber nicht dort erklärt werden:
   `[[Mikrocontroller]]` oder `[[Board|Boards]]` – die Erklärung erscheint bei Maus, Antippen und Tastaturfokus
   (`js/begriffe.js`). Text zentral in `inhalte/begriffe.json`: ein bis zwei Sätze, du-Form. Nur beim ersten Vorkommen
@@ -145,7 +151,7 @@ Text überfordert werden – auf den ersten Blick steht nur, was für die nächs
   Programmablaufpläne als eigene SVGs `bilder/pap-*.svg` im Stil des PAP-Editors (pap.mint-checker.de, wie auf
   py.nitbw.de): Start/Stop grau `#b3b3b3`, Anweisung `#c4606e`, Verzweigung (Raute, Ja rechts, Nein unten)
   `#b9e0c4` mit Kreis zum Zusammenführen, Schleife auf/zu `#eed79a` mit abgeschrägten Ecken, schwarzer Rand 2 px,
-  fette Helvetica, Texte auf Deutsch („Wiederhole 5-mal“, „Solange …“). Nur im Akkordeon (Lektion 07, 08) – das
+  fette Helvetica, Texte auf Deutsch („Wiederhole 5-mal“, „Solange …“). Nur im Akkordeon (Lektion 08, 09) – das
   Zeichnen selbst gehört in die Präsenz.
   In Teil 2 genauso, mit eigener SVG (Schaltung oder Ablauf, Marken = Zeilen): `led-an`, `blinken`, `lauflicht`,
   `fussampel-phase`. Das Bild steht in der schmalen rechten Spalte – kompakt und eher hoch als breit, sonst wird die
@@ -154,7 +160,7 @@ Text überfordert werden – auf den ersten Blick steht nur, was für die nächs
   eine Variable **legt einen Wert ab**, im Stromkreis wird **elektrische Energie übertragen**, **Schutzwiderstand**
   (nicht Vorwiderstand), `led` ist eine **Instanz von Pin**, eine Diode lässt den Strom in eine Richtung **passieren**.
 * Muster: `inhalte/01_start-willkommen.md` (Teilkästen, Akkordeons, Begriffe), `inhalte/03_reihenfolge-lektion.md`
-  (Programm mit Bild, Erklärung am Code), `inhalte/12_strom-led.md`.
+  (Programm mit Bild, Erklärung am Code), `inhalte/13_strom-led.md`.
 
 ## Etappen
 
@@ -191,8 +197,10 @@ Text überfordert werden – auf den ersten Blick steht nur, was für die nächs
    GPIO 19/23 (D1 R32), „Fünferreihe“ wie auf py.nitbw.de, Abschluss mit den Themen der Präsenz und Vorbereitung
    zu Hause, Begriffe von py.nitbw.de (zuweisen, definieren, Bibliothek) je einmal genannt, Handy-Breite geprüft.
    Aufgaben mit kleinem Transfer statt Abschreiben: b3 Batteriewarnung (Zeiten geprüft), b4 hin und zurück, b5 nach
-   einer Fußgängerampel in Lektion 19; Zusatzaufgabe b3b „Immer schneller“ (Variable + if); PAP-Bilder in 07/08;
+   einer Fußgängerampel in Lektion 20; Zusatzaufgabe b3b „Immer schneller“ (Variable + if); PAP-Bilder in 08/09;
    Variable als Behälter mit Namensschild.
+8. **Rückmeldungen aus der Erprobung – läuft:** Treppe in drei Schritte zerlegt, neue Lektion „Übereinander bauen“ (jetzt
+   21 Lektionen), „Zählen und verschachteln“ mit Tabelle der Durchgänge statt Erklärung im Tooltip.
 
 ## Arbeiten
 

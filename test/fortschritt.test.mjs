@@ -52,6 +52,12 @@ test('viele Versuche -> Übung mit Zusatzaufgabe', () => {
   assert.match(b.hinweise[0], /Anläufe/);
 });
 
+test('eigene Grenze für Läufe (vieleVersuche), z. B. bei Aufgaben in Teilschritten', () => {
+  const k = { ...kapitel, schritte: kapitel.schritte.map((s) => (s.id === 'a' ? { ...s, vieleVersuche: 10 } : s)) };
+  assert.equal(F.bewerteKapitel(k, alleErledigt(F.leererStand(), { versuche: 9 })).status, 'erreicht');
+  assert.equal(F.bewerteKapitel(k, alleErledigt(F.leererStand(), { versuche: 10 })).status, 'ueben');
+});
+
 test('viele Tipps -> Übung', () => {
   const b = F.bewerteKapitel(kapitel, alleErledigt(F.leererStand(), { tipps: F.VIELE_TIPPS }));
   assert.equal(b.status, 'ueben');
@@ -188,7 +194,8 @@ test('Kurs: eindeutige Schritt-IDs, jedes Konzeptkapitel hat Pflichtschritte', (
   for (const t of KURS.teile) for (const k of t.kapitel)
     assert.ok(k.schritte.some((s) => s.pflicht !== false), k.id);
   const kubix = alleSchritte().filter((s) => s.kubix).map((s) => s.kubix);
-  assert.deepEqual(kubix, [1, 2, 3, 4, 5, 6, 7, 8]);
+  assert.deepEqual(kubix, [1, 2, 3, 4, 6, 7, 8]);   // 5 (Treppe) steht in drei eigenen Schritten im Kurs
+  assert.deepEqual(ids.filter((id) => id.startsWith('k5')), ['k5-turm', 'k5-stufen', 'k5', 'k5b']);
 });
 
 test('Kurs: Nachbarn', () => {

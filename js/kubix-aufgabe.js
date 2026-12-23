@@ -1,6 +1,6 @@
 // Seite für eine kubix-Aufgabe: Auftrag, Editor, Würfelwelt, Ausführen mit Rückmeldung, Tipps und
 // Musterlösung. Aufgaben kommen aus der kubix-Sammlung (schritt.kubix = Nummer) oder als Datei
-// im kubix-Format (schritt.datei -> inhalte/aufgaben/<datei>.kubix.json, die Zusatzaufgaben).
+// im kubix-Format (schritt.datei -> inhalte/aufgaben/<datei>.kubix.json: Treppe und Zusatzaufgaben).
 
 import { CodeEditor } from './code-editor.js';
 import { KubixBild } from './kubix-bild.js';

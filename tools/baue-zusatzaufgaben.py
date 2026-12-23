@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Erzeugt die Zusatzaufgaben als kubix-Aufgabendateien: inhalte/aufgaben/<id>.kubix.json
+"""Erzeugt die eigenen Aufgaben (Zusatzaufgaben und die drei Schritte der Treppe) als kubix-Aufgabendateien:
+inhalte/aufgaben/<id>.kubix.json
 
     python3 tools/baue-zusatzaufgaben.py
 
@@ -59,7 +60,117 @@ kubi.gehe(2)
            "Der Weg hat drei gerade Stücke: 2 Felder hinauf, 6 Felder hinüber, 2 Felder hinunter."),
 )
 
-# --- Schleife ----------------------------------------------------------------------------------
+# --- Schleife: die Treppe in drei Schritten (Pflicht, statt Aufgabe 5 aus kubix) ------------------
+AUFGABEN["k5-turm"] = aufgabe(
+    "Ein Turm", "Schleife mit Bauen",
+    """
+Baue direkt vor Kubi einen **Turm aus 4 Steinen**. Kubi bleibt dabei stehen.
+
+In der Lektion stand für jeden Stein eine eigene Zeile. Mit einer `for`-Schleife genügt es, den Befehl
+**einmal** zu schreiben.
+""",
+    """
+for i in range(4):
+    kubi.baue("stein")
+""",
+    welt(4, 4),
+    {"x": 1, "y": 2, "richtung": "norden"},
+    [{"art": "bloecke", "x": 1, "y": 1, "anzahl": 4,
+      "meldung": "Direkt vor Kubi soll ein Turm aus genau 4 Steinen stehen."},
+     {"art": "material", "x": 1, "y": 1, "material": "stein",
+      "meldung": "Der Turm soll aus Stein („stein“) sein."}],
+    tipps=("Was wird wiederholt? Nur `kubi.baue(\"stein\")`. Diese Zeile kommt eingerückt unter das `for`.",
+           "Wie oft? So oft, wie der Turm Steine hat: `for i in range(4):`"),
+    verlangt=("schleife",),
+)
+
+# Welt und Ziele wie in kubix' Aufgabe 5; die Meldungen führen Turm für Turm nach oben.
+TREPPE_WELT = welt(8, 5, 8, felder={(4, 2): ["gras", "stein", "stein", "stein", "gold"]})
+TREPPE_FIGUR = {"x": 0, "y": 2, "richtung": "osten"}
+TREPPE_ZIELE = [
+    {"art": "bloecke", "x": 1, "y": 2, "anzahl": 1,
+     "meldung": "Die erste Stufe, gleich neben Kubis Startfeld, soll genau 1 Stein hoch sein. "
+                "Ist sie höher? Dann fehlt nach dem ersten Stein ein kubi.gehe()."},
+    {"art": "bloecke", "x": 2, "y": 2, "anzahl": 2,
+     "meldung": "Die erste Stufe stimmt. Auf dem Feld dahinter soll ein Turm aus genau 2 Steinen stehen."},
+    {"art": "bloecke", "x": 3, "y": 2, "anzahl": 3,
+     "meldung": "Die ersten beiden Stufen stimmen. Auf dem Feld dahinter soll ein Turm aus genau 3 Steinen stehen."},
+    {"art": "steht_auf", "x": 4, "y": 2,
+     "meldung": "Die Treppe ist fertig. Jetzt muss Kubi noch bis auf das goldene Feld steigen."},
+]
+
+AUFGABEN["k5-stufen"] = aufgabe(
+    "Stufe für Stufe", "Eine Aufgabe zerlegen",
+    """
+Kubi soll auf das **goldene Feld**. Es liegt auf einer Plattform, 4 Blöcke hoch, und Kubi steigt immer nur
+**eine Stufe** auf einmal. Baue eine Treppe aus drei Türmen: **1**, **2** und **3** Steine hoch.
+
+Bei jedem Turm tut Kubi dasselbe:
+
+1. den Turm auf das Feld vor sich bauen – Stein für Stein übereinander,
+2. mit `kubi.gehe()` hinaufsteigen.
+
+Beginne nur mit dem **ersten** Turm und führe dein Programm aus. Klappt das, schreibe den nächsten Turm
+darunter. Dein Programm darf ruhig lang werden – kürzer machst du es in der nächsten Aufgabe.
+""",
+    """
+kubi.baue("stein")
+kubi.gehe()
+
+kubi.baue("stein")
+kubi.baue("stein")
+kubi.gehe()
+
+kubi.baue("stein")
+kubi.baue("stein")
+kubi.baue("stein")
+kubi.gehe()
+
+kubi.gehe()
+""",
+    TREPPE_WELT, TREPPE_FIGUR, TREPPE_ZIELE,
+    tipps=("Der erste Turm ist nur ein Stein: `kubi.baue(\"stein\")`, dann `kubi.gehe()`. Jetzt steht Kubi "
+           "eine Stufe höher.",
+           "Für den zweiten Turm schreibst du `kubi.baue(\"stein\")` zweimal, dann wieder `kubi.gehe()`. "
+           "Für den dritten dreimal.",
+           "Vom dritten Turm ist die Plattform nur noch eine Stufe höher. Dafür genügt ein letztes `kubi.gehe()`."),
+)
+
+AUFGABEN["k5"] = aufgabe(
+    "Kurz mit zwei Schleifen", "Schleife mit Zähler",
+    """
+Noch einmal dieselbe Treppe. In deinem letzten Programm steht dreimal fast das Gleiche: Turm bauen,
+hinaufsteigen. Nur die Höhe ändert sich: 1, 2, 3 – und genau so zählt `hoehe`.
+
+Übernimm dieses Gerüst und ersetze jeden Kommentar durch passende Befehle:
+
+```python
+for hoehe in range(1, 4):
+    # Turm bauen: so viele Steine, wie hoehe angibt
+    # auf den Turm steigen
+# auf das goldene Feld steigen
+```
+
+Für den Turm brauchst du die zweite Schleife.
+""",
+    """
+for hoehe in range(1, 4):
+    for i in range(hoehe):
+        kubi.baue("stein")
+    kubi.gehe()
+kubi.gehe()
+""",
+    TREPPE_WELT, TREPPE_FIGUR, TREPPE_ZIELE,
+    tipps=("Einen Turm aus 4 Steinen hast du mit `for i in range(4):` gebaut. Hier steht statt der 4 der Name "
+           "`hoehe`: `for i in range(hoehe):`",
+           "Geh die Durchgänge einzeln durch. `hoehe` ist 1: einen Stein bauen, gehen. `hoehe` ist 2: zwei Steine "
+           "bauen, gehen. `hoehe` ist 3: drei Steine bauen, gehen.",
+           "Prüfe die Einrückung: `kubi.baue(\"stein\")` steht zwei Stufen weit innen (8 Leerzeichen), das erste "
+           "`kubi.gehe()` eine Stufe (4 Leerzeichen), das letzte ganz links."),
+    verlangt=("schleife",),
+)
+
+# --- Schleife: Zusatzaufgabe -------------------------------------------------------------------
 AUFGABEN["k5b"] = aufgabe(
     "Der Zaun", "Schleife (for)",
     """

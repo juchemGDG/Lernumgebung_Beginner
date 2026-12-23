@@ -106,7 +106,8 @@ Freiwillig abgegebene Lernstand-Dateien wertet `python3 tools/auswertung.py ORDN
     inhalte/<quiz-id>.json     Verständnisfragen
     inhalte/begriffe.json      Erklärungen zu Fachwörtern (im Text [[Begriff]])
     bilder/                    eigene Bilder (SVG; kubi-*.png erzeugt mit `npm run bilder`)
-    inhalte/aufgaben/          Zusatzaufgaben im kubix-Format (.kubix.json, erzeugt mit `npm run zusatz`)
+    inhalte/aufgaben/          eigene Aufgaben im kubix-Format: Treppe (k5-turm, k5-stufen, k5) und Zusatzaufgaben
+                               (.kubix.json, erzeugt mit `npm run zusatz`)
     inhalte/boardlab/          BoardLab-Aufgaben (Text, Bauteile, Prüfung, Tipps, Start, Musterlösung)
     test/                      Tests (node --test)
 

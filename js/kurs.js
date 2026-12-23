@@ -3,8 +3,10 @@
 // Schritt-Typen:
 //   lektion  – Erklärtext (Markdown in inhalte/<nr>_<id>.md, siehe lektionsDatei), gilt als erledigt, wenn „gelesen“ gedrückt wurde
 //   aufgabe  – Programmieraufgabe (kubix oder boardlab), erledigt, wenn die Prüfung bestanden ist
-//              kubix: Nummer aus der kubix-Sammlung, datei: inhalte/aufgaben/<datei>.kubix.json (Zusatzaufgaben),
+//              kubix: Nummer aus der kubix-Sammlung, datei: inhalte/aufgaben/<datei>.kubix.json (eigene Aufgaben),
 //              verlangt: zusätzlich geforderte Bausteine (z. B. ['variable'], geprüft in py/laeufer.py)
+//              vieleVersuche: ab so vielen Läufen gilt die Aufgabe als schwer gefallen (sonst VIELE_VERSUCHE) –
+//              für Aufgaben, die ausdrücklich nach jedem Teilschritt ausgeführt werden sollen
 //   quiz     – Verständnisfragen (inhalte/<id>.json), erledigt ab der Bestehensgrenze
 //
 // pflicht: false  -> Zusatzaufgabe; wird empfohlen, wenn im Kapitel Übungsbedarf erkannt wird.
@@ -57,8 +59,11 @@ export const KURS = {
             { id: 'schleife-lektion', typ: 'lektion', titel: 'Die for-Schleife' },
             { id: 'k3', typ: 'aufgabe', werkzeug: 'kubix', kubix: 3, titel: 'Zickzack' },
             { id: 'k4', typ: 'aufgabe', werkzeug: 'kubix', kubix: 4, titel: 'Die Brücke' },
+            { id: 'schleife-bauen', typ: 'lektion', titel: 'Übereinander bauen' },
+            { id: 'k5-turm', typ: 'aufgabe', werkzeug: 'kubix', datei: 'k5-turm', titel: 'Treppe 1: Ein Turm' },
+            { id: 'k5-stufen', typ: 'aufgabe', werkzeug: 'kubix', datei: 'k5-stufen', vieleVersuche: 10, titel: 'Treppe 2: Stufe für Stufe' },
             { id: 'schleife-zaehlen', typ: 'lektion', titel: 'Zählen und verschachteln' },
-            { id: 'k5', typ: 'aufgabe', werkzeug: 'kubix', kubix: 5, titel: 'Die Treppe' },
+            { id: 'k5', typ: 'aufgabe', werkzeug: 'kubix', datei: 'k5', verlangt: ['verschachtelt'], titel: 'Treppe 3: Kurz mit zwei Schleifen' },
             { id: 'schleife-quiz', typ: 'quiz', titel: 'Kurz überprüft' },
             { id: 'k5b', typ: 'aufgabe', werkzeug: 'kubix', datei: 'k5b', pflicht: false, titel: 'Zusatz: Der Zaun' },
           ],

@@ -103,5 +103,5 @@ test('Steckbrett: die fünf verbundenen Löcher heißen „Fünferreihe“ (wie 
   ];
   for (const datei of dateien)
     assert.doesNotMatch(readFileSync(new URL(datei, wurzel), 'utf8'), /Spalte|Reihe [a-j]\b|in Reihe a/, datei);
-  assert.match(readFileSync(new URL('inhalte/15_board-steckbrett.md', wurzel), 'utf8'), /Fünferreihe/);
+  assert.match(readFileSync(new URL('inhalte/16_board-steckbrett.md', wurzel), 'utf8'), /Fünferreihe/);
 });

@@ -8,13 +8,14 @@
 // und die Befehle des Programms – ausgeführt wie in kubix (bauen vor Kubi, eine Stufe rauf oder runter).
 // Befehle: ['gehe', n], ['rechts'], ['links'], ['baue', material], ['sage', text]. Als Objekt mit „marke“
 // bekommt ein Befehl eine Marke im Bild: bei gehe neben der Strecke (seite: 'unten' legt sie unter statt
-// neben den Weg), bei Drehungen in die Ecke, bei baue auf den Block, bei sage neben die Blase.
+// neben den Weg), bei Drehungen in die Ecke, bei baue auf den Block (seite: 'block' legt sie vorne auf den
+// Block, für mehrere Marken an einem Turm), bei sage neben die Blase.
 // Der Weg wird ohne Unterbrechung gezeichnet, bis Kubi sich dreht; dann beginnt ein neuer Pfeil.
 // Szenen so anlegen, dass Kubi nicht hinter hohen Blöcken steht (Kubi wird zuletzt gezeichnet).
 
 import { KubixBild } from '../js/kubix-bild.js';
 
-const NORDEN = 0, OSTEN = 1;
+const NORDEN = 0, OSTEN = 1, SUEDEN = 2;
 const VORNE = [[0, -1], [1, 0], [0, 1], [-1, 0]];   // wie in kubix: 0 Norden, 1 Osten, 2 Süden, 3 Westen
 
 export const SZENEN = {
@@ -39,7 +40,22 @@ export const SZENEN = {
       { befehl: ['rechts'] },
     ]).concat([{ befehl: ['sage', 'Fertig!'] }]),
   },
-  // Lektion „Zählen und verschachteln“ – innen 3 × bauen und gehen, außen 2 Durchgänge (Marken)
+  // Lektion „Übereinander bauen“ – Zeilen 1 bis 3: jeder Stein kommt auf den vorigen
+  'kubi-turm': {
+    breite: 3, tiefe: 3,
+    start: { x: 1, y: 2, richtung: NORDEN },
+    befehle: ['1', '2', '3'].map((marke) => ({ befehl: ['baue', 'stein'], marke, seite: 'block' })),
+  },
+  // Lektion „Zählen und verschachteln“ – Türme aus 1, 2, 3 Blöcken rund um Kubi, die Marken zeigen hoehe
+  'kubi-tuerme': {
+    breite: 3, tiefe: 3,
+    start: { x: 1, y: 1, richtung: SUEDEN },
+    befehle: [1, 2, 3].flatMap((hoehe) => [
+      ...Array.from({ length: hoehe }, (_, i) => ({ befehl: ['baue', 'holz'], marke: i === hoehe - 1 ? String(hoehe) : undefined })),
+      { befehl: ['rechts'] },
+    ]),
+  },
+  // Lektion „Zählen und verschachteln“ (Akkordeon) – innen 3 × bauen und gehen, außen 2 Durchgänge (Marken)
   'kubi-verschachtelt': {
     breite: 4, tiefe: 4,
     start: { x: 0, y: 3, richtung: OSTEN },
@@ -126,7 +142,9 @@ function ablauf(szene, w) {
       if (marke) marken.push({ text: marke, punkt: [x + 0.42 * (rein[0] - raus[0]), y + 0.42 * (rein[1] - raus[1]), hoehe(x, y)] });
     } else if (art === 'baue') {
       w.spalten[x + vx][y + vy].push(wert);
-      if (marke) marken.push({ text: marke, punkt: [x + vx, y + vy, hoehe(x + vx, y + vy)] });
+      const z = hoehe(x + vx, y + vy);
+      // vorne auf dem Block: Mitte der senkrechten Kante, die zum Betrachter zeigt
+      if (marke) marken.push({ text: marke, punkt: seite === 'block' ? [x + vx + 0.5, y + vy + 0.5, z - 0.5] : [x + vx, y + vy, z] });
     } else if (art === 'sage') {
       sagt = String(wert);
       if (marke) marken.push({ text: marke, blase: true });

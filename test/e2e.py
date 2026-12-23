@@ -328,6 +328,18 @@ def main():
             seite.goto(url + "#/lernstand")
             expect(seite.locator("tr", has_text="Befehle nacheinander")).to_contain_text("Ziel erreicht")
 
+            # Treppe in drei Schritten: Hinweis je Stufe, am Ende eine Schleife in einer Schleife
+            stein, gehe = 'kubi.baue("stein")\n', "kubi.gehe()\n"
+            seite.goto(url + "#/s/k5-turm")
+            ausfuehren("for i in range(4):\n    " + stein, "Geschafft")
+            seite.goto(url + "#/s/k5-stufen")
+            ausfuehren(stein + gehe, "genau 2 Steinen")
+            treppe = stein + gehe + stein * 2 + gehe + stein * 3 + gehe + gehe
+            ausfuehren(treppe, "Geschafft")
+            seite.goto(url + "#/s/k5")
+            ausfuehren("for i in range(1):\n    " + stein + treppe[len(stein):], "Schleife in einer Schleife")
+            ausfuehren("for hoehe in range(1, 4):\n    for i in range(hoehe):\n        " + stein + "    " + gehe + gehe, "Geschafft")
+
             # Variable wird bei Aufgabe 7 zusätzlich verlangt
             seite.goto(url + "#/s/k7")
             ausfuehren("while kubi.hoehe_vorne() > kubi.hoehe_hier():\n    kubi.gehe()\nkubi.sage(7)\n", "Variable")

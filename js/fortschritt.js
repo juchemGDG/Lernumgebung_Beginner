@@ -8,7 +8,8 @@ export const FORMAT = 'lernumgebung-lernstand';
 export const VERSION = 1;
 
 /** Ab so vielen Läufen bis zum ersten Erfolg gilt eine Aufgabe als „schwer gefallen“.
- *  (Jedes „Ausführen“ zählt, auch Ausprobieren – daher nicht zu niedrig.) */
+ *  (Jedes „Ausführen“ zählt, auch Ausprobieren – daher nicht zu niedrig. Ein Schritt in kurs.js kann mit
+ *  „vieleVersuche“ eine eigene Grenze setzen.) */
 export const VIELE_VERSUCHE = 5;
 /** Ab so vielen aufgedeckten Tipps gilt eine Aufgabe als „schwer gefallen“. */
 export const VIELE_TIPPS = 2;
@@ -193,7 +194,7 @@ export function bewerteKapitel(kapitel, stand) {
     if (s.typ === 'aufgabe') {
       if (x.loesungGesehen)
         hinweis(`Bei „${s.titel}“ hast du die Musterlösung gebraucht.`);
-      else if ((x.versucheBisErfolg ?? 0) >= VIELE_VERSUCHE)
+      else if ((x.versucheBisErfolg ?? 0) >= (s.vieleVersuche ?? VIELE_VERSUCHE))
         hinweis(`„${s.titel}“ hat ${x.versucheBisErfolg} Anläufe gebraucht.`);
       else if (x.tipps >= VIELE_TIPPS)
         hinweis(`Bei „${s.titel}“ hast du ${x.tipps} Tipps gebraucht.`);

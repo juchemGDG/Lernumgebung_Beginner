@@ -1,0 +1,195 @@
+{
+ "format": "kubix-aufgabe",
+ "version": 1,
+ "titel": "Stufe für Stufe",
+ "konzept": "Eine Aufgabe zerlegen",
+ "text": "Kubi soll auf das **goldene Feld**. Es liegt auf einer Plattform, 4 Blöcke hoch, und Kubi steigt immer nur\n**eine Stufe** auf einmal. Baue eine Treppe aus drei Türmen: **1**, **2** und **3** Steine hoch.\n\nBei jedem Turm tut Kubi dasselbe:\n\n1. den Turm auf das Feld vor sich bauen – Stein für Stein übereinander,\n2. mit `kubi.gehe()` hinaufsteigen.\n\nBeginne nur mit dem **ersten** Turm und führe dein Programm aus. Klappt das, schreibe den nächsten Turm\ndarunter. Dein Programm darf ruhig lang werden – kürzer machst du es in der nächsten Aufgabe.",
+ "loesung": "kubi.baue(\"stein\")\nkubi.gehe()\n\nkubi.baue(\"stein\")\nkubi.baue(\"stein\")\nkubi.gehe()\n\nkubi.baue(\"stein\")\nkubi.baue(\"stein\")\nkubi.baue(\"stein\")\nkubi.gehe()\n\nkubi.gehe()\n",
+ "tipps": [
+  "Der erste Turm ist nur ein Stein: `kubi.baue(\"stein\")`, dann `kubi.gehe()`. Jetzt steht Kubi eine Stufe höher.",
+  "Für den zweiten Turm schreibst du `kubi.baue(\"stein\")` zweimal, dann wieder `kubi.gehe()`. Für den dritten dreimal.",
+  "Vom dritten Turm ist die Plattform nur noch eine Stufe höher. Dafür genügt ein letztes `kubi.gehe()`."
+ ],
+ "verlangt": [],
+ "welt": {
+  "breite": 8,
+  "tiefe": 5,
+  "max_hoehe": 8,
+  "spalten": [
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ]
+   ],
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ]
+   ],
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ]
+   ],
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ]
+   ],
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras",
+     "stein",
+     "stein",
+     "stein",
+     "gold"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ]
+   ],
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ]
+   ],
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ]
+   ],
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ]
+   ]
+  ]
+ },
+ "figur": {
+  "x": 0,
+  "y": 2,
+  "richtung": "osten"
+ },
+ "ziele": [
+  {
+   "art": "bloecke",
+   "x": 1,
+   "y": 2,
+   "anzahl": 1,
+   "meldung": "Die erste Stufe, gleich neben Kubis Startfeld, soll genau 1 Stein hoch sein. Ist sie höher? Dann fehlt nach dem ersten Stein ein kubi.gehe()."
+  },
+  {
+   "art": "bloecke",
+   "x": 2,
+   "y": 2,
+   "anzahl": 2,
+   "meldung": "Die erste Stufe stimmt. Auf dem Feld dahinter soll ein Turm aus genau 2 Steinen stehen."
+  },
+  {
+   "art": "bloecke",
+   "x": 3,
+   "y": 2,
+   "anzahl": 3,
+   "meldung": "Die ersten beiden Stufen stimmen. Auf dem Feld dahinter soll ein Turm aus genau 3 Steinen stehen."
+  },
+  {
+   "art": "steht_auf",
+   "x": 4,
+   "y": 2,
+   "meldung": "Die Treppe ist fertig. Jetzt muss Kubi noch bis auf das goldene Feld steigen."
+  }
+ ]
+}

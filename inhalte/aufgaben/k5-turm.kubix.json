@@ -1,0 +1,99 @@
+{
+ "format": "kubix-aufgabe",
+ "version": 1,
+ "titel": "Ein Turm",
+ "konzept": "Schleife mit Bauen",
+ "text": "Baue direkt vor Kubi einen **Turm aus 4 Steinen**. Kubi bleibt dabei stehen.\n\nIn der Lektion stand für jeden Stein eine eigene Zeile. Mit einer `for`-Schleife genügt es, den Befehl\n**einmal** zu schreiben.",
+ "loesung": "for i in range(4):\n    kubi.baue(\"stein\")\n",
+ "tipps": [
+  "Was wird wiederholt? Nur `kubi.baue(\"stein\")`. Diese Zeile kommt eingerückt unter das `for`.",
+  "Wie oft? So oft, wie der Turm Steine hat: `for i in range(4):`"
+ ],
+ "verlangt": [
+  "schleife"
+ ],
+ "welt": {
+  "breite": 4,
+  "tiefe": 4,
+  "max_hoehe": 6,
+  "spalten": [
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ]
+   ],
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ]
+   ],
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ]
+   ],
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ]
+   ]
+  ]
+ },
+ "figur": {
+  "x": 1,
+  "y": 2,
+  "richtung": "norden"
+ },
+ "ziele": [
+  {
+   "art": "bloecke",
+   "x": 1,
+   "y": 1,
+   "anzahl": 4,
+   "meldung": "Direkt vor Kubi soll ein Turm aus genau 4 Steinen stehen."
+  },
+  {
+   "art": "material",
+   "x": 1,
+   "y": 1,
+   "material": "stein",
+   "meldung": "Der Turm soll aus Stein („stein“) sein."
+  }
+ ]
+}
