@@ -90,7 +90,9 @@ def main():
             expect(seite.locator("h1")).to_have_text("Datenschutz")
             seite.get_by_role("link", name="Impressum").first.click()
             expect(seite.locator("h1")).to_have_text("Impressum")
-            expect(seite.locator(".lektion")).to_contain_text("§ 5 DDG")
+            # Anbieter und Kontakt stehen im Impressum von nitbw.de – genannt und verlinkt sein müssen sie hier
+            expect(seite.locator(".lektion")).to_contain_text("NwT-BW")
+            expect(seite.locator('.lektion a[href="https://nitbw.de/impressum.html"]')).to_be_visible()
             schalte_frei(seite)
             seite.goto(url)
             seite.reload()
