@@ -381,14 +381,15 @@ main.breit .aufgabe-text, main.breit .tipps, main.breit .rueckmeldung, main.brei
 .boardlab-rahmen { border: 1px solid var(--linie); border-radius: .6rem; overflow: hidden; background: #eef1f5; }
 iframe.boardlab { display: block; width: 100%; height: 100%; min-height: 34rem; border: 0; }
 
-/* Werkbank (BoardLab-Aufgaben): Kursnavigation eingeklappt (☰), Auftrag links, BoardLab füllt den Rest */
-body.werkbank .menueknopf { display: block; }
-body.werkbank .rahmen { grid-template-columns: 1fr; }
-body.werkbank .seitenleiste {
+/* Werkbank (BoardLab-Aufgaben): Kursnavigation eingeklappt (☰), Auftrag links, BoardLab füllt den Rest.
+   Eingeklappt ist sie auch, wenn in Teil 1 der Ablaufplan über Kubis Welt liegt (.mit-plan). */
+body:is(.werkbank, :has(.mit-plan)) .menueknopf { display: block; }
+body:is(.werkbank, :has(.mit-plan)) .rahmen { grid-template-columns: 1fr; }
+body:is(.werkbank, :has(.mit-plan)) .seitenleiste {
   position: fixed; left: 0; top: 3.5rem; z-index: 15; width: min(var(--nav-breite), 85vw);
   transform: translateX(-100%); transition: transform .2s; box-shadow: 2px 0 12px rgb(0 0 0 / .12);
 }
-body.werkbank.nav-offen .seitenleiste { transform: none; }
+body.nav-offen:is(.werkbank, :has(.mit-plan)) .seitenleiste { transform: none; }
 body.werkbank main.breit { max-width: none; padding: .8rem 1rem 2rem; }
 body.werkbank main h1 { font-size: 1.45rem; margin: .2rem 0 .6rem; }
 .werkbank-raster { display: grid; grid-template-columns: minmax(16rem, min(23rem, 27vw)) minmax(0, 1fr); gap: 1rem; align-items: start; }
@@ -438,7 +439,7 @@ body.werkbank main h1 { font-size: 1.45rem; margin: .2rem 0 .6rem; }
 .knopf:disabled { opacity: .7; cursor: progress; }
 /* Der Himmel ist der Hintergrund der Bühne (KubixBild mit himmel: false), so füllt er die ganze Höhe */
 .welt-buehne {
-  height: var(--platz-hoehe); border-radius: 8px; overflow: hidden;
+  position: relative; height: var(--platz-hoehe); border-radius: 8px; overflow: hidden;
   background: linear-gradient(rgb(150 200 240), rgb(220 240 250));
 }
 /* Die Welt passt sich in die Bühne ein (statt die Höhe vorzugeben) */
@@ -490,15 +491,78 @@ body.werkbank main h1 { font-size: 1.45rem; margin: .2rem 0 .6rem; }
 .tipp-liste li p { display: inline; margin: 0; }
 .tipp-liste li::before { content: "💡 "; }
 .pap-hilfe { margin: .4rem 0 .8rem; padding: .7rem .9rem; border: 1.5px solid var(--farbe-rand, var(--linie)); border-radius: var(--radius); background: var(--flaeche); }
-.pap-hilfe figcaption { margin-bottom: .7rem; }
+.pap-hilfe > summary { cursor: pointer; font-weight: 700; color: var(--farbe, var(--akzent)); }
+.pap-hilfe p { margin: .3rem 0 .7rem; }
 .pap-bilder { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; }
 .pap-bilder img { max-width: 100%; height: auto; border-radius: 8px; }
+
+/* Teil 1 mit Ablaufplan, breites Fenster: offen steht er links neben dem Editor, die kürzere Spalte bleibt beim Scrollen
+   stehen. Zugeklappt steht er zwischen den Tipps und den Knöpfen darunter. */
+@media (min-width: 1201px) {
+  .platz-raster:has(.pap-hilfe) { display: flex; flex-direction: column; }
+  .platz-raster:has(.pap-hilfe) :is(.platz-haupt, .tipps) { display: contents; }
+  .platz-raster:has(.pap-hilfe) :is(.pap-platz, .tipps > *) { max-width: calc(var(--textbreite) + 4rem); }
+  .platz-raster > .pap-platz { order: 1; }
+  .platz-raster .tipps > .knopfreihe { order: 2; }
+  .platz-raster .loesung-platz { order: 3; }
+  .platz-raster:has(.pap-hilfe[open]) { display: grid; grid-template-columns: fit-content(22rem) minmax(0, 1fr); column-gap: 1rem; align-items: start; }
+  .platz-raster:has(.pap-hilfe[open]) .tipps { display: block; }
+  .platz-raster:has(.pap-hilfe[open]) .platz-haupt { display: block; grid-area: 1 / 2; min-width: 0; }
+  .platz-raster:has(.pap-hilfe[open]) .pap-platz { grid-area: 1 / 1; max-width: none; }
+  .platz-raster:has(.pap-hilfe[open]) > * { position: sticky; top: 3.6rem; }
+  .platz-raster:has(.pap-hilfe[open]) .kubix-arbeitsplatz { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+  .platz-raster .pap-hilfe[open] { margin: 1.2rem 0; font-size: .92rem; }
+  .platz-raster .pap-hilfe[open] :is(summary, p) { width: 0; min-width: 100%; }   /* so breit wie der Plan, nicht wie der Text */
+  .platz-raster .pap-hilfe[open] .pap-bilder { flex-direction: column; }
+}
+@media (min-width: 1700px) {
+  .platz-raster:has(.pap-hilfe[open]) { grid-template-columns: fit-content(30rem) minmax(0, 1fr); }
+  .platz-raster .pap-hilfe[open] .pap-bilder { flex-flow: row; }
+}
+/* Damit neben dem Plan genug Platz für Editor und Welt bleibt: Kursnavigation eingeklappt (☰) wie an der Werkbank */
+@media (min-width: 1201px) and (max-width: 1599px) {
+  body:has(.platz-raster .pap-hilfe[open]) .menueknopf { display: block; }
+  body:has(.platz-raster .pap-hilfe[open]) .rahmen { grid-template-columns: 1fr; }
+  body:has(.platz-raster .pap-hilfe[open]) .seitenleiste {
+    position: fixed; left: 0; top: 3.5rem; z-index: 15; width: min(var(--nav-breite), 85vw);
+    transform: translateX(-100%); transition: transform .2s; box-shadow: 2px 0 12px rgb(0 0 0 / .12);
+  }
+  body.nav-offen:has(.platz-raster .pap-hilfe[open]) .seitenleiste { transform: none; }
+}
 
 @media (max-width: 1100px) {
   .kubix-arbeitsplatz { grid-template-columns: 1fr; grid-template-rows: none; }
   .kubix-welt { order: -1; }
   .kubix-code { border-right: 0; border-top: 1px solid var(--farbe-rand, var(--linie)); }
 }
+
+/* Schmaleres Fenster: Der Plan blendet über Kubis Welt (kubix-aufgabe.js: ordnePlan). Mit „mit-plan“ stehen Editor und
+   Welt nebeneinander und sind höher, die Kursnavigation ist eingeklappt (oben, wie an der Werkbank). */
+.kubix-arbeitsplatz .plan-knopf { height: 1.7rem; padding: 0 .6rem; font-size: .82rem; white-space: nowrap; }
+.welt-buehne > .pap-platz {
+  position: absolute; inset: 0; overflow: auto; background: var(--flaeche);
+  border: 1px solid var(--linie); border-radius: 8px;
+  opacity: 0; visibility: hidden; transition: opacity .4s, visibility .4s;
+}
+.welt-buehne > .pap-platz:has(.pap-hilfe[open]) { opacity: 1; visibility: visible; }
+.welt-buehne .pap-hilfe { margin: 0; border: 0; padding: .6rem .8rem; }
+.welt-buehne .pap-hilfe::details-content { content-visibility: visible; }   /* beim Ausblenden noch zu sehen */
+.welt-buehne .pap-hilfe > summary { display: none; }                        /* steht in der Kopfzeile */
+/* Der Hinweis steht rechts neben dem Plan, wenn dort Platz ist, sonst darüber */
+.welt-buehne .pap-inhalt { display: flex; flex-flow: row-reverse wrap; justify-content: flex-end; gap: .6rem 1rem; align-items: flex-start; }
+.welt-buehne .pap-inhalt > p { flex: 1 1 9rem; margin: 0; font-size: .88rem; }
+.welt-buehne .pap-inhalt > .pap-bilder { max-width: 100%; }
+.mit-plan .welt-buehne { height: clamp(16rem, 46vh, 30rem); }
+@media (min-width: 861px) {
+  .mit-plan .kubix-arbeitsplatz {
+    --platz-hoehe: clamp(14rem, calc(100vh - 18rem), 44rem);
+    grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1fr auto;
+  }
+  .mit-plan .welt-buehne { height: var(--platz-hoehe); }
+  .mit-plan .kubix-welt { order: 0; }
+  .mit-plan .kubix-code { border-top: 0; border-right: 1px solid var(--farbe-rand, var(--linie)); }
+}
+@media (prefers-reduced-motion: reduce) { .welt-buehne > .pap-platz { transition: none; } }
 
 /* Befehle im Auftrag hervorheben (kubix und BoardLab): das, was man gleich schreiben soll */
 .aufgabe-text :not(pre) > code {

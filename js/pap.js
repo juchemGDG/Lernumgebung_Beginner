@@ -24,11 +24,15 @@ export function papHinweis(plaene) {
     plaene.length > 1 && 'Der zweite Plan zeigt deine eigene Funktion. Sie steht im Programm ganz oben.'].filter(Boolean).join(' ');
 }
 
+/** Zuklappbar: Zugeklappt gehört der Platz wieder Programm und Welt (stil.css: .platz-raster, kubix-aufgabe.js: ordnePlan). */
 export const papHtml = (plaene) => `
-  <figure class="pap-hilfe">
-    <figcaption><strong>So läuft das Programm ab.</strong> ${papHinweis(plaene)}</figcaption>
+  <details class="pap-hilfe" open>
+    <summary>So läuft das Programm ab</summary>
+    <div class="pap-inhalt">
+    <p>${papHinweis(plaene)}</p>
     <div class="pap-bilder">${plaene.map((p) => `<img src="bilder/${p.bild}" alt="${maskiere(p.text)}">`).join('')}</div>
-  </figure>`;
+    </div>
+  </details>`;
 
 /**
  * Zeigt die ersten n Hilfen: Tipps, danach den Plan (fertiges HTML oder ''). Der Knopf kündigt an, was als Nächstes kommt.

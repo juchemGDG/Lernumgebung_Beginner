@@ -95,6 +95,7 @@ export async function zeigeKubixAufgabe(wurzel, kontext) {
     ${eintrag().erledigt ? '<p class="schon-geloest">✓ Diese Aufgabe hast du schon gelöst. Du kannst sie gern noch einmal ausprobieren.</p>' : ''}
     ${schritt.schwerer ? `<label class="schwerer"><input type="checkbox" role="switch" data-k="schwerer"${eintrag().schwerer ? ' checked' : ''}>
       <span class="schieber" aria-hidden="true"></span><span><strong>Noch schwerer:</strong> ${ZUFALL[schritt.schwerer].schalter}</span></label>` : ''}
+    <div class="platz-raster"><div class="platz-haupt">
     <div class="kubix-arbeitsplatz">
       <section class="kubix-code" aria-label="Programm">
         <div class="platz-kopf"><span class="platz-titel">Dein Programm</span>
@@ -110,7 +111,8 @@ export async function zeigeKubixAufgabe(wurzel, kontext) {
         </div>
       </section>
       <section class="kubix-welt" aria-label="Würfelwelt">
-        <div class="platz-kopf"><span class="platz-titel">Kubis Welt</span></div>
+        <div class="platz-kopf"><span class="platz-titel">Kubis Welt</span>
+          <button class="knopf plan-knopf" data-k="plan" hidden></button></div>
         <div class="welt-buehne"><canvas role="img" aria-label="Würfelwelt mit Kubi"></canvas></div>
         <div class="welt-leiste">
           <span class="python-status" aria-live="polite"></span>
@@ -122,13 +124,13 @@ export async function zeigeKubixAufgabe(wurzel, kontext) {
     <div class="konsole-rahmen" hidden><div class="konsole-titel">Ausgabe</div><pre class="konsole"></pre></div>
     <div class="tipps">
       <ol class="tipp-liste"></ol>
-      <div class="pap-platz"></div>
       <div class="knopfreihe">
         <button class="knopf klein" data-k="tipp">💡 Tipp anzeigen</button>
         <button class="knopf klein" data-k="loesung" hidden>Musterlösung anzeigen</button>
       </div>
       <div class="loesung-platz"></div>
-    </div>`;
+    </div>
+    </div><div class="pap-platz"></div></div>`;
 
   const $ = (s) => wurzel.querySelector(s);
   const bild = new KubixBild($('canvas'), { himmel: false });   // Himmel: .welt-buehne in stil.css
@@ -164,6 +166,24 @@ export async function zeigeKubixAufgabe(wurzel, kontext) {
   let alleHilfen = false;
   const zeigeTipps = () => { alleHilfen = zeigeHilfen(wurzel, tipps, plan, eintrag().tipps || 0); };
   zeigeTipps();
+
+  /* Breites Fenster: Der offene Plan steht neben dem Editor. Schmaler: Er blendet über Kubis Welt, ein Knopf in der
+     Kopfzeile schaltet um. „mit-plan“ (mehr Höhe, siehe stil.css) bleibt dann, damit beim Umschalten nichts springt. */
+  const breit = matchMedia('(min-width: 1201px)');
+  const ordnePlan = (offen) => {
+    const platz = $('.pap-platz'), hilfe = $('.pap-hilfe'), ziel = $(breit.matches ? '.platz-raster' : '.welt-buehne');
+    if (platz.parentElement !== ziel) ziel.append(platz);
+    if (hilfe && offen !== undefined) hilfe.open = offen;
+    const ueberWelt = !breit.matches && !!hilfe?.open;
+    if (breit.matches || ueberWelt) $('.platz-raster').classList.toggle('mit-plan', ueberWelt);
+    $('.kubix-welt .platz-titel').textContent = ueberWelt ? 'Ablaufplan' : 'Kubis Welt';
+    $('[data-k="plan"]').hidden = breit.matches || !hilfe;
+    $('[data-k="plan"]').textContent = ueberWelt ? '🐨 Kubis Welt zeigen' : '🧭 Ablaufplan zeigen';
+  };
+  const zeigeWelt = () => { if (!breit.matches) ordnePlan(false); };
+  const beiBreite = () => ordnePlan();
+  breit.addEventListener('change', beiBreite);
+  ordnePlan(breit.matches);               // schmal: erst einmal die Welt
 
   // --- Musterlösung ------------------------------------------------------------------------
   const zeigeLoesungKnopf = () => {
@@ -213,6 +233,7 @@ export async function zeigeKubixAufgabe(wurzel, kontext) {
       start.textContent = '▶ Läuft …';
       $('[data-k="ueberspringen"]').hidden = false;
       startZeigen();
+      if (ergebnis.ereignisse.length > 1) zeigeWelt();     // nur die Startwelt, z. B. bei Tippfehlern: Plan bleibt stehen
       await bild.abspielen(ergebnis.ereignisse, {
         tempo: Number(tempoWahl),
         beiText: (t) => {
@@ -277,7 +298,9 @@ export async function zeigeKubixAufgabe(wurzel, kontext) {
     const k = ev.target.closest('[data-k]')?.dataset.k;
     if (k === 'start') starte();
     else if (k === 'ueberspringen') bild.ueberspringen();
+    else if (k === 'plan') ordnePlan(!$('.pap-hilfe').open);
     else if (k === 'zuruecksetzen') {
+      zeigeWelt();
       bild.ueberspringen();
       startZeigen();
       editor.markiereZeile(null);
@@ -287,6 +310,10 @@ export async function zeigeKubixAufgabe(wurzel, kontext) {
       zeigeTipps();
       zeigeLoesungKnopf();
       kontext.geaendert();
+      if (alleHilfen && plan) {           // Plan und Editor zusammen ins Bild holen
+        ordnePlan(true);
+        $('.platz-raster').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      }
     } else if (k === 'loesung') {
       zeigeLoesung();
     } else if (k === 'uebernehmen') {
@@ -316,6 +343,7 @@ export async function zeigeKubixAufgabe(wurzel, kontext) {
       kontext.sichern();
     }
     bild.ueberspringen();
+    breit.removeEventListener('change', beiBreite);
     abmelden();
   };
 }

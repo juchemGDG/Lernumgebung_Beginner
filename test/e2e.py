@@ -313,7 +313,40 @@ def main():
                 expect(loesung).to_be_visible()
                 expect(seite.locator(".pap-hilfe")).to_contain_text("eingerückt in die Schleife")
                 assert seite.locator(".pap-bilder img").evaluate("b => b.decode().then(() => b.naturalWidth)") > 100
+                # breit: Plan links neben dem Editor, Navigation eingeklappt; zugeklappt: Plan unter den Tipps
+                groesse, leiste = seite.viewport_size, seite.locator(".seitenleiste")
+                lage = lambda s: seite.locator(s).first.bounding_box()
+                seite.set_viewport_size({"width": 1366, "height": 768})
+                expect(leiste).not_to_be_in_viewport()
+                plan, feld = lage(".pap-hilfe"), lage(".kubix-arbeitsplatz")
+                assert plan["x"] + plan["width"] <= feld["x"] and abs(plan["y"] - feld["y"]) < 5, (plan, feld)
+                foto(seite, f"6b-{schritt}-plan")
+                seite.locator(".pap-hilfe summary").click()
+                expect(leiste).to_be_in_viewport()
+                assert lage(".pap-hilfe")["y"] > lage(".tipp-liste")["y"] > lage(".kubix-arbeitsplatz")["y"]
+                seite.locator(".pap-hilfe summary").click()
+                # schmaler: Der Plan liegt über Kubis Welt, der Knopf in der Kopfzeile schaltet um
+                plan, umschalten = seite.locator(".pap-bilder"), seite.locator('[data-k="plan"]')
+                expect(umschalten).to_be_hidden()
+                for breite in (1000, 390):
+                    seite.set_viewport_size({"width": breite, "height": 768})
+                    expect(umschalten).to_contain_text("Kubis Welt")
+                    expect(plan).to_be_visible()
+                    expect(leiste).not_to_be_in_viewport()
+                    assert lage(".pap-platz") == lage(".welt-buehne")
+                    foto(seite, f"6b-{schritt}-plan-{breite}")
+                    umschalten.click()
+                    expect(plan).to_be_hidden()
+                    umschalten.click()
+                # Tippfehler: Kubi bewegt sich nicht, der Plan bleibt stehen. Läuft das Programm, ist die Welt zu sehen.
+                ausfuehren("kubi.gehe(", "Klammer")
+                expect(plan).to_be_visible()
                 ausfuehren(richtig, "Geschafft")
+                expect(plan).to_be_hidden()
+                seite.reload()
+                expect(umschalten).to_contain_text("Ablaufplan")      # beim Wiederkommen erst einmal die Welt
+                expect(plan).to_be_hidden()
+                seite.set_viewport_size(groesse)
                 foto(seite, f"6b-{schritt}")
 
             # Zusatz „Bäche überqueren“: Bei jedem Ausführen fließen die Bäche woanders
