@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 178 308" width="178" height="308" font-family="Helvetica, Arial, sans-serif" font-weight="700" role="img" aria-labelledby="t">
+  <title id="t">Programmablaufplan: Start, fussampel: rot, 3 s, dann fussampel: gruen, 2 s, Stop.</title>
+  <!-- erzeugt mit tools/baue-pap.py, nicht von Hand ändern -->
+  <style>.k { font-size: 11px; text-anchor: start; }</style>
+  <rect width="178" height="308" fill="#f8fafc"/>
+  <defs><marker id="p" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0.6 L10 5 L0 9.4z" fill="#111111"/></marker></defs>
+  <g fill="none" stroke="#111111" stroke-width="2" marker-end="url(#p)">
+    <path d="M89 58 V86"/>
+    <path d="M89 140 V168"/>
+    <path d="M89 222 V250"/>
+  </g>
+  <g stroke="#111111" stroke-width="2">
+    <rect x="37" y="14" width="104" height="44" rx="22" fill="#b3b3b3"/>
+    <rect x="14" y="86" width="150" height="54" fill="#c4606e"/>
+    <path d="M22 86 V140 M156 86 V140" fill="none"/>
+    <rect x="14" y="168" width="150" height="54" fill="#c4606e"/>
+    <path d="M22 168 V222 M156 168 V222" fill="none"/>
+    <rect x="37" y="250" width="104" height="44" rx="22" fill="#b3b3b3"/>
+  </g>
+  <g font-size="13" fill="#111111" text-anchor="middle">
+    <text x="89" y="41">Start</text>
+    <text x="89" y="109.5">fussampel:</text>
+    <text x="89" y="126.5">rot, 3 s</text>
+    <text x="89" y="191.5">fussampel:</text>
+    <text x="89" y="208.5">gruen, 2 s</text>
+    <text x="89" y="277">Stop</text>
+  </g>
+</svg>

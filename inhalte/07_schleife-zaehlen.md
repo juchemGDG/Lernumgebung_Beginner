@@ -52,6 +52,11 @@ Die innere Schleife (Zeilen 2 und 3) baut **einen Turm**. Wie hoch er wird, best
 > > ```
 > > ![Kubi baut einen Weg aus Steinen um die Ecke: dreimal bauen und daraufsteigen, links drehen, noch einmal dreimal. Die Marken 1 und 2 zählen die Durchgänge der äußeren Schleife](bilder/kubi-verschachtelt.png)
 
+> [!mehr]- Wie sieht die Schleife in der Schleife als Ablaufplan aus?
+> Die innere Schleife steckt mit Anfang **und** Ende in der äußeren. Erst wenn sie fertig ist, dreht sich Kubi.
+>
+> ![Programmablaufplan: Start, Schleife „Wiederhole für hoehe = 1, 2, 3“ (Schleife „Wiederhole so oft, wie hoehe angibt“ (baue einen Holzblock), dann drehe nach rechts), Stop.](bilder/pap-schleife-zaehlen.svg)
+
 > [!tipp] Für deinen Unterricht
 > Lass zu verschachtelten Schleifen eine Tabelle wie oben ausfüllen, **bevor** das Programm läuft: Welchen
 > Wert hat die Zählvariable, was passiert in diesem Durchgang? Alltagsbeispiele helfen auch: Reihen und

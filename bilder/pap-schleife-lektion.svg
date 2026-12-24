@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 202 490" width="202" height="490" font-family="Helvetica, Arial, sans-serif" font-weight="700" role="img" aria-labelledby="t">
+  <title id="t">Programmablaufplan: Start, Schleife „Wiederhole 4-mal“ (gehe 2 Schritte, dann drehe nach rechts), dann sage „Fertig!“, Stop.</title>
+  <!-- erzeugt mit tools/baue-pap.py, nicht von Hand ändern -->
+  <style>.k { font-size: 11px; text-anchor: start; }</style>
+  <rect width="202" height="490" fill="#f8fafc"/>
+  <defs><marker id="p" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0.6 L10 5 L0 9.4z" fill="#111111"/></marker></defs>
+  <g fill="none" stroke="#111111" stroke-width="2" marker-end="url(#p)">
+    <path d="M101 58 V86"/>
+    <path d="M101 130 V158"/>
+    <path d="M101 202 V230"/>
+    <path d="M101 274 V302"/>
+    <path d="M101 332 V360"/>
+    <path d="M101 404 V432"/>
+  </g>
+  <g stroke="#111111" stroke-width="2">
+    <rect x="49" y="14" width="104" height="44" rx="22" fill="#b3b3b3"/>
+    <path d="M30 86 L172 86 L188 102 L188 130 L14 130 L14 102 Z" fill="#eed79a"/>
+    <rect x="26" y="158" width="150" height="44" fill="#c4606e"/>
+    <rect x="26" y="230" width="150" height="44" fill="#c4606e"/>
+    <path d="M14 302 L188 302 L188 316 L172 332 L30 332 L14 316 Z" fill="#eed79a"/>
+    <rect x="26" y="360" width="150" height="44" fill="#c4606e"/>
+    <rect x="49" y="432" width="104" height="44" rx="22" fill="#b3b3b3"/>
+  </g>
+  <g font-size="13" fill="#111111" text-anchor="middle">
+    <text x="101" y="41">Start</text>
+    <text x="101" y="115">Wiederhole 4-mal</text>
+    <text x="101" y="185">gehe 2 Schritte</text>
+    <text x="101" y="257">drehe nach rechts</text>
+    <text x="101" y="387">sage „Fertig!“</text>
+    <text x="101" y="459">Stop</text>
+  </g>
+</svg>

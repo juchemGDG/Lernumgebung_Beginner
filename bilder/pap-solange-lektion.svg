@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 202 418" width="202" height="418" font-family="Helvetica, Arial, sans-serif" font-weight="700" role="img" aria-labelledby="t">
+  <title id="t">Programmablaufplan: Start, Schleife „Solange vorne frei“ (gehe einen Schritt), dann sage „Stopp!“, Stop.</title>
+  <!-- erzeugt mit tools/baue-pap.py, nicht von Hand ändern -->
+  <style>.k { font-size: 11px; text-anchor: start; }</style>
+  <rect width="202" height="418" fill="#f8fafc"/>
+  <defs><marker id="p" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0.6 L10 5 L0 9.4z" fill="#111111"/></marker></defs>
+  <g fill="none" stroke="#111111" stroke-width="2" marker-end="url(#p)">
+    <path d="M101 58 V86"/>
+    <path d="M101 130 V158"/>
+    <path d="M101 202 V230"/>
+    <path d="M101 260 V288"/>
+    <path d="M101 332 V360"/>
+  </g>
+  <g stroke="#111111" stroke-width="2">
+    <rect x="49" y="14" width="104" height="44" rx="22" fill="#b3b3b3"/>
+    <path d="M30 86 L172 86 L188 102 L188 130 L14 130 L14 102 Z" fill="#eed79a"/>
+    <rect x="26" y="158" width="150" height="44" fill="#c4606e"/>
+    <path d="M14 230 L188 230 L188 244 L172 260 L30 260 L14 244 Z" fill="#eed79a"/>
+    <rect x="26" y="288" width="150" height="44" fill="#c4606e"/>
+    <rect x="49" y="360" width="104" height="44" rx="22" fill="#b3b3b3"/>
+  </g>
+  <g font-size="13" fill="#111111" text-anchor="middle">
+    <text x="101" y="41">Start</text>
+    <text x="101" y="115">Solange vorne frei</text>
+    <text x="101" y="185">gehe einen Schritt</text>
+    <text x="101" y="315">sage „Stopp!“</text>
+    <text x="101" y="387">Stop</text>
+  </g>
+</svg>

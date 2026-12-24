@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 562" width="216" height="562" font-family="Helvetica, Arial, sans-serif" font-weight="700" role="img" aria-labelledby="t">
+  <title id="t">Programmablaufplan: Start, gehe 2 Schritte, dann Schleife „Wiederhole 3-mal“ (baue einen Holzblock, dann gehe einen Schritt), dann gehe 3 Schritte, Stop.</title>
+  <!-- erzeugt mit tools/baue-pap.py, nicht von Hand ändern -->
+  <style>.k { font-size: 11px; text-anchor: start; }</style>
+  <rect width="216" height="562" fill="#f8fafc"/>
+  <defs><marker id="p" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0.6 L10 5 L0 9.4z" fill="#111111"/></marker></defs>
+  <g fill="none" stroke="#111111" stroke-width="2" marker-end="url(#p)">
+    <path d="M108 58 V86"/>
+    <path d="M108 130 V158"/>
+    <path d="M108 202 V230"/>
+    <path d="M108 274 V302"/>
+    <path d="M108 346 V374"/>
+    <path d="M108 404 V432"/>
+    <path d="M108 476 V504"/>
+  </g>
+  <g stroke="#111111" stroke-width="2">
+    <rect x="56" y="14" width="104" height="44" rx="22" fill="#b3b3b3"/>
+    <rect x="33" y="86" width="150" height="44" fill="#c4606e"/>
+    <path d="M29.62 158 L186.38 158 L202.38 174 L202.38 202 L13.62 202 L13.62 174 Z" fill="#eed79a"/>
+    <rect x="25.62" y="230" width="164.76" height="44" fill="#c4606e"/>
+    <rect x="33" y="302" width="150" height="44" fill="#c4606e"/>
+    <path d="M13.62 374 L202.38 374 L202.38 388 L186.38 404 L29.62 404 L13.62 388 Z" fill="#eed79a"/>
+    <rect x="33" y="432" width="150" height="44" fill="#c4606e"/>
+    <rect x="56" y="504" width="104" height="44" rx="22" fill="#b3b3b3"/>
+  </g>
+  <g font-size="13" fill="#111111" text-anchor="middle">
+    <text x="108" y="41">Start</text>
+    <text x="108" y="113">gehe 2 Schritte</text>
+    <text x="108" y="187">Wiederhole 3-mal</text>
+    <text x="108" y="257">baue einen Holzblock</text>
+    <text x="108" y="329">gehe einen Schritt</text>
+    <text x="108" y="459">gehe 3 Schritte</text>
+    <text x="108" y="531">Stop</text>
+  </g>
+</svg>

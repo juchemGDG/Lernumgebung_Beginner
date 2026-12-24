@@ -37,6 +37,12 @@ nach jedem Schritt.
 > frei = True             # ein Wahrheitswert
 > ```
 
+> [!mehr]- Wie sieht das Zählen als Ablaufplan aus?
+> Der Plan sagt in Worten, was mit der Variable passiert. Aus „erhöhe schritte um 1“ wird im Programm
+> `schritte = schritte + 1`.
+>
+> ![Programmablaufplan: Start, lege 0 in schritte ab, dann Schleife „Solange vorne frei“ (gehe einen Schritt, dann erhöhe schritte um 1), dann sage den Wert von schritte, Stop.](bilder/pap-variable-lektion.svg)
+
 > [!tipp] Für deinen Unterricht
 > Eine Tabelle, in der man Zeile für Zeile den Wert jeder Variable einträgt (eine sogenannte
 > **Trace-Tabelle**), macht sichtbar, was im Programm passiert. Am Mikrocontroller werden in Variablen

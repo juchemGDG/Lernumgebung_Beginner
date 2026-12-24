@@ -87,8 +87,9 @@ Freiwillig abgegebene Lernstand-Dateien wertet `python3 tools/auswertung.py ORDN
     js/fortschritt.js          Lernstand: Speichern, Export/Import, Auswertung „Ziel erreicht / Übung empfohlen“
     js/markdown.js             kleiner, sicherer Markdown-Renderer für die Lektionen
     js/begriffe.js             Erklärungen im Text ([[Begriff]], [[Wort::Erklärung]]): Laden, Antippen, Esc
-    js/kubix-aufgabe.js        Aufgabenseite: Editor, Würfelwelt, Ausführen, Rückmeldung, Tipps, Musterlösung
+    js/kubix-aufgabe.js        Aufgabenseite: Editor, Würfelwelt, Ausführen, Rückmeldung, Tipps, Ablaufplan, Musterlösung
     js/boardlab-aufgabe.js     Aufgabenseite Teil 2: eingebettetes BoardLab (Lernmodus), Rückmeldung, Tipps, Musterlösung
+    js/pap.js                  Ablaufplan als letzte Hilfe einer Aufgabe (nach den Tipps)
     js/schaltung.js            prüft Schaltung und LED-Verlauf aus BoardLab gegen die Aufgabe
     js/pins.js                 Pins der Aufgaben je Board (Inhalte: ESP32, für den Pico übersetzt)
     js/quiz.js                 Verständnisfragen (Auswahl, Zeilen ordnen)
@@ -102,13 +103,14 @@ Freiwillig abgegebene Lernstand-Dateien wertet `python3 tools/auswertung.py ORDN
     tools/                     hole-pyodide.mjs, hole-kubix.py, hole-boardlab.py, baue-zusatzaufgaben.py,
                                baue-dist.mjs (npm run dist), lade-hoch.py (Upload), auswertung.py (Erprobung),
                                kubix-bilder.mjs + baue-kubix-bilder.py (Bilder der Würfelwelt, `npm run bilder`),
-                               baue-befehle.py + befehle-druck.html (Kompendium und PDF, `npm run befehle`)
+                               baue-befehle.py + befehle-druck.html (Kompendium und PDF, `npm run befehle`),
+                               baue-pap.py (Programmablaufpläne aus den Musterlösungen, `npm run pap`)
     coi-serviceworker.js       Cross-Origin-Isolation auf Webspace ohne eigene Header (aus BoardLab)
     inhalte/NN_<schritt-id>.md Lektionstexte, nummeriert in Kursreihenfolge (`npm run nummern`)
     inhalte/<quiz-id>.json     Verständnisfragen
     inhalte/begriffe.json      Erklärungen zu Fachwörtern (im Text [[Begriff]])
     inhalte/befehle.json       Kompendium „Kubis Befehle“, dazu kubis-befehle.pdf – beides erzeugt mit `npm run befehle`
-    bilder/                    eigene Bilder (SVG; kubi-*.png erzeugt mit `npm run bilder`)
+    bilder/                    eigene Bilder (SVG; kubi-*.png erzeugt mit `npm run bilder`, pap-*.svg mit `npm run pap`)
     inhalte/aufgaben/          eigene Aufgaben im kubix-Format: Treppe (k5-turm, k5-stufen, k5) und Zusatzaufgaben
                                (.kubix.json, erzeugt mit `npm run zusatz`)
     inhalte/boardlab/          BoardLab-Aufgaben (Text, Bauteile, Prüfung, Tipps, Start, Musterlösung)

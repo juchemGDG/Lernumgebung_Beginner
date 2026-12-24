@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 568" width="240" height="568" font-family="Helvetica, Arial, sans-serif" font-weight="700" role="img" aria-labelledby="t">
+  <title id="t">Programmablaufplan: Start, Schleife „Wiederhole für hoehe = 1, 2, 3“ (Schleife „Wiederhole so oft, wie hoehe angibt“ (baue einen Holzblock), dann drehe nach rechts), Stop.</title>
+  <!-- erzeugt mit tools/baue-pap.py, nicht von Hand ändern -->
+  <style>.k { font-size: 11px; text-anchor: start; }</style>
+  <rect width="240" height="568" fill="#f8fafc"/>
+  <defs><marker id="p" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0.6 L10 5 L0 9.4z" fill="#111111"/></marker></defs>
+  <g fill="none" stroke="#111111" stroke-width="2" marker-end="url(#p)">
+    <path d="M120 58 V86"/>
+    <path d="M120 140 V168"/>
+    <path d="M120 222 V250"/>
+    <path d="M120 294 V322"/>
+    <path d="M120 352 V380"/>
+    <path d="M120 424 V452"/>
+    <path d="M120 482 V510"/>
+  </g>
+  <g stroke="#111111" stroke-width="2">
+    <rect x="68" y="14" width="104" height="44" rx="22" fill="#b3b3b3"/>
+    <path d="M29.62 86 L210.38 86 L226.38 102 L226.38 140 L13.62 140 L13.62 102 Z" fill="#eed79a"/>
+    <path d="M41.62 168 L198.38 168 L214.38 184 L214.38 222 L25.62 222 L25.62 184 Z" fill="#eed79a"/>
+    <rect x="37.62" y="250" width="164.76" height="44" fill="#c4606e"/>
+    <path d="M25.62 322 L214.38 322 L214.38 336 L198.38 352 L41.62 352 L25.62 336 Z" fill="#eed79a"/>
+    <rect x="45" y="380" width="150" height="44" fill="#c4606e"/>
+    <path d="M13.62 452 L226.38 452 L226.38 466 L210.38 482 L29.62 482 L13.62 466 Z" fill="#eed79a"/>
+    <rect x="68" y="510" width="104" height="44" rx="22" fill="#b3b3b3"/>
+  </g>
+  <g font-size="13" fill="#111111" text-anchor="middle">
+    <text x="120" y="41">Start</text>
+    <text x="120" y="111.5">Wiederhole für</text>
+    <text x="120" y="128.5">hoehe = 1, 2, 3</text>
+    <text x="120" y="193.5">Wiederhole so oft,</text>
+    <text x="120" y="210.5">wie hoehe angibt</text>
+    <text x="120" y="277">baue einen Holzblock</text>
+    <text x="120" y="407">drehe nach rechts</text>
+    <text x="120" y="537">Stop</text>
+  </g>
+</svg>

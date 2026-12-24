@@ -38,6 +38,15 @@ Jede Zeile ist ein Befehl, und jede Zeile beginnt [[ganz links::ohne Leerzeichen
 > unten – beide beginnen bei 0 in der hinteren Ecke. Auswendig können musst du das nicht; es hilft nur,
 > Kubis Position zu vergleichen.
 
+> [!mehr]- Wie sieht ein Programm als Ablaufplan aus?
+> Ein **Programmablaufplan (PAP)** zeigt in Worten, was nacheinander passiert. Start und Stop sind abgerundet, jeder
+> Befehl steht in einem Rechteck. Du liest ihn von oben nach unten.
+>
+> Kommst du bei einer Aufgabe gar nicht weiter, bekommst du nach den Tipps als **letzte Hilfe** so einen Plan. In der
+> Fortbildung zeichnest du selbst welche, im [PAP-Editor](https://pap.mint-checker.de).
+>
+> ![Programmablaufplan: Start, gehe 2 Schritte, dann drehe nach rechts, dann gehe einen Schritt, dann sage „Angekommen!“, Stop.](bilder/pap-reihenfolge-lektion.svg)
+
 > [!tipp] Für deinen Unterricht
 > Eine eindeutige Handlungsanweisung aus einzelnen Schritten nennt man **Algorithmus**. Gut
 > funktioniert ein Einstieg ohne Computer: Eine Person spielt den „Roboter“ und führt Anweisungen

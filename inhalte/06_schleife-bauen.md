@@ -27,6 +27,11 @@ Stein ist kein Problem. Der Turm im Bild ist zu hoch: Dafür braucht Kubi eine T
 > 2. die Treppe Stufe für Stufe bauen
 > 3. dein Programm mit Schleifen kürzer machen
 
+> [!mehr]- Wie sieht der Turm als Ablaufplan aus?
+> Dreimal steht derselbe Block untereinander. Wo du das siehst, lohnt sich eine **Schleife**.
+>
+> ![Programmablaufplan: Start, baue einen Stein, dann baue einen Stein, dann baue einen Stein, Stop.](bilder/pap-schleife-bauen.svg)
+
 > [!tipp] Für deinen Unterricht
 > Eine Aufgabe in **Teilprobleme** zu zerlegen, fällt am Anfang oft schwerer als das Programmieren selbst.
 > Hilfreich ist die Frage: „Was ist der erste kleine Schritt, den du schon kannst?“ Lass die Treppe

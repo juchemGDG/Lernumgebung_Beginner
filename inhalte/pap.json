@@ -1,0 +1,160 @@
+{
+ "k1": [
+  {
+   "bild": "pap-k1.svg",
+   "text": "Programmablaufplan: Start, gehe 4 Schritte, Stop."
+  }
+ ],
+ "k2": [
+  {
+   "bild": "pap-k2.svg",
+   "text": "Programmablaufplan: Start, gehe 4 Schritte, dann drehe nach rechts, dann gehe 3 Schritte, Stop."
+  }
+ ],
+ "k2b": [
+  {
+   "bild": "pap-k2b.svg",
+   "text": "Programmablaufplan: Start, drehe nach links, dann gehe 2 Schritte, dann drehe nach rechts, dann gehe 6 Schritte, dann drehe nach rechts, dann gehe 2 Schritte, Stop."
+  }
+ ],
+ "k3": [
+  {
+   "bild": "pap-k3.svg",
+   "text": "Programmablaufplan: Start, Schleife „Wiederhole 6-mal“ (gehe einen Schritt, dann drehe nach rechts, dann gehe einen Schritt, dann drehe nach links), Stop."
+  }
+ ],
+ "k4": [
+  {
+   "bild": "pap-k4.svg",
+   "text": "Programmablaufplan: Start, gehe 2 Schritte, dann Schleife „Wiederhole 3-mal“ (baue einen Holzblock, dann gehe einen Schritt), dann gehe 3 Schritte, Stop."
+  }
+ ],
+ "k5-turm": [
+  {
+   "bild": "pap-k5-turm.svg",
+   "text": "Programmablaufplan: Start, Schleife „Wiederhole 4-mal“ (baue einen Stein), Stop."
+  }
+ ],
+ "k5-stufen": [
+  {
+   "bild": "pap-k5-stufen.svg",
+   "text": "Programmablaufplan: Start, baue einen Stein, dann gehe einen Schritt, dann baue 2 Steine, dann gehe einen Schritt, dann baue 3 Steine, dann gehe einen Schritt, dann gehe einen Schritt, Stop."
+  }
+ ],
+ "k5": [
+  {
+   "bild": "pap-k5.svg",
+   "text": "Programmablaufplan: Start, Schleife „Wiederhole für hoehe = 1, 2, 3“ (Schleife „Wiederhole so oft, wie hoehe angibt“ (baue einen Stein), dann gehe einen Schritt), dann gehe einen Schritt, Stop."
+  }
+ ],
+ "k5b": [
+  {
+   "bild": "pap-k5b.svg",
+   "text": "Programmablaufplan: Start, Schleife „Wiederhole 5-mal“ (drehe nach links, dann baue einen Holzblock, dann drehe nach rechts, dann gehe einen Schritt), Stop."
+  }
+ ],
+ "solange-mauer": [
+  {
+   "bild": "pap-solange-mauer.svg",
+   "text": "Programmablaufplan: Start, Schleife „Solange vorne frei“ (gehe einen Schritt), dann drehe nach links, dann Schleife „Solange vorne frei“ (gehe einen Schritt), Stop."
+  }
+ ],
+ "solange-weg": [
+  {
+   "bild": "pap-solange-weg.svg",
+   "text": "Programmablaufplan: Start, Schleife „Solange vorne nicht frei“ (baue einen Block ab), dann gehe 3 Schritte, Stop."
+  }
+ ],
+ "k6": [
+  {
+   "bild": "pap-k6.svg",
+   "text": "Programmablaufplan: Start, Schleife „Wiederhole 8-mal“ (Schleife „Solange vorne nicht frei“ (baue einen Block ab), dann gehe einen Schritt), Stop."
+  }
+ ],
+ "k6b": [
+  {
+   "bild": "pap-k6b.svg",
+   "text": "Programmablaufplan: Start, Schleife „Solange vorne kein Gold“ (Verzweigung „vorne Wasser?“, bei Ja (baue einen Holzblock), bei Nein (nichts), dann gehe einen Schritt), dann gehe einen Schritt, Stop."
+  }
+ ],
+ "k7": [
+  {
+   "bild": "pap-k7.svg",
+   "text": "Programmablaufplan: Start, lege 0 in anzahl ab, dann Schleife „Solange vorne höher als hier“ (gehe einen Schritt, dann erhöhe anzahl um 1), dann sage den Wert von anzahl, Stop."
+  }
+ ],
+ "k7b": [
+  {
+   "bild": "pap-k7b.svg",
+   "text": "Programmablaufplan: Start, lege 0 in schritte ab, dann Schleife „Solange vorne frei“ (gehe einen Schritt, dann erhöhe schritte um 1), dann sage den Wert von schritte, Stop."
+  }
+ ],
+ "k8": [
+  {
+   "bild": "pap-k8.svg",
+   "text": "Programmablaufplan: Start, Schleife „Wiederhole 4-mal“ (turm aufrufen, dann drehe nach links, dann gehe 2 Schritte, dann drehe nach rechts), Stop."
+  },
+  {
+   "bild": "pap-k8-turm.svg",
+   "text": "Programmablaufplan: turm, Schleife „Wiederhole 3-mal“ (baue einen Ziegel), zurück."
+  }
+ ],
+ "k8b": [
+  {
+   "bild": "pap-k8b.svg",
+   "text": "Programmablaufplan: Start, Schleife „Wiederhole 4-mal“ (saeule aufrufen, dann gehe einen Schritt), Stop."
+  },
+  {
+   "bild": "pap-k8b-saeule.svg",
+   "text": "Programmablaufplan: saeule, drehe nach links, dann baue 2 Ziegel, dann drehe nach rechts, zurück."
+  }
+ ],
+ "b2": [
+  {
+   "bild": "pap-b2.svg",
+   "text": "Programmablaufplan: Start, Ausgang festlegen: led: GPIO 25, dann schalte led ein, Stop."
+  }
+ ],
+ "b3": [
+  {
+   "bild": "pap-b3.svg",
+   "text": "Programmablaufplan: Start, Ausgang festlegen: led: GPIO 25, dann Schleife „Wiederhole für immer“ (schalte led ein, dann warte 0,1 Sekunden, dann schalte led aus, dann warte 1,9 Sekunden)."
+  }
+ ],
+ "b3b": [
+  {
+   "bild": "pap-b3b.svg",
+   "text": "Programmablaufplan: Start, Ausgang festlegen: led: GPIO 25, dann lege 1,0 in pause ab, dann Schleife „Wiederhole für immer“ (schalte led ein, dann warte 0,1 Sekunden, dann schalte led aus, dann warte pause Sekunden, dann verringere pause um 0,2, dann Verzweigung „pause < 0,3?“, bei Ja (lege 1,0 in pause ab), bei Nein (nichts))."
+  }
+ ],
+ "b4": [
+  {
+   "bild": "pap-b4.svg",
+   "text": "Programmablaufplan: Start, Ausgänge festlegen: led1: GPIO 25, led2: GPIO 26, led3: GPIO 27, dann Schleife „Wiederhole für immer“ (blitz aufrufen mit led1, dann blitz aufrufen mit led2, dann blitz aufrufen mit led3, dann blitz aufrufen mit led2)."
+  },
+  {
+   "bild": "pap-b4-blitz.svg",
+   "text": "Programmablaufplan: blitz (led), schalte led ein, dann warte 0,3 Sekunden, dann schalte led aus, zurück."
+  }
+ ],
+ "b5": [
+  {
+   "bild": "pap-b5.svg",
+   "text": "Programmablaufplan: Start, Ausgänge festlegen: rot: GPIO 25, gelb: GPIO 26, gruen: GPIO 27, dann Schleife „Wiederhole für immer“ (ampel: rot, 2 s, dann ampel: rot + gelb, 1 s, dann ampel: gruen, 2 s, dann ampel: gelb, 1 s)."
+  },
+  {
+   "bild": "pap-b5-ampel.svg",
+   "text": "Programmablaufplan: ampel (r, g, gr, dauer), LEDs schalten: rot auf r, gelb auf g, gruen auf gr, dann warte dauer Sekunden, zurück."
+  }
+ ],
+ "b5b": [
+  {
+   "bild": "pap-b5b.svg",
+   "text": "Programmablaufplan: Start, Ausgänge festlegen: rot: GPIO 25, gelb: GPIO 26, gruen: GPIO 27, fuss_rot: GPIO 19, fuss_gruen: GPIO 23, dann Schleife „Wiederhole für immer“ (phase: gruen + fuss_rot, 3 s, dann phase: gelb + fuss_rot, 1 s, dann phase: rot + fuss_rot, 1 s, dann phase: rot + fuss_gruen, 3 s, dann phase: rot + fuss_rot, 1 s, dann phase: rot + gelb + fuss_rot, 1 s)."
+  },
+  {
+   "bild": "pap-b5b-phase.svg",
+   "text": "Programmablaufplan: phase (r, g, gr, fr, fg, dauer), LEDs schalten: rot auf r, gelb auf g, gruen auf gr, fuss_rot auf fr, fuss_gruen auf fg, dann warte dauer Sekunden, zurück."
+  }
+ ]
+}

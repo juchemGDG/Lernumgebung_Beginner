@@ -1,4 +1,4 @@
-// Seite für eine kubix-Aufgabe: Auftrag, Editor, Würfelwelt, Ausführen mit Rückmeldung, Tipps und
+// Seite für eine kubix-Aufgabe: Auftrag, Editor, Würfelwelt, Ausführen mit Rückmeldung, Tipps, Ablaufplan und
 // Musterlösung. Aufgaben kommen aus der kubix-Sammlung (schritt.kubix = Nummer) oder als Datei
 // im kubix-Format (schritt.datei -> inhalte/aufgaben/<datei>.kubix.json: Treppe und Zusatzaufgaben).
 
@@ -7,6 +7,7 @@ import { KubixBild } from './kubix-bild.js';
 import { python } from './python.js';
 import { markdown, maskiere } from './markdown.js';
 import { ladeBegriffe } from './begriffe.js';
+import { ladePap, papHtml, zeigeHilfen } from './pap.js';
 import { highlight } from './editor/highlight.js';
 import * as F from './fortschritt.js';
 
@@ -56,7 +57,7 @@ const ZUFALL = {
   },
 };
 
-/** Ab so vielen Läufen ohne Erfolg wird die Musterlösung angeboten (oder wenn alle Tipps gezeigt sind). */
+/** Ab so vielen Läufen ohne Erfolg wird die Musterlösung angeboten (oder wenn alle Tipps und der Ablaufplan gezeigt sind). */
 export const LOESUNG_AB_LAEUFEN = 3;
 
 /** Python schon im Hintergrund laden (z. B. auf den Lektionsseiten davor). */
@@ -78,6 +79,8 @@ export async function zeigeKubixAufgabe(wurzel, kontext) {
   const { schritt, stand } = kontext;
   const a = await ladeAufgabe(schritt);
   const begriffe = await ladeBegriffe();
+  const plaene = await ladePap(schritt.id);
+  const plan = plaene.length ? papHtml(plaene) : '';
   if (!a) {
     wurzel.innerHTML = '<p>Diese Aufgabe gibt es (noch) nicht.</p>';
     return () => {};
@@ -119,6 +122,7 @@ export async function zeigeKubixAufgabe(wurzel, kontext) {
     <div class="konsole-rahmen" hidden><div class="konsole-titel">Ausgabe</div><pre class="konsole"></pre></div>
     <div class="tipps">
       <ol class="tipp-liste"></ol>
+      <div class="pap-platz"></div>
       <div class="knopfreihe">
         <button class="knopf klein" data-k="tipp">💡 Tipp anzeigen</button>
         <button class="knopf klein" data-k="loesung" hidden>Musterlösung anzeigen</button>
@@ -155,14 +159,10 @@ export async function zeigeKubixAufgabe(wurzel, kontext) {
   });
   python.bereit().catch(() => {});
 
-  // --- Tipps -------------------------------------------------------------------------------
-  const zeigeTipps = () => {
-    const n = Math.min(eintrag().tipps || 0, a.tipps.length);
-    $('.tipp-liste').innerHTML = a.tipps.slice(0, n).map((t) => `<li>${markdown(t, { begriffe })}</li>`).join('');
-    const knopf = $('[data-k="tipp"]');
-    knopf.hidden = n >= a.tipps.length;
-    knopf.textContent = n ? '💡 Noch ein Tipp' : '💡 Tipp anzeigen';
-  };
+  // --- Tipps und Ablaufplan -------------------------------------------------------------------------------
+  const tipps = a.tipps.map((t) => markdown(t, { begriffe }));
+  let alleHilfen = false;
+  const zeigeTipps = () => { alleHilfen = zeigeHilfen(wurzel, tipps, plan, eintrag().tipps || 0); };
   zeigeTipps();
 
   // --- Musterlösung ------------------------------------------------------------------------
@@ -170,7 +170,7 @@ export async function zeigeKubixAufgabe(wurzel, kontext) {
     const e = eintrag();
     const knopf = $('[data-k="loesung"]');
     knopf.hidden = !a.loesung.trim() || $('.loesung-platz').childElementCount > 0 ||
-      !(e.erledigt || (e.versuche || 0) >= LOESUNG_AB_LAEUFEN || (a.tipps.length && (e.tipps || 0) >= a.tipps.length));
+      !(e.erledigt || (e.versuche || 0) >= LOESUNG_AB_LAEUFEN || alleHilfen);
     knopf.textContent = e.erledigt ? 'Mit der Musterlösung vergleichen' : 'Musterlösung anzeigen';
   };
   const zeigeLoesung = () => {

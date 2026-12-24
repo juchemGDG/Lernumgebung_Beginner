@@ -75,6 +75,12 @@ Lass immer wieder Rot, Gelb und Grün nacheinander blitzen.“
 > **Idee für deine Klasse:** Welche Methoden hätte eine Klasse `Fahrrad`, welche ein `Hund`? So sind die
 > Begriffe klar, bevor sie im Code auftauchen.
 
+> [!mehr]- Wie sieht das als Ablaufplan aus?
+> Erst das Hauptprogramm, dann die Funktion `blitz` mit ihrem eigenen Plan:
+>
+> ![Programmablaufplan: Start, Ausgänge festlegen: rot: GPIO 25, gelb: GPIO 26, gruen: GPIO 27, dann Schleife „Wiederhole für immer“ (blitz aufrufen mit rot, dann blitz aufrufen mit gelb, dann blitz aufrufen mit gruen).](bilder/pap-mehrere-lektion.svg)
+> ![Programmablaufplan: blitz (led), schalte led ein, dann warte 0,3 Sekunden, dann schalte led aus, zurück.](bilder/pap-mehrere-lektion-blitz.svg)
+
 > [!tipp] Für deinen Unterricht
 > Lass zuerst die lange Fassung ohne `blitz(led)` schreiben und dann gemeinsam überlegen, was sich
 > wiederholt – so entsteht die Funktion aus einem echten Bedürfnis heraus.

@@ -10,7 +10,10 @@ Schritten:
 Bei jeder Aufgabe erfährst du sofort, ob sie gelöst ist – und wenn nicht, woran es noch hakt.
 
 > [!mehr]- Was tun, wenn ich bei einer Aufgabe nicht weiterkomme?
-> Schlage einen Befehl nach: **📘 Kubis Befehle** (links unten und über deinem Programm). Oder lass dir **Tipps** anzeigen – einen nach dem anderen. Nach einigen Versuchen kannst du dir auch die
+> Schlage einen Befehl nach: **📘 Kubis Befehle** (links unten und über deinem Programm). Oder lass dir **Tipps** anzeigen – einen nach dem anderen.
+>
+> Hilft das alles nicht, gibt es als letzte Hilfe einen **Ablaufplan**: Er zeigt Schritt für Schritt in Worten, was dein
+> Programm tun soll. Du übersetzt ihn nur noch in Befehle. Danach oder nach einigen Versuchen kannst du dir auch die
 > **Musterlösung** ansehen, und nach dem Lösen deine Lösung mit ihr vergleichen.
 >
 > In Teil 2 baust du zusätzlich eine Schaltung im Simulator [[BoardLab]]. Die Rückmeldung steht dort

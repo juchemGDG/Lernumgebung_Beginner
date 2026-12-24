@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 854" width="250" height="854" font-family="Helvetica, Arial, sans-serif" font-weight="700" role="img" aria-labelledby="t">
+  <title id="t">Programmablaufplan: Start, Ausgänge festlegen: rot: GPIO 25, gelb: GPIO 26, gruen: GPIO 27, fuss_rot: GPIO 19, fuss_gruen: GPIO 23, dann Schleife „Wiederhole für immer“ (phase: gruen + fuss_rot, 3 s, dann phase: gelb + fuss_rot, 1 s, dann phase: rot + fuss_rot, 1 s, dann phase: rot + fuss_gruen, 3 s, dann phase: rot + fuss_rot, 1 s, dann phase: rot + gelb + fuss_rot, 1 s).</title>
+  <!-- erzeugt mit tools/baue-pap.py, nicht von Hand ändern -->
+  <style>.k { font-size: 11px; text-anchor: start; }</style>
+  <rect width="250" height="854" fill="#f8fafc"/>
+  <defs><marker id="p" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0.6 L10 5 L0 9.4z" fill="#111111"/></marker></defs>
+  <g fill="none" stroke="#111111" stroke-width="2" marker-end="url(#p)">
+    <path d="M125 58 V86"/>
+    <path d="M125 208 V236"/>
+    <path d="M125 290 V318"/>
+    <path d="M125 372 V400"/>
+    <path d="M125 454 V482"/>
+    <path d="M125 536 V564"/>
+    <path d="M125 618 V646"/>
+    <path d="M125 700 V728"/>
+    <path d="M125 782 V810"/>
+  </g>
+  <g stroke="#111111" stroke-width="2">
+    <rect x="73" y="14" width="104" height="44" rx="22" fill="#b3b3b3"/>
+    <rect x="45.584" y="86" width="158.832" height="122" fill="#c4606e"/>
+    <path d="M30.469 236 L219.531 236 L235.531 252 L235.531 290 L14.469 290 L14.469 252 Z" fill="#eed79a"/>
+    <rect x="38.065" y="318" width="173.87" height="54" fill="#c4606e"/>
+    <path d="M46.065 318 V372 M203.935 318 V372" fill="none"/>
+    <rect x="42.433" y="400" width="165.134" height="54" fill="#c4606e"/>
+    <path d="M50.433 400 V454 M199.567 400 V454" fill="none"/>
+    <rect x="47.49" y="482" width="155.02" height="54" fill="#c4606e"/>
+    <path d="M55.49 482 V536 M194.51 482 V536" fill="none"/>
+    <rect x="38.065" y="564" width="173.87" height="54" fill="#c4606e"/>
+    <path d="M46.065 564 V618 M203.935 564 V618" fill="none"/>
+    <rect x="47.49" y="646" width="155.02" height="54" fill="#c4606e"/>
+    <path d="M55.49 646 V700 M194.51 646 V700" fill="none"/>
+    <rect x="26.469" y="728" width="197.062" height="54" fill="#c4606e"/>
+    <path d="M34.469 728 V782 M215.531 728 V782" fill="none"/>
+    <path d="M14.469 810 L235.531 810 L235.531 824 L219.531 840 L30.469 840 L14.469 824 Z" fill="#eed79a"/>
+  </g>
+  <g font-size="13" fill="#111111" text-anchor="middle">
+    <text x="125" y="41">Start</text>
+    <text x="125" y="109.5">Ausgänge festlegen:</text>
+    <text x="125" y="126.5">rot: GPIO 25</text>
+    <text x="125" y="143.5">gelb: GPIO 26</text>
+    <text x="125" y="160.5">gruen: GPIO 27</text>
+    <text x="125" y="177.5">fuss_rot: GPIO 19</text>
+    <text x="125" y="194.5">fuss_gruen: GPIO 23</text>
+    <text x="125" y="261.5">Wiederhole</text>
+    <text x="125" y="278.5">für immer</text>
+    <text x="125" y="341.5">phase:</text>
+    <text x="125" y="358.5">gruen + fuss_rot, 3 s</text>
+    <text x="125" y="423.5">phase:</text>
+    <text x="125" y="440.5">gelb + fuss_rot, 1 s</text>
+    <text x="125" y="505.5">phase:</text>
+    <text x="125" y="522.5">rot + fuss_rot, 1 s</text>
+    <text x="125" y="587.5">phase:</text>
+    <text x="125" y="604.5">rot + fuss_gruen, 3 s</text>
+    <text x="125" y="669.5">phase:</text>
+    <text x="125" y="686.5">rot + fuss_rot, 1 s</text>
+    <text x="125" y="751.5">phase:</text>
+    <text x="125" y="768.5">rot + gelb + fuss_rot, 1 s</text>
+  </g>
+</svg>

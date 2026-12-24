@@ -49,7 +49,12 @@ Präsenzfortbildung** (dort erst echte Boards). Sprache Deutsch, Anrede **du**.
 * **Endlosschleifen:** über 3000 Schlüsselbilder → Abbruch in Python; reine Rechenschleifen nach 8 s per
   Interrupt (mit Cross-Origin-Isolation) bzw. Neustart des Workers (ohne).
 * Jedes „Ausführen“ zählt als Lauf (`vermerkeVersuch`), Tipps zählen einzeln; Code wird im Lernstand gemerkt.
-* **Musterlösung** wird angeboten ab 3 Läufen ohne Erfolg, wenn alle Tipps gezeigt sind oder nach dem Lösen
+* **Ablaufplan als letzte Hilfe** (`js/pap.js`): Nach allen Tipps zeigt der Tipp-Knopf jeder Aufgabe mit Programm (alle außer b1)
+  den Programmablaufplan der Musterlösung – in Worten, nicht in Python. Er zählt wie ein Tipp. `npm run pap` zeichnet alle Pläne
+  (`tools/baue-pap.py`, Quelle: Musterlösungen und der erste `[!programm]`-Kasten jeder Lektion) nach `bilder/pap-*.svg` und
+  `inhalte/pap.json`, je eigener Funktion ein zweiter Plan. **Nie von Hand ändern**; nach Änderungen an Musterlösungen oder
+  Beispielen neu erzeugen (ein Test meldet veraltete Pläne). Neue Befehle brauchen dort eine Übersetzung in Worte.
+* **Musterlösung** wird angeboten ab 3 Läufen ohne Erfolg, wenn alle Tipps und der Ablaufplan gezeigt sind oder nach dem Lösen
   (zum Vergleichen). Angesehen *vor* dem Lösen (`loesungGesehen`) → „Übung empfohlen“ im Kapitel.
 * **Treppe in drei Schritten** (aus der Erprobung: kubix' Aufgabe 5 war für Anfänger zu viel auf einmal): Lektion „Übereinander
   bauen“ → `k5-turm` (ein Turm, eine Schleife) → `k5-stufen` (ausgeschrieben, ohne verlangte Schleife) → Lektion „Zählen und
@@ -171,11 +176,12 @@ Text überfordert werden – auf den ersten Blick steht nur, was für die nächs
   nebeneinander, wie in den Aufgaben. Die Bilder `bilder/kubi-*.png` zeichnet `npm run bilder` mit `js/kubix-bild.js`
   (Szenen in `tools/kubix-bilder.mjs`: Welt mit Blöcken, Start, Befehle wie in kubix inkl. `baue`; Marken 1, 2, 3 …
   = Zeilen, Durchgänge oder Werte). Szenen so anlegen, dass Kubi und der Weg nicht hinter hohen Blöcken liegen.
-  Programmablaufpläne als eigene SVGs `bilder/pap-*.svg` im Stil des PAP-Editors (pap.mint-checker.de, wie auf
+  Programmablaufpläne (`bilder/pap-*.svg`, erzeugt mit `npm run pap`) im Stil des PAP-Editors (pap.mint-checker.de, wie auf
   py.nitbw.de): Start/Stop grau `#b3b3b3`, Anweisung `#c4606e`, Verzweigung (Raute, Ja rechts, Nein unten)
   `#b9e0c4` mit Kreis zum Zusammenführen, Schleife auf/zu `#eed79a` mit abgeschrägten Ecken, schwarzer Rand 2 px,
-  fette Helvetica, Texte auf Deutsch („Wiederhole 5-mal“, „Solange …“). Nur im Akkordeon (Lektionen zu `while` und `if`) – das
-  Zeichnen selbst gehört in die Präsenz.
+  fette Helvetica, Texte auf Deutsch („Wiederhole 5-mal“, „Solange …“). In jeder Lektion mit Programm als letztes
+  Akkordeon („Wie sieht … als Ablaufplan aus?“, Bildtext wie vom Werkzeug erzeugt) – so können alle die Pläne lesen, wenn sie in
+  einer Aufgabe als letzte Hilfe erscheinen. Das Zeichnen selbst gehört in die Präsenz.
   In Teil 2 genauso, mit eigener SVG (Schaltung oder Ablauf, Marken = Zeilen): `led-an`, `blinken`, `lauflicht`,
   `fussampel-phase`. Das Bild steht in der schmalen rechten Spalte – kompakt und eher hoch als breit, sonst wird die
   Schrift winzig. Was ein Bild schon zeigt (flache Kante, Steckbrett-Spalten), steht nicht noch einmal im Text.
@@ -225,12 +231,14 @@ Text überfordert werden – auf den ersten Blick steht nur, was für die nächs
 8. **Rückmeldungen aus der Erprobung – läuft:** Treppe in drei Schritte zerlegt, neue Lektion „Übereinander bauen“ (jetzt
    21 Lektionen), „Zählen und verschachteln“ mit Tabelle der Durchgänge statt Erklärung im Tooltip. Editor und Welt niedriger.
    Kompendium „Kubis Befehle“ als Seite und PDF. Zusatzaufgabe „Bäche überqueren“ mit wechselnder Welt. Eigenes Kapitel
-   „Wiederholen, solange …“ zu `while` vor den Bedingungen (jetzt 22 Lektionen, 10 Quizze).
+   „Wiederholen, solange …“ zu `while` vor den Bedingungen (jetzt 22 Lektionen, 10 Quizze). Ablaufplan als letzte Hilfe in
+   jeder Aufgabe mit Programm und in jeder Lektion mit Programm.
 
 ## Arbeiten
 
 * Einrichten: `npm run setup` (holt Pyodide). kubix aktualisieren: `npm run kubix` (braucht `../kubix`),
   BoardLab: `npm run boardlab` (braucht `../boardlab` auf dem Lernmodus-Branch).
+* Ablaufpläne neu zeichnen: `npm run pap` (nur Standardbibliothek).
 * Kompendium (Seite und PDF) neu erzeugen: `npm run befehle` (braucht Playwright/Chromium; `-- --ohne-pdf` nur die JSON-Datei).
 * Starten: `npm start` (oder `python3 serve.py`) → http://localhost:8766 (Inhalte werden per `fetch` geladen, `file://` geht nicht).
 * **Windows:** npm-Skripte starten Python über `tools/python.mjs` (python3, sonst python oder py -3 – dort ist

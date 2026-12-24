@@ -40,11 +40,11 @@ In jedem Durchgang wird neu geprüft – die Marken im Bild zeigen, welche Zeile
 > | `<` / `>` | kleiner / größer | `kubi.hoehe_vorne() > kubi.hoehe_hier()` |
 > | `<=` / `>=` | kleiner oder gleich / größer oder gleich | `kubi.hoehe_vorne() >= 3` |
 
-> [!mehr]- Wie sieht das als Programmablaufplan aus?
+> [!mehr]- Wie sieht das als Ablaufplan aus?
 > Die Entscheidung steht in einer **Raute** mit den Ausgängen Ja und Nein. Die beiden Wege treffen sich danach
 > im kleinen Kreis. So sieht das Programm oben aus:
 >
-> ![Programmablaufplan: Start, Schleife „Wiederhole 5-mal“, Raute „vorne frei?“, bei Ja „gehe einen Schritt“, bei Nein „drehe nach links“, beide Wege treffen sich im Kreis, Schleifenende, Stop](bilder/pap-falls.svg)
+> ![Programmablaufplan: Start, Schleife „Wiederhole 5-mal“ (Verzweigung „vorne frei?“, bei Ja (gehe einen Schritt), bei Nein (drehe nach links)), Stop.](bilder/pap-bedingung-lektion.svg)
 
 > [!tipp] Für deinen Unterricht
 > Bedingungen sind das Herz jeder Steuerung. Am Mikrocontroller heißt es später zum Beispiel:

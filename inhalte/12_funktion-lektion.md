@@ -49,6 +49,13 @@ nach rechts, baue noch einen.“ Die Marken im Bild zeigen, welcher Aufruf welch
 > `hoehe` ist eine Variable, die beim Aufruf ihren Wert bekommt – einmal 2, einmal 5. Für die Aufgaben
 > in Teil 1 brauchst du das noch nicht; in Teil 2 begegnet es dir wieder.
 
+> [!mehr]- Wie sehen Funktionen als Ablaufplan aus?
+> Jede Funktion bekommt einen **eigenen Plan**. Im Hauptprogramm steht nur der Aufruf, ein Block mit doppelten
+> Strichen an den Seiten. Bei „zurück“ geht es dort weiter, wo die Funktion aufgerufen wurde.
+>
+> ![Programmablaufplan: Start, turm aufrufen, dann drehe nach rechts, dann gehe 2 Schritte, dann drehe nach links, dann turm aufrufen, Stop.](bilder/pap-funktion-lektion.svg)
+> ![Programmablaufplan: turm, baue einen Ziegel, dann baue einen Ziegel, dann baue einen Ziegel, zurück.](bilder/pap-funktion-lektion-turm.svg)
+
 > [!tipp] Für deinen Unterricht
 > Funktionen schulen das Zerlegen eines Problems in Teilprobleme. Am Mikrocontroller sind sie
 > überall: Eine Funktion `blinken()` lässt eine LED einmal an- und ausgehen, und fertige

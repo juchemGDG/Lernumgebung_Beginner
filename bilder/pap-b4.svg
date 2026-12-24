@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 202 656" width="202" height="656" font-family="Helvetica, Arial, sans-serif" font-weight="700" role="img" aria-labelledby="t">
+  <title id="t">Programmablaufplan: Start, Ausgänge festlegen: led1: GPIO 25, led2: GPIO 26, led3: GPIO 27, dann Schleife „Wiederhole für immer“ (blitz aufrufen mit led1, dann blitz aufrufen mit led2, dann blitz aufrufen mit led3, dann blitz aufrufen mit led2).</title>
+  <!-- erzeugt mit tools/baue-pap.py, nicht von Hand ändern -->
+  <style>.k { font-size: 11px; text-anchor: start; }</style>
+  <rect width="202" height="656" fill="#f8fafc"/>
+  <defs><marker id="p" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0.6 L10 5 L0 9.4z" fill="#111111"/></marker></defs>
+  <g fill="none" stroke="#111111" stroke-width="2" marker-end="url(#p)">
+    <path d="M101 58 V86"/>
+    <path d="M101 174 V202"/>
+    <path d="M101 256 V284"/>
+    <path d="M101 338 V366"/>
+    <path d="M101 420 V448"/>
+    <path d="M101 502 V530"/>
+    <path d="M101 584 V612"/>
+  </g>
+  <g stroke="#111111" stroke-width="2">
+    <rect x="49" y="14" width="104" height="44" rx="22" fill="#b3b3b3"/>
+    <rect x="21.584" y="86" width="158.832" height="88" fill="#c4606e"/>
+    <path d="M30 202 L172 202 L188 218 L188 256 L14 256 L14 218 Z" fill="#eed79a"/>
+    <rect x="26" y="284" width="150" height="54" fill="#c4606e"/>
+    <path d="M34 284 V338 M168 284 V338" fill="none"/>
+    <rect x="26" y="366" width="150" height="54" fill="#c4606e"/>
+    <path d="M34 366 V420 M168 366 V420" fill="none"/>
+    <rect x="26" y="448" width="150" height="54" fill="#c4606e"/>
+    <path d="M34 448 V502 M168 448 V502" fill="none"/>
+    <rect x="26" y="530" width="150" height="54" fill="#c4606e"/>
+    <path d="M34 530 V584 M168 530 V584" fill="none"/>
+    <path d="M14 612 L188 612 L188 626 L172 642 L30 642 L14 626 Z" fill="#eed79a"/>
+  </g>
+  <g font-size="13" fill="#111111" text-anchor="middle">
+    <text x="101" y="41">Start</text>
+    <text x="101" y="109.5">Ausgänge festlegen:</text>
+    <text x="101" y="126.5">led1: GPIO 25</text>
+    <text x="101" y="143.5">led2: GPIO 26</text>
+    <text x="101" y="160.5">led3: GPIO 27</text>
+    <text x="101" y="227.5">Wiederhole</text>
+    <text x="101" y="244.5">für immer</text>
+    <text x="101" y="307.5">blitz aufrufen</text>
+    <text x="101" y="324.5">mit led1</text>
+    <text x="101" y="389.5">blitz aufrufen</text>
+    <text x="101" y="406.5">mit led2</text>
+    <text x="101" y="471.5">blitz aufrufen</text>
+    <text x="101" y="488.5">mit led3</text>
+    <text x="101" y="553.5">blitz aufrufen</text>
+    <text x="101" y="570.5">mit led2</text>
+  </g>
+</svg>

@@ -25,6 +25,11 @@ Ist der Weg schon am Anfang frei, dreht sich Kubi **kein einziges Mal**.
 > - `while kubi.vorne_frei():` – etwas tun, **bis ein Hindernis** kommt.
 > - `while not kubi.vorne_frei():` – etwas tun, **bis der Weg frei** ist.
 
+> [!mehr]- Wie sieht das als Ablaufplan aus?
+> Im Plan steht die Bedingung in Worten: „vorne nicht frei“. Aus dem „nicht“ wird im Programm `not`.
+>
+> ![Programmablaufplan: Start, Schleife „Solange vorne nicht frei“ (drehe nach links), dann gehe 2 Schritte, Stop.](bilder/pap-solange-nicht.svg)
+
 > [!tipp] Für deinen Unterricht
 > Im Alltag sagen wir „bis“, Python kennt nur „solange“. Lass Sätze umformen: Aus „Suche, **bis** du den
 > Schlüssel findest“ wird „Suche, **solange** du den Schlüssel **nicht** gefunden hast“.

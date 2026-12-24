@@ -26,6 +26,12 @@ Drei Dinge sind wichtig:
 > [!merke] Einrückung hat in Python eine Bedeutung
 > Sie legt fest, was zusammengehört. Rückt man `kubi.sage(…)` oben ein, sagt Kubi viermal „Fertig!“.
 
+> [!mehr]- Wie sieht die Schleife als Ablaufplan aus?
+> Anfang und Ende der Schleife sind eigene, gelbe Blöcke. Was dazwischen steht, wird wiederholt – im Programm ist
+> genau das **eingerückt**.
+>
+> ![Programmablaufplan: Start, Schleife „Wiederhole 4-mal“ (gehe 2 Schritte, dann drehe nach rechts), dann sage „Fertig!“, Stop.](bilder/pap-schleife-lektion.svg)
+
 > [!tipp] Für deinen Unterricht
 > Die häufigste Fehlerquelle bei Schleifen ist die Einrückung. Lass vor dem Ausführen vorhersagen: „Was
 > macht Kubi, und wie oft?“ – und dann überprüfen.

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 206 582" width="206" height="582" font-family="Helvetica, Arial, sans-serif" font-weight="700" role="img" aria-labelledby="t">
+  <title id="t">Programmablaufplan: Start, Ausgang festlegen: led: GPIO 25, dann Schleife „Wiederhole für immer“ (schalte led ein, dann warte 0,1 Sekunden, dann schalte led aus, dann warte 1,9 Sekunden).</title>
+  <!-- erzeugt mit tools/baue-pap.py, nicht von Hand ändern -->
+  <style>.k { font-size: 11px; text-anchor: start; }</style>
+  <rect width="206" height="582" fill="#f8fafc"/>
+  <defs><marker id="p" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0.6 L10 5 L0 9.4z" fill="#111111"/></marker></defs>
+  <g fill="none" stroke="#111111" stroke-width="2" marker-end="url(#p)">
+    <path d="M103 58 V86"/>
+    <path d="M103 140 V168"/>
+    <path d="M103 222 V250"/>
+    <path d="M103 294 V322"/>
+    <path d="M103 366 V394"/>
+    <path d="M103 438 V466"/>
+    <path d="M103 510 V538"/>
+  </g>
+  <g stroke="#111111" stroke-width="2">
+    <rect x="51" y="14" width="104" height="44" rx="22" fill="#b3b3b3"/>
+    <rect x="27.484" y="86" width="151.032" height="54" fill="#c4606e"/>
+    <path d="M29.794 168 L176.206 168 L192.206 184 L192.206 222 L13.794 222 L13.794 184 Z" fill="#eed79a"/>
+    <rect x="28" y="250" width="150" height="44" fill="#c4606e"/>
+    <rect x="25.794" y="322" width="154.412" height="44" fill="#c4606e"/>
+    <rect x="28" y="394" width="150" height="44" fill="#c4606e"/>
+    <rect x="25.794" y="466" width="154.412" height="44" fill="#c4606e"/>
+    <path d="M13.794 538 L192.206 538 L192.206 552 L176.206 568 L29.794 568 L13.794 552 Z" fill="#eed79a"/>
+  </g>
+  <g font-size="13" fill="#111111" text-anchor="middle">
+    <text x="103" y="41">Start</text>
+    <text x="103" y="109.5">Ausgang festlegen:</text>
+    <text x="103" y="126.5">led: GPIO 25</text>
+    <text x="103" y="193.5">Wiederhole</text>
+    <text x="103" y="210.5">für immer</text>
+    <text x="103" y="277">schalte led ein</text>
+    <text x="103" y="349">warte 0,1 Sekunden</text>
+    <text x="103" y="421">schalte led aus</text>
+    <text x="103" y="493">warte 1,9 Sekunden</text>
+  </g>
+</svg>

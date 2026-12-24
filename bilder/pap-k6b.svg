@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 653" width="320" height="653" font-family="Helvetica, Arial, sans-serif" font-weight="700" role="img" aria-labelledby="t">
+  <title id="t">Programmablaufplan: Start, Schleife „Solange vorne kein Gold“ (Verzweigung „vorne Wasser?“, bei Ja (baue einen Holzblock), bei Nein (nichts), dann gehe einen Schritt), dann gehe einen Schritt, Stop.</title>
+  <!-- erzeugt mit tools/baue-pap.py, nicht von Hand ändern -->
+  <style>.k { font-size: 11px; text-anchor: start; }</style>
+  <rect width="320" height="653" fill="#f8fafc"/>
+  <defs><marker id="p" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0.6 L10 5 L0 9.4z" fill="#111111"/></marker></defs>
+  <g fill="none" stroke="#111111" stroke-width="2" marker-end="url(#p)">
+    <path d="M115 58 V86"/>
+    <path d="M115 130 V158"/>
+    <path d="M199.202 202 H223.202 V274"/>
+    <path d="M115 246 V339"/>
+    <path d="M223.202 318 V352 H128"/>
+    <path d="M115 365 V393"/>
+    <path d="M115 437 V465"/>
+    <path d="M115 495 V523"/>
+    <path d="M115 567 V595"/>
+  </g>
+  <g stroke="#111111" stroke-width="2">
+    <rect x="63" y="14" width="104" height="44" rx="22" fill="#b3b3b3"/>
+    <path d="M29.793 86 L200.207 86 L216.207 102 L216.207 130 L13.793 130 L13.793 102 Z" fill="#eed79a"/>
+    <path d="M115 158 L199.202 202 L115 246 L30.798 202 Z" fill="#b9e0c4"/>
+    <rect x="140.822" y="274" width="164.76" height="44" fill="#c4606e"/>
+    <circle cx="115" cy="352" r="13" fill="#f8fafc"/>
+    <rect x="40" y="393" width="150" height="44" fill="#c4606e"/>
+    <path d="M13.793 465 L216.207 465 L216.207 479 L200.207 495 L29.793 495 L13.793 479 Z" fill="#eed79a"/>
+    <rect x="40" y="523" width="150" height="44" fill="#c4606e"/>
+    <rect x="63" y="595" width="104" height="44" rx="22" fill="#b3b3b3"/>
+  </g>
+  <g font-size="13" fill="#111111" text-anchor="middle">
+    <text x="115" y="41">Start</text>
+    <text x="115" y="115">Solange vorne kein Gold</text>
+    <text x="115" y="207">vorne Wasser?</text>
+    <text x="207.202" y="195" class="k">Ja</text><text x="121" y="264" class="k">Nein</text>
+    <text x="223.202" y="301">baue einen Holzblock</text>
+    <text x="115" y="420">gehe einen Schritt</text>
+    <text x="115" y="550">gehe einen Schritt</text>
+    <text x="115" y="622">Stop</text>
+  </g>
+</svg>

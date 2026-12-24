@@ -302,6 +302,17 @@ def main():
                 seite.goto(url + f"#/s/{schritt}")
                 seite.locator(".tempo select").select_option("5")
                 ausfuehren(gezaehlt, hinweis)
+                # Hilfen der Reihe nach: Tipps, dann der Ablaufplan, erst danach die Musterlösung
+                hilfe, loesung = seite.locator('[data-k="tipp"]'), seite.get_by_role("button", name="Musterlösung anzeigen")
+                while "Ablaufplan" not in hilfe.text_content():
+                    hilfe.click()
+                expect(seite.locator(".pap-hilfe")).to_have_count(0)
+                expect(loesung).to_be_hidden()
+                hilfe.click()
+                expect(hilfe).to_be_hidden()
+                expect(loesung).to_be_visible()
+                expect(seite.locator(".pap-hilfe")).to_contain_text("eingerückt in die Schleife")
+                assert seite.locator(".pap-bilder img").evaluate("b => b.decode().then(() => b.naturalWidth)") > 100
                 ausfuehren(richtig, "Geschafft")
                 foto(seite, f"6b-{schritt}")
 
@@ -564,6 +575,11 @@ def main():
                 tipp = seite.locator('[data-k="tipp"]')
                 while tipp.is_visible():
                     tipp.click()
+                plaene = seite.locator(".pap-bilder img")       # Hauptprogramm und eigene Funktion
+                expect(plaene).to_have_count(2)
+                pin = "GP21" if "GP21" in pins_im_text else "GPIO 23" if schritt == "b5b" else "GPIO 27"
+                expect(plaene.first).to_have_attribute("alt", re.compile(pin))
+                assert plaene.first.evaluate("b => b.decode().then(() => b.naturalWidth)") > 100
                 zustimmen = lambda d: d.accept()
                 seite.on("dialog", zustimmen)
                 seite.locator('[data-k="loesung"]').click()

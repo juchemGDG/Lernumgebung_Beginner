@@ -31,15 +31,11 @@ Steht die Mauer weiter weg, läuft die Schleife einfach öfter. **Dasselbe Progr
 > Lernumgebung hält das Programm dann nach einigen Sekunden an. Frage dich deshalb: Was in der Schleife sorgt
 > dafür, dass die Bedingung irgendwann falsch wird? Hier ist es `kubi.gehe()`.
 
-> [!mehr]- Wie sieht die while-Schleife als Programmablaufplan aus?
-> Ein **Programmablaufplan (PAP)** zeigt den Ablauf mit festen Formen: eine Anweisung als Rechteck, Anfang und
-> Ende der Schleife als eigene Blöcke. Oben im Schleifenblock steht die Bedingung: **Solange** sie zutrifft,
-> wird alles bis zum Schleifenende wiederholt. Dann geht es darunter weiter.
+> [!mehr]- Wie sieht die while-Schleife als Ablaufplan aus?
+> Oben im gelben Block steht jetzt die Bedingung: **Solange** sie zutrifft, wird alles bis zum Schleifenende
+> wiederholt. Dann geht es darunter weiter.
 >
-> ![Programmablaufplan: Start, Schleife „Solange vorne frei“, darin „gehe einen Schritt“, Schleifenende, dann „sage: Stopp!“, Stop](bilder/pap-solange.svg)
->
-> In der Fortbildung planst du Programme so, bevor du sie schreibst – im
-> [PAP-Editor](https://pap.mint-checker.de).
+> ![Programmablaufplan: Start, Schleife „Solange vorne frei“ (gehe einen Schritt), dann sage „Stopp!“, Stop.](bilder/pap-solange-lektion.svg)
 
 > [!tipp] Für deinen Unterricht
 > Den Unterschied zwischen `for` und `while` zeigt ein Alltagsbeispiel: „Rühre 20-mal um“ gegenüber

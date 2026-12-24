@@ -223,6 +223,8 @@ details.kasten-exkurs[open] > summary { padding-bottom: .6rem; border-bottom: 1p
 /* Bilder in Kästen: eigene Zeile mit Luft */
 .kasten:not(.kasten-programm) > p:has(> img:only-child) { margin: 1rem 0; }
 .kasten img { display: block; margin: 0 auto; }
+.kasten > p:has(> img + img) { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; align-items: flex-start; }
+.kasten > p > img + img, .kasten > p > img:has(+ img) { margin: 0; }
 
 /* Aufklappbare Kästen (Akkordeon): „> [!mehr]- Titel“ */
 details.kasten > summary { display: flex; align-items: baseline; gap: .5rem; margin: 0; cursor: pointer; list-style: none; }
@@ -487,6 +489,10 @@ body.werkbank main h1 { font-size: 1.45rem; margin: .2rem 0 .6rem; }
 .tipp-liste li { background: var(--tipp-hell); border-left: 4px solid var(--tipp); border-radius: 0 var(--radius) var(--radius) 0; padding: .4rem .9rem; margin: .4rem 0; }
 .tipp-liste li p { display: inline; margin: 0; }
 .tipp-liste li::before { content: "💡 "; }
+.pap-hilfe { margin: .4rem 0 .8rem; padding: .7rem .9rem; border: 1.5px solid var(--farbe-rand, var(--linie)); border-radius: var(--radius); background: var(--flaeche); }
+.pap-hilfe figcaption { margin-bottom: .7rem; }
+.pap-bilder { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; }
+.pap-bilder img { max-width: 100%; height: auto; border-radius: 8px; }
 
 @media (max-width: 1100px) {
   .kubix-arbeitsplatz { grid-template-columns: 1fr; grid-template-rows: none; }
