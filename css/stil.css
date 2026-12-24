@@ -555,7 +555,7 @@ body.werkbank main h1 { font-size: 1.45rem; margin: .2rem 0 .6rem; }
 /* Tabellen in Lektionen, Aufträgen und Quizfragen – zu breite scrollen in sich, nicht die ganze Seite */
 .lektion table, .aufgabe-text table, .frage table {
   border-collapse: collapse; margin: 1rem 0; background: var(--flaeche); font-size: .95rem;
-  display: block; max-width: 100%; overflow-x: auto;
+  display: block; width: fit-content; max-width: 100%; overflow-x: auto;
 }
 .lektion th, .lektion td, .aufgabe-text th, .aufgabe-text td { border: 1px solid var(--linie); padding: .4rem .7rem; text-align: left; vertical-align: top; }
 .lektion th, .aufgabe-text th { background: var(--grund); }

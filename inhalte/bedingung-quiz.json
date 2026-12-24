@@ -14,15 +14,15 @@
   },
   {
    "art": "auswahl",
-   "frage": "Was macht dieses Programm?",
-   "code": "while kubi.vorne_frei():\n    kubi.gehe()",
+   "frage": "Vor Kubi sind drei Felder frei. Wie weit geht Kubi?",
+   "code": "if kubi.vorne_frei():\n    kubi.gehe()",
    "antworten": [
-    "Kubi geht genau einen Schritt.",
-    "Kubi geht so lange, bis vor ihm ein Hindernis oder das Ende der Welt ist.",
-    "Kubi geht für immer, das Programm hört nie auf."
+    "drei Schritte, bis zum Hindernis",
+    "gar nicht",
+    "einen Schritt"
    ],
-   "richtig": 1,
-   "erklaerung": "`while` wiederholt, **solange** die Bedingung zutrifft. Vor jedem Durchlauf wird neu geprüft. Spätestens am Rand der Welt ist vorne nicht mehr frei – dann endet die Schleife."
+   "richtig": 2,
+   "erklaerung": "`if` sieht nur **einmal** nach und führt `kubi.gehe()` einmal aus. Wiederholt wird nur in einer Schleife, zum Beispiel mit `while`."
   },
   {
    "art": "auswahl",
@@ -37,15 +37,15 @@
   },
   {
    "art": "auswahl",
-   "frage": "Kubi steht auf einem Feld mit der Höhe 1. Was passiert?",
-   "code": "while kubi.hoehe_hier() < 3:\n    kubi.drehe_links()",
+   "frage": "Vor Kubi liegt **kein** Wasser. Was passiert?",
+   "code": "if kubi.material_vorne() == \"wasser\":\n    kubi.baue(\"holz\")\nkubi.gehe()",
    "antworten": [
-    "Kubi dreht sich dreimal.",
-    "Kubi dreht sich kein einziges Mal.",
-    "Das Programm hört nicht auf, weil sich die Höhe beim Drehen nie ändert."
+    "Nichts, denn die Bedingung trifft nicht zu.",
+    "Kubi geht einen Schritt, ohne zu bauen.",
+    "Kubi baut einen Holzblock und geht dann."
    ],
-   "richtig": 2,
-   "erklaerung": "Die Bedingung `1 < 3` ist wahr – und sie bleibt wahr, denn Drehen ändert nichts an der Höhe. Das ist eine **Endlosschleife**. Frage dich bei jeder `while`-Schleife: Was sorgt dafür, dass die Bedingung irgendwann falsch wird?"
+   "richtig": 1,
+   "erklaerung": "Nur die eingerückte Zeile gehört zum `if`, sie wird übersprungen. `kubi.gehe()` steht ganz links und wird immer ausgeführt."
   },
   {
    "art": "ordnen",

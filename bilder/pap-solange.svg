@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 428" width="300" height="428" font-family="Helvetica, Arial, sans-serif" font-weight="700" role="img" aria-labelledby="t">
-  <title id="t">Programmablaufplan im Stil des PAP-Editors: Start, Schleife „Solange vorne frei“, darin „gehe einen Schritt“, Schleifenende, dann „sage: Hier geht es nicht weiter.“ und Stop.</title>
+  <title id="t">Programmablaufplan im Stil des PAP-Editors: Start, Schleife „Solange vorne frei“, darin „gehe einen Schritt“, Schleifenende, dann „sage: Stopp!“ und Stop.</title>
   <rect width="300" height="428" fill="#f8fafc"/>
   <defs><marker id="p" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0.6 L10 5 L0 9.4z" fill="#111111"/></marker></defs>
   <!-- Pfeile -->
@@ -19,13 +19,13 @@
     <path d="M60 228 L240 228 L240 256 L224 272 L76 272 L60 256 Z" fill="#eed79a"/>
     <!-- Anweisungen -->
     <rect x="65" y="156" width="170" height="44" fill="#c4606e"/>
-    <rect x="16" y="300" width="268" height="44" fill="#c4606e"/>
+    <rect x="65" y="300" width="170" height="44" fill="#c4606e"/>
   </g>
   <g font-size="13" fill="#111111" text-anchor="middle">
     <text x="150" y="39">Start</text>
     <text x="150" y="111">Solange vorne frei</text>
     <text x="150" y="183">gehe einen Schritt</text>
-    <text x="150" y="327">sage „Hier geht es nicht weiter.“</text>
+    <text x="150" y="327">sage „Stopp!“</text>
     <text x="150" y="399">Stop</text>
   </g>
 </svg>

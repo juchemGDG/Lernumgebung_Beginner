@@ -82,7 +82,14 @@ export const SZENEN = {
     start: { x: 1, y: 4, richtung: NORDEN },
     geist: true,
     befehle: ['1', '2', '3'].map((marke) => ({ befehl: ['gehe', 1], marke, seite: 'unten' }))
-      .concat([{ befehl: ['sage', 'Hier geht es nicht weiter.'] }]),
+      .concat([{ befehl: ['sage', 'Stopp!'] }]),
+  },
+  // Lektion „Solange … nicht“ – Durchgänge 1 und 2 (drehen), dann ist vorne frei
+  'kubi-solange-nicht': {
+    breite: 3, tiefe: 4, bloecke: [[1, 0, 'stein', 2], [0, 1, 'stein', 2]],
+    start: { x: 1, y: 1, richtung: NORDEN },
+    geist: true,
+    befehle: [{ befehl: ['links'], marke: '1' }, { befehl: ['links'], marke: '2' }, { befehl: ['gehe', 2] }],
   },
   // Lektion „Variablen“ – die Marken zeigen den Wert von schritte nach jedem Schritt
   'kubi-zaehler': {

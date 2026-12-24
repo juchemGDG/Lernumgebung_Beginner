@@ -1,0 +1,89 @@
+{
+ "format": "kubix-aufgabe",
+ "version": 1,
+ "titel": "Den Weg freiräumen",
+ "konzept": "Schleife (while not)",
+ "text": "Direkt vor Kubi steht eine Mauer, dahinter liegt das **goldene Feld**. Wie hoch die Mauer ist, ändert sich **bei jedem\nAusführen**.\n\n`kubi.baue_ab()` nimmt den obersten Stein weg. Kubi soll abbauen, **solange** der Weg **nicht** frei ist, und danach\n3 Schritte bis zum goldenen Feld gehen.\n\nDer unterste Stein darf stehen bleiben: Eine Stufe schafft Kubi.",
+ "loesung": "while not kubi.vorne_frei():\n    kubi.baue_ab()\nkubi.gehe(3)\n",
+ "tipps": [
+  "Die Schleife beginnt wie in der Lektion: `while not kubi.vorne_frei():`",
+  "Wiederholt wird nur `kubi.baue_ab()`. Das Gehen kommt danach und steht ganz links: `kubi.gehe(3)`."
+ ],
+ "verlangt": [
+  "schleife"
+ ],
+ "welt": {
+  "breite": 3,
+  "tiefe": 5,
+  "max_hoehe": 8,
+  "spalten": [
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ]
+   ],
+   [
+    [
+     "gras"
+    ],
+    [
+     "gold"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras",
+     "stein",
+     "stein",
+     "stein",
+     "stein"
+    ],
+    [
+     "gras"
+    ]
+   ],
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ]
+   ]
+  ]
+ },
+ "figur": {
+  "x": 1,
+  "y": 4,
+  "richtung": "norden"
+ },
+ "ziele": [
+  {
+   "art": "steht_auf",
+   "x": 1,
+   "y": 1
+  }
+ ]
+}

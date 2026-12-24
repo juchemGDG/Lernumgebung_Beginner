@@ -4,7 +4,7 @@
 //   lektion  – Erklärtext (Markdown in inhalte/<nr>_<id>.md, siehe lektionsDatei), gilt als erledigt, wenn „gelesen“ gedrückt wurde
 //   aufgabe  – Programmieraufgabe (kubix oder boardlab), erledigt, wenn die Prüfung bestanden ist
 //              kubix: Nummer aus der kubix-Sammlung, datei: inhalte/aufgaben/<datei>.kubix.json (eigene Aufgaben),
-//              verlangt: zusätzlich geforderte Bausteine (z. B. ['variable'], geprüft in py/laeufer.py)
+//              verlangt: zusätzlich geforderte Bausteine (z. B. ['variable'] oder ['while'], geprüft in py/laeufer.py)
 //              zufall: Welt bei jedem Ausführen anders (z. B. 'baeche', ZUFALL in py/laeufer.py),
 //              schwerer: dasselbe für den Schalter „Noch schwerer“ (Texte: ZUFALL in js/kubix-aufgabe.js)
 //              vieleVersuche: ab so vielen Läufen gilt die Aufgabe als schwer gefallen (sonst VIELE_VERSUCHE) –
@@ -71,12 +71,23 @@ export const KURS = {
           ],
         },
         {
+          id: 'solange',
+          titel: 'Wiederholen, solange …',
+          konzept: 'Schleife (while)',
+          schritte: [
+            { id: 'solange-lektion', typ: 'lektion', titel: 'Die while-Schleife' },
+            { id: 'solange-mauer', typ: 'aufgabe', werkzeug: 'kubix', datei: 'solange-mauer', zufall: 'mauern', verlangt: ['while'], titel: 'Bis zur Mauer' },
+            { id: 'solange-nicht', typ: 'lektion', titel: 'Solange … nicht' },
+            { id: 'solange-weg', typ: 'aufgabe', werkzeug: 'kubix', datei: 'solange-weg', zufall: 'hohe_mauer', verlangt: ['while'], titel: 'Den Weg freiräumen' },
+            { id: 'solange-quiz', typ: 'quiz', titel: 'Kurz überprüft' },
+          ],
+        },
+        {
           id: 'bedingung',
           titel: 'Entscheiden mit Bedingungen',
-          konzept: 'Bedingung (if / while)',
+          konzept: 'Bedingung (if)',
           schritte: [
             { id: 'bedingung-lektion', typ: 'lektion', titel: 'if und else: falls – sonst' },
-            { id: 'bedingung-while', typ: 'lektion', titel: 'while: wiederholen, solange …' },
             { id: 'k6', typ: 'aufgabe', werkzeug: 'kubix', kubix: 6, titel: 'Hindernisse' },
             { id: 'bedingung-quiz', typ: 'quiz', titel: 'Kurz überprüft' },
             { id: 'k6b', typ: 'aufgabe', werkzeug: 'kubix', datei: 'k6b', zufall: 'baeche', schwerer: 'baeche_gold', pflicht: false, titel: 'Zusatz: Bäche überqueren' },

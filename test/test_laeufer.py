@@ -201,8 +201,49 @@ class Baeche(unittest.TestCase):
     def test_namen_in_kurs_js(self):
         with open(os.path.join(WURZEL, "js", "kurs.js"), encoding="utf-8") as f:
             namen = re.findall(r"(?:zufall|schwerer): '(\w+)',", f.read().split("export const KURS")[1])
-        self.assertEqual(namen, ["baeche", "baeche_gold"])
+        self.assertEqual(namen, ["mauern", "hohe_mauer", "baeche", "baeche_gold"])
         self.assertLessEqual(set(namen), set(laeufer.ZUFALL))
+
+
+class Solange(unittest.TestCase):
+    """Die beiden while-Übungen: Abzählen klappt nie, das while-Programm immer."""
+
+    def lauf(self, name, code, zufall=True):
+        with open(os.path.join(WURZEL, "inhalte", "aufgaben", f"{name}.kubix.json"), encoding="utf-8") as f:
+            daten = json.load(f)
+        self.welt = {"solange-mauer": "mauern", "solange-weg": "hohe_mauer"}[name]
+        r = json.loads(laeufer.lauf(code or daten["loesung"], daten=daten, extra=["while"], zufall=self.welt if zufall else None))
+        gezeigt = next(e for e in r["ereignisse"] if "welt" in e)["welt"]["spalten"]
+        return r, gezeigt != daten["welt"]["spalten"], daten
+
+    def test_musterloesung_klappt_immer_in_neuer_welt(self):
+        for name in ("solange-mauer", "solange-weg"):
+            for _ in range(5):
+                r, neu, daten = self.lauf(name, None)
+                self.assertTrue(r["bewertung"]["geloest"], r)
+                self.assertTrue(neu, name)
+            welten = [w["welt"]["spalten"] for w in laeufer.ZUFALL[self.welt](daten)]
+            self.assertEqual(len(welten), {"solange-mauer": 16, "solange-weg": 3}[name])
+            self.assertIn(daten["welt"]["spalten"], welten)
+
+    def test_abzaehlen_klappt_nie(self):
+        """Löst genau die sichtbare Welt (bis auf das verlangte while), aber nicht die Aufgabe."""
+        for name, code in (("solange-mauer", "kubi.gehe(3)\nkubi.drehe_links()\nfor i in range(4):\n    kubi.gehe()\n"),
+                           ("solange-weg", "for i in range(3):\n    kubi.baue_ab()\nkubi.gehe(3)\n")):
+            sichtbar = self.lauf(name, code, zufall=False)[0]
+            self.assertEqual(sichtbar["bewertung"]["hinweis"], "Dein Programm soll eine while-Schleife benutzen.")
+            for _ in range(10):
+                r = self.lauf(name, code)[0]
+                self.assertNotEqual((r["bewertung"] or {}).get("hinweis"), sichtbar["bewertung"]["hinweis"])
+                self.assertFalse((r["bewertung"] or {}).get("geloest"))
+
+    def test_nur_bis_zur_ersten_mauer(self):
+        r = self.lauf("solange-mauer", "while kubi.vorne_frei():\n    kubi.gehe()\n")[0]
+        self.assertIn("nach links drehen", r["bewertung"]["hinweis"])
+
+    def test_ohne_while_nicht_geloest(self):
+        code = "for i in range(9):\n    if not kubi.vorne_frei():\n        kubi.baue_ab()\nkubi.gehe(3)\n"
+        self.assertIn("while-Schleife", self.lauf("solange-weg", code)[0]["bewertung"]["hinweis"])
 
 
 class Ausgabe(unittest.TestCase):

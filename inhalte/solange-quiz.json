@@ -1,0 +1,62 @@
+{
+ "fragen": [
+  {
+   "art": "auswahl",
+   "frage": "Was macht dieses Programm?",
+   "code": "while kubi.vorne_frei():\n    kubi.gehe()",
+   "antworten": [
+    "Kubi geht genau einen Schritt.",
+    "Kubi geht so lange, bis vor ihm ein Hindernis oder das Ende der Welt ist.",
+    "Kubi geht für immer, das Programm hört nie auf."
+   ],
+   "richtig": 1,
+   "erklaerung": "`while` wiederholt, **solange** die Bedingung zutrifft. Vor jedem Durchlauf wird neu geprüft. Spätestens am Rand der Welt ist vorne nicht mehr frei – dann endet die Schleife."
+  },
+  {
+   "art": "auswahl",
+   "frage": "Kubi soll bis vor eine Mauer gehen. Du weißt nicht, wie weit sie weg ist. Womit beginnt dein Programm?",
+   "antworten": [
+    "`for i in range(5):`",
+    "`while not kubi.vorne_frei():`",
+    "`while kubi.vorne_frei():`"
+   ],
+   "richtig": 2,
+   "erklaerung": "Kubi geht, **solange** vorne frei ist. `for` passt nur, wenn du die Zahl der Schritte kennst. Mit `not` würde Kubi nur gehen wollen, wenn der Weg versperrt ist."
+  },
+  {
+   "art": "auswahl",
+   "frage": "Zwischen Kubi und der Mauer sind zwei Felder frei. Wie oft sieht Kubi nach, ob vorne frei ist?",
+   "code": "while kubi.vorne_frei():\n    kubi.gehe()",
+   "antworten": [
+    "3-mal",
+    "2-mal",
+    "nur einmal, ganz am Anfang"
+   ],
+   "richtig": 0,
+   "erklaerung": "Zweimal ist die Antwort `True`, und Kubi geht einen Schritt. Beim dritten Mal ist sie `False`: Die Schleife ist zu Ende."
+  },
+  {
+   "art": "auswahl",
+   "frage": "Vor Kubi ist frei. Was passiert?",
+   "code": "while kubi.vorne_frei():\n    kubi.sage(\"Hallo\")",
+   "antworten": [
+    "Kubi sagt einmal „Hallo“.",
+    "Das Programm hört nicht auf, weil vor Kubi immer frei bleibt.",
+    "Kubi geht bis zur Mauer und sagt dann „Hallo“."
+   ],
+   "richtig": 1,
+   "erklaerung": "Kubi bleibt stehen, also ändert sich vorne nichts und die Bedingung bleibt wahr. Das ist eine **Endlosschleife**. Frage dich bei jeder `while`-Schleife: Was sorgt dafür, dass die Bedingung irgendwann falsch wird?"
+  },
+  {
+   "art": "ordnen",
+   "frage": "Kubi soll bis vor die Mauer gehen, sich danach nach links drehen und zum Schluss „Angekommen!“ sagen. Bringe die Zeilen in die richtige Reihenfolge.",
+   "zeilen": [
+    "while kubi.vorne_frei():",
+    "    kubi.gehe()",
+    "kubi.drehe_links()",
+    "kubi.sage(\"Angekommen!\")"
+   ],
+   "erklaerung": "Nur `kubi.gehe()` wird wiederholt, deshalb steht es eingerückt unter `while`. Drehen und Sprechen kommen erst, wenn die Schleife zu Ende ist."
+  }
+ ]
+}

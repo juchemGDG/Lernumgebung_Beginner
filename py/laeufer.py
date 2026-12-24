@@ -239,7 +239,12 @@ def _hat_schleife_in_schleife(baum):
                for innen in ast.walk(aussen) if innen is not aussen)
 
 
+def _hat_while(baum):
+    return any(isinstance(k, ast.While) for k in ast.walk(baum))
+
+
 ZUSATZ_BAUSTEINE = {
+    "while": (_hat_while, "eine while-Schleife"),
     "variable": (_hat_variable, "eine Variable (zum Beispiel anzahl = 0)"),
     "verschachtelt": (_hat_schleife_in_schleife, "eine Schleife in einer Schleife"),
 }
@@ -293,7 +298,39 @@ def baeche_gold(daten):
     return [lage for gold in range(daten["figur"]["x"] + 5, _gold_x(daten) + 1) for lage in baeche(daten, gold)]
 
 
-ZUFALL = {"baeche": baeche, "baeche_gold": baeche_gold}
+def _mit_feldern(daten, felder, **ziel):
+    """Die Aufgabe auf leerem Gras mit den Feldern ``felder``: {(x, y): Stapel}, das Ziel „steht_auf“ mit ``ziel``."""
+    welt = daten["welt"]
+    spalten = [[list(felder.get((x, y), ["gras"])) for y in range(welt["tiefe"])] for x in range(welt["breite"])]
+    return {**daten, "welt": {**welt, "spalten": spalten},
+            "ziele": [{**z, **ziel} if z["art"] == "steht_auf" else z for z in daten["ziele"]]}
+
+
+def mit_mauern(daten, ecke, ende):
+    """Bis zur Mauer: Kubi geht nach Norden bis in die Reihe ``ecke``, dort nach links bis zum goldenen Feld in der
+    Spalte ``ende``. Hinter beiden steht eine Mauer."""
+    x, mauer = daten["figur"]["x"], ["gras", "stein", "stein"]
+    return _mit_feldern(daten, {(x, ecke - 1): mauer, (ende - 1, ecke): mauer, (ende, ecke): ["gold"]}, x=ende, y=ecke)
+
+
+def mauern(daten):
+    """Beide Wege sind 2 bis 5 Schritte lang."""
+    f = daten["figur"]
+    return [mit_mauern(daten, f["y"] - a, f["x"] - b) for a in range(2, 6) for b in range(2, 6)]
+
+
+def mit_hoher_mauer(daten, hoehe):
+    """Den Weg freiräumen: Direkt vor Kubi (nach Norden) stehen ``hoehe`` Steine übereinander."""
+    f, ziel = daten["figur"], next(z for z in daten["ziele"] if z["art"] == "steht_auf")
+    return _mit_feldern(daten, {(f["x"], f["y"] - 1): ["gras"] + ["stein"] * hoehe, (ziel["x"], ziel["y"]): ["gold"]})
+
+
+def hohe_mauer(daten):
+    """2, 4 oder 6 Steine: Keine feste Zahl von Schlägen passt für zwei dieser Höhen."""
+    return [mit_hoher_mauer(daten, hoehe) for hoehe in (2, 4, 6)]
+
+
+ZUFALL = {"baeche": baeche, "baeche_gold": baeche_gold, "mauern": mauern, "hohe_mauer": hohe_mauer}
 
 
 def _lauf_mit_zufall(code, daten, extra, zufall):
@@ -303,10 +340,10 @@ def _lauf_mit_zufall(code, daten, extra, zufall):
     welten = ZUFALL[zufall](daten)
     wuerfel.shuffle(welten)
     # Jede Entfernung zum Gold gleich oft als erste (für weite Wege gibt es mehr Lagen), die sichtbare Welt zuletzt
-    y, sichtbar = daten["figur"]["y"], daten["welt"]["spalten"]
+    sichtbar = daten["welt"]["spalten"]
     orte = sorted({_gold_x(w) for w in welten})
     wuerfel.shuffle(orte)
-    orte.sort(key=lambda x: sichtbar[x][y] == ["gold"])
+    orte.sort(key=lambda x: ["gold"] in sichtbar[x])
     welten.sort(key=lambda w: (orte.index(_gold_x(w)), w["welt"]["spalten"] == sichtbar))
     erstes = None
     for welt in welten:

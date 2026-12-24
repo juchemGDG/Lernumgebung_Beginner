@@ -293,6 +293,18 @@ def main():
                 seite.get_by_role("button", name="▶ Ausführen").click()
                 expect(seite.locator(".rueckmeldung")).to_contain_text(erwartet, timeout=20000)
 
+            # Die beiden while-Übungen: Abzählen hilft nicht, weil sich die Mauern bei jedem Ausführen ändern
+            for schritt, gezaehlt, hinweis, richtig in (
+                    ("solange-mauer", "kubi.gehe(3)\nkubi.drehe_links()\nkubi.gehe(4)\nwhile False:\n    kubi.gehe()", "woanders",
+                     "while kubi.vorne_frei():\n    kubi.gehe()\nkubi.drehe_links()\nwhile kubi.vorne_frei():\n    kubi.gehe()"),
+                    ("solange-weg", "for i in range(3):\n    kubi.baue_ab()\nkubi.gehe(3)\nwhile False:\n    kubi.gehe()", "verschieden hoch",
+                     "while not kubi.vorne_frei():\n    kubi.baue_ab()\nkubi.gehe(3)")):
+                seite.goto(url + f"#/s/{schritt}")
+                seite.locator(".tempo select").select_option("5")
+                ausfuehren(gezaehlt, hinweis)
+                ausfuehren(richtig, "Geschafft")
+                foto(seite, f"6b-{schritt}")
+
             # Zusatz „Bäche überqueren“: Bei jedem Ausführen fließen die Bäche woanders
             seite.goto(url + "#/s/k6b")
             welt = seite.locator(".welt-buehne canvas")

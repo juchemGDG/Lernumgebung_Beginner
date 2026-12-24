@@ -1,0 +1,201 @@
+{
+ "format": "kubix-aufgabe",
+ "version": 1,
+ "titel": "Bis zur Mauer",
+ "konzept": "Schleife (while)",
+ "text": "Kubi soll auf das **goldene Feld**. Der Weg: geradeaus bis zur Mauer, nach **links** drehen und wieder geradeaus bis\nzur nächsten Mauer.\n\nDie Mauern stehen **bei jedem Ausführen woanders**. Schritte abzählen hilft also nicht: Kubi muss mit `while` selbst\nnachsehen.\n\nBeginne mit dem Weg bis zur **ersten** Mauer und führe dein Programm aus. Klappt das, schreibe den Rest darunter.",
+ "loesung": "while kubi.vorne_frei():\n    kubi.gehe()\nkubi.drehe_links()\nwhile kubi.vorne_frei():\n    kubi.gehe()\n",
+ "tipps": [
+  "Bis zur ersten Mauer: `while kubi.vorne_frei():` und darunter eingerückt `kubi.gehe()`.",
+  "`kubi.drehe_links()` kommt erst **nach** der Schleife, also ganz links ohne Einrückung.",
+  "Nach dem Drehen brauchst du dieselbe Schleife noch einmal. Dein Programm hat dann zwei Zeilen mit `while`."
+ ],
+ "verlangt": [
+  "schleife"
+ ],
+ "welt": {
+  "breite": 7,
+  "tiefe": 7,
+  "max_hoehe": 6,
+  "spalten": [
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ]
+   ],
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras",
+     "stein",
+     "stein"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ]
+   ],
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gold"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ]
+   ],
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ]
+   ],
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ]
+   ],
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ]
+   ],
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras",
+     "stein",
+     "stein"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ]
+   ]
+  ]
+ },
+ "figur": {
+  "x": 6,
+  "y": 6,
+  "richtung": "norden"
+ },
+ "ziele": [
+  {
+   "art": "steht_auf",
+   "x": 2,
+   "y": 3,
+   "meldung": "Kubi steht noch nicht auf dem goldenen Feld. Kommt Kubi schon bis zur ersten Mauer? Dann fehlt noch: nach links drehen und wieder gehen, solange vorne frei ist."
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 Ein Programm soll oft **selbst entscheiden**, was zu tun ist – je nachdem, was Kubi gerade vorfindet.
-Dafür gibt es **Bedingungen**.
+Bedingungen wie `kubi.vorne_frei()` kennst du schon von `while`. Jetzt kommen sie hinter `if`.
 
 ## if und else: falls – sonst
 
@@ -16,8 +16,7 @@ Dafür gibt es **Bedingungen**.
 So liest man das: „**Falls** vorne frei ist, gehe einen Schritt. **Sonst** drehe dich nach links.“
 In jedem Durchgang wird neu geprüft – die Marken im Bild zeigen, welche Zeile Kubi jeweils ausführt.
 
-- `kubi.vorne_frei()` ist eine **Abfrage**: Kubi sieht nach und antwortet mit
-  [[`True` oder `False`::wahr oder falsch – diese Wahrheitswerte schreibt man in Python groß]].
+- `if` sieht nur **einmal** nach. Soll Kubi immer wieder nachsehen, steht es in einer Schleife – wie hier.
 - Ausgeführt wird **genau einer** der beiden Teile. Den `else`-Teil darfst du auch
   [[weglassen::Dann passiert nichts, falls die Bedingung nicht zutrifft.]].
 - `if` und `else` enden mit **Doppelpunkt**, darunter wird **eingerückt** – wie bei der Schleife.
@@ -42,14 +41,10 @@ In jedem Durchgang wird neu geprüft – die Marken im Bild zeigen, welche Zeile
 > | `<=` / `>=` | kleiner oder gleich / größer oder gleich | `kubi.hoehe_vorne() >= 3` |
 
 > [!mehr]- Wie sieht das als Programmablaufplan aus?
-> Ein **Programmablaufplan (PAP)** zeigt den Ablauf mit festen Formen: eine Anweisung als Rechteck, eine
-> Bedingung als **Raute** mit den Ausgängen Ja und Nein. Die beiden Wege treffen sich danach im kleinen
-> Kreis. Anfang und Ende der Schleife sind eigene Blöcke. So sieht das Programm oben aus:
+> Die Entscheidung steht in einer **Raute** mit den Ausgängen Ja und Nein. Die beiden Wege treffen sich danach
+> im kleinen Kreis. So sieht das Programm oben aus:
 >
 > ![Programmablaufplan: Start, Schleife „Wiederhole 5-mal“, Raute „vorne frei?“, bei Ja „gehe einen Schritt“, bei Nein „drehe nach links“, beide Wege treffen sich im Kreis, Schleifenende, Stop](bilder/pap-falls.svg)
->
-> In der Fortbildung planst du Programme so, bevor du sie schreibst – im
-> [PAP-Editor](https://pap.mint-checker.de).
 
 > [!tipp] Für deinen Unterricht
 > Bedingungen sind das Herz jeder Steuerung. Am Mikrocontroller heißt es später zum Beispiel:

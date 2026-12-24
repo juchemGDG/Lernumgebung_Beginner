@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Erzeugt die eigenen Aufgaben (Zusatzaufgaben und die drei Schritte der Treppe) als kubix-Aufgabendateien:
+"""Erzeugt die eigenen Aufgaben (Zusatzaufgaben, die drei Schritte der Treppe und die while-Übungen) als kubix-Aufgabendateien:
 inhalte/aufgaben/<id>.kubix.json
 
     python3 tools/baue-zusatzaufgaben.py
@@ -143,16 +143,17 @@ AUFGABEN["k5"] = aufgabe(
 Noch einmal dieselbe Treppe. In deinem letzten Programm steht dreimal fast das Gleiche: Turm bauen,
 hinaufsteigen. Nur die Höhe ändert sich: 1, 2, 3 – und genau so zählt `hoehe`.
 
-Übernimm dieses Gerüst und ersetze jeden Kommentar durch passende Befehle:
+Übernimm dieses Gerüst und ersetze jeden Kommentar durch **genau eine** Zeile:
 
 ```python
 for hoehe in range(1, 4):
-    # Turm bauen: so viele Steine, wie hoehe angibt
+    # hier fehlt noch eine for-Schleife: so oft, wie hoehe angibt
+        # einen Stein bauen
     # auf den Turm steigen
 # auf das goldene Feld steigen
 ```
 
-Für den Turm brauchst du die zweite Schleife.
+Die zweite `for`-Schleife baut den Turm. Sie steht **in** der ersten Schleife.
 """,
     """
 for hoehe in range(1, 4):
@@ -197,6 +198,60 @@ for i in range(5):
            "Fünf Zaunstücke: `for i in range(5):`"),
     verlangt=("schleife",),
 )
+
+# --- while-Schleife (Pflicht): erst nur while, dann while not – beides braucht danach Aufgabe 6 ------
+# Die Mauern stehen bei jedem Ausführen woanders bzw. sind verschieden hoch (kurs.js: zufall, ZUFALL in py/laeufer.py),
+# sonst wäre Abzählen einfacher als while. Die Datei enthält nur die Welt beim Öffnen.
+AUFGABEN["solange-mauer"] = laeufer.mit_mauern(aufgabe(
+    "Bis zur Mauer", "Schleife (while)",
+    """
+Kubi soll auf das **goldene Feld**. Der Weg: geradeaus bis zur Mauer, nach **links** drehen und wieder geradeaus bis
+zur nächsten Mauer.
+
+Die Mauern stehen **bei jedem Ausführen woanders**. Schritte abzählen hilft also nicht: Kubi muss mit `while` selbst
+nachsehen.
+
+Beginne mit dem Weg bis zur **ersten** Mauer und führe dein Programm aus. Klappt das, schreibe den Rest darunter.
+""",
+    """
+while kubi.vorne_frei():
+    kubi.gehe()
+kubi.drehe_links()
+while kubi.vorne_frei():
+    kubi.gehe()
+""",
+    welt(7, 7), {"x": 6, "y": 6, "richtung": "norden"},
+    [{"art": "steht_auf", "x": 0, "y": 0,
+      "meldung": "Kubi steht noch nicht auf dem goldenen Feld. Kommt Kubi schon bis zur ersten Mauer? Dann fehlt noch: "
+                 "nach links drehen und wieder gehen, solange vorne frei ist."}],
+    tipps=("Bis zur ersten Mauer: `while kubi.vorne_frei():` und darunter eingerückt `kubi.gehe()`.",
+           "`kubi.drehe_links()` kommt erst **nach** der Schleife, also ganz links ohne Einrückung.",
+           "Nach dem Drehen brauchst du dieselbe Schleife noch einmal. Dein Programm hat dann zwei Zeilen mit `while`."),
+    verlangt=("schleife",),
+), ecke=3, ende=2)
+
+AUFGABEN["solange-weg"] = laeufer.mit_hoher_mauer(aufgabe(
+    "Den Weg freiräumen", "Schleife (while not)",
+    """
+Direkt vor Kubi steht eine Mauer, dahinter liegt das **goldene Feld**. Wie hoch die Mauer ist, ändert sich **bei jedem
+Ausführen**.
+
+`kubi.baue_ab()` nimmt den obersten Stein weg. Kubi soll abbauen, **solange** der Weg **nicht** frei ist, und danach
+3 Schritte bis zum goldenen Feld gehen.
+
+Der unterste Stein darf stehen bleiben: Eine Stufe schafft Kubi.
+""",
+    """
+while not kubi.vorne_frei():
+    kubi.baue_ab()
+kubi.gehe(3)
+""",
+    welt(3, 5, 8), {"x": 1, "y": 4, "richtung": "norden"},
+    [{"art": "steht_auf", "x": 1, "y": 1}],
+    tipps=("Die Schleife beginnt wie in der Lektion: `while not kubi.vorne_frei():`",
+           "Wiederholt wird nur `kubi.baue_ab()`. Das Gehen kommt danach und steht ganz links: `kubi.gehe(3)`."),
+    verlangt=("schleife",),
+), hoehe=4)
 
 # --- Bedingung ---------------------------------------------------------------------------------
 # Im Kurs liegen die Bäche bei jedem Ausführen woanders (kurs.js: zufall: 'baeche', ZUFALL in py/laeufer.py). Die Datei
