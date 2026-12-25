@@ -313,26 +313,32 @@ def main():
                 expect(loesung).to_be_visible()
                 expect(seite.locator(".pap-hilfe")).to_contain_text("eingerückt in die Schleife")
                 assert seite.locator(".pap-bilder img").evaluate("b => b.decode().then(() => b.naturalWidth)") > 100
-                # breit: Plan links neben dem Editor, Navigation eingeklappt; zugeklappt: Plan unter den Tipps
+                # breit: Plan rechts neben Editor und Welt. Der Editor bleibt links stehen, die Navigation auch.
                 groesse, leiste = seite.viewport_size, seite.locator(".seitenleiste")
+                plan, umschalten = seite.locator(".pap-bilder"), seite.locator('[data-k="plan"]')
                 lage = lambda s: seite.locator(s).first.bounding_box()
-                seite.set_viewport_size({"width": 1366, "height": 768})
-                expect(leiste).not_to_be_in_viewport()
-                plan, feld = lage(".pap-hilfe"), lage(".kubix-arbeitsplatz")
-                assert plan["x"] + plan["width"] <= feld["x"] and abs(plan["y"] - feld["y"]) < 5, (plan, feld)
+                seite.set_viewport_size({"width": 1920, "height": 900})
+                seite.evaluate("scrollTo({top: 0, behavior: 'instant'})")
+                expect(umschalten).to_contain_text("Ablaufplan schließen")
+                expect(leiste).to_be_in_viewport()
+                rechts, feld = lage(".pap-hilfe"), lage(".kubix-arbeitsplatz")
+                assert feld["x"] + feld["width"] <= rechts["x"] and abs(rechts["y"] - feld["y"]) < 5, (rechts, feld)
                 foto(seite, f"6b-{schritt}-plan")
                 seite.locator(".pap-hilfe summary").click()
-                expect(leiste).to_be_in_viewport()
-                assert lage(".pap-hilfe")["y"] > lage(".tipp-liste")["y"] > lage(".kubix-arbeitsplatz")["y"]
-                seite.locator(".pap-hilfe summary").click()
-                # schmaler: Der Plan liegt über Kubis Welt, der Knopf in der Kopfzeile schaltet um
-                plan, umschalten = seite.locator(".pap-bilder"), seite.locator('[data-k="plan"]')
-                expect(umschalten).to_be_hidden()
-                for breite in (1000, 390):
+                expect(umschalten).to_contain_text("Ablaufplan zeigen")
+                expect(plan).to_be_hidden()
+                assert lage(".kubix-arbeitsplatz")["x"] == feld["x"]
+                umschalten.click()
+                expect(plan).to_be_visible()
+                # schmaler: Der Plan liegt über Kubis Welt, der Knopf schaltet um
+                for breite in (1366, 1000, 390):
                     seite.set_viewport_size({"width": breite, "height": 768})
                     expect(umschalten).to_contain_text("Kubis Welt")
                     expect(plan).to_be_visible()
-                    expect(leiste).not_to_be_in_viewport()
+                    if breite == 1366:
+                        expect(leiste).to_be_in_viewport()
+                    else:
+                        expect(leiste).not_to_be_in_viewport()
                     assert lage(".pap-platz") == lage(".welt-buehne")
                     foto(seite, f"6b-{schritt}-plan-{breite}")
                     umschalten.click()

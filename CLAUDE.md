@@ -54,12 +54,12 @@ Präsenzfortbildung** (dort erst echte Boards). Sprache Deutsch, Anrede **du**.
   (`tools/baue-pap.py`, Quelle: Musterlösungen und der erste `[!programm]`-Kasten jeder Lektion) nach `bilder/pap-*.svg` und
   `inhalte/pap.json`, je eigener Funktion ein zweiter Plan. **Nie von Hand ändern**; nach Änderungen an Musterlösungen oder
   Beispielen neu erzeugen (ein Test meldet veraltete Pläne). Neue Befehle brauchen dort eine Übersetzung in Worte.
-  In Teil 1 steht der offene Plan ab 1201 px **links neben dem Editor** (`.platz-raster` in `stil.css`, die kürzere Spalte bleibt
-  beim Scrollen stehen), bis 1599 px mit eingeklappter Kursnavigation (☰) wie an der Werkbank; zugeklappt zwischen Tipps und
-  Musterlösung. Schmaler **blendet er über Kubis Welt** (`ordnePlan` in `js/kubix-aufgabe.js` hängt `.pap-platz` in die
-  `.welt-buehne`): Ein Knopf in der Kopfzeile der Welt schaltet um, „Ausführen“ und „Neu aufbauen“ zeigen wieder die Welt (bei
-  Tippfehlern bleibt der Plan stehen). Ab dem ersten Öffnen sind Editor und Welt höher und ab 861 px nebeneinander (`.mit-plan`).
-  In Teil 2 scrollt er links neben BoardLab.
+  In Teil 1 erscheint der Plan **immer rechts vom Editor, damit nichts springt** (`ordnePlan` in `js/kubix-aufgabe.js`, ein Knopf bei
+  Kubis Welt zeigt und versteckt ihn): ab 1800 px als eigene Spalte (`.platz-raster` in `stil.css`, nutzt zuerst den freien Rand,
+  die kürzere Spalte bleibt beim Scrollen stehen), darunter **blendet er über Kubis Welt** (`.pap-platz` hängt dann in der
+  `.welt-buehne`). „Ausführen“ und „Neu aufbauen“ zeigen dort wieder die Welt, bei Tippfehlern bleibt der Plan stehen. Ab dem ersten
+  Öffnen sind Editor und Welt höher (`.mit-plan`); nur bei 861–1100 px, wo beide sonst untereinander stehen, rücken sie dafür
+  nebeneinander und die Kursnavigation klappt ein (☰). In Teil 2 scrollt er links neben BoardLab.
 * **Musterlösung** wird angeboten ab 3 Läufen ohne Erfolg, wenn alle Tipps und der Ablaufplan gezeigt sind oder nach dem Lösen
   (zum Vergleichen). Angesehen *vor* dem Lösen (`loesungGesehen`) → „Übung empfohlen“ im Kapitel.
 * **Treppe in drei Schritten** (aus der Erprobung: kubix' Aufgabe 5 war für Anfänger zu viel auf einmal): Lektion „Übereinander
