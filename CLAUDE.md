@@ -192,7 +192,8 @@ Text überfordert werden – auf den ersten Blick steht nur, was für die nächs
   zum Nachschlagen in ein Akkordeon. Zusatzaufgaben nur kürzen, **keine** Akkordeons oder Begriffe (die Dateien laufen auch
   in kubix selbst). Quiz-Erklärungen: ein bis drei kurze Sätze. Seiten in `app.js` nutzen `akkordeon(frage, html)`.
 * **Keine Doppelungen:** Jede Information steht an genau einer Stelle. Datenschutz/Lernstand im Browser: in „So
-  arbeitest du hier“ (plus Seite Datenschutz); die Startseite zeigt nur Titel, einen Satz, Loslegen und die Teilkarten.
+  arbeitest du hier“ (plus Seite Datenschutz); die Startseite zeigt nur Titel, einen Satz, Loslegen,
+  den Hinweis auf die Abkürzung und die Teilkarten.
 * **Bilder statt Text**, wo ein Bild es schneller zeigt – nur eigene Dateien aus `bilder/`. In Teil 1 zeigt
   jede Lektion mit Programm-Beispiel Kubis Welt: `> [!programm]` mit Python-Block (bekommt Zeilennummern) und Bild
   nebeneinander, wie in den Aufgaben. Die Bilder `bilder/kubi-*.png` zeichnet `npm run bilder` mit `js/kubix-bild.js`

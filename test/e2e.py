@@ -182,6 +182,7 @@ def main():
             seite.reload()
             expect(seite.locator("h1")).to_contain_text("Programmieren mit MicroPython")
             assert seite.evaluate("crossOriginIsolated"), "Seite ist nicht cross-origin-isoliert"
+            expect(seite.locator(".start-abkuerzung")).to_contain_text("überspring")
             foto(seite, "1-start")
 
             # Board für Teil 2 auf der Startseite: der Schieber schaltet um und landet im Lernstand

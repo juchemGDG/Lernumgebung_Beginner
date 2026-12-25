@@ -342,6 +342,7 @@ table.lernstand.ohne-teil { margin-top: 1.5rem; }
 }
 .schalter:has(input[value="pico"]:checked) .schieber::after { transform: translateX(1.4rem); }
 .schalter:has(input:focus-visible) .schieber { outline: 2px solid var(--farbe); outline-offset: 2px; }
+.start-abkuerzung { max-width: var(--textbreite); }
 .board-start { margin: 0 0 2rem; padding: 1rem 1.2rem; border-radius: 12px; background: var(--farbe-hell); border: 1.5px solid var(--farbe-rand); }
 .board-start .boardschalter { padding: 0; border: 0; background: none; }
 .board-start .boardschalter legend { padding: 0; }

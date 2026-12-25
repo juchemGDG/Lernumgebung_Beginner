@@ -137,6 +137,8 @@ function seiteStart() {
     <h1>${maskiere(KURS.titel)}</h1>
     <p class="einleitung">Programmieren lernen in deinem Tempo – ohne Vorkenntnisse und ohne Hardware.</p>
     <p><a class="knopf haupt" href="#/s/${weiter.id}">${g.fertig ? 'Weitermachen' : 'Loslegen'}: ${maskiere(weiter.titel)} →</a></p>
+    <p class="start-abkuerzung">⏩ <strong>Ist es dir zu leicht?</strong> Dann überspring es: In jedem Kapitel kommst du oben auf der
+    Seite direkt zur Zielaufgabe. Löst du sie ohne Musterlösung, sind die Schritte davor geschafft.</p>
     <div class="teilkarten">${karten}</div>
     <div class="board-start teil2">
       ${boardSchalter('Mit welchem Board arbeitest du in der Fortbildung?')}
