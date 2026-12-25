@@ -9,6 +9,9 @@ Schritten:
 
 Bei jeder Aufgabe erfährst du sofort, ob sie gelöst ist – und wenn nicht, woran es noch hakt.
 
+**Du kannst etwas schon?** Dann nimm die Abkürzung **⏩** oben auf der Seite, direkt zur Zielaufgabe des Kapitels. Löst du sie
+ohne Musterlösung, sind die Schritte davor geschafft.
+
 > [!mehr]- Was tun, wenn ich bei einer Aufgabe nicht weiterkomme?
 > Schlage einen Befehl nach: **📘 Kubis Befehle** (links unten und über deinem Programm). Oder lass dir **Tipps** anzeigen – einen nach dem anderen.
 >

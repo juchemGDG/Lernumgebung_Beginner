@@ -5,7 +5,8 @@ Präsenzfortbildung** (dort erst echte Boards). Sprache Deutsch, Anrede **du**.
 
 * Teil 1: Grundlagen des Programmierens mit **kubix** (github.com/juchemGDG/kubix), Aufgaben 1–8 alle Pflicht
   (Reihenfolge, Schleife, Bedingung, Variable, Funktion; Aufgabe 5, die Treppe, in drei eigenen Schritten; vor Aufgabe 6
-  ein eigenes Kapitel zu `while` mit zwei Übungen), dazu Zusatzaufgaben und Verständnisfragen.
+  ein eigenes Kapitel zu `while` mit zwei Übungen; vor Aufgabe 7 und 8 je eine Vorübung), dazu Zusatzaufgaben und
+  Verständnisfragen. Wer etwas schon kann, nimmt in jedem Kapitel die Abkürzung zur Zielaufgabe.
 * Teil 2: LEDs an ESP32 DevKit oder Raspberry Pi Pico 2 W (wählbar) mit **BoardLab**
   (github.com/juchemGDG/boardlab) im Lernmodus.
 
@@ -13,7 +14,7 @@ Präsenzfortbildung** (dort erst echte Boards). Sprache Deutsch, Anrede **du**.
 
 * **DSGVO:** Kein Server, kein Konto, keine Cookies, kein Tracking, **keine Fremdserver** (keine CDNs,
   Webfonts, eingebetteten Videos; Bilder nur aus `bilder/`). Lernstand nur in `localStorage`
-  (`lernumgebung.lernstand.v1`), Übertragung nur per Export/Import einer JSON-Datei.
+  (`lernumgebung.lernstand.v1`, Zeiten `lernumgebung.dauer.v1`), Übertragung nur per Export/Import einer JSON-Datei.
 * **Zugang:** ein gemeinsames Passwort (kein Konto) vor dem Kurs, geprüft im Browser (`js/zugang.js`, PBKDF2-Hash,
   Freischaltung in `sessionStorage`). Kein echter Schutz, die Dateien bleiben abrufbar. Das Repo ist öffentlich:
   Passwort **nie im Klartext** in Code, Tests oder Doku schreiben. Ändern: `npm run passwort -- "…"`. Datenschutzseite
@@ -71,6 +72,21 @@ Präsenzfortbildung** (dort erst echte Boards). Sprache Deutsch, Anrede **du**.
   und `not` zusammen gebraucht): eigenes Kapitel `solange` vor `bedingung` – Lektion „Die while-Schleife“ (Tabelle: Kubi sieht
   nach) → `solange-mauer` (zweimal `while`) → Lektion „Solange … nicht“ → `solange-weg` (`while not`) → Quiz. Abfrage, `True`/`False`
   und PAP werden dort eingeführt, die if-Lektion baut darauf auf.
+* **Vorübungen zu Aufgabe 7 und 8** (wie bei der Treppe: zu viel auf einmal): `k7-treppe` nur der Höhenvergleich, bewusst **vor**
+  der Lektion „Variablen“, damit das Zählen aus der Lektion direkt in Aufgabe 7 gebraucht wird; mit `zufall: 'treppe'` (2 bis 5
+  Stufen, hinter dem Gold eben weiter, damit `vorne_frei()` nicht genügt). `k8-tuerme` nur die Schleife in der Funktion, ohne Gehen.
+  Ids so wählen, dass `pap-<schritt>.svg` nicht wie ein Funktionsplan `pap-<schritt>-<funktion>.svg` heißt (`npm run pap` bricht ab).
+* **Abkürzung** (`ziel` am Kapitel in `kurs.js`, `uebersprungen()` in `fortschritt.js`): Ist die Zielaufgabe **ohne Musterlösung**
+  gelöst, gelten die offenen Pflichtschritte davor als geschafft; was danach kommt (Quiz), bleibt Pflicht. Statt einzelne Schritte
+  freiwillig zu machen: Wer Übung braucht, bekommt alle, wer es kann, braucht in Teil 1 nur 13 von 30 und in Teil 2 nur 6 von 18
+  Schritten. In Kapiteln nur mit Lektionen ist das Quiz das Ziel. Der Lernstand speichert übersprungene Schritte **nicht** (nur berechnet),
+  deshalb öffnen neue Vorübungen bei schon gelösten Zielaufgaben keine Lücke. `pflicht: false` heißt weiter nur Zusatzaufgabe.
+  Zielaufgaben müssen auch ohne die Schritte davor verständlich sein.
+* **Zeit je Schritt** (`js/dauer.js`): zählt nur Lücken bis 3 Minuten zwischen zwei Eingaben (auch im BoardLab-iframe) und nur im
+  sichtbaren Tab. Eigener Schlüssel, weil Änderungen am Lernstand andere Tabs neu zeichnen. Zu sehen unter Lernstand. **Datei für die Auswertung**
+  (`alsAuswertung`): freiwillig, nur Zähler und Zeiten, **ohne Programme, Schaltungen, Zeitpunkte** – nichts davon ergänzen, ohne
+  Text auf der Seite, Datenschutz und `docs/erprobung.md` anzupassen. `tools/auswertung.py` bildet `uebersprungen()` nach (ein Test
+  vergleicht) und meldet, wo viele hängen (`HAENGT`) und was freiwillig werden könnte (`LEICHT`, ab 5 Personen).
 * **Zusatzaufgaben** sind kubix-Aufgabendateien (`inhalte/aufgaben/<id>.kubix.json`, Format von kubix/datei.py),
   erzeugt und geprüft mit `npm run zusatz` (`tools/baue-zusatzaufgaben.py` ist die Quelle – dort ändern).
   Zusätzlich verlangte Bausteine, die kubix nicht kennt (`verlangt: ['variable']`, `['verschachtelt']` oder `['while']` in `kurs.js`), prüft
@@ -238,7 +254,8 @@ Text überfordert werden – auf den ersten Blick steht nur, was für die nächs
    21 Lektionen), „Zählen und verschachteln“ mit Tabelle der Durchgänge statt Erklärung im Tooltip. Editor und Welt niedriger.
    Kompendium „Kubis Befehle“ als Seite und PDF. Zusatzaufgabe „Bäche überqueren“ mit wechselnder Welt. Eigenes Kapitel
    „Wiederholen, solange …“ zu `while` vor den Bedingungen (jetzt 22 Lektionen, 10 Quizze). Ablaufplan als letzte Hilfe in
-   jeder Aufgabe mit Programm und in jeder Lektion mit Programm.
+   jeder Aufgabe mit Programm und in jeder Lektion mit Programm. Vorübungen zu Aufgabe 7 und 8, Abkürzung zur Zielaufgabe,
+   Zeitmessung und Datei für die Auswertung (Branch `feature/vorstufen-und-dauer`).
 
 ## Arbeiten
 

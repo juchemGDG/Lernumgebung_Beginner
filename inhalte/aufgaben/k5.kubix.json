@@ -3,7 +3,7 @@
  "version": 1,
  "titel": "Kurz mit zwei Schleifen",
  "konzept": "Schleife mit Zähler",
- "text": "Noch einmal dieselbe Treppe. In deinem letzten Programm steht dreimal fast das Gleiche: Turm bauen,\nhinaufsteigen. Nur die Höhe ändert sich: 1, 2, 3 – und genau so zählt `hoehe`.\n\nÜbernimm dieses Gerüst und ersetze jeden Kommentar durch **genau eine** Zeile:\n\n```python\nfor hoehe in range(1, 4):\n    # hier fehlt noch eine for-Schleife: so oft, wie hoehe angibt\n        # einen Stein bauen\n    # auf den Turm steigen\n# auf das goldene Feld steigen\n```\n\nDie zweite `for`-Schleife baut den Turm. Sie steht **in** der ersten Schleife.",
+ "text": "Noch einmal die Treppe zum **goldenen Feld**: drei Türme, **1**, **2** und **3** Steine hoch. Stufe für Stufe geschrieben\nsteht im Programm dreimal fast das Gleiche: Turm bauen, hinaufsteigen. Nur die Höhe ändert sich – und genau so zählt `hoehe`.\n\nÜbernimm dieses Gerüst und ersetze jeden Kommentar durch **genau eine** Zeile:\n\n```python\nfor hoehe in range(1, 4):\n    # hier fehlt noch eine for-Schleife: so oft, wie hoehe angibt\n        # einen Stein bauen\n    # auf den Turm steigen\n# auf das goldene Feld steigen\n```\n\nDie zweite `for`-Schleife baut den Turm. Sie steht **in** der ersten Schleife.",
  "loesung": "for hoehe in range(1, 4):\n    for i in range(hoehe):\n        kubi.baue(\"stein\")\n    kubi.gehe()\nkubi.gehe()\n",
  "tipps": [
   "Einen Turm aus 4 Steinen hast du mit `for i in range(4):` gebaut. Hier steht statt der 4 der Name `hoehe`: `for i in range(hoehe):`",

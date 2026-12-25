@@ -158,7 +158,15 @@ main:focus, main:focus-visible { outline: none; }
   border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg);
 }
 
+/* übersprungen (Abkürzung über die Zielaufgabe): Häkchen ohne Füllung */
+.schritt.uebersprungen .marke { border-color: var(--erfolg); position: relative; }
+.schritt.uebersprungen .marke::after {
+  content: ""; position: absolute; left: 3px; top: 0; width: 4px; height: 7px;
+  border: solid var(--erfolg); border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+
 /* --- Inhalt ----------------------------------------------------------------------------- */
+.abkuerzung { margin: -.4rem 0 1.1rem; font-size: .9rem; color: var(--text-leise); max-width: calc(var(--textbreite) + 4rem); }
 h1 { font-size: 1.9rem; line-height: 1.25; margin: .2rem 0 1rem; }
 h2 { font-size: 1.35rem; margin: 2rem 0 .6rem; }
 h3 { font-size: 1.1rem; margin: 1.5rem 0 .4rem; }
@@ -301,7 +309,8 @@ table.lernstand { width: 100%; border-collapse: collapse; background: var(--flae
 .lernstand th small { display: block; font-weight: 400; color: var(--text-leise); }
 .lernstand td ul { margin: .4rem 0; padding-left: 1.2rem; font-size: .92rem; }
 .lernstand td p { margin: .2rem 0; font-size: .92rem; }
-.teil-ueberschrift { display: flex; align-items: center; gap: .7rem; color: var(--farbe); }
+.lernstand .zeit { white-space: nowrap; }
+.teil-ueberschrift { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; color: var(--farbe); }
 .teil-ueberschrift .teil-stand { font-size: .8rem; }
 table.lernstand:is(.teil1, .teil2) { border-top: 3px solid var(--farbe); }
 table.lernstand:is(.teil1, .teil2) thead th { background: var(--farbe-hell); }

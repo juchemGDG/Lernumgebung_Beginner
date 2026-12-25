@@ -22,7 +22,7 @@ class Ablaufplaene(unittest.TestCase):
         self.assertEqual(da - set(soll), set())
 
     def test_jede_aufgabe_mit_programm_hat_einen_plan(self):
-        self.assertEqual(len(P.aufgaben()), 23)       # alle außer b1 (nur Schaltung)
+        self.assertEqual(len(P.aufgaben()), 25)       # alle außer b1 (nur Schaltung)
         self.assertNotIn("b1", P.aufgaben())
 
     def test_jede_lektion_mit_programm_zeigt_ihren_plan(self):

@@ -76,7 +76,8 @@ läuft auch der Pages-Workflow nicht durch).
 ## Erprobung
 
 Leitfaden mit Ablauf, Datenschutz und Fragebogen: [docs/erprobung.md](docs/erprobung.md).
-Freiwillig abgegebene Lernstand-Dateien wertet `python3 tools/auswertung.py ORDNER` lokal und anonym aus.
+Freiwillig abgegebene Dateien (Seite „Lernstand“ ▸ „Datei für die Auswertung speichern“) wertet
+`python3 tools/auswertung.py ORDNER` lokal und anonym aus: Dauer, wo viele hängen, was fast allen leichtfällt.
 
 ## Aufbau
 
@@ -85,6 +86,7 @@ Freiwillig abgegebene Lernstand-Dateien wertet `python3 tools/auswertung.py ORDN
     js/zugang.js               Passwortabfrage vor dem Kurs (Hash; ändern mit `npm run passwort`)
     js/kurs.js                 Aufbau des Kurses (Teile, Kapitel, Schritte) – reine Daten
     js/fortschritt.js          Lernstand: Speichern, Export/Import, Auswertung „Ziel erreicht / Übung empfohlen“
+    js/dauer.js                Arbeitszeit je Schritt (nur im Browser), eigener Schlüssel neben dem Lernstand
     js/markdown.js             kleiner, sicherer Markdown-Renderer für die Lektionen
     js/begriffe.js             Erklärungen im Text ([[Begriff]], [[Wort::Erklärung]]): Laden, Antippen, Esc
     js/kubix-aufgabe.js        Aufgabenseite: Editor, Würfelwelt, Ausführen, Rückmeldung, Tipps, Ablaufplan, Musterlösung
@@ -111,7 +113,7 @@ Freiwillig abgegebene Lernstand-Dateien wertet `python3 tools/auswertung.py ORDN
     inhalte/begriffe.json      Erklärungen zu Fachwörtern (im Text [[Begriff]])
     inhalte/befehle.json       Kompendium „Kubis Befehle“, dazu kubis-befehle.pdf – beides erzeugt mit `npm run befehle`
     bilder/                    eigene Bilder (SVG; kubi-*.png erzeugt mit `npm run bilder`, pap-*.svg mit `npm run pap`)
-    inhalte/aufgaben/          eigene Aufgaben im kubix-Format: Treppe (k5-turm, k5-stufen, k5) und Zusatzaufgaben
+    inhalte/aufgaben/          eigene Aufgaben im kubix-Format: Treppe, while-Übungen, Vorübungen und Zusatzaufgaben
                                (.kubix.json, erzeugt mit `npm run zusatz`)
     inhalte/boardlab/          BoardLab-Aufgaben (Text, Bauteile, Prüfung, Tipps, Start, Musterlösung)
     test/                      Tests (node --test)

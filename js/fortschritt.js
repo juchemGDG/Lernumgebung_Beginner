@@ -169,6 +169,20 @@ export function merkeProjekt(stand, id, projekt) {
 // --- Auswertung ------------------------------------------------------------------------------
 
 /**
+ * Abkürzung: Ist die Zielaufgabe eines Kapitels (kurs.js: ziel) ohne Musterlösung geschafft, gelten die offenen
+ * Pflichtschritte davor als geschafft. Gibt deren ids zurück.
+ */
+export function uebersprungen(kapitel, stand) {
+  const ziel = stand.schritte[kapitel.ziel];
+  if (!ziel?.erledigt || ziel.loesungGesehen) return new Set();
+  const davor = kapitel.schritte.slice(0, kapitel.schritte.findIndex((s) => s.id === kapitel.ziel));
+  return new Set(davor.filter((s) => s.pflicht !== false && !stand.schritte[s.id]?.erledigt).map((s) => s.id));
+}
+
+/** Erledigt oder über die Abkürzung übersprungen. */
+export const geschafft = (kapitel, id, stand) => !!stand.schritte[id]?.erledigt || uebersprungen(kapitel, stand).has(id);
+
+/**
  * Einschätzung eines Kapitels.
  * status: 'offen' | 'begonnen' | 'erreicht' | 'ueben'
  * hinweise: Sätze für die Rückmeldung, empfohlen: Zusatzschritte, die noch offen sind,
@@ -185,7 +199,7 @@ export function bewerteKapitel(kapitel, stand) {
   const erledigt = (s) => !!e(s)?.erledigt;
 
   const angefangen = schritte.some((s) => e(s) && (e(s).erledigt || e(s).versuche > 0));
-  const pflichtErledigt = pflicht.filter(erledigt).length;
+  const pflichtErledigt = pflicht.filter((s) => geschafft(kapitel, s.id, stand)).length;
   const ergebnis = {
     status: 'offen', hinweise: [], empfohlen: [], wiederholen: [],
     pflichtErledigt, pflichtGesamt: pflicht.length,
@@ -197,7 +211,7 @@ export function bewerteKapitel(kapitel, stand) {
   }
 
   const schwer = new Set();
-  for (const s of pflicht) {
+  for (const s of pflicht.filter(erledigt)) {   // übersprungene Schritte sagen nichts darüber, was schwer war
     const x = e(s);
     const hinweis = (text) => { ergebnis.hinweise.push(text); schwer.add(s.id); };
     if (s.typ === 'aufgabe') {
@@ -223,20 +237,20 @@ export function bewerteKapitel(kapitel, stand) {
     return ergebnis;
   }
   const quiz = pflicht.filter((s) => s.typ === 'quiz');
-  if (quiz.length && quiz.every((s) => (e(s).bestanden || 0) >= 2)) return ergebnis;
+  if (quiz.length && quiz.every((s) => (e(s)?.bestanden || 0) >= 2)) return ergebnis;
   ergebnis.status = 'ueben';
   ergebnis.wiederholen = pflicht.filter((s) => s.typ === 'lektion' || s.typ === 'quiz' || schwer.has(s.id));
   return ergebnis;
 }
 
-/** Erledigte Pflichtschritte eines Kursteils (Summe über seine Kapitel). */
+/** Geschaffte Pflichtschritte eines Kursteils (Summe über seine Kapitel). */
 export function teilFortschritt(teil, stand) {
   let gesamt = 0, fertig = 0;
   for (const k of teil.kapitel)
     for (const s of k.schritte)
       if (s.pflicht !== false) {
         gesamt += 1;
-        if (stand.schritte[s.id]?.erledigt) fertig += 1;
+        if (geschafft(k, s.id, stand)) fertig += 1;
       }
   return { fertig, gesamt, anteil: gesamt ? fertig / gesamt : 0 };
 }
@@ -290,6 +304,20 @@ export function loesche(speicher = globalThis.localStorage) {
   } catch { /* Speicher gesperrt */ }
 }
 
-export function alsDatei(stand) {
-  return JSON.stringify({ ...stand, exportiert: new Date().toISOString() }, null, 2);
+/** dauer: Zeiten je Schritt (dauer.js), damit sie auf ein anderes Gerät mitkommen. */
+export function alsDatei(stand, dauer = {}) {
+  return JSON.stringify({ ...stand, dauer, exportiert: new Date().toISOString() }, null, 2);
+}
+
+export const FORMAT_AUSWERTUNG = 'lernumgebung-auswertung';
+const ZAEHLER = ['erledigt', 'versuche', 'versucheBisErfolg', 'tipps', 'ersterQuizAnteil', 'bestanden', 'loesungGesehen'];
+
+/**
+ * Für die freiwillige Abgabe (tools/auswertung.py): nur Zähler und Zeiten, bewusst ohne Programme, Schaltungen und
+ * Zeitpunkte. Als Lernstand lässt sich die Datei nicht einlesen.
+ */
+export function alsAuswertung(stand, dauer = {}) {
+  const schritte = Object.fromEntries(Object.entries(stand.schritte).map(([id, e]) =>
+    [id, Object.fromEntries(ZAEHLER.map((k) => [k, e[k] ?? null]))]));
+  return JSON.stringify({ format: FORMAT_AUSWERTUNG, version: VERSION, schritte, dauer }, null, 2);
 }

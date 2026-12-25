@@ -77,6 +77,12 @@
    "text": "Programmablaufplan: Start, Schleife „Solange vorne kein Gold“ (Verzweigung „vorne Wasser?“, bei Ja (baue einen Holzblock), bei Nein (nichts), dann gehe einen Schritt), dann gehe einen Schritt, Stop."
   }
  ],
+ "k7-treppe": [
+  {
+   "bild": "pap-k7-treppe.svg",
+   "text": "Programmablaufplan: Start, Schleife „Solange vorne höher als hier“ (gehe einen Schritt), Stop."
+  }
+ ],
  "k7": [
   {
    "bild": "pap-k7.svg",
@@ -87,6 +93,16 @@
   {
    "bild": "pap-k7b.svg",
    "text": "Programmablaufplan: Start, lege 0 in schritte ab, dann Schleife „Solange vorne frei“ (gehe einen Schritt, dann erhöhe schritte um 1), dann sage den Wert von schritte, Stop."
+  }
+ ],
+ "k8-tuerme": [
+  {
+   "bild": "pap-k8-tuerme.svg",
+   "text": "Programmablaufplan: Start, turm aufrufen, dann drehe nach links, dann turm aufrufen, Stop."
+  },
+  {
+   "bild": "pap-k8-tuerme-turm.svg",
+   "text": "Programmablaufplan: turm, Schleife „Wiederhole 3-mal“ (baue einen Ziegel), zurück."
   }
  ],
  "k8": [

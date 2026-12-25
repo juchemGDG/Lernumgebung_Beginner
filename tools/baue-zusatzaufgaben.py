@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Erzeugt die eigenen Aufgaben (Zusatzaufgaben, die drei Schritte der Treppe und die while-Übungen) als kubix-Aufgabendateien:
-inhalte/aufgaben/<id>.kubix.json
+"""Erzeugt die eigenen Aufgaben (Zusatzaufgaben, die drei Schritte der Treppe, die while-Übungen und die Vorübungen zu den
+Aufgaben 7 und 8) als kubix-Aufgabendateien: inhalte/aufgaben/<id>.kubix.json
 
     python3 tools/baue-zusatzaufgaben.py
 
@@ -140,8 +140,8 @@ kubi.gehe()
 AUFGABEN["k5"] = aufgabe(
     "Kurz mit zwei Schleifen", "Schleife mit Zähler",
     """
-Noch einmal dieselbe Treppe. In deinem letzten Programm steht dreimal fast das Gleiche: Turm bauen,
-hinaufsteigen. Nur die Höhe ändert sich: 1, 2, 3 – und genau so zählt `hoehe`.
+Noch einmal die Treppe zum **goldenen Feld**: drei Türme, **1**, **2** und **3** Steine hoch. Stufe für Stufe geschrieben
+steht im Programm dreimal fast das Gleiche: Turm bauen, hinaufsteigen. Nur die Höhe ändert sich – und genau so zählt `hoehe`.
 
 Übernimm dieses Gerüst und ersetze jeden Kommentar durch **genau eine** Zeile:
 
@@ -289,6 +289,35 @@ kubi.gehe()
 ), nass=(2, 5, 6))
 
 # --- Variable ----------------------------------------------------------------------------------
+# Vorübung zu Aufgabe 7 (Stufen zählen): nur der Höhenvergleich, noch ohne Variable. Die Treppe hat bei jedem Ausführen
+# verschieden viele Stufen (kurs.js: zufall: 'treppe').
+AUFGABEN["k7-treppe"] = laeufer.mit_treppe(aufgabe(
+    "Treppe hinauf", "Schleife mit Vergleich",
+    """
+Kubi soll die Treppe hinaufsteigen und auf dem **goldenen Feld** stehen bleiben, der letzten Stufe. Wie viele Stufen
+es sind, ändert sich **bei jedem Ausführen**.
+
+`kubi.vorne_frei()` hilft hier nicht: Hinter der letzten Stufe geht es eben weiter. Kubi vergleicht deshalb zwei Höhen:
+
+- `kubi.hoehe_vorne()` ist die Höhe des Feldes **vor** Kubi,
+- `kubi.hoehe_hier()` ist die Höhe des Feldes, auf dem Kubi **steht**.
+
+Solange es vorne **höher** ist, kommt noch eine Stufe. „Größer als“ schreibst du `>`.
+""",
+    """
+while kubi.hoehe_vorne() > kubi.hoehe_hier():
+    kubi.gehe()
+""",
+    welt(8, 3, 8), {"x": 0, "y": 1, "richtung": "osten"},
+    [{"art": "steht_auf", "x": 4, "y": 1,
+      "meldung": "Kubi soll auf dem goldenen Feld stehen bleiben. Prüfe die Bedingung: Weiter geht es nur, solange es vorne "
+                 "höher ist als hier."}],
+    tipps=("Du brauchst nur zwei Zeilen: eine mit `while` und darunter eingerückt `kubi.gehe()`.",
+           "Zwischen den beiden Höhen steht das Zeichen `>`. Links davon steht `kubi.hoehe_vorne()`, rechts davon "
+           "`kubi.hoehe_hier()`."),
+    verlangt=("schleife",),
+), stufen=4)
+
 AUFGABEN["k7b"] = aufgabe(
     "Schritte zählen", "Variable",
     """
@@ -315,6 +344,48 @@ kubi.sage(schritte)
 )
 
 # --- Funktion ----------------------------------------------------------------------------------
+# Vorübung zu Aufgabe 8 (Vier Türme): nur die Schleife in der Funktion, noch ohne Schleife um die Aufrufe und ohne Gehen.
+AUFGABEN["k8-tuerme"] = aufgabe(
+    "Türme auf Befehl", "Funktion mit Schleife",
+    """
+Kubi soll **zwei Türme** aus je 3 Ziegeln bauen: einen **vor** sich und einen **links** neben sich. Gehen muss Kubi
+dafür nicht, nur sich drehen.
+
+Bring Kubi zuerst den Befehl `turm()` bei. Statt dreimal `kubi.baue("ziegel")` steht in der Funktion eine Schleife:
+
+```python
+def turm():
+    # hier fehlt noch eine for-Schleife: 3-mal
+        # einen Ziegel bauen
+```
+
+Rufe `turm()` darunter **einmal** auf und führe dein Programm aus. Steht der erste Turm? Dann fehlen noch: nach links
+drehen und den zweiten Turm bauen.
+""",
+    """
+def turm():
+    for i in range(3):
+        kubi.baue("ziegel")
+
+turm()
+kubi.drehe_links()
+turm()
+""",
+    welt(4, 4), {"x": 1, "y": 2, "richtung": "norden"},
+    [{"art": "bloecke", "x": 1, "y": 1, "anzahl": 3,
+      "meldung": "Direkt vor Kubi soll zuerst ein Turm aus genau 3 Ziegeln stehen. Hast du die Funktion mit turm() "
+                 "auch aufgerufen?"},
+     {"art": "bloecke", "x": 0, "y": 2, "anzahl": 3,
+      "meldung": "Der erste Turm stimmt. Links neben Kubi soll noch ein Turm aus genau 3 Ziegeln stehen."},
+     *({"art": "material", "x": x, "y": y, "material": "ziegel", "meldung": "Die Türme sollen aus Ziegel („ziegel“) sein."}
+       for x, y in ((1, 1), (0, 2)))],
+    tipps=("Die Schleife kennst du von der Treppe: `for i in range(3):`. Sie steht eingerückt unter `def turm():`, und "
+           "`kubi.baue(\"ziegel\")` steht noch eine Stufe weiter innen.",
+           "Die Aufrufe stehen **unter** der Funktion und ganz links: `turm()`, dann `kubi.drehe_links()`, dann noch "
+           "einmal `turm()`."),
+    verlangt=("schleife", "funktion"),
+)
+
 AUFGABEN["k8b"] = aufgabe(
     "Die Mauer", "Funktion",
     """

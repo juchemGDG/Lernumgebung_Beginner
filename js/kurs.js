@@ -13,6 +13,9 @@
 //
 // pflicht: false  -> Zusatzaufgabe; wird empfohlen, wenn im Kapitel Übungsbedarf erkannt wird.
 //
+// ziel (am Kapitel): Abkürzung für alle, die es schon können. Ist dieser Schritt ohne Musterlösung geschafft, gelten die
+// Pflichtschritte davor als geschafft (uebersprungen in fortschritt.js). Was danach kommt, meist das Quiz, bleibt Pflicht.
+//
 // Willkommen (erster Eintrag in „teile“) und Abschluss (letzter) stehen außerhalb der Teile (ohneTeil: true):
 // ein Kapitel vor bzw. nach Teil 1 und Teil 2, ohne Teilkopf in der Navigation, ohne Teilfarbe und ohne
 // Karte auf der Startseite.
@@ -44,6 +47,7 @@ export const KURS = {
           id: 'reihenfolge',
           titel: 'Befehle nacheinander',
           konzept: 'Reihenfolge (Sequenz)',
+          ziel: 'k2',
           schritte: [
             { id: 'reihenfolge-lektion', typ: 'lektion', titel: 'Ein Programm ist eine Folge von Befehlen' },
             { id: 'k1', typ: 'aufgabe', werkzeug: 'kubix', kubix: 1, titel: 'Erste Schritte' },
@@ -57,6 +61,7 @@ export const KURS = {
           id: 'schleife',
           titel: 'Wiederholen mit Schleifen',
           konzept: 'Schleife (for)',
+          ziel: 'k5',
           schritte: [
             { id: 'schleife-lektion', typ: 'lektion', titel: 'Die for-Schleife' },
             { id: 'k3', typ: 'aufgabe', werkzeug: 'kubix', kubix: 3, titel: 'Zickzack' },
@@ -74,6 +79,7 @@ export const KURS = {
           id: 'solange',
           titel: 'Wiederholen, solange …',
           konzept: 'Schleife (while)',
+          ziel: 'solange-weg',
           schritte: [
             { id: 'solange-lektion', typ: 'lektion', titel: 'Die while-Schleife' },
             { id: 'solange-mauer', typ: 'aufgabe', werkzeug: 'kubix', datei: 'solange-mauer', zufall: 'mauern', verlangt: ['while'], titel: 'Bis zur Mauer' },
@@ -86,6 +92,7 @@ export const KURS = {
           id: 'bedingung',
           titel: 'Entscheiden mit Bedingungen',
           konzept: 'Bedingung (if)',
+          ziel: 'k6',
           schritte: [
             { id: 'bedingung-lektion', typ: 'lektion', titel: 'if und else: falls – sonst' },
             { id: 'k6', typ: 'aufgabe', werkzeug: 'kubix', kubix: 6, titel: 'Hindernisse' },
@@ -97,7 +104,9 @@ export const KURS = {
           id: 'variable',
           titel: 'Sich etwas merken: Variablen',
           konzept: 'Variable',
+          ziel: 'k7',
           schritte: [
+            { id: 'k7-treppe', typ: 'aufgabe', werkzeug: 'kubix', datei: 'k7-treppe', zufall: 'treppe', verlangt: ['while'], titel: 'Vorübung: Treppe hinauf' },
             { id: 'variable-lektion', typ: 'lektion', titel: 'Variablen' },
             { id: 'k7', typ: 'aufgabe', werkzeug: 'kubix', kubix: 7, verlangt: ['variable'], titel: 'Stufen zählen' },
             { id: 'variable-quiz', typ: 'quiz', titel: 'Kurz überprüft' },
@@ -108,8 +117,10 @@ export const KURS = {
           id: 'funktion',
           titel: 'Eigene Befehle: Funktionen',
           konzept: 'Funktion',
+          ziel: 'k8',
           schritte: [
             { id: 'funktion-lektion', typ: 'lektion', titel: 'Funktionen' },
+            { id: 'k8-tuerme', typ: 'aufgabe', werkzeug: 'kubix', datei: 'k8-tuerme', titel: 'Vorübung: Türme auf Befehl' },
             { id: 'k8', typ: 'aufgabe', werkzeug: 'kubix', kubix: 8, titel: 'Vier Türme' },
             { id: 'funktion-quiz', typ: 'quiz', titel: 'Kurz überprüft' },
             { id: 'k8b', typ: 'aufgabe', werkzeug: 'kubix', datei: 'k8b', pflicht: false, titel: 'Zusatz: Die Mauer' },
@@ -126,6 +137,7 @@ export const KURS = {
           id: 'strom',
           titel: 'Strom, LED und Widerstand',
           konzept: 'Stromkreis',
+          ziel: 'strom-quiz',
           schritte: [
             { id: 'strom-lektion', typ: 'lektion', titel: 'Der Stromkreis' },
             { id: 'strom-led', typ: 'lektion', titel: 'Die LED und ihr Schutzwiderstand' },
@@ -136,6 +148,7 @@ export const KURS = {
           id: 'board',
           titel: 'Das Board',
           konzept: 'Mikrocontroller und Pins',
+          ziel: 'board-quiz',
           schritte: [
             { id: 'board-lektion', typ: 'lektion', titel: 'Was ist ein Mikrocontroller?' },
             { id: 'board-pins', typ: 'lektion', titel: 'Die Anschlüsse des Boards' },
@@ -147,6 +160,7 @@ export const KURS = {
           id: 'led',
           titel: 'Eine LED anschließen und schalten',
           konzept: 'Ausgang schalten',
+          ziel: 'b3',
           schritte: [
             { id: 'led-bruecke', typ: 'lektion', titel: 'Von Kubi zur LED' },
             { id: 'b1', typ: 'aufgabe', werkzeug: 'boardlab', titel: 'LED anschließen' },
@@ -161,6 +175,7 @@ export const KURS = {
           id: 'mehrere',
           titel: 'Mehrere LEDs',
           konzept: 'Schleifen und Funktionen am Board',
+          ziel: 'b5',
           schritte: [
             { id: 'mehrere-lektion', typ: 'lektion', titel: 'Mehrere Ausgänge' },
             { id: 'b4', typ: 'aufgabe', werkzeug: 'boardlab', titel: 'Lauflicht' },

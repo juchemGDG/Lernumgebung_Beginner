@@ -126,6 +126,52 @@ test('mit Zusatzaufgabe: Quiz wiederholen löst die Empfehlung nicht auf', () =>
   assert.equal(F.bewerteKapitel(kapitel, s).status, 'ueben');
 });
 
+// Abkürzung: Zielaufgabe des Kapitels (kurs.js: ziel) ohne Musterlösung gelöst
+const mitZiel = { ...kapitel, ziel: 'a', schritte: [{ id: 'v', typ: 'aufgabe', titel: 'V' }, ...kapitel.schritte] };
+
+test('Abkürzung: Zielaufgabe gelöst -> Schritte davor geschafft, das Quiz danach bleibt', () => {
+  const s = F.vermerkeVersuch(F.leererStand(), 'a', true);
+  assert.deepEqual([...F.uebersprungen(mitZiel, s)], ['v', 'l']);
+  assert.deepEqual(['v', 'l', 'a', 'q'].map((id) => F.geschafft(mitZiel, id, s)), [true, true, true, false]);
+  const b = F.bewerteKapitel(mitZiel, s);
+  assert.deepEqual([b.status, b.pflichtErledigt, b.pflichtGesamt], ['begonnen', 3, 4]);
+  F.vermerkeQuiz(s, 'q', 4, 4);
+  assert.equal(F.bewerteKapitel(mitZiel, s).status, 'erreicht');
+  assert.deepEqual(F.teilFortschritt({ kapitel: [mitZiel] }, s), { fertig: 4, gesamt: 4, anteil: 1 });
+  assert.equal(s.schritte.v, undefined);           // im Lernstand steht nur, was wirklich gemacht wurde
+});
+
+test('Abkürzung: nicht mit Musterlösung, nicht ohne Erfolg, nicht ohne ziel', () => {
+  const s = F.vermerkeVersuch(F.leererStand(), 'a', false);
+  assert.equal(F.uebersprungen(mitZiel, s).size, 0);
+  F.vermerkeLoesung(s, 'a');
+  F.vermerkeVersuch(s, 'a', true);
+  assert.equal(F.uebersprungen(mitZiel, s).size, 0);
+  assert.equal(F.uebersprungen(kapitel, F.vermerkeVersuch(F.leererStand(), 'a', true)).size, 0);
+});
+
+test('Abkürzung: abgebrochene Versuche davor zählen nicht als schwer, die Zielaufgabe selbst schon', () => {
+  const s = F.leererStand();
+  F.vermerkeLoesung(s, 'v');                       // Musterlösung der Vorübung angesehen, nicht gelöst
+  F.vermerkeVersuch(s, 'a', true);
+  F.vermerkeQuiz(s, 'q', 4, 4);
+  assert.deepEqual(F.bewerteKapitel(mitZiel, s).hinweise, []);
+  const t = F.leererStand();
+  for (let i = 1; i < F.VIELE_VERSUCHE; i++) F.vermerkeVersuch(t, 'a', false);
+  F.vermerkeVersuch(t, 'a', true);
+  F.vermerkeQuiz(t, 'q', 4, 4);
+  assert.equal(F.bewerteKapitel(mitZiel, t).status, 'ueben');
+});
+
+test('Kurs: jedes Kapitel mit Inhalt hat eine Zielaufgabe, das Quiz folgt darauf oder ist es selbst', () => {
+  for (const k of KURS.teile.filter((t) => !t.ohneTeil).flatMap((t) => t.kapitel)) {
+    const i = k.schritte.findIndex((s) => s.id === k.ziel);
+    assert.ok(i > 0, k.id);
+    assert.notEqual(k.schritte[i].pflicht, false, k.id);
+    assert.ok(k.schritte.slice(i).some((s) => s.typ === 'quiz'), k.id);
+  }
+});
+
 test('Hinweis vor der Musterlösung passt zum Kapitel', () => {
   assert.match(F.loesungsWarnung(kapitel, kapitel.schritte[1]), /Zusatzaufgabe/);
   const ohne = F.loesungsWarnung(ohneZusatz, ohneZusatz.schritte[1]);
@@ -168,6 +214,19 @@ test('Schalter „Noch schwerer“ übersteht Export/Import, ungültige Werte ni
   assert.equal('schwerer' in F.normalisiere(JSON.parse(F.alsDatei(s))).schritte.k6b, false);
 });
 
+test('Datei für die Auswertung: Zähler und Zeiten, keine Programme, Schaltungen oder Zeitpunkte', () => {
+  const s = alleErledigt(F.leererStand());
+  F.merkeCode(s, 'a', 'GEHEIM');
+  F.merkeProjekt(s, 'a', { comps: [{ id: 'D1', type: 'led' }], wires: [] });
+  const text = F.alsAuswertung(s, { a: { gesamt: 90, bisErfolg: 60 } });
+  const datei = JSON.parse(text);
+  assert.deepEqual(Object.keys(datei), ['format', 'version', 'schritte', 'dauer']);
+  assert.deepEqual(datei.schritte.a, { erledigt: true, versuche: 1, versucheBisErfolg: 1, tipps: 0, ersterQuizAnteil: null, bestanden: 0, loesungGesehen: false });
+  assert.deepEqual(datei.dauer, { a: { gesamt: 90, bisErfolg: 60 } });
+  assert.doesNotMatch(text, /GEHEIM|D1|\d{4}-\d{2}-\d{2}/);
+  assert.throws(() => F.normalisiere(datei), /keine Lernstand-Datei/);
+});
+
 test('Import lehnt fremde und neuere Dateien ab', () => {
   assert.throws(() => F.normalisiere({ foo: 1 }), /keine Lernstand-Datei/);
   assert.throws(() => F.normalisiere({ format: F.FORMAT, version: F.VERSION + 1 }), /neueren Fassung/);
@@ -206,6 +265,7 @@ test('Kurs: eindeutige Schritt-IDs, jedes Konzeptkapitel hat Pflichtschritte', (
   const kubix = alleSchritte().filter((s) => s.kubix).map((s) => s.kubix);
   assert.deepEqual(kubix, [1, 2, 3, 4, 6, 7, 8]);   // 5 (Treppe) steht in drei eigenen Schritten im Kurs
   assert.deepEqual(ids.filter((id) => id.startsWith('k5')), ['k5-turm', 'k5-stufen', 'k5', 'k5b']);
+  assert.deepEqual(ids.filter((id) => /^k[78]/.test(id)), ['k7-treppe', 'k7', 'k7b', 'k8-tuerme', 'k8', 'k8b']);
 });
 
 test('Kurs: Nachbarn', () => {

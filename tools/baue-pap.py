@@ -376,6 +376,8 @@ def alles():
     aus, verzeichnis = {}, {}
     for name, code in aufgaben().items():
         p = plaene(name, code)
+        for datei in p:           # pap-<schritt>-<funktion>.svg darf nicht so heißen wie der Plan eines anderen Schritts
+            assert f"bilder/{datei}" not in aus, f"{datei} gibt es schon: Schritt „{name}“ anders nennen"
         aus.update({f"bilder/{datei}": svg for datei, (svg, _) in p.items()})
         verzeichnis[name] = [{"bild": datei, "text": text} for datei, (_, text) in p.items()]
     for name, code in lektionen().items():

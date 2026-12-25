@@ -50,6 +50,7 @@ export async function ladeAufgabe(schritt) {
 const ZUFALL = {
   mauern: { hinweis: 'Die Mauern stehen bei jedem Ausführen woanders. Schritte abzählen hilft nicht: Kubi muss selbst nachsehen, ob vorne frei ist.' },
   hohe_mauer: { hinweis: 'Die Mauer ist bei jedem Ausführen verschieden hoch. Kubi muss selbst nachsehen, ob der Weg schon frei ist.' },
+  treppe: { hinweis: 'Die Treppe hat bei jedem Ausführen verschieden viele Stufen. Kubi muss selbst nachsehen, ob vorne noch eine Stufe kommt.' },
   baeche: { hinweis: 'Die Bäche fließen bei jedem Ausführen woanders. Dein Programm muss selbst nachsehen, was vor Kubi liegt.' },
   baeche_gold: {
     schalter: 'Auch der Weg zum goldenen Feld ist jedes Mal verschieden lang.',

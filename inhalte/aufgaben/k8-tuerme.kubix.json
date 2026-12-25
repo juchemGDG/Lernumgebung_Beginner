@@ -1,0 +1,114 @@
+{
+ "format": "kubix-aufgabe",
+ "version": 1,
+ "titel": "Türme auf Befehl",
+ "konzept": "Funktion mit Schleife",
+ "text": "Kubi soll **zwei Türme** aus je 3 Ziegeln bauen: einen **vor** sich und einen **links** neben sich. Gehen muss Kubi\ndafür nicht, nur sich drehen.\n\nBring Kubi zuerst den Befehl `turm()` bei. Statt dreimal `kubi.baue(\"ziegel\")` steht in der Funktion eine Schleife:\n\n```python\ndef turm():\n    # hier fehlt noch eine for-Schleife: 3-mal\n        # einen Ziegel bauen\n```\n\nRufe `turm()` darunter **einmal** auf und führe dein Programm aus. Steht der erste Turm? Dann fehlen noch: nach links\ndrehen und den zweiten Turm bauen.",
+ "loesung": "def turm():\n    for i in range(3):\n        kubi.baue(\"ziegel\")\n\nturm()\nkubi.drehe_links()\nturm()\n",
+ "tipps": [
+  "Die Schleife kennst du von der Treppe: `for i in range(3):`. Sie steht eingerückt unter `def turm():`, und `kubi.baue(\"ziegel\")` steht noch eine Stufe weiter innen.",
+  "Die Aufrufe stehen **unter** der Funktion und ganz links: `turm()`, dann `kubi.drehe_links()`, dann noch einmal `turm()`."
+ ],
+ "verlangt": [
+  "schleife",
+  "funktion"
+ ],
+ "welt": {
+  "breite": 4,
+  "tiefe": 4,
+  "max_hoehe": 6,
+  "spalten": [
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ]
+   ],
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ]
+   ],
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ]
+   ],
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ]
+   ]
+  ]
+ },
+ "figur": {
+  "x": 1,
+  "y": 2,
+  "richtung": "norden"
+ },
+ "ziele": [
+  {
+   "art": "bloecke",
+   "x": 1,
+   "y": 1,
+   "anzahl": 3,
+   "meldung": "Direkt vor Kubi soll zuerst ein Turm aus genau 3 Ziegeln stehen. Hast du die Funktion mit turm() auch aufgerufen?"
+  },
+  {
+   "art": "bloecke",
+   "x": 0,
+   "y": 2,
+   "anzahl": 3,
+   "meldung": "Der erste Turm stimmt. Links neben Kubi soll noch ein Turm aus genau 3 Ziegeln stehen."
+  },
+  {
+   "art": "material",
+   "x": 1,
+   "y": 1,
+   "material": "ziegel",
+   "meldung": "Die Türme sollen aus Ziegel („ziegel“) sein."
+  },
+  {
+   "art": "material",
+   "x": 0,
+   "y": 2,
+   "material": "ziegel",
+   "meldung": "Die Türme sollen aus Ziegel („ziegel“) sein."
+  }
+ ]
+}

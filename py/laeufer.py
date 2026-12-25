@@ -330,7 +330,22 @@ def hohe_mauer(daten):
     return [mit_hoher_mauer(daten, hoehe) for hoehe in (2, 4, 6)]
 
 
-ZUFALL = {"baeche": baeche, "baeche_gold": baeche_gold, "mauern": mauern, "hohe_mauer": hohe_mauer}
+def mit_treppe(daten, stufen):
+    """Treppe hinauf: ``stufen`` Stufen nach Osten, auf der letzten liegt Gold. Dahinter geht es zwei Felder eben weiter,
+    deshalb genügt ``vorne_frei()`` nicht."""
+    x, y = daten["figur"]["x"], daten["figur"]["y"]
+    felder = {(x + n, y): ["gras"] + ["stein"] * n for n in range(1, stufen)}
+    felder[(x + stufen, y)] = ["gras"] + ["stein"] * (stufen - 1) + ["gold"]
+    felder.update({(x + stufen + n, y): ["gras"] + ["stein"] * stufen for n in (1, 2)})
+    return _mit_feldern(daten, felder, x=x + stufen, y=y)
+
+
+def treppe(daten):
+    """2 bis 5 Stufen."""
+    return [mit_treppe(daten, stufen) for stufen in range(2, 6)]
+
+
+ZUFALL = {"baeche": baeche, "baeche_gold": baeche_gold, "mauern": mauern, "hohe_mauer": hohe_mauer, "treppe": treppe}
 
 
 def _lauf_mit_zufall(code, daten, extra, zufall):
@@ -343,7 +358,7 @@ def _lauf_mit_zufall(code, daten, extra, zufall):
     sichtbar = daten["welt"]["spalten"]
     orte = sorted({_gold_x(w) for w in welten})
     wuerfel.shuffle(orte)
-    orte.sort(key=lambda x: ["gold"] in sichtbar[x])
+    orte.sort(key=lambda x: any(stapel[-1] == "gold" for stapel in sichtbar[x]))
     welten.sort(key=lambda w: (orte.index(_gold_x(w)), w["welt"]["spalten"] == sichtbar))
     erstes = None
     for welt in welten:

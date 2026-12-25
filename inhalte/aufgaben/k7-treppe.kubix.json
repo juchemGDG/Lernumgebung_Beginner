@@ -1,0 +1,141 @@
+{
+ "format": "kubix-aufgabe",
+ "version": 1,
+ "titel": "Treppe hinauf",
+ "konzept": "Schleife mit Vergleich",
+ "text": "Kubi soll die Treppe hinaufsteigen und auf dem **goldenen Feld** stehen bleiben, der letzten Stufe. Wie viele Stufen\nes sind, ändert sich **bei jedem Ausführen**.\n\n`kubi.vorne_frei()` hilft hier nicht: Hinter der letzten Stufe geht es eben weiter. Kubi vergleicht deshalb zwei Höhen:\n\n- `kubi.hoehe_vorne()` ist die Höhe des Feldes **vor** Kubi,\n- `kubi.hoehe_hier()` ist die Höhe des Feldes, auf dem Kubi **steht**.\n\nSolange es vorne **höher** ist, kommt noch eine Stufe. „Größer als“ schreibst du `>`.",
+ "loesung": "while kubi.hoehe_vorne() > kubi.hoehe_hier():\n    kubi.gehe()\n",
+ "tipps": [
+  "Du brauchst nur zwei Zeilen: eine mit `while` und darunter eingerückt `kubi.gehe()`.",
+  "Zwischen den beiden Höhen steht das Zeichen `>`. Links davon steht `kubi.hoehe_vorne()`, rechts davon `kubi.hoehe_hier()`."
+ ],
+ "verlangt": [
+  "schleife"
+ ],
+ "welt": {
+  "breite": 8,
+  "tiefe": 3,
+  "max_hoehe": 8,
+  "spalten": [
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ]
+   ],
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras",
+     "stein"
+    ],
+    [
+     "gras"
+    ]
+   ],
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras",
+     "stein",
+     "stein"
+    ],
+    [
+     "gras"
+    ]
+   ],
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras",
+     "stein",
+     "stein",
+     "stein"
+    ],
+    [
+     "gras"
+    ]
+   ],
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras",
+     "stein",
+     "stein",
+     "stein",
+     "gold"
+    ],
+    [
+     "gras"
+    ]
+   ],
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras",
+     "stein",
+     "stein",
+     "stein",
+     "stein"
+    ],
+    [
+     "gras"
+    ]
+   ],
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras",
+     "stein",
+     "stein",
+     "stein",
+     "stein"
+    ],
+    [
+     "gras"
+    ]
+   ],
+   [
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ],
+    [
+     "gras"
+    ]
+   ]
+  ]
+ },
+ "figur": {
+  "x": 0,
+  "y": 1,
+  "richtung": "osten"
+ },
+ "ziele": [
+  {
+   "art": "steht_auf",
+   "x": 4,
+   "y": 1,
+   "meldung": "Kubi soll auf dem goldenen Feld stehen bleiben. Prüfe die Bedingung: Weiter geht es nur, solange es vorne höher ist als hier."
+  }
+ ]
+}

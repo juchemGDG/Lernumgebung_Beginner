@@ -54,6 +54,90 @@ def lesbar(seite, selektor):
     assert not schlecht, f"kaum lesbar: {schlecht}"
 
 
+def pruefe_abkuerzung(browser, url):
+    """Vorübungen, Abkürzung über die Zielaufgabe, Zeit je Schritt und die Datei für die Auswertung – mit leerem Lernstand."""
+    kontext = browser.new_context(viewport={"width": 1280, "height": 860}, accept_downloads=True)
+    seite = kontext.new_page()
+    schalte_frei(seite)
+    speicher = lambda name: json.loads(seite.evaluate(f"localStorage.getItem('lernumgebung.{name}.v1')") or "{}")
+
+    def ausfuehren(code, erwartet):
+        seite.locator(".code-box textarea").fill(code)
+        seite.locator(".tempo select").select_option("5")
+        seite.get_by_role("button", name="▶ Ausführen").click()
+        expect(seite.locator(".rueckmeldung")).to_contain_text(erwartet, timeout=60000)
+
+    # Von der ersten Lektion direkt zur Zielaufgabe
+    seite.goto(url + "#/s/schleife-lektion")
+    foto(seite, "11-abkuerzung")
+    seite.locator(".abkuerzung a").click()
+    expect(seite.locator("h1")).to_contain_text("Treppe 3")
+    expect(seite.locator(".abkuerzung")).to_contain_text("Die for-Schleife")          # der Weg zurück
+    seite.mouse.move(500, 400)
+    seite.wait_for_timeout(1500)
+    ausfuehren('for hoehe in range(1, 4):\n    for i in range(hoehe):\n        kubi.baue("stein")\n    kubi.gehe()\nkubi.gehe()\n', "Geschafft")
+    expect(seite.locator("#kapitel-rueckmeldung")).to_contain_text("Die 7 offenen Schritte davor gelten")
+    expect(seite.locator(".schritt.uebersprungen")).to_have_count(7)
+    expect(seite.locator('.kapitel:has(a[aria-current]) .kapitel-stand')).to_have_text("8/9")
+    foto(seite, "12-abkuerzung-geschafft")
+    seite.goto(url + "#/s/k3")
+    expect(seite.locator("h1")).to_contain_text("Zickzack")
+    expect(seite.locator(".abkuerzung")).to_have_count(0)
+    k5 = speicher("dauer")["k5"]
+    assert 1 <= k5["bisErfolg"] <= k5["gesamt"] < 60, k5
+
+    # Vorübungen zu den Aufgaben 7 und 8
+    seite.goto(url + "#/s/k7-treppe")
+    expect(seite.locator(".abkuerzung")).to_contain_text("Stufen zählen")
+    foto(seite, "13-treppe-hinauf")
+    ausfuehren("while kubi.vorne_frei():\n    kubi.gehe()\n", "verschieden viele Stufen")
+    ausfuehren("while kubi.hoehe_vorne() > kubi.hoehe_hier():\n    kubi.gehe()\n", "Geschafft")
+    foto(seite, "14-treppe-geschafft")
+    seite.goto(url + "#/s/k8-tuerme")
+    foto(seite, "15-tuerme")
+    ausfuehren('def turm():\n    for i in range(3):\n        kubi.baue("ziegel")\n\nturm()\nkubi.drehe_links()\nturm()\n', "Geschafft")
+    foto(seite, "16-tuerme-geschafft")
+
+    # Eingaben im eingebetteten BoardLab zählen als Arbeitszeit
+    seite.goto(url + "#/s/b1")
+    boardlab = seite.frame_locator("iframe.boardlab")
+    expect(boardlab.locator("#statusText")).to_contain_text("Bereit", timeout=90000)
+    flaeche = boardlab.locator("#cv").bounding_box()
+    seite.mouse.move(flaeche["x"] + 50, flaeche["y"] + 50)
+    vorher = seite.evaluate("performance.now()")
+    for i in range(4):
+        seite.wait_for_timeout(500)
+        seite.mouse.move(flaeche["x"] + 60 + 10 * i, flaeche["y"] + 60)
+    seite.goto(url + "#/lernstand")
+    expect(seite.locator("h1")).to_have_text("Dein Lernstand")
+    assert speicher("dauer")["b1"]["gesamt"] >= 2, (speicher("dauer"), vorher)
+
+    # Lernstand: Zeiten sichtbar, Datei für die Auswertung ohne Programme, Auswertung liest sie
+    expect(seite.locator("table.lernstand.teil1 tbody tr").nth(1)).to_contain_text("Min.")
+    foto(seite, "17-lernstand-zeit")
+    with seite.expect_download() as laden:
+        seite.get_by_role("button", name="Datei für die Auswertung speichern").click()
+    assert re.fullmatch(r"auswertung-\w+\.json", laden.value.suggested_filename), laden.value.suggested_filename
+    text = open(laden.value.path(), encoding="utf-8").read()
+    assert "kubi" not in text and "zuletzt" not in text and json.loads(text)["schritte"]["k5"]["erledigt"], text[:500]
+    bericht = subprocess.run([sys.executable, os.path.join(WURZEL, "tools", "auswertung.py"), laden.value.path()],
+                             capture_output=True, encoding="utf-8")
+    assert bericht.returncode == 0 and "| Treppe 3: Kurz mit zwei Schleifen (k5) |" in bericht.stdout, bericht
+
+    # Zeiten wandern mit dem Lernstand auf ein anderes Gerät und verschwinden beim Löschen
+    with seite.expect_download() as laden:
+        seite.get_by_role("button", name="Lernstand exportieren").click()
+    zeiten = speicher("dauer")
+    seite.on("dialog", lambda d: d.accept())
+    seite.get_by_role("button", name="Lernstand löschen").click()
+    expect(seite.locator("#meldung")).to_contain_text("gelöscht")
+    assert speicher("dauer") == {}, speicher("dauer")
+    seite.locator('input[data-aktion="import"]').set_input_files(laden.value.path())
+    expect(seite.locator("#meldung")).to_contain_text("eingelesen")
+    assert speicher("dauer") == zeiten, speicher("dauer")
+    kontext.close()
+
+
 def main():
     # Das Impressum liegt nicht in Git: im frischen Klon die Vorlage verwenden
     seiten = os.path.join(WURZEL, "inhalte", "seiten")
@@ -648,6 +732,8 @@ def main():
                 if seite.evaluate("document.documentElement.scrollWidth > document.documentElement.clientWidth"):
                     zu_breit.append(schritt)
             assert not zu_breit, f"Auf 390 px breiter als der Bildschirm: {zu_breit}"
+
+            pruefe_abkuerzung(browser, url)
 
             # Datenschutz: keine Anfragen an Fremdserver
             fremd = []

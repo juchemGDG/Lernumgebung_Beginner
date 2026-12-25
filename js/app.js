@@ -12,8 +12,10 @@ import { python } from './python.js';
 import { istFreigeschaltet, schalteFrei } from './zugang.js';
 import { ladeBegriffe, richteBegriffeEin } from './begriffe.js';
 import { seiteBefehle } from './befehle.js';
+import * as D from './dauer.js';
 
 let stand = F.lade();
+const uhr = new D.Stoppuhr();   // Arbeitszeit am aktuellen Schritt
 const $ = (sel) => document.querySelector(sel);
 
 function sichern() {
@@ -32,9 +34,10 @@ const STATUS_TEXT = {
 };
 const TYP_ICON = { lektion: '📖', aufgabe: '🧩', quiz: '❓' };
 
-function schrittStatus(s) {
+function schrittStatus(s, kapitel) {
   const e = stand.schritte[s.id];
   if (e?.erledigt) return 'erledigt';
+  if (kapitel && F.uebersprungen(kapitel, stand).has(s.id)) return 'uebersprungen';
   if (e && e.versuche > 0) return 'begonnen';
   return 'offen';
 }
@@ -48,10 +51,10 @@ function meldung(text, art = 'info') {
   meldung.t = setTimeout(() => (box.hidden = true), 6000);
 }
 
-/** Erster noch nicht erledigter Pflichtschritt, sonst der erste Schritt. */
+/** Erster noch nicht geschaffter Pflichtschritt, sonst der erste Schritt. */
 function naechsterOffener() {
   const liste = alleSchritte();
-  return liste.find((s) => s.pflicht && !stand.schritte[s.id]?.erledigt) || liste[0];
+  return liste.find((s) => s.pflicht && !F.geschafft(s.kapitel, s.id, stand)) || liste[0];
 }
 
 // --- Navigation (Seitenleiste) ----------------------------------------------------------------
@@ -71,12 +74,12 @@ function zeichneNavigation(aktuelleId) {
       const b = F.bewerteKapitel(k, stand);
       const offen = vorher.get(`${teil.id}/${k.id}`) ?? k.schritte.some((s) => s.id === aktuelleId);
       const schritte = k.schritte.map((s) => {
-        const st = schrittStatus(s);
+        const st = schrittStatus(s, k);
         const zusatz = s.pflicht === false ? ' zusatz' : '';
         const aktiv = s.id === aktuelleId ? ' aria-current="page"' : '';
         return `<li class="schritt ${st}${zusatz}"><a href="#/s/${s.id}"${aktiv}>
           <span class="marke" aria-hidden="true"></span>${maskiere(s.titel)}
-          <span class="vh">(${st === 'erledigt' ? 'erledigt' : 'offen'})</span></a></li>`;
+          <span class="vh">(${{ erledigt: 'erledigt', uebersprungen: 'übersprungen' }[st] || 'offen'})</span></a></li>`;
       }).join('');
       return `<li class="kapitel status-${b.status}">
         <details data-id="${teil.id}/${k.id}"${offen ? ' open' : ''}>
@@ -165,6 +168,7 @@ async function seiteSchritt(id) {
       schritt: s, stand, sichern,
       weiterUrl: weiter ? `#/s/${weiter.id}` : '#/lernstand',
       geaendert: () => {
+        if (stand.schritte[s.id]?.erledigt) uhr.erfolg();
         zeichneNavigation(s.id);
         const k = document.getElementById('kapitel-rueckmeldung');
         if (k) k.innerHTML = kapitelRueckmeldung(s.kapitel, s);
@@ -184,7 +188,7 @@ async function seiteSchritt(id) {
       ${gelesenKnopf || (weiter ? `<a class="knopf" href="#/s/${weiter.id}">Weiter →</a>` : '')}
     </div>`;
   return {
-    html: kopf + rumpf + `<div id="kapitel-rueckmeldung">${kapitelRueckmeldung(s.kapitel, s)}</div>` + fuss,
+    html: kopf + abkuerzung(s) + rumpf + `<div id="kapitel-rueckmeldung">${kapitelRueckmeldung(s.kapitel, s)}</div>` + fuss,
     nachher,
     breit: s.typ === 'aufgabe',
     werkbank: s.typ === 'aufgabe' && s.werkzeug === 'boardlab',   // BoardLab bekommt die ganze Fensterbreite
@@ -192,9 +196,29 @@ async function seiteSchritt(id) {
   };
 }
 
-/** Rückmeldung zum Kapitel, sobald alle Pflichtschritte erledigt sind. */
+/**
+ * Abkürzung für alle, die es schon können: von jedem Schritt vor der Zielaufgabe (kurs.js: ziel) direkt dorthin.
+ * Wer dort ankommt und hängt, findet den Weg zurück.
+ */
+function abkuerzung(s) {
+  const { schritte, ziel: zielId } = s.kapitel;
+  const ziel = schritte.findIndex((x) => x.id === zielId), hier = schritte.findIndex((x) => x.id === s.id);
+  const offen = schritte.slice(0, Math.max(0, ziel)).filter((x) => x.pflicht !== false && !stand.schritte[x.id]?.erledigt);
+  if (hier > ziel || !offen.length || stand.schritte[zielId]?.erledigt) return '';
+  const link = (x) => `<a href="#/s/${x.id}">„${maskiere(x.titel)}“</a>`;
+  if (hier === ziel) return `<p class="abkuerzung">Klappt es nicht auf Anhieb? Schritt für Schritt geht es bei ${link(offen[0])} los.</p>`;
+  return `<p class="abkuerzung">⏩ Das kannst du schon? Dann direkt zu ${link(schritte[ziel])}. ${schritte[ziel].typ === 'quiz'
+    ? 'Bestehst du das Quiz' : 'Löst du die Aufgabe ohne Musterlösung'}, sind die Schritte davor geschafft.</p>`;
+}
+
+/** Rückmeldung zum Kapitel, sobald alle Pflichtschritte geschafft sind, und zur Abkürzung bei der Zielaufgabe. */
 function kapitelRueckmeldung(kapitel, schritt) {
   const b = F.bewerteKapitel(kapitel, stand);
+  const weg = F.uebersprungen(kapitel, stand).size;
+  if (schritt.id === kapitel.ziel && weg && b.status === 'begonnen')
+    return `<aside class="kasten kasten-erfolg"><div class="kasten-titel">Abkürzung geschafft</div>
+      <p>${weg === 1 ? 'Der offene Schritt davor gilt' : `Die ${weg} offenen Schritte davor gelten`} jetzt auch als geschafft.
+      Nachholen kannst du sie jederzeit.</p></aside>`;
   const letzterPflicht = [...kapitel.schritte].reverse().find((x) => x.pflicht !== false);
   if (schritt.id !== letzterPflicht?.id && schritt.pflicht !== false) return '';
   if (b.status === 'erreicht' && kapitel.konzept)
@@ -235,6 +259,8 @@ async function ladeText(id, board) {
 }
 
 function seiteLernstand() {
+  const dauer = D.ladeDauer();
+  const zeit = (schritte) => D.dauerText(D.summeDauer(dauer, schritte.map((s) => s.id)));
   const kapitel = KURS.teile.map((teil) => {
     const zeilen = teil.kapitel.map((k) => {
       const b = F.bewerteKapitel(k, stand);
@@ -244,21 +270,24 @@ function seiteLernstand() {
       return `<tr class="status-${b.status}"><th scope="row"><a href="#/s/${k.schritte[0].id}">${maskiere(k.titel)}</a>
           ${k.konzept ? `<small>${maskiere(k.konzept)}</small>` : ''}</th>
         <td>${b.pflichtErledigt}/${b.pflichtGesamt}</td>
+        <td class="zeit">${zeit(k.schritte)}</td>
         <td><span class="statusmarke">${STATUS_TEXT[b.status]}</span>${extra}</td></tr>`;
     }).join('');
     const t = F.teilFortschritt(teil, stand);
     const ueberschrift = teil.ohneTeil ? '' : `<h2 class="teil-ueberschrift ${teil.id}">${maskiere(teil.titel)}
-        <span class="teil-stand" title="Pflichtschritte erledigt">${t.fertig}/${t.gesamt}</span></h2>`;
+        <span class="teil-stand" title="Pflichtschritte erledigt">${t.fertig}/${t.gesamt}</span>
+        <span class="teil-stand" title="Zeit, in der du daran gearbeitet hast">⏱ ${zeit(teil.kapitel.flatMap((k) => k.schritte))}</span></h2>`;
     return `${ueberschrift}
-      <table class="lernstand ${teil.ohneTeil ? 'ohne-teil' : teil.id}"><thead><tr><th>Kapitel</th><th>Schritte</th><th>Einschätzung</th></tr></thead>
+      <table class="lernstand ${teil.ohneTeil ? 'ohne-teil' : teil.id}"><thead><tr><th>Kapitel</th><th>Schritte</th><th>Zeit</th><th>Einschätzung</th></tr></thead>
       <tbody>${zeilen}</tbody></table>`;
   }).join('');
 
   return `<h1>Dein Lernstand</h1>
     ${akkordeon('Was bedeuten die Einschätzungen?', `<p><strong>Ziel erreicht:</strong> Alle Pflichtschritte des Kapitels
-    sind geschafft.</p><p><strong>Übung empfohlen:</strong> Du hast viele Anläufe oder Tipps gebraucht, die Musterlösung vor dem
+    sind geschafft, einzeln oder über die Abkürzung zur Zielaufgabe.</p><p><strong>Übung empfohlen:</strong> Du hast viele Anläufe oder Tipps gebraucht, die Musterlösung vor dem
     Lösen angesehen, oder das Quiz ging im ersten Durchgang nicht gut aus. Dann hilft dir eine Zusatzaufgabe. Hat das Kapitel
-    keine, wiederholst du Lektion und Aufgabe und bestehst das Quiz noch einmal.</p>`)}
+    keine, wiederholst du Lektion und Aufgabe und bestehst das Quiz noch einmal.</p><p><strong>Zeit:</strong> Gezählt wird nur,
+    solange du an einem Schritt arbeitest, Pausen nicht. Wie alles andere steht sie nur in diesem Browser.</p>`)}
     ${kapitel}
     <h2>Einstellungen</h2>
     ${boardSchalter('Welches Board möchtest du in Teil 2 verwenden?')}
@@ -270,7 +299,14 @@ function seiteLernstand() {
       <button class="knopf" data-aktion="export">⬇ Lernstand exportieren</button>
       <label class="knopf">⬆ Lernstand importieren <input type="file" accept=".json,application/json" data-aktion="import" hidden></label>
       <button class="knopf gefahr" data-aktion="loeschen">Lernstand löschen</button>
-    </div>`;
+    </div>
+    <h2>Den Kurs verbessern</h2>
+    <p>Wenn du magst, hilf uns herauszufinden, wo der Kurs zu schwer oder zu lang ist: Speichere diese Datei und gib sie deiner
+    Kursleitung. Das ist <strong>freiwillig</strong>. Von allein wird nichts übertragen.</p>
+    <p>In der Datei steht je Schritt nur, ob er geschafft ist, wie viele Läufe und Tipps du gebraucht hast, ob du die
+    Musterlösung angesehen hast, dein erstes Quiz-Ergebnis und die Zeit. Dein Name, deine Programme und das Datum stehen
+    nicht darin.</p>
+    <div class="knopfreihe"><button class="knopf" data-aktion="auswertung">⬇ Datei für die Auswertung speichern</button></div>`;
 }
 
 /** Impressum: Text in inhalte/seiten/impressum.md */
@@ -301,6 +337,8 @@ function seiteDatenschutz() {
     ${akkordeon('Was wird in meinem Browser gespeichert?', `<ul>
       <li><strong>Lernstand:</strong> steht ausschließlich im Speicher deines Browsers (localStorage), mit deinen Programmen
       und Schaltungen. Er wird nie übertragen; du kannst ihn unter <a href="#/lernstand">Lernstand</a> exportieren oder löschen.</li>
+      <li><strong>Zeit je Schritt:</strong> wie lange du an einem Schritt gearbeitet hast (localStorage). Auch sie wird nie
+      übertragen. „Lernstand löschen“ entfernt sie mit.</li>
       <li><strong>Passwort:</strong> wird nur in deinem Browser geprüft und nicht übertragen. Bis du den Tab schließt,
       merkt sich der Browser (sessionStorage), dass der Kurs freigeschaltet ist.</li>
       <li><strong>Anzeige von BoardLab:</strong> Zoom, Ton und Breite der Bereiche. „Lernstand löschen“ entfernt auch diese.</li>
@@ -372,6 +410,7 @@ async function zeige() {
     aufraeumen();
     aufraeumen = null;
   }
+  uhr.beginne(null);                    // schreibt die Zeit am bisherigen Schritt
   $('#inhalt').innerHTML = seite.html;
   $('#inhalt').classList.toggle('breit', !!seite.breit);
   document.body.classList.toggle('werkbank', !!seite.werkbank);
@@ -383,11 +422,21 @@ async function zeige() {
   document.title = titel && hash !== '#/' && !gesperrt ? `${titel} – Lernumgebung` : 'Lernumgebung MicroPython';
   $('#inhalt').focus({ preventScroll: true });
   window.scrollTo(0, 0);
+  if (m && !gesperrt && findeSchritt(m[1])) {
+    uhr.beginne(m[1], !stand.schritte[m[1]]?.erledigt);
+    if (document.hidden) uhr.pause();
+  }
   if (seite.nachher) {
     try {
       const weg = await seite.nachher($('#inhalt'));
-      if (nr === zeigeNr) aufraeumen = weg;
-      else weg?.();
+      if (nr === zeigeNr) {
+        aufraeumen = weg;
+        const boardlab = $('#inhalt iframe');            // Eingaben in BoardLab kommen hier sonst nicht an
+        if (boardlab) {
+          D.beobachteEingaben(uhr, boardlab.contentWindow);
+          boardlab.addEventListener('load', () => D.beobachteEingaben(uhr, boardlab.contentWindow));
+        }
+      } else weg?.();
     } catch (e) {
       meldung(`Die Seite konnte nicht vollständig aufgebaut werden: ${e.message}`, 'achtung');
     }
@@ -398,26 +447,34 @@ function datumHeute() {
   return new Date().toISOString().slice(0, 10);
 }
 
+function speichereDatei(name, text) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
 document.addEventListener('click', (ev) => {
   const el = ev.target.closest('[data-aktion]');
   if (!el) return;
   const aktion = el.dataset.aktion;
   if (aktion === 'gelesen') {
     F.markiereGelesen(stand, el.dataset.id);
+    uhr.erfolg();
     sichern();
     const { weiter } = nachbarn(el.dataset.id);
     location.hash = weiter ? `#/s/${weiter.id}` : '#/lernstand';
     if (!weiter) zeige();
   } else if (aktion === 'export') {
-    const blob = new Blob([F.alsDatei(stand)], { type: 'application/json' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `lernstand-${datumHeute()}.json`;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    speichereDatei(`lernstand-${datumHeute()}.json`, F.alsDatei(stand, D.ladeDauer()));
+  } else if (aktion === 'auswertung') {
+    // Zufälliger Name, damit sich die Dateien einer Gruppe in einem Ordner sammeln lassen
+    speichereDatei(`auswertung-${crypto.getRandomValues(new Uint32Array(1))[0].toString(36)}.json`, F.alsAuswertung(stand, D.ladeDauer()));
   } else if (aktion === 'loeschen') {
     if (confirm('Den gesamten Lernstand in diesem Browser löschen? Das lässt sich nicht rückgängig machen.')) {
       F.loesche();
+      D.loescheDauer();
       stand = F.leererStand();
       zeige();
       meldung('Der Lernstand wurde gelöscht.');
@@ -436,9 +493,11 @@ document.addEventListener('change', async (ev) => {
   const el = ev.target;
   if (el.dataset?.aktion === 'import' && el.files?.[0]) {
     try {
-      const neu = F.normalisiere(JSON.parse(await el.files[0].text()));
+      const roh = JSON.parse(await el.files[0].text());
+      const neu = F.normalisiere(roh);
       if (!confirm('Den aktuellen Lernstand durch den aus der Datei ersetzen?')) return;
       stand = neu;
+      D.speichereDauer(D.normalisiereDauer(roh.dauer));
       sichern();
       zeige();
       meldung('Der Lernstand wurde eingelesen.', 'erfolg');
@@ -462,6 +521,12 @@ window.addEventListener('storage', (ev) => {
     else zeige();
   }
 });
+
+// Zeit je Schritt (dauer.js): zählt nur, solange der Tab zu sehen ist
+D.beobachteEingaben(uhr, window);
+document.addEventListener('visibilitychange', () => (document.hidden ? uhr.pause() : uhr.weiter()));
+window.addEventListener('pagehide', () => uhr.pause());
+window.addEventListener('pageshow', () => uhr.weiter());
 
 window.addEventListener('hashchange', zeige);
 // „Zum Inhalt springen“: Fokus auf <main>, ohne die Adresse zu ändern (#inhalt würde sonst als Seite gelesen)
