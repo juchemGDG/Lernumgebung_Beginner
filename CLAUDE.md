@@ -44,7 +44,7 @@ Präsenzfortbildung** (dort erst echte Boards). Sprache Deutsch, Anrede **du**.
   Wer `figur.` schreibt, bekommt einen Hinweis. kubix bleibt dafür unverändert (Thonny/Koalino nutzen `figur`).
 * **kubix ist eingecheckt** in `vendor/kubix` (nur Python-Dateien + `aufgaben.json` mit Texten und Startwelten),
   erzeugt mit `npm run kubix` aus `../kubix`. Nie von Hand ändern – Änderungen gehören nach kubix.
-  Aktuell vom Branch `feature_sj/browser` (noch nicht in kubix/main).
+  Stand: kubix/main (0.5.0, seit 25.12.2026 mit `beobachte()`).
 * **Pyodide selbst ausgeliefert** (`pyodide/`, per `npm run setup`, nicht eingecheckt), Version fest in
   `package.json` (gleich wie BoardLab). JS-`null` kommt in Python als `jsnull` an – nur gesetzte Werte übergeben.
 * **Endlosschleifen:** über 3000 Schlüsselbilder → Abbruch in Python; reine Rechenschleifen nach 8 s per
@@ -118,7 +118,7 @@ Präsenzfortbildung** (dort erst echte Boards). Sprache Deutsch, Anrede **du**.
 * Editor (`js/editor/`) ist aus BoardLab kopiert – dort ändern und neu kopieren.
 * **BoardLab nicht nachbauen, sondern einbetten:** iframe auf `vendor/boardlab/index.html?lernmodus=1&board=…&teile=…&pyodide=../../pyodide/`
   (gleiche Herkunft, Pyodide der Lernumgebung). `vendor/boardlab` ist eingecheckt, erzeugt mit `npm run boardlab` aus
-  `../boardlab` (Branch `feature_sj/lernmodus`, noch nicht in BoardLab/main) – nie von Hand ändern, Änderungen gehören
+  `../boardlab` (main, seit 25.12.2026 mit Lernmodus) – nie von Hand ändern, Änderungen gehören
   nach BoardLab (`lernmodus.js`). Austausch per postMessage: BoardLab meldet `bereit`, `geaendert` (Projekt) und
   `zustand` (Netze, LEDs, Pins, Warnungen, Lauf, LED-Verlauf); die Lernumgebung schickt `laden`/`stopp`.
 * **Teil-2-Aufgaben** (`werkzeug: 'boardlab'`): Daten in `inhalte/boardlab/<id>.json` (text, teile, pruefung, tipps,
@@ -238,7 +238,7 @@ Text überfordert werden – auf den ersten Blick steht nur, was für die nächs
    (SFTP auf Port 23; Port 21 ist von GitHub aus nicht erreichbar), Impressum und FTP-Zugang als Secrets (README ▸
    Veröffentlichen). Auf demselben Webspace liegt py.nitbw.de: die Prüfung des Zielverzeichnisses (`pruefe_ziel`)
    nicht entfernen. Das Impressum verweist wie bei py.nitbw.de auf https://nitbw.de/impressum.html (Anbieter: NwT-BW
-   e.V.). Offen: Erprobung selbst, Merge der Feature-Branches in kubix und BoardLab.
+   e.V.). Offen: Erprobung selbst.
 6. **Weniger Text – fertig (Branch `feature/weniger-text`):** Akkordeons, Begriffe mit Erklärung, Lesezeit,
    Teilfarben, schmalere Textspalte (`--textbreite`), alle Lektionen gekürzt, fünf lange Lektionen geteilt
    (jetzt 20 Lektionen), Doppelungen gestrichen. Danach auch BoardLab-Aufträge, Zusatzaufgaben, Quiz-Erklärungen,
@@ -261,7 +261,7 @@ Text überfordert werden – auf den ersten Blick steht nur, was für die nächs
 ## Arbeiten
 
 * Einrichten: `npm run setup` (holt Pyodide). kubix aktualisieren: `npm run kubix` (braucht `../kubix`),
-  BoardLab: `npm run boardlab` (braucht `../boardlab` auf dem Lernmodus-Branch).
+  BoardLab: `npm run boardlab` (braucht `../boardlab`).
 * Ablaufpläne neu zeichnen: `npm run pap` (nur Standardbibliothek).
 * Kompendium (Seite und PDF) neu erzeugen: `npm run befehle` (braucht Playwright/Chromium; `-- --ohne-pdf` nur die JSON-Datei).
 * Starten: `npm start` (oder `python3 serve.py`) → http://localhost:8766 (Inhalte werden per `fetch` geladen, `file://` geht nicht).
