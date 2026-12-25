@@ -808,6 +808,8 @@ def _sim_run(src, gpios, input_only, adc, extra='{}'):
 `;
 
 /* ------------------------------------------------------------------ Laufzeit */
+const MAX_LAG_MS = 50;            // mehr holt wait() nicht nach (z. B. nach dem Ruhezustand des Rechners)
+
 export class SimRuntime {
   // post(msg) schickt Nachrichten an die Oberfläche
   constructor({ pyodide, shared, post }) {
@@ -816,6 +818,7 @@ export class SimRuntime {
     this.post = post;
     this.int = new Int32Array(shared.sab);
     this.vt = 0;
+    this.lag = 0;                 // zu lang gewartete virtuelle ms, siehe wait()
     this.lastReal = performance.now();
     this.cacheKey = '';
     this.compiled = null;
@@ -906,11 +909,20 @@ export class SimRuntime {
     return this.vt;
   }
 
-  // wartet vms virtuelle Millisekunden; wird vorzeitig geweckt (Stopp, Taster, neuer Schaltplan)
+  // wartet vms virtuelle Millisekunden; wird vorzeitig geweckt (Stopp, Taster, neuer Schaltplan).
+  // Atomics.wait wartet oft länger als verlangt, unter Windows immer mindestens ~16 ms. Der Überhang zählt deshalb nicht
+  // zur virtuellen Uhr, sondern wird von den nächsten Pausen abgezogen: Im Programm stimmen die Zeiten, das Tempo im Mittel.
   wait(vms) {
+    this.vnow();
+    const skip = Math.min(this.lag, vms);
+    this.lag -= skip; this.vt += skip;
+    if (skip === vms) return;
+    const end = this.vt + vms - skip;
     this.flush();
     const cur = Atomics.load(this.int, I.WAKE);
-    Atomics.wait(this.int, I.WAKE, cur, vms / this.speed());
+    Atomics.wait(this.int, I.WAKE, cur, (vms - skip) / this.speed());
+    const over = Math.min(this.vnow() - end, MAX_LAG_MS * this.speed());
+    if (over > 0) { this.vt -= over; this.lag += over; }
   }
 
   ensureSolved() {
@@ -993,6 +1005,7 @@ export class SimRuntime {
     this.cacheKey = '';
     this.lastReal = performance.now();
     this.vt = 0;
+    this.lag = 0;
     let status = 'error';
     try {
       status = this.simRun(code, board.gpios, board.inputOnly, board.adc || [], JSON.stringify({ aliases: board.aliases || {}, adcFull: board.adcFull || null, i2cDefault: board.i2cDefault || null }));
